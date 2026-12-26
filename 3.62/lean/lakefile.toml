@@ -1,0 +1,7 @@
+name = "seifertRanks"
+version = "0.2.0"
+defaultTargets = ["SeifertRanks"]
+
+[[lean_lib]]
+name = "SeifertRanks"
+roots = ["SeifertRanks","Barcode","Comparison","Windows","FibreFloors","Sampling","Sharpness","StateSum","Canonical","Fractions","PathSampling","FillingProbes","Compute"]
