@@ -1,0 +1,815 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Optimal relative realization of 2-knot Alexander modules},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\Lambda}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\z}{\mathrm{z}}
+\newcommand{\normal}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\pres}[2]{\langle #1\mid #2\rangle}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\title[Relative realization of knot modules]{Optimal relative realization of\texorpdfstring{\\}{ }2-knot Alexander modules}
+\author{}
+\date{}
+\subjclass[2020]{Primary 57K45; Secondary 20E06, 57Q45}
+\keywords{2-knot, Alexander module, ribbon concordance, HNN extension, module realization}
+
+\begin{document}
+\begin{abstract}
+Let $J$ be a smooth $2$-knot in $S^4$ and let $\Lambda=\Z[t,t^{-1}]$. We realize every prescribed exact sequence $0\to A(J)\to E\to B\to0$ with $B$ an integer-torsion-free knot module by a ribbon concordance starting at $J$. The minimum number of births is the minimum number of $\Lambda$-generators of $B$. The induced inclusion of knot groups can be made to admit a retraction precisely when the sequence splits. For every nonzero $B$ an optimal realization exists whose upper knot group has infinitely generated commutator subgroup. For cyclic quotients with unit endpoint coefficients a second construction makes the lower commutator subgroup a free factor with a finite-rank free complement. We apply these results to modules with cyclic integer torsion and to families of inequivalent one-birth realizations of the same extension.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Which modules occur as the Alexander module of a $2$-sphere in $S^4$?
+This is Problem~4.35(b) in \cite[p.~219]{K3}, continuing Kirby's Problem~1.48.
+For a module without integer torsion the familiar absolute construction starts
+with an unlink of spheres and uses tubes to impose relations. Integer torsion
+changes the problem. The finite subgroup carries a nonsingular invariant
+pairing, and a presentation of the torsion-free quotient leaves the extension
+class undetermined.
+
+We start instead with a fixed knot $J$. Which inclusions of its Alexander
+module occur under ribbon concordance, and what do they cost in births?
+The quotient controls both existence and optimal cost. In contrast, the
+extension class can obstruct a retraction on knot groups. Even when we
+fix every map in the sequence and minimize the number of births, the
+resulting knots can differ in whether their commutator subgroups are
+finitely generated.
+
+Throughout, $\R=\Z[t,t^{-1}]$. All modules are left $\R$-modules. A module is \emph{of type $K$} if it is finitely generated over $\R$ and multiplication by $t-1$ is an automorphism. For such a module $M$, write
+\[
+ \z M=\{x\in M: nx=0\text{ for some }0\ne n\in\Z\}
+\]
+for its integer-torsion subgroup. This is different from $\R$-torsion. For instance, $\R/(t-2)$ is $\R$-torsion and integer-torsion-free. We denote the minimum number of $\R$-generators of $M$ by $\mu_{\R}(M)$, with $\mu_{\R}(0)=0$.
+
+For a smooth oriented $2$-knot $J\subset S^4$, let $X_J$ be its exterior and let
+\[
+ G_J=\pi_1(X_J),\qquad A(J)=H_1(\widetilde X_J;\Z),
+\]
+where the covering is determined by a positive meridian. We use the convention that $t$ acts by conjugation by that meridian on $(G_J')_{\ab}$. A \emph{ribbon concordance} $C:J\to K$ is a smooth concordance whose height function has only critical points of indices $0$ and $1$. Its exterior is denoted by $X_C$. The Alexander module is of type $K$. Indeed, a finite cellular model gives finite generation over the Noetherian ring $\R$, and the homology sequence for multiplication by $t-1$ on the covering chains gives the assertion since $H_2(X_J;\Z)=0$ and $H_1(X_J;\Z)\to H_0(\widetilde X_J;\Z)$ sends the meridian to a generator.
+
+Inclusion induces an isomorphism $\pi_1(X_K)\to\pi_1(X_C)$, since the relative exterior handles from the upper end have indices $3$ and $4$. Thus there are natural maps
+\[
+ G_J\longrightarrow G_K,\qquad C_*:A(J)\longrightarrow A(K),
+\]
+where we choose compatible base paths along the concordance and lifts to the infinite cyclic covers. These choices identify the positive meridians and make $C_*$ $\R$-linear. Changing the base path by conjugation only changes the map on the module by a power of $t$, which can be absorbed in the target identification below.
+
+\begin{theorem}[Optimal relative realization]\label{thm:main}
+Let $J\subset S^4$ be a fixed smooth oriented $2$-knot, and let
+\begin{equation}\label{eq:specified}
+ 0\longrightarrow A(J)\xrightarrow{i}E\xrightarrow{q}B\longrightarrow0
+\end{equation}
+be a specified exact sequence of $\R$-modules, where $B$ is integer-torsion-free and of type $K$. There exist a smooth oriented $2$-knot $K\subset S^4$, a ribbon concordance $C:J\to K$, and an isomorphism $\alpha:A(K)\to E$ with the following properties.
+\begin{enumerate}
+\item $\alpha C_*=i$, and the induced quotient identification is the one given by $q\alpha$;
+\item the natural homomorphism $G_J\to G_K$ is injective;
+\item $C$ has exactly $\mu_{\R}(B)$ births and the same number of fusion handles.
+\end{enumerate}
+Every ribbon concordance realizing \eqref{eq:specified} has at least $\mu_{\R}(B)$ births, whether or not its knot-group homomorphism is injective.
+\end{theorem}
+
+The upper knot $K$ and the identification $\alpha$ are part of the conclusion. Neither is fixed in advance. In particular, the theorem does not calculate the fusion number of an arbitrary prescribed upper knot. The realization must respect both maps in the sequence.
+
+The necessary condition also admits a precise formulation.
+
+\begin{theorem}[Module maps of ribbon concordances]\label{thm:converse}
+Every smooth ribbon concordance $C:J\to K$ of oriented $2$-knots induces an exact sequence
+\[
+ 0\longrightarrow A(J)\xrightarrow{C_*}A(K)\longrightarrow B_C\longrightarrow0,
+\]
+where $B_C$ is integer-torsion-free and of type $K$. If $C$ has $r$ births, then $\mu_{\R}(B_C)\le r$. Consequently, for a fixed $J$, a type $K$ module $E$, and a specified monomorphism $i:A(J)\to E$, the following are equivalent.
+\begin{enumerate}
+\item $i$ is realized by some ribbon concordance with variable upper knot and a suitable identification of its Alexander module with $E$;
+\item $\coker i$ is integer-torsion-free;
+\item such a realization exists with injective knot-group map and exactly $\mu_{\R}(\coker i)$ births.
+\end{enumerate}
+\end{theorem}
+
+We call a realization with the minimum number of births \emph{optimal}.
+Write $F_d$ for a free group of rank $d$. The next theorem distinguishes
+features of the group map that the module sequence forces from features
+that can be arranged by the choice of tubes.
+
+\begin{theorem}[Control of the knot groups]\label{thm:control}
+Under the hypotheses of Theorem~\ref{thm:main}, the following hold.
+\begin{enumerate}
+\item The map $G_J\to G_K$ admits a group left inverse for some realization
+if and only if \eqref{eq:specified} splits over $\R$. In the split case any
+prescribed $\R$-linear retraction $E\to A(J)$ is induced by a group
+retraction in an optimal realization.
+\item If $B\ne0$, there is an optimal realization with $G_K'$ infinitely generated.
+\item If $B=\R/(P)$ for a polynomial $P$ of degree $d\ge1$ with constant and
+leading coefficients in $\{1,-1\}$, there is an optimal realization with
+$G_K'\cong G_J'*F_d$ respecting the natural inclusion of $G_J'$.
+\end{enumerate}
+In both constructions in (2) and (3) the knot-group map is injective.
+In the split case either construction can also realize the retraction in (1).
+\end{theorem}
+
+Thus when $G_J'$ is finitely generated and the hypothesis of (3) holds,
+the same sequence admits two inequivalent optimal upper knots. In
+Section~\ref{sec:applications} we give such pairs for all extension classes
+in a family with cyclic integer torsion of every odd order. For the nonsplit
+classes the free factor inclusion in (3) has a retraction that cannot be
+extended to a retraction of the knot groups.
+
+\subsection*{Relation with earlier realization results}
+The ingredients of the construction have classical origins. Levine's work gives the square-presentation theory for integer-torsion-free knot modules \cite{Levine}. Swan's theorem on projective modules over Laurent polynomial rings allows a presentation with the minimum possible number of generators \cite{Swan}. Yajima realizes suitable Wirtinger presentations by ribbon $2$-knots \cite{Yajima}, and Pizer gives the associated inverse Alexander-matrix construction \cite{Pizer}. Kawauchi combines these methods in a realization theorem for surface-link modules \cite{Kawauchi2008}. Hillman gives an absolute realization of every integer-torsion-free knot module by a ribbon $2$-knot, together with further group-theoretic properties, and treats cyclic modules that are free as abelian groups \cite{Hillman2018}.
+
+Hillman's construction \cite[Theorem~1]{Hillman2018} uses a linear
+presentation and two nonsingular endpoint matrices to obtain an HNN
+extension. A minimal presentation need not come in this form. We keep
+the minimal presentation, record the extension class as constants in
+its relations, and change the tube words by commutators.
+This gives independent control of two associated subgroups without
+introducing geometric handles. The HNN description distinguishes the
+two outcomes in Theorem~\ref{thm:control}.
+
+Group injectivity alone also follows from a general result on equations
+over groups stated in \cite[Theorem~1]{Systems}. In the relative
+presentation of any ribbon concordance the exponent matrix on the new
+generators is unimodular, as explained after Proposition~\ref{prop:lower}.
+Our proofs are independent of this result. We ask for a left inverse
+to a specific group map. The existence of a meridional epimorphism between
+two given ribbon knot groups, studied for instance in \cite{KS}, is a
+different question.
+
+Section~\ref{sec:algebra} establishes the presentation lemmas. Section~\ref{sec:tubes} gives the relative geometric construction and the lower bound. Section~\ref{sec:free} supplies the free-group adjustments. Section~\ref{sec:injective} proves the group-injective construction and completes Theorems~\ref{thm:main} and \ref{thm:converse}. Section~\ref{sec:groups} proves Theorem~\ref{thm:control}. Section~\ref{sec:applications} treats integer torsion and the one-birth families.
+
+\section{Minimal presentations and specified extensions}\label{sec:algebra}
+
+We consistently use rows for relations. Thus an $r\times r$ matrix $P=(P_{ij})$ presents a module on generators $e_1,\ldots,e_r$ with relations $\sum_jP_{ij}e_j=0$, and the associated map on column coordinates is $P^{\mathsf T}$.
+
+\begin{lemma}[Square presentations]\label{lem:square}
+Let $B$ be an integer-torsion-free type $K$ module and let $r=\mu_{\R}(B)$. For any chosen minimal epimorphism $\R^r\to B$, its kernel is free of rank $r$. Hence $B$ has a square presentation on these generators with a matrix $P$ satisfying $P(1)=I_r$. Conversely, the cokernel of any square presentation matrix with unimodular augmentation is integer-torsion-free and of type $K$.
+\end{lemma}
+
+\begin{proof}
+For $B=0$ use the empty presentation. For $B\ne0$ we use the classical fact that $B$ has a finite free resolution
+\begin{equation}\label{eq:classicalresolution}
+ 0\longrightarrow\R^s\longrightarrow\R^s\longrightarrow B\longrightarrow0;
+\end{equation}
+see Levine \cite[Proposition~3.5 and the proof of Theorem~11.1]{Levine}. Let $L$ be the kernel of the chosen epimorphism $\R^r\to B$. Schanuel's lemma gives
+\[
+ L\oplus\R^s\cong\R^r\oplus\R^s.
+\]
+In particular, $L$ is a finitely generated projective module. The displayed isomorphism gives $L$ rank $r$ and a free class in $K_0$. For $r\ge2$, Swan's theorem \cite[Theorem~1.1]{Swan} applies since $r>\dim\Z=1$. Thus $L$ is extended from $\Z$, hence free. For $r=1$ take determinants in the same isomorphism.
+
+Choose a basis of $L$ and let $P$ be the resulting relation matrix. Tensoring the short exact sequence with $\R/(t-1)$ gives
+\[
+ 0\longrightarrow\Z^r\xrightarrow{P(1)^{\mathsf T}}\Z^r\longrightarrow0.
+\]
+Here the terms at the two ends vanish because
+\[
+ \Tor_1^{\R}(B,\R/(t-1))=\ker(t-1:B\to B)=0,
+ \qquad B/(t-1)B=0.
+\]
+Thus $P(1)$ is unimodular. Multiplying the rows by $P(1)^{-1}$ normalizes the augmentation to the identity.
+
+For the converse, put $\Delta=\det P$. Since $\Delta(1)=\pm1$, both $P^{\mathsf T}$ over $\R$ and its reduction modulo every prime $p$ are injective because their determinants are nonzero over the respective integral domains. The free resolution defined by $P^{\mathsf T}$ and tensoring over $\Z$ with $\F_p$ therefore give $B[p]=0$. Hence $B$ has no integer torsion. The adjugate identity shows that $\Delta$ annihilates $B$. Write
+\[
+ \Delta=\varepsilon+(t-1)g,\qquad \varepsilon=\Delta(1)\in\{1,-1\}.
+\]
+On $B$, multiplication by $-\varepsilon g$ is an inverse to $t-1$. Finite generation is immediate from the presentation.
+\end{proof}
+
+\begin{lemma}[Extension coordinates]\label{lem:extension}
+Let $A$ be a type $K$ module, and suppose $B$ has a square row presentation $P$ with $P(1)=I_r$. Every specified extension
+\[
+ 0\longrightarrow A\xrightarrow{i}E\xrightarrow{q}B\longrightarrow0
+\]
+has a presentation, compatible with its specified maps, of the form
+\begin{equation}\label{eq:extensionpresentation}
+ E\cong(A\oplus\R^r)/\langle(-c_i,\operatorname{row}_iP):1\le i\le r\rangle
+\end{equation}
+for suitable $c_i\in A$. In particular, $E$ is of type $K$. Define
+\begin{equation}\label{eq:Qv}
+ Q=\frac{I_r-P}{1-t},\qquad v_i=(1-t)^{-1}c_i\in A.
+\end{equation}
+Then $Q$ has entries in $\R$.
+\end{lemma}
+
+\begin{proof}
+Choose lifts in $E$ of the indicated generators of $B$. Each row relation lifts to a unique element $i(c_i)$. The resulting homomorphism from the right side of \eqref{eq:extensionpresentation} to $E$ is surjective. If an element maps to zero, its free coordinate is a linear combination of the rows of $P$. Subtracting the same linear combination of the displayed relations leaves an element of $A$, which vanishes because $i$ is injective. This proves the asserted presentation and its compatibility with both maps. Also, $P^{\mathsf T}$ is injective, so the displayed relation submodule meets $A\oplus0$ trivially.
+
+An extension of two finitely generated modules is finitely generated. Applying the short five lemma to multiplication by $t-1$ on the exact sequence proves that this multiplication is an automorphism of $E$. Finally, the entries of $I_r-P$ vanish at $t=1$, which gives the divisibility in \eqref{eq:Qv}. The inverse defining $v_i$ exists because $A$ is of type $K$.
+\end{proof}
+
+For later use, individual rows of $P$ and their corresponding $c_i$ may be multiplied by powers of $t$. This changes neither the extension nor the augmentation. After doing so, we may assume that all entries of $P$ lie in $\Z[t]$.
+
+\section{Relative tubes and the lower bound}\label{sec:tubes}
+
+\subsection{Realizing the Alexander relations}
+Fix a positive meridian $a\in G_J$, and set
+\[
+ H=\ker(G_J\to\Z)=G_J',\qquad \phi(h)=aha^{-1}.
+\]
+The meridian splits the epimorphism to $\Z$, so $G_J=H\rtimes_{\phi}\langle a\rangle$ and $H_{\ab}=A(J)$. We impose no finiteness hypothesis on $H$.
+
+\begin{proposition}[Relative tube construction]\label{prop:tubes}
+Suppose $P(1)=I_r$ and $c_i\in A(J)$ specify the extension in Lemma~\ref{lem:extension}. There is a ribbon concordance from $J$ with $r$ births realizing that specified extension. More precisely, if exponent-zero words $W_i\in G_J*F(u_1,\ldots,u_r)$ satisfy
+\begin{equation}\label{eq:worddata}
+ [W_i]=\sum_jQ_{ij}x_j+v_i,
+ \qquad x_j=[u_ja^{-1}],
+\end{equation}
+then the concordance can be chosen with group
+\begin{equation}\label{eq:tubegroup}
+ \Gamma=\pres{G_J,u_1,\ldots,u_r}{u_i=W_i aW_i^{-1},\ 1\le i\le r}.
+\end{equation}
+The natural map $G_J\to\Gamma$ is the homomorphism induced by this concordance, and $A(K)$ is the prescribed module $E$ with its prescribed inclusion.
+\end{proposition}
+
+\begin{proof}
+Birth $r$ mutually split unknotted $2$-spheres $U_i$, also split from $J$, in the original standard $S^4$. The complement of this sphere system has group
+\[
+ G_J*F(u_1,\ldots,u_r),
+\]
+where $u_i$ are positive meridians of the new spheres. Send all meridians to $1\in\Z$, and denote the kernel by $N$. Reidemeister--Schreier rewriting gives
+\begin{equation}\label{eq:initialmodule}
+ N_{\ab}\cong A(J)\oplus\bigoplus_{i=1}^r\R x_i.
+\end{equation}
+Indeed, after replacing $u_i$ by $(u_i a^{-1})a$, the new kernel generators are the independent conjugates $a^k(u_i a^{-1})a^{-k}$, $k\in\Z$. Their abelianizations give one free $\R$-summand for each $i$. The old kernel contributes $H_{\ab}=A(J)$.
+
+Choose fixed attaching disks and whiskers on the sphere system. Each desired word $W_i$ specifies a relative path class from $U_i$ to $J$. Choose representatives for all these classes before attaching any handle. General position in the $4$-dimensional complement makes the paths embedded and pairwise disjoint, relative to their distinct endpoints. They may involve any of the new meridians, including $u_i$ itself. The paths avoid the spheres but may meet chosen $3$-balls bounded by those spheres.
+
+Thicken each path to an orientation-compatible $3$-dimensional $1$-handle. The normal bundle over an interval is trivial, and the endpoint data can be matched by an appropriate oriented thickening. Small disjoint neighborhoods give disjoint handles. Each joins $U_i$ to $J$, so the incidence graph is a star. Surgery produces a connected oriented surface of Euler characteristic $2(r+1)-2r=2$, hence another $2$-sphere $K$ in the same $S^4$.
+
+The trace consists of a product on $J$, the $r$ birth $0$-handles, and these $r$ $1$-handles. The tree of $0$- and $1$-handles cancels on the abstract trace manifold, leaving $S^2\times I$. The trace is therefore ribbon. Allowing a later path to pass through a filling $3$-ball introduces no intersection with the earlier birth trace, which occurs at a different time level.
+
+The complementary handles from the lower end have indices $1$ and $2$. With consistent whiskers and orientations, the $i$th tube gives exactly the relation $u_i=W_i aW_i^{-1}$. This is the usual relative presentation of a ribbon-concordance group as in \cite[Proposition~2.7]{Joseph}. The complementary handles from the upper end have indices $3$ and $4$, so $G_K\cong\Gamma$. Thus \eqref{eq:tubegroup} is a presentation of the actual group produced by the construction, with the original inclusion of $G_J$.
+
+It remains to verify the full module, including its specified map. The tube relators have exponent zero. If $T$ is their normal closure in $G_J*F(u_i)$, the new exponent-zero kernel is $N/T$. In $N_{\ab}$, conjugation by $N$ is trivial and conjugation by $a$ is multiplication by $t$. Consequently the image of $T$ is precisely the $\R$-span of the images of the tube relators.
+
+For the sign convention, compute in $N_{\ab}\rtimes\Z$, where
+\[
+ (v,k)(w,l)=(v+t^k w,k+l).
+\]
+Here $a=(0,1)$, $u_i=(x_i,1)$, and $W_i=([W_i],0)$. Thus
+\[
+ W_i aW_i^{-1}=((1-t)[W_i],1),
+\]
+and the new relation is
+\[
+ x_i=(1-t)\left(\sum_jQ_{ij}x_j+v_i\right).
+\]
+By \eqref{eq:Qv}, these are exactly $\sum_jP_{ij}x_j=c_i$. Lemma~\ref{lem:extension} identifies the resulting module with $E$, preserving the specified inclusion and quotient.
+\end{proof}
+
+Every element of \eqref{eq:initialmodule} is represented by an exponent-zero word. Products, inverses, and conjugation by powers of $a$ represent sums, negatives, and multiplication by powers of $t$. Thus Proposition~\ref{prop:tubes} already proves relative realization at the module level. The subsequent choice of words will additionally retain the entire old knot group.
+
+\subsection{The relative chain complex}
+
+\begin{proposition}\label{prop:lower}
+If $C:J\to K$ is a smooth ribbon concordance with $r$ births, then it induces an injection on Alexander modules whose cokernel is an integer-torsion-free type $K$ module generated by at most $r$ elements. It induces an isomorphism $\z A(J)\to\z A(K)$ of integer-torsion modules.
+\end{proposition}
+
+\begin{proof}
+There are $r$ index-$1$ critical points as well as $r$ births, since the relative Euler characteristic of the product concordance is zero. Put $Y=X_C$. The lower relative exterior handle complex over $\R$ is
+\begin{equation}\label{eq:relativecomplex}
+ 0\longrightarrow\R^r\xrightarrow{D}\R^r\longrightarrow0,
+\end{equation}
+in degrees $2$ and $1$.
+
+The exterior of a concordance is an integral homology cobordism. For clarity, apply relative Mayer--Vietoris to $S^4\times I=Y\cup\nu C$, relative to the corresponding decomposition of the lower $S^4$. The ambient relative homology vanishes. The pairs $(\nu C,\nu J)$ and $(Y\cap\nu C,X_J\cap\nu J)$ are products up to the standard collar identifications, so their relative homology also vanishes. It follows that $H_*(Y,X_J;\Z)=0$. Hence the augmentation $D(1)$ of \eqref{eq:relativecomplex} is an isomorphism over $\Z$.
+
+In particular, $\det D\ne0$ and $D$ is injective over $\R$. The infinite cyclic covers of $X_J$ and $Y$ are connected, and their $H_0$ groups are identified by inclusion. The relative homology sequence therefore yields
+\[
+ 0\longrightarrow A(J)\longrightarrow H_1(Y;\R)
+ \longrightarrow\coker D\longrightarrow0.
+\]
+From $X_K$, the exterior $Y$ has only relative handles of indices $3$ and $4$. Thus $H_1(Y;\R)\cong A(K)$ with the required compatibility. Lemma~\ref{lem:square}, applied to the transpose convention if necessary, shows that $\coker D$ is integer-torsion-free and of type $K$. Its displayed presentation has $r$ generators.
+
+An element of $\z A(K)$ maps to zero in the integer-torsion-free quotient, and hence comes from $A(J)$. Injectivity then shows that its preimage is also killed by a nonzero integer. This proves the last assertion.
+\end{proof}
+
+This proves the necessity in Theorem~\ref{thm:converse} and the lower bound in Theorem~\ref{thm:main}. 
+\begin{remark}\label{rem:systems}
+In the relative group presentation of \cite[Proposition~2.7]{Joseph}, the
+$r$ exterior $1$-handles supply the new generators and the $r$ exterior
+$2$-handles supply the relators. Killing the coefficient group $G_J$ and
+abelianizing the resulting presentation gives the matrix of exponent
+sums on the new generators, up to transpose. Its cokernel vanishes
+since $H_1(X_J;\Z)\to H_1(Y;\Z)$ is an isomorphism. Thus the matrix
+is unimodular. For $r>0$, \cite[Theorem~1]{Systems} asserts that full
+row rank over $\Q$ implies injectivity of the coefficient group in the
+quotient. Applied here, this gives injectivity of $G_J\to G_K$
+for every ribbon concordance. The case $r=0$ is immediate. This observation
+does not provide the retractions or the descriptions of $G_K'$ below.
+\end{remark}
+
+\section{Free words with prescribed abelianizations}\label{sec:free}
+
+We will alter the tube words by commutators. Such alterations do not change their Alexander relations. The next two lemmas arrange the injectivity needed for an HNN description. Standard background on free products, the Kurosh subgroup theorem, and Britton's lemma may be found in \cite{LyndonSchupp}.
+
+\begin{lemma}\label{lem:freewords}
+Let $F$ be a free group of finite rank at least $2$. For every finite list $v_1,\ldots,v_k\in F_{\ab}$, there are freely independent elements $g_1,\ldots,g_k\in F$ with $[g_i]=v_i$. In particular, given words $w_i\in F$, the $g_i$ can be written $w_i c_i$ with $c_i\in F'$.
+\end{lemma}
+
+\begin{proof}
+The empty list is immediate. Choose a nontrivial representative $a_i$ of each $v_i$. When $v_i=0$, choose a nontrivial commutator. Let $x,y$ be two members of a free basis. The element $b=xy^N$ is primitive for every integer $N$. Choose $N$ so that $[b]$ is not rationally parallel to any of the finitely many nonzero $v_i$. Only finitely many integers are excluded. No $a_i$ is conjugate into $\langle b\rangle$ since a conjugate of $b^m$ has abelianization $m[b]$, and $m=0$ would make it trivial.
+
+Complete $b$ to a basis, and write $F=\langle b\rangle*F_0$. For each $i$, choose the ordinary cyclic reduction
+\[
+ a_i=s_i z_i s_i^{-1},
+\]
+with the displayed word freely reduced and $z_i$ cyclically reduced in this basis. The word $z_i$ contains a letter from the basis of $F_0$. For every nonzero integer $m$, the expression $s_i z_i^m s_i^{-1}$ is freely reduced, for either sign of $m$. Its initial and terminal strings consisting only of $b$-letters have lengths bounded by $|s_i|+|z_i|$. Thus the free-product normal form has the shape
+\[
+ a_i^m=b^{\alpha_i(m)}V_i(m)b^{\beta_i(m)},
+\]
+where $V_i(m)$ starts and ends with nontrivial $F_0$-syllables and
+\[
+ |\alpha_i(m)|,\ |\beta_i(m)|\le C_i:=|s_i|+|z_i|.
+\]
+
+Put $C=\max_i C_i$ and choose integers $L_i$ with $|L_i-L_j|>2C$ for $i\ne j$. Set $g_i=b^{L_i}a_i b^{-L_i}$. These have the required abelianizations. A nonempty reduced word in the abstract generators $g_i$ can be grouped as
+\[
+ g_{i_1}^{m_1}\cdots g_{i_s}^{m_s},
+ \qquad m_j\ne0,\quad i_j\ne i_{j+1}.
+\]
+At an internal junction the resulting $b$-syllable has exponent
+\[
+ \beta_{i_j}(m_j)-L_{i_j}+L_{i_{j+1}}
+       +\alpha_{i_{j+1}}(m_{j+1}),
+\]
+which is nonzero by the spacing condition. Hence all $F_0$-cores survive and the product is nontrivial. This proves free independence. Finally, $c_i=w_i^{-1}g_i$ has zero abelianization when $[w_i]=v_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:factorcriterion}
+Let $F=F_0*F_r$, where $F_0$ is free of finite rank $n-r$, and let $\rho:F\to F_r$ kill $F_0$. If $\rho(w_1),\ldots,\rho(w_r)$ are freely independent, then a basis of $F_0$, followed by $w_1,\ldots,w_r$, is a free basis of $S=\langle F_0,w_1,\ldots,w_r\rangle$.
+\end{lemma}
+
+\begin{proof}
+By the Kurosh subgroup theorem, $F_0$ is a free factor of $S$, since $F_0\le S\le F_0*F_r$. Thus $S=F_0*F_s$ for some finite $s$. The displayed $n$ generators imply $s\le r$. The restriction of $\rho$ factors through $S/\normal{F_0}\cong F_s$ and surjects onto the rank-$r$ free group generated by the $\rho(w_i)$. Therefore $s\ge r$. It follows that $S$ has rank $n$. A surjection from a free group of rank $n$ onto $S$ is an isomorphism, by the Hopf property of finite-rank free groups. The displayed generating list is consequently a basis.
+\end{proof}
+
+The hypothesis controls the rank of the projected subgroup even if its image in the abelianization of $F_r$ has smaller rank. That distinction permits dependent, or even zero, prescribed abelianizations in Lemma~\ref{lem:freewords}.
+
+\section{Injective realization with the minimum number of births}\label{sec:injective}
+
+Fix the data of Theorem~\ref{thm:main} and put $r=\mu_{\R}(B)$. Choose the presentation and extension coordinates of Lemmas~\ref{lem:square} and \ref{lem:extension}. We retain $G_J=H\rtimes_\phi\langle a\rangle$. For each $i$, choose $v_i\in H$ representing the module element $(1-t)^{-1}c_i$. The same symbol will denote this chosen lift.
+
+If $r=0$, then $B=0$ and $i$ is an isomorphism. Use the product concordance, $K=J$, and $\alpha=i$. No geometric realization of $i$ by a self-isotopy is required. We next handle $r=1$, then $r\ge2$.
+
+\subsection{A cyclic quotient}
+Assume $B\ne0$ is cyclic. By Lemma~\ref{lem:square}, $B=\R/(P)$ with, after multiplication by a unit,
+\begin{equation}\label{eq:cyclicP}
+ P(t)=p_0+p_1t+\cdots+p_dt^d,
+ \quad d\ge1,\quad p_0p_d\ne0,\quad P(1)=1.
+\end{equation}
+The extension has relation $Px=c$. Put
+\[
+ q(t)=\frac{P(t)-1}{t-1}=\sum_{j=0}^{d-1}q_jt^j,
+ \qquad q_0=1-p_0,\quad q_{d-1}=p_d.
+\]
+In $L=H*F(x_0,\ldots,x_{d-1})$, define
+\[
+ W=x_0^{q_0}x_1^{q_1}\cdots x_{d-1}^{q_{d-1}}v,
+\]
+where $[v]=(1-t)^{-1}c$. Consider
+\begin{align*}
+ L_-&=\langle H,x_0,\ldots,x_{d-2},W\rangle,\\
+ L_+&=\langle H,x_1,\ldots,x_{d-1},x_0^{-1}W\rangle.
+\end{align*}
+The intermediate lists are empty when $d=1$. Elementary relative changes of free generators give
+\begin{align*}
+ L_-&=\langle H,x_0,\ldots,x_{d-2},x_{d-1}^{p_d}\rangle,\\
+ L_+&=\langle H,x_1,\ldots,x_{d-1},x_0^{-p_0}\rangle.
+\end{align*}
+Since $p_0p_d\ne0$, both are free products of $H$ with a free group of rank $d$. The original displayed lists are relative free bases since their last generator differs from the indicated power by multiplication on either side by words in the other generators and in $H$.
+
+There is therefore an isomorphism $L_-\to L_+$ defined by
+\begin{equation}\label{eq:cyclichnn}
+ h\longmapsto\phi(h),\qquad
+ x_j\longmapsto x_{j+1}\ (0\le j\le d-2),\qquad
+ W\longmapsto x_0^{-1}W.
+\end{equation}
+Form its HNN extension with stable letter $a$, using the convention $a\ell a^{-1}=\theta(\ell)$. Eliminate $x_j=a^jx_0a^{-j}$ for $j\ge1$, and set $u=x_0a$. The remaining new relation is
+\[
+ aWa^{-1}=x_0^{-1}W,
+ \qquad\text{equivalently}\qquad u=WaW^{-1}.
+\]
+Thus this HNN extension is exactly the group of the one-tube construction of Proposition~\ref{prop:tubes}. The abelianization of the exponent-zero word $W$ is $qx+[v]$, so its Alexander relation is $Px=c$.
+
+Britton's lemma embeds $L$, and hence $H$, in the new group. The entire original group $G_J$ embeds as well. Indeed, if an element $ha^n$ of $G_J$ becomes trivial, the meridian homomorphism to $\Z$ gives $n=0$, and the embedding of $H$ gives $h=1$. This proves Theorem~\ref{thm:main} when $r=1$, including optimality by Proposition~\ref{prop:lower}.
+
+\begin{corollary}[Unit endpoint coefficients]\label{cor:commutator}
+In the cyclic case \eqref{eq:cyclicP}, suppose $p_0,p_d\in\{1,-1\}$. The one-birth realization may be chosen so that
+\[
+ G_K'=G_J'*F_d,
+\]
+with the natural inclusion of $G_J'$ as the displayed free factor. Meridian conjugation acts by an automorphism of this free product extending the original action on $G_J'$. In particular, finite generation of the commutator subgroup is preserved. If $G_J'$ is free of rank $s<\infty$, then $G_K'$ is free of rank $s+d$.
+\end{corollary}
+
+\begin{proof}
+The unit endpoint assumption gives $L_-=L_+=L$. Hence \eqref{eq:cyclichnn} is an automorphism of $L$ and the constructed group is $L\rtimes\Z$. The kernel of its meridian map is $L$. Since it is a knot group, that map is its abelianization, so its kernel is $G_K'$.
+\end{proof}
+
+The corollary is a statement about the group and its action. It does not assert that the particular upper knot constructed here is fibred. Notice also that the endpoint used in $x_0^{-1}W$ is $q_0-1=-p_0$, rather than $q_0$.
+
+\subsection{Two independent endpoint adjustments}
+Assume now that $r\ge2$. Multiply rows of $P$ and their right sides by powers of $t$ so that $P\in\operatorname{Mat}_r(\Z[t])$, still with $P(1)=I_r$. After these row changes, choose the lifts $v_i\in H$ to represent the new elements $(1-t)^{-1}c_i$. Equivalently, multiplying the $i$th row and $c_i$ by $t^k$ replaces its former lift by $\phi^k(v_i)$. Let
+\[
+ Q=\frac{I_r-P}{1-t},\qquad
+ D=\max\bigl(2,\max_{i,j}\deg P_{ij}\bigr),
+\]
+where zero entries are omitted from the maximum. Every entry of $Q$ has degree at most $D-1$. Put
+\[
+ F=F(x_{i,j}:1\le i\le r,\ 0\le j\le D-1),\qquad L=H*F.
+\]
+Choose words $U_i^0\in F$ whose exponent sums are the coefficients of row $i$ of $Q$, with $x_{l,j}$ interpreted as $t^jx_l$.
+
+Let $\rho_+$ be the retraction onto the free group on the high variables $x_{1,D-1},\ldots,x_{r,D-1}$, and let $\rho_-$ be the retraction onto the free group on the low variables $x_{1,0},\ldots,x_{r,0}$. Each endpoint group has rank $r\ge2$, and the two variable sets are disjoint since $D\ge2$.
+
+By Lemma~\ref{lem:freewords}, choose freely independent $a_i$ in the high group with the same abelianizations as $\rho_+(U_i^0)$, and put
+\[
+ c_i^+=\rho_+(U_i^0)^{-1}a_i.
+\]
+Choose freely independent $b_i$ in the low group with the same abelianizations as $x_{i,0}^{-1}\rho_-(U_i^0)$, and put
+\[
+ c_i^-=\bigl(x_{i,0}^{-1}\rho_-(U_i^0)\bigr)^{-1}b_i.
+\]
+These are commutator words in their respective endpoint groups. Define
+\begin{equation}\label{eq:adjusted}
+ U_i=U_i^0c_i^+c_i^-,\qquad W_i=U_iv_i\in L.
+\end{equation}
+The adjustments do not alter exponent sums. Since each is killed by the opposite endpoint retraction,
+\begin{equation}\label{eq:projections}
+ \rho_+(U_i)=a_i,\qquad
+ \rho_-(x_{i,0}^{-1}U_i)=b_i.
+\end{equation}
+
+\subsection{The HNN description}
+In $F$, let
+\begin{align*}
+ S_-&=\langle x_{i,j}:0\le j\le D-2;\ U_1,\ldots,U_r\rangle,\\
+ S_+&=\langle x_{i,j}:1\le j\le D-1;\ x_{1,0}^{-1}U_1,\ldots,x_{r,0}^{-1}U_r\rangle.
+\end{align*}
+Apply Lemma~\ref{lem:factorcriterion} first with the high retraction, then with the low retraction. Equations~\eqref{eq:projections} show that each displayed list is a free basis of its subgroup, of rank $rD$.
+
+In $L=H*F$, replace $U_i$ by $W_i=U_iv_i$. Because $v_i\in H$, this is an invertible relative Nielsen change in $H*S_-$. The same observation applies to $x_{i,0}^{-1}U_i$ and $x_{i,0}^{-1}W_i$ in $H*S_+$. Consequently the subgroups
+\begin{align*}
+ L_-&=\langle H,x_{i,j}:0\le j\le D-2;\ W_1,\ldots,W_r\rangle,\\
+ L_+&=\langle H,x_{i,j}:1\le j\le D-1;\ x_{1,0}^{-1}W_1,\ldots,x_{r,0}^{-1}W_r\rangle
+\end{align*}
+are free products of $H$ with free groups on the indicated relative bases. There is an isomorphism between them given by
+\begin{equation}\label{eq:generalhnn}
+ \begin{aligned}
+ h&\longmapsto\phi(h) &&(h\in H),\\
+ x_{i,j}&\longmapsto x_{i,j+1} &&(0\le j\le D-2),\\
+ W_i&\longmapsto x_{i,0}^{-1}W_i &&(1\le i\le r).
+ \end{aligned}
+\end{equation}
+Form the corresponding HNN extension of $L$ with stable letter $a$. Britton's lemma embeds the base group $L$.
+
+Eliminating the auxiliary generators $x_{i,j}=a^jx_{i,0}a^{-j}$ for $j\ge1$ and setting $u_i=x_{i,0}a$ transform the remaining relations into
+\[
+ u_i=W_i aW_i^{-1}.
+\]
+The relations on $H$ and $a$ are exactly those of $G_J$. We have therefore obtained the actual group \eqref{eq:tubegroup}, with $W_i$ now viewed as words in the original meridians by these substitutions. The exponent-zero abelianizations of the $W_i$ remain the prescribed row-$Q$ expressions because commutator words in the $x_{i,j}$ abelianize to zero after substitution into the exponent-zero kernel. Proposition~\ref{prop:tubes} thus realizes exactly \eqref{eq:specified}.
+
+As in the cyclic case, the embedding of $H$ together with the meridian exponent homomorphism proves that the natural $G_J\to G_K$ is injective. The $r(D-1)$ auxiliary conjugate variables are only generators in an alternative group presentation. They add no geometric births or tubes. The construction uses precisely $r$ of each.
+
+\begin{proof}[Completion of Theorems~\ref{thm:main} and \ref{thm:converse}]
+The constructions above give group-injective realizations with $r=\mu_{\R}(B)$ births for every $r\ge0$. Proposition~\ref{prop:lower} gives the matching lower bound and the asserted necessity. For the equivalence in Theorem~\ref{thm:converse}, the quotient of the specified monomorphism is of type $K$ since multiplication by $t-1$ is an automorphism on both its source and target, and hence on its cokernel. Theorem~\ref{thm:main} applies when that cokernel is integer-torsion-free. This proves all implications.
+\end{proof}
+
+\begin{remark}
+For a specified inclusion $i:A(J)\to E$ of type $K$ modules with integer-torsion-free cokernel, let $b_J(i)$ denote the minimum number of births among realizations of $i$ with variable upper knot, and define $b_J^{\mathrm{inj}}(i)$ by imposing knot-group injectivity as well. We have
+\[
+ b_J(i)=b_J^{\mathrm{inj}}(i)=\mu_{\R}(\coker i).
+\]
+The proof gives a finite construction once a minimal presentation and the relevant words in $H$ are supplied. It does not give an algorithm for finding $\mu_{\R}$ from an arbitrary presentation.
+\end{remark}
+
+\section{Retractions and infinitely generated kernels}\label{sec:groups}
+
+We first isolate the effect of one proper associated subgroup in the
+HNN presentations of Section~\ref{sec:injective}.
+
+\begin{lemma}\label{lem:line}
+Let $\Gamma$ be an HNN extension of $L$ with stable letter $a$ identifying
+$L_-$ with $L_+$ by $a\ell a^{-1}=\theta(\ell)$. Let $N$ be the kernel
+of the homomorphism to $\Z$ killing $L$ and sending $a$ to $1$.
+If $L_-\ne L$, then $N$ is not finitely generated. If in addition
+$L_+=L$, then $N$ is the strictly increasing union of the groups
+$a^jLa^{-j}$ for $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $L_j=a^jLa^{-j}$ for $j\in\Z$. Rewriting with the transversal
+$\{a^j:j\in\Z\}$ gives a copy of the presentation of $L$ at each
+integer, together with the relations
+\[
+ a^{j+1}\ell a^{-j-1}=a^j\theta(\ell)a^{-j}
+ \qquad(\ell\in L_-,\ j\in\Z).
+\]
+Thus $N$ is the union of the iterated amalgamated products on finite
+intervals of this line. The normal form theorem for amalgamated products
+makes all interval inclusions injective. Adding $L_{j+1}$ at the right
+end identifies only the copy of $L_-$ in the new vertex with the copy
+of $L_+$ in $L_j$. Hence this addition strictly enlarges the group
+when $L_-$ is proper. Every finite set in $N$ lies in a finite interval,
+so none generates $N$. When $L_+=L$, every $L_j$ is contained in
+$L_{j+1}$, giving the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:control}]
+A group left inverse restricts to a left inverse on commutator
+subgroups and then on their abelianizations. Since the lower meridian
+maps to the chosen upper meridian, the left inverse on abelianizations
+commutes with $t$. Transport across $\alpha$ gives a splitting of
+\eqref{eq:specified}.
+
+Conversely, fix a retraction $s:E\to A(J)$ of $i$. Lift the chosen
+generators of $B$ into $\ker s$ using the isomorphism
+$q|_{\ker s}:\ker s\to B$. In Lemma~\ref{lem:extension} all $c_i$
+are then zero. Take every $v_i$ in the group construction to be the
+identity. The homomorphism fixing $G_J$ and sending $u_i$ to $a$
+kills all conjugates of $u_i a^{-1}$, hence sends each $W_i$ to $1$.
+It respects \eqref{eq:tubegroup} and induces precisely $s$ in the
+chosen coordinates. This argument also works for the modified words
+below. When $B=0$, use the product concordance as before.
+
+For $r=\mu_\R(B)\ge2$, take $D$ in Section~\ref{sec:injective} strictly
+larger than every degree of $P_{ij}$, retaining $D\ge2$. The entries
+of $Q$ have degree at most $D-2$. Hence the exponent sums in every
+high variable $x_{i,D-1}$ vanish on the words $U_j^0$ and remain zero
+after \eqref{eq:adjusted}. In particular $L_-$ is proper in $L$, as
+seen by the exponent sum in $x_{1,D-1}$. The independence required
+in \eqref{eq:projections} holds even with all the high abelianizations
+zero. The meridian homomorphism is the abelianization of the upper
+knot group, so Lemma~\ref{lem:line} gives (2) in this case.
+
+Suppose now that $r=1$. The high endpoint group has rank one, so a
+nontrivial word with zero exponent sum cannot be found in that group.
+Use the notation of \eqref{eq:cyclicP}, add one auxiliary variable $x_d$,
+and put
+\[
+ F=F(x_0,\ldots,x_d),\quad
+ U=x_0^{q_0}\cdots x_{d-1}^{q_{d-1}}[x_d,x_{d-1}],\quad W=Uv,
+\]
+where $[x,y]=xyx^{-1}y^{-1}$. In $F$ set
+\[
+ S_-=\langle x_0,\ldots,x_{d-1},U\rangle,\qquad
+ S_+=\langle x_1,\ldots,x_d,x_0^{-1}U\rangle .
+\]
+The word $U$ contains $x_d$ after free reduction, yet has total
+$x_d$-exponent zero. Thus $S_-$ properly contains the factor generated
+by $x_0,\ldots,x_{d-1}$ and is itself proper in $F$.
+The $x_0$-exponent of $x_0^{-1}U$ is $-p_0\ne0$, so $S_+$ likewise
+strictly contains the factor generated by $x_1,\ldots,x_d$.
+In either case the indicated rank-$d$ factor remains a free factor
+by Kurosh. The subgroup therefore has rank at least $d+1$, hence
+exactly $d+1$ by the generating list. Hopficity makes that list
+a free basis. This also handles $d=1$.
+
+In $L=H*F$ use $L_\pm=H*S_\pm$. Multiplication by $v\in H$ on the
+right of the final generator on either side preserves these relative
+bases. The map taking $h$ to $\phi(h)$, $x_j$ to $x_{j+1}$
+for $0\le j<d$, and $W$ to $x_0^{-1}W$ is therefore an isomorphism
+$L_-\to L_+$. As in \eqref{eq:cyclichnn}, the HNN group is the
+one-tube group, since $x_d=a^dx_0a^{-d}$ is eliminated along with
+the other shifted variables. The extra commutator disappears in the
+Alexander module, preserving the relation $Px=c$. Now $L_-$ is
+proper, and Lemma~\ref{lem:line} again gives (2).
+Part (3) follows from Corollary~\ref{cor:commutator} using the
+original cyclic word.
+\end{proof}
+
+\begin{remark}\label{rem:union}
+For $d\ge2$ and $p_0=\pm1$, the modified cyclic word $x_0^{-1}U$
+starts with $x_0^{-p_0}$ followed only by letters on $x_1,\ldots,x_d$.
+Thus $L_+=L$ and the infinitely generated commutator subgroup is a
+strictly increasing union of copies of $G_J'*F_{d+1}$.
+\end{remark}
+
+\section{Integer torsion and one-birth families}\label{sec:applications}
+
+The following elementary facts allow the relative theorem to be applied above a finite base module.
+
+\begin{lemma}\label{lem:torsion}
+If $M$ is of type $K$, then $D=\z M$ is finite and of type $K$, and $M/D$ is integer-torsion-free and of type $K$.
+\end{lemma}
+
+\begin{proof}
+Since $\R$ is Noetherian, $D$ is finitely generated over $\R$. A common nonzero integer $n$ annihilates a finite set of generators and hence $D$. The inverse of $t-1$ on $M$ preserves $D$. Indeed, if $(t-1)y=x$ and $kx=0$, then $(t-1)ky=0$, so $ky=0$. Thus $D$ and $M/D$ are of type $K$.
+
+The determinant trick applied to $D=(t-1)D$ gives an annihilator $h\in\R$ with $h(1)=1$. For each prime $p$ dividing $n$, $D/pD$ is a finitely generated module over the finite-dimensional $\F_p$-algebra
+\[
+ \F_p[t,t^{-1}]/(\bar h),
+\]
+and is therefore finite. Decompose $D$ into its primary components. The finite $p$-power filtration of each component has successive quotients that are quotients of its first layer, so every component, and hence $D$, is finite.
+
+Finally, if $kx\in D$ for some nonzero integer $k$, then a nonzero integer multiple of $kx$ vanishes, so $x\in D$. This proves that $M/D$ has no integer torsion.
+\end{proof}
+
+\begin{corollary}\label{cor:finitebase}
+Let $M$ be a type $K$ module. If its integer-torsion module $D=\z M$ is the entire Alexander module of some smooth $2$-knot $J\subset S^4$, then $M$ is realized by a smooth $2$-knot $K$ admitting a group-injective ribbon concordance from that $J$. The specified inclusion $D\to M$ is realized with exactly $\mu_{\R}(M/D)$ births.
+\end{corollary}
+
+\begin{proof}
+Fix the given identification $A(J)\cong D$ and apply Theorem~\ref{thm:main} to $0\to D\to M\to M/D\to0$, using Lemma~\ref{lem:torsion}.
+\end{proof}
+
+This corollary assumes a geometric realization of the entire finite module $D$. It does not infer such a realization merely from the existence of a nonsingular invariant pairing.
+
+\begin{theorem}[Cyclic integer torsion]\label{thm:cyclictorsion}
+Let $M$ be a type $K$ module whose integer-torsion subgroup $D$ is cyclic as an abelian group. Then $M$ is the Alexander module of a smooth oriented $2$-knot in standard $S^4$ if and only if either $D=0$, or
+\[
+ D\cong\R/(m,t+1)\qquad\text{for an odd integer }m>1.
+\]
+The same criterion holds for locally flat oriented $2$-knots in topological $S^4$. More generally, every type $K$ module satisfying $(t+1)\z M=0$ has a smooth realization in standard $S^4$.
+\end{theorem}
+
+\begin{proof}
+The integer-torsion subgroup of the Alexander module of a locally flat $2$-knot carries a nonsingular, $t$-invariant Farber--Levine pairing
+\[
+ \lambda:D\times D\longrightarrow\Q/\Z;
+\]
+see \cite{Farber}, \cite[Corollary~4.4 and Theorem~6.5]{Levine}, and the locally flat formulation in \cite[Theorem~14.3]{HillmanBook}. Suppose $D\cong\Z/m$ with generator $e$, and write
+\[
+ te=ae,\qquad \lambda(e,e)=u/m\pmod{\Z}.
+\]
+Nonsingularity gives $\gcd(u,m)=1$. Invariance gives $a^2\equiv1\pmod m$. Since $t-1$ is invertible on $D$, $\gcd(a-1,m)=1$. Cancelling $a-1$ in $(a-1)(a+1)\equiv0\pmod m$ yields $a\equiv-1\pmod m$, and then $\gcd(2,m)=1$. This proves necessity.
+
+For every odd $m>1$, the $2$-twist spin of the classical $(2,m)$-torus knot is a smooth $2$-knot in standard $S^4$ with actual Alexander module $\R/(m,t+1)$ by \cite[Example~3.5(1)]{Kawauchi2008} and the twist-spinning construction in \cite{Zeeman}. Here is a direct verification. The classical module is cyclic with relation
+\[
+ f_m=1-t+t^2-\cdots+t^{m-1}.
+\]
+Indeed, the torus knot presentation $\langle s,u\mid s^2=u^m\rangle$ sends $s,u$ to $t^m,t^2$ under abelianization. Write $h_m=1+t+\cdots+t^{m-1}$. The cellular boundary $(t^m-1,t^2-1)$ has kernel generated by $(t+1,-h_m)$, since $h_m(-1)=1$. Lifting the relator gives the vector $(1+t^m,-\sum_{j=0}^{m-1}t^{2j})=f_m\cdot(t+1,-h_m)$.
+The knot-group presentation in \cite[Section~2.3]{Joseph} imposes centrality of the square of a meridian. Abelianizing the commutator subgroup therefore adds $t^2-1$, and the actual twist-spin module is $\R/(f_m,t^2-1)$. The identities
+\[
+ (t+1)f_m=t^m+1,\qquad (t^2-1)\mid(t^m-t)
+\]
+give $t+1\in(f_m,t^2-1)$. Since $f_m(-1)=m$, these identities imply
+\[
+ (f_m,t^2-1)=(m,t+1).
+\]
+If $D=0$, use the trivial $2$-knot as a base. Corollary~\ref{cor:finitebase} now realizes all extensions by $M/D$, including nonsplit ones. Smooth realization implies locally flat realization, completing the equivalence.
+
+For the last assertion, Lemma~\ref{lem:torsion} makes $D$ finite. If $t=-1$ on $D$, then invertibility of $t-1=-2$ implies that $D$ has odd order. Decompose its underlying abelian group into odd-order cyclic summands. Each summand is $t$-invariant, and connected sums of the preceding twist-spun knots realize their direct sum as the entire Alexander module. Apply Corollary~\ref{cor:finitebase} once more.
+\end{proof}
+
+The pairing obstruction and the finite twist-spun base modules in this argument are classical. The relative theorem supplies the extension step without a splitting assumption.
+
+\begin{theorem}[One-birth families]\label{thm:family}
+For each odd integer $m>1$, let $J_m$ be the $2$-twist spin of
+$T(2,m)$ and put
+\[
+ D_m=\R/(m,t+1),\qquad
+ f_m=\sum_{j=0}^{m-1}(-t)^j,\qquad B_m=\R/(f_m).
+\]
+Fix $A(J_m)\cong D_m$. The $m$ extension classes of $B_m$ by $D_m$
+give exactly as many isomorphism types of middle modules as there are
+positive divisors of $m$. Every class admits two one-birth realizations
+starting at $J_m$. The upper commutator subgroups are as follows.
+\begin{enumerate}
+\item the finitely generated group $G_{J_m}'*F_{m-1}$,
+\item a strictly increasing union of copies of $G_{J_m}'*F_m$,
+which is not finitely generated.
+\end{enumerate}
+For the zero class both knot-group inclusions can be made to admit retractions.
+For each nonzero class neither inclusion admits a retraction. In particular,
+there are at least twice as many inequivalent upper knots as there are
+positive divisors of $m$.
+\end{theorem}
+
+\begin{proof}
+Both endpoint
+coefficients equal $1$, so $B_m$ is free abelian of rank $m-1$.
+The resolution of $B_m$ by multiplication by $f_m$ gives
+\[
+ \Ext^1_\R(B_m,D_m)=D_m/f_mD_m\cong\Z/m
+\]
+since $f_m(-1)=m$. In the coordinates of Lemma~\ref{lem:extension},
+the class $c\in\Z/m$ is represented by
+\[
+ E_c=\langle y,x\mid my=(t+1)y=0,\ f_m x=c y\rangle_{\R},
+\]
+where $\bar1\in D_m$ maps to $y$ and $x$ projects to $\bar1\in B_m$.
+The row involving $x$ cannot impose a further relation on $y$ since
+$f_m$ is a nonzero divisor in $\R$. In particular, $y$ has order $m$.
+Changing the lift of $\bar1$ in $B_m$ leaves $f_m x$ unchanged.
+
+The submodule $f_m E_c$ is generated by $cy$ and has order
+$m/\gcd(c,m)$, an invariant of the abstract middle module. Conversely,
+two residues with equal greatest common divisor with $m$ differ by
+multiplication by a unit modulo $m$. Indeed, this holds at each prime
+power dividing $m$ by cancelling the common power of the prime, and
+the Chinese remainder theorem combines the units. If $c'=uc$ with
+$u$ a unit, the map $E_c\to E_{c'}$ sending $y$ to $uy$ and $x$ to $x$
+is an isomorphism. This proves the count.
+
+By Zeeman's main theorem \cite[\S6]{Zeeman}, $J_m$ has a compact
+fibre given by the punctured double branched cover. Thus $G_{J_m}'$
+is finitely generated. Apply Theorem~\ref{thm:control} and
+Remark~\ref{rem:union} with $d=m-1\ge2$. Both realizations use
+exactly one birth since $\mu_\R(B_m)=1$. The retraction assertion
+follows from the splitting criterion. The two knots for each middle
+module are distinguished by finite generation of the commutator subgroup.
+Different module types in our list remain distinguishable even if we
+invert $t$, since $f_m(t^{-1})=t^{1-m}f_m(t)$.
+\end{proof}
+
+For example, $m=3$ and $c=1$ give $f=t^2-t+1$ and
+$E_1\cong\R/(3f,(t+1)f)$ by eliminating $y$. In the finitely
+generated realization $G_{J_3}'$ is a free factor of $G_K'$,
+although the inclusion of the knot groups has no left inverse.
+
+\section{Scope of the relative result}
+
+The construction makes the upper endpoint flexible in order to retain prescribed algebraic data. It does not assert that two given $2$-knots with isomorphic Alexander modules are ribbon concordant. The retraction criterion is existential with variable upper endpoint. It does not decide whether a given group inclusion splits whenever its induced module inclusion does.
+
+Theorem~\ref{thm:cyclictorsion} addresses a restricted part of the full $2$-knot module-realization problem. For a general finite type $K$ module, existence of a nonsingular invariant pairing is only a necessary condition in the argument presented here. Neither realization of every such finite module nor realization of an independently prescribed Farber--Levine pairing is proved. Likewise, Corollary~\ref{cor:finitebase} is conditional on realizing $\z M$ as an entire Alexander module. It does not show that this condition follows from realizability of $M$.
+
+\subsection*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used in developing the constructions and
+proofs, testing proposed arguments and examples, searching for and
+comparing references, and drafting and revising the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{K3}
+R.~\.I. Baykur, R.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A new problem list in low-dimensional topology},
+Math. Surveys Monogr. \textbf{295}, American Mathematical Society, 2026.
+
+\bibitem{Farber}
+M.~S. Farber, \emph{Duality in an infinite cyclic covering and even-dimensional knots}, Math. USSR-Izv. \textbf{11} (1977), 749--781.
+\href{https://doi.org/10.1070/IM1977v011n04ABEH001744}{doi:10.1070/IM1977v011n04ABEH001744}.
+
+\bibitem{HillmanBook}
+J.~A. Hillman, \emph{Four-Manifolds, Geometries and Knots}, revised online text, December 20, 2023, Chapter~14.
+\url{https://www.maths.usyd.edu.au/u/jonh/fmgk23.pdf}.
+
+\bibitem{Hillman2018}
+J.~A. Hillman, \emph{Knot modules and ribbon 2-knots}, arXiv:1806.05313v2 (2018).
+\url{https://arxiv.org/abs/1806.05313v2}.
+
+\bibitem{Joseph}
+J.~Joseph, \emph{0-concordance of knotted surfaces and Alexander ideals}, arXiv:1911.13112v1 (2019).
+\url{https://arxiv.org/abs/1911.13112v1}.
+
+\bibitem{KS}
+T.~Kanenobu and T.~Sumi, \emph{Meridional epimorphisms between ribbon $2$-knot groups}, Topology Appl. \textbf{371} (2025), 109357.
+\href{https://doi.org/10.1016/j.topol.2025.109357}{doi:10.1016/j.topol.2025.109357}.
+
+\bibitem{Kawauchi2008}
+A.~Kawauchi, \emph{The first Alexander $\Z[\Z]$-modules of surface-links and of virtual links}, Geom. Topol. Monogr. \textbf{14} (2008), 353--371.
+\href{https://doi.org/10.2140/gtm.2008.14.353}{doi:10.2140/gtm.2008.14.353}.
+
+\bibitem{Levine}
+J.~Levine, \emph{Knot modules. I}, Trans. Amer. Math. Soc. \textbf{229} (1977), 1--50.
+\url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/knotmods.pdf}.
+
+\bibitem{LyndonSchupp}
+R.~C. Lyndon and P.~E. Schupp, \emph{Combinatorial Group Theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~89, Springer-Verlag, Berlin--New York, 1977.
+
+\bibitem{Systems}
+OpenAI, \emph{Nonsingular systems of equations over arbitrary groups},
+\href{https://github.com/openai/math/blob/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf}{preprint, October 5, 2026}, Theorem~1.
+
+\bibitem{Pizer}
+A.~Pizer, \emph{Matrices over group rings which are Alexander matrices}, Osaka J. Math. \textbf{21} (1984), 461--472.
+\href{https://doi.org/10.18910/12381}{doi:10.18910/12381}.
+
+\bibitem{Swan}
+R.~G. Swan, \emph{Projective modules over Laurent polynomial rings}, Trans. Amer. Math. Soc. \textbf{237} (1978), 111--120.
+\href{https://doi.org/10.1090/S0002-9947-1978-0469906-4}{doi:10.1090/S0002-9947-1978-0469906-4}.
+
+\bibitem{Yajima}
+T.~Yajima, \emph{On a characterization of knot groups of some spheres in $R^4$}, Osaka J. Math. \textbf{6} (1969), 435--446.
+\url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/10894/ojm06_02_14.pdf}.
+
+\bibitem{Zeeman}
+E.~C. Zeeman, \emph{Twisting spun knots}, Trans. Amer. Math. Soc. \textbf{115} (1965), 471--495.
+\url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/zeemantwist.pdf}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,563 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Intervals in the ribbon concordance order}]{hyperref}
+\setlength{\textwidth}{5.94in}
+\setlength{\oddsidemargin}{.28in}
+\setlength{\evensidemargin}{.28in}
+\setlength{\textheight}{8.75in}
+\setlength{\topmargin}{-.25in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sh}{\leq_{\mathrm h}}
+\newcommand{\red}{\rightsquigarrow}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\subd}{\operatorname{sd}}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\cable}{C}
+\newcommand{\sumn}{\mathop{\#}\limits}
+\newcommand{\normal}{\mathcal N}
+\newcommand{\emptyk}{O}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\begin{document}
+\title{Intervals in the ribbon concordance order}
+\date{}
+\subjclass[2020]{57K10, 57K30, 06A07}
+\keywords{Ribbon concordance, graph knots, cabling, compression bodies, order complexes}
+\begin{abstract}
+Every suspension of a nonempty finite simplicial complex occurs, up to homotopy, as the order complex of an open interval in the ribbon concordance order. Both endpoints can be prime fibered ribbon knots. Moreover, any such complex is recovered exactly from all the nontrivial common predecessors of two such knots, even when their Seifert matrices agree and their principal ideals are isomorphic. We prove a recursive description of all ribbon predecessors of a graph knot. The only operation needed is deletion of inverse prime summands at any depth in its cabling tree. The proof uses a relative compression of monodromies and balances the twists on its boundary by their images in the second graded quotient of the lower central series of the fundamental group of a handlebody.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $J\le K$ if there is a smooth concordance from $J$ to $K$ in $[0,1]\times S^3$ on which height is Morse without local maxima. We use oriented knots up to isotopy. Gordon introduced this relation \cite{Gor} and Agol proved that it is a partial order \cite{Agol}. It restricts to an order on each smooth concordance class. Livingston asks what can be said about the order type of such a class \cite[Problem 1.54(a)]{K3}.
+
+We study this question by determining entire intervals. The order complex $\Ord(P)$ of a poset $P$ has a simplex for each nonempty finite chain. For $J<K$ write $\Ord(J,K)$ for the order complex of the open interval. Even the intervals in the concordance class of the unknot $\emptyk$ have considerable topological complexity.
+
+\begin{theorem}\label{thm:interval}
+For every finite simplicial complex $L$ with at least one vertex there are prime, fibered ribbon knots $K_-<K_+$ such that
+\[
+                  |\Ord(K_-,K_+)|\simeq \Sigma |L|.
+\]
+Here $\Sigma$ denotes unreduced suspension. All knots in the closed interval are prime, fibered ribbon knots. Every smooth concordance class containing a fibered knot contains an open interval with the same order type as $(K_-,K_+)$.
+\end{theorem}
+
+In particular every finitely generated abelian group occurs as the second homology group of a simply connected open interval complex with no other nonzero reduced integral homology. The construction is effective. Its starting point is a pair of knots whose common predecessors record the faces of $L$.
+
+Write $\D(K)=\{J:J\le K\}$ and let $\F(L)$ denote the face poset of $L$, including the empty face.
+
+\begin{theorem}\label{thm:meet}
+For every finite simplicial complex $L$ with at least one vertex there are distinct prime, fibered ribbon knots $P,Q$ with
+\[
+                 \D(P)\cap\D(Q)\cong\F(L).
+\]
+They admit minimal genus Seifert surfaces with the same integral Seifert matrix, and $\D(P)\cong\D(Q)$. Every nontrivial common predecessor is a prime, fibered ribbon knot.
+\end{theorem}
+
+Consequently the order complex obtained by discarding the unknot from the intersection is the barycentric subdivision of $L$. The pairwise intersections for a finite family can be prescribed simultaneously, even with no nontrivial triple intersections. These statements concern all the predecessors and all their comparisons. For example, embedding a face poset into a Boolean interval by sending a face to its vertex set leaves many additional elements in the interval. An essential issue in both theorems is to exclude such elements.
+
+\subsection{A classification of predecessors}
+
+The knots used here are graph knots, those with exterior of zero simplicial volume. Equivalently they are obtained from the unknot by cabling and connected sum \cite[Corollary 4.2]{GorSat}. Write $C_{p,q}(A)$ for the cable of slope $p\lambda_A+q\mu_A$, where $\lambda_A$ is the preferred longitude, $\mu_A$ is the positive meridian, $p>1$ and $\gcd(p,q)=1$. Thus $C_{p,q}(\emptyk)=T(p,q)$ and $T(p,\pm1)=\emptyk$. We write $-A$ for the reverse mirror.
+
+View a graph knot as an unordered collection of prime summands. Each is a nontrivial torus knot or a cable on a nontrivial graph knot, given in turn by its collection of prime summands. The empty collection represents $\emptyk$. Write $K\red J$ if one can obtain $J$ from $K$ by finitely many applications, possibly none, of the following rule.
+\begin{quote}
+In a single connected sum, at any depth, delete a pair of prime factors $X,-X$. Whenever a companion becomes trivial, replace its cable by the corresponding torus knot and omit trivial summands.
+\end{quote}
+Two summands in different companions cannot be deleted against each other.
+
+Following Agol and Ren \cite{AR}, write $J\sh K$ for the existence of a strongly homotopy-ribbon concordance in a homotopy $[0,1]\times S^3$. Its exterior is built from the exterior of $J$ by adding only one- and two-handles. In particular $J\le K$ implies $J\sh K$.
+
+\begin{theorem}\label{thm:graph}
+If $K$ is a graph knot and $J$ is any knot in $S^3$, then
+\[
+           J\sh K \quad\Longleftrightarrow\quad J\le K
+             \quad\Longleftrightarrow\quad K\red J .
+\]
+In the last condition $J$ is necessarily a graph knot.
+\end{theorem}
+
+Thus the two realization theorems also hold for $\sh$. A consequence of the classification is the exact formula
+\begin{equation}\label{eq:cable}
+ \D(C_{p,q}(A))=\{C_{p,q}(B):B\in\D(A)\}
+\end{equation}
+for every graph knot $A$. Indeed, a single cable root cannot be deleted against another root, and the rule inside its companion gives precisely the right hand side. Cabling by fixed parameters therefore identifies two entire principal ideals, including their order relations.
+
+Hom and Park \cite[Conjectures 1.1 and 1.8]{HP} ask whether a nontrivial predecessor of a cable has the same cabling parameters and ask for the resulting genus bound. Equation~\eqref{eq:cable} proves both statements for graph companions. When $B=\emptyk$ the predecessor is $T(p,q)$. Otherwise it is a satellite and its genus is
+\[
+          p\,g(B)+(p-1)(|q|-1)/2\ \ge\ p+g(T(p,q)).
+\]
+Hom and Park show primeness of nontrivial predecessors for fibered companions, cabling for companions of zero simplicial volume, and preservation of the parameters in several cases \cite[Theorems 1.2, 1.3 and Corollary 1.4]{HP}. Our description also recovers the relation between the companions.
+
+\subsection{Background and method}
+
+Agol and Ren \cite[Theorems 1.4, 1.6, 1.7 and Corollary 1.11]{AR} prove simplicial volume monotonicity and finiteness for fibered upper knots and give an algorithm to enumerate strong predecessors by compressing monodromies. For independent finiteness results see Baldwin, Hanselman and Sivek \cite{BHS}. The connected sum theorem of Agol and Ren \cite[Theorem 1.13]{AR} allows one to lower each prime factor in the strong order and then cancel reverse mirrors. The question for graph knots left by that statement is to determine what can arise below a single cable on a possibly composite companion.
+
+Friedl, Kitayama, Lewark, Nagel and Powell \cite[Theorem 1.2]{FKLNP} construct infinite families of pairwise incomparable knots with a prescribed Seifert form of nontrivial Alexander polynomial and a common ribbon predecessor. Here we specify the full intersection of two principal ideals, including the comparisons among its members, while keeping the individual ideals isomorphic.
+
+Miyazaki's work on fibered ribbon knots \cite{Miy} treats, in particular, the ribbon obstruction for sums of iterated torus knots. Hom and Park \cite[Theorem 1.1]{HPiter} give a ribbon criterion for sums of $\gamma_0$-sharp fibered knots. In our setting intermediate connected sums inside a satellite are essential, and the direction of the comparison must be retained. We use the compression theorem of Casson and Gordon in the relative form of Agol and Ren. On the boundary of the resulting handlebody, a power of the monodromy is a product of Dehn twists. McCullough's theorem \cite[Theorem 2]{McC} forces cancellation of their exponents in groups determined by the images of the twisting curves. We show that the action of the original monodromy on these images detects the winding number separately from the product of the two cabling parameters. An injectivity condition at the lower end then directs the cancellations.
+
+After proving Theorem~\ref{thm:graph} we describe a grading of the resulting intervals. We use cabling to distinguish otherwise identical collections of prime factors. Common predecessors of two such collections encode a simplicial complex. A second construction forces exactly two possible matchings of the endpoints of an interval. They give two contractible subcomplexes which cover every chain and meet in a subdivision of the prescribed complex.
+
+
+\section{From a relative compression to a weighted family of curves}
+\label{sec:table}
+
+We first extract a necessary condition for $J\sh K$ when $K$ is a graph knot. It involves the monodromies of the two knots, a Lagrangian in their combined homology, and a list of rational numbers. We will use only linear algebra and this list for the recursive part of the proof.
+
+\subsection{The boundary of the compression body}
+
+By \cite[Theorem 1.4 and the paragraph following Theorem 1.7]{AR}, $J$ also has simplicial volume zero. Thus $J$ is a graph knot. All graph knots are fibered, as can also be seen from the construction below. Write $F_K,F_J$ for the oriented pages with their boundary parametrizations. By \cite[Theorem 1.7 and Section 2]{AR}, there is a compression body $H$ from $F_K$ down to $F_J$ with an orientation-preserving self-homeomorphism $\Psi$ restricting to the two monodromies and fixing the vertical annulus. In particular
+\[
+             \partial H=F_K\cup (\partial F_J\times I)\cup(-F_J)
+\]
+and $\Psi|_{\partial H}$ represents the capped monodromy of $K\#(-J)$. The sign here reverses the orientation of the lower page. Under reflection and reversal of the oriented binding the linking number is preserved, so the monodromy acts in the same time direction on the oppositely oriented page.
+
+From the $F_J$ end, $H$ is obtained from $F_J\times I$ by adding one-handles. In particular it is a handlebody, including when $F_J$ is a disk. Set
+\[
+ V=H_1(\partial H;\Q),\qquad W=H_1(H;\Q),\qquad
+ Q:V\twoheadrightarrow W,\qquad L=\ker Q .
+\]
+Write $\omega$ for the intersection form on $V$ and $T$ for the action induced by $\Psi$ on either space. Then $L$ is a $T$-invariant Lagrangian, generated by the boundaries of a complete system of meridian disks. Also
+\begin{equation}\label{eq:directed}
+                    L\cap H_1(-F_J;\Q)=0
+\end{equation}
+by the one-handle description. We mark all prime summands coming from $-J$, carrying the marks down through their descendants. Equation~\eqref{eq:directed} involves the sum of \emph{all} the marked spaces. It is the only condition that distinguishes the two ends in the algebraic argument.
+
+\subsection{The page and its monodromy}
+\label{sec:flow}
+
+A connected sum joins pages by a planar region. In a cable $R=C_{p,q}(A)$ the pattern page has one outer and $p$ inner boundary circles. Each inner circle meets one copy of the companion page. The monodromy permutes the copies cyclically and its $p$th power acts on the homology of a copy by the companion monodromy. Closing the inner circles by disks gives the page of $T(p,q)$ with its action on homology. These descriptions apply recursively. In particular we use $p$ copies of the \emph{whole} page of $A$, even if $A$ is composite.
+
+Here are the relative twist coefficients along all the separating curves of this description. For each occurrence of a prime root $R$ use the parameters $(p,q)$ of its outer cable or of the torus knot if it is a leaf. Write $w$ for the product of the winding numbers of the enclosing cables, initially $1$. A given root in the expression occurs $w$ times in the page. Each entry associates a subsurface $U$, taken towards the descendants, to a coefficient $c_U$.
+\begin{equation}\label{eq:table}
+\begin{array}{llr}
+ \toprule
+ \text{circle}&U&c_U\\
+ \midrule
+ \text{entrance of }R&\text{entire page of }R&1/(wpq)\\
+ \text{each exit towards }A\ne\emptyk&
+      \text{one whole copy of the page of }A&-1/(wq)\\
+ \bottomrule
+\end{array}
+\end{equation}
+Entries are counted with multiplicity. For instance, if $A$ is prime the exit from $R$ and the entrance to a copy of $A$ refer to the same separating curve. We include the entrances at the very top, even if capping makes a circle inessential. The convention for twist signs is chosen so that the entrance at a positive torus knot contributes positively. All subsequent arguments are unchanged by reversing this convention everywhere.
+
+\begin{lemma}\label{lem:twists}
+For a sufficiently divisible positive integer $N$, the boundary mapping class of $\Psi^N$ is the product of the Dehn twists with exponents $Nc_U$ in \eqref{eq:table}. The actions on the copies and on the capped pattern pages are as described above.
+\end{lemma}
+\begin{proof}
+Use coordinates of period one and the zero framing on a companion solid torus $S^1\times D^2$. The circle action
+\[
+                (\theta,z)\longmapsto
+           (\theta+pu,e^{2\pi iqu}z),\qquad u\in\mathbb R/\Z ,
+\]
+has the cable as a regular orbit. On the companion boundary its regular fiber is $q\mu_A+p\lambda_A$. On the cable boundary it is $pq\mu_R+\lambda_R$, since the torus push-off of the orbit has linking number $pq$ with it. For a torus knot the action extends across the complementary solid torus in the genus-one splitting of $S^3$. The class defining the fibration restricts on these tori to the linear forms with meridional values $wp,w$, respectively, and longitudinal values zero. The factor $p$ follows by intersecting a meridian disk with the cable.
+
+On each Seifert piece represent the class by a closed one-form equal to these linear forms on invariant boundary collars. This boundary prescription is obtained by subtracting exact forms there and extending the corrections into the collars. Average over the circle action. The class and boundary values are unchanged. The averaged form on the orbit vector field is constant by invariance and closedness, with value $wpq\ne0$ by integration. Its integral modulo one defines a fibration. The regular orbit flow at speed $1/(wpq)$ advances the base at unit speed. At a connected sum use the product of a planar surface with the meridian circle, with the corresponding multiple of meridional projection. Choose the additive constants in the fibrations to match on common tori, working along the tree. These choices are possible since the common boundary maps have the same differentials in affine gluing coordinates.
+
+On a root piece the image of its fundamental group under the class is $w\Z$, as the original class on the local exterior is multiplied by $w$ and the meridian realizes $w$. On the companion torus the image is $wp\Z$. Thus there are $w$ components of the page on the piece and $wp$ exit circles if there is a companion, with the asserted cyclic permutation. Dividing out the common winding factor gives the ordinary first-return fibration. Replacing the companion by an unknot caps the $p$ circles with disks. This proves the assertions about homology, since boundary twists have trivial action here.
+
+At the entrance the longitudinal speed is $1/(wpq)$ and at an exit it is $1/(wq)$. The speeds on the two sides of each gluing torus agree in the meridional coordinate. Interpolate the longitudinal speeds across a collar, taking zero longitudinal speed on a connected-sum region and at the outer parametrized boundary. After time $N$ all piece interiors return by the identity, and each collar records the difference in longitudinal displacement. Its two sides contribute with opposite signs. The positive longitude is oriented as the boundary of the descendant page, so the entrance and exit contributions are exactly \eqref{eq:table}. On $-F_J$ the change in twist sign is already accounted for by the parameters of $-J$.
+
+This computation uses the relative monodromy. Indeed the outer boundary flow follows the positive meridian, with no longitudinal drift. To compare with any other page for the knot, identify their based fundamental groups with the kernel of the linking homomorphism, using a basepoint on the longitude. The boundary element is the preferred longitude and the monodromy action is specified by the same meridian. The based Dehn--Nielsen--Baer theorem for a surface with one boundary component \cite[Theorem 4.1]{Mas} therefore gives the same monodromy up to conjugacy relative to the boundary. The disk case is immediate.
+\end{proof}
+
+\subsection{Grouping twists in the handlebody}
+Each page $U$ in \eqref{eq:table} has a single boundary component. Its homology $V_U$ is a symplectic summand of $V$. Two such subsurfaces are disjoint or nested, allowing equal entries. The summands of disjoint pages are orthogonal. Cutting at the separating circles decomposes $V$ into the orthogonal sum of the homologies of the capped pattern pages and the torus knot pages. The planar joining regions contribute nothing.
+
+For a symplectic basis of $V_U$ define
+\[
+    \Omega_U=\sum_{i=1}^{g(U)}a_i\wedge b_i,\qquad
+    Z_U=(\textstyle\bigwedge^2 Q)(\Omega_U)\in\bigwedge^2W .
+\]
+This construction is independent of the basis. We use the same notation for any symplectic summand. Bivectors add under orthogonal sums, and the rank of a bivector means the rank of its contraction map $W^*\to W$. Set $[Z]=\{Z,-Z\}$.
+
+\begin{lemma}[Balance]\label{lem:balance}
+For each nonzero $Z\in\bigwedge^2W$,
+\[
+                 \sum_{U:\,[Z_U]=[Z]} c_U=0 .
+\]
+In this sum the coefficient does not change sign upon replacing $Z_U$ by $-Z_U$.
+\end{lemma}
+\begin{proof}
+Let $\Gamma_i$ be the lower central series of $\pi_1H$. Freeness gives
+\[
+                (\Gamma_2/\Gamma_3)\otimes\Q\cong\bigwedge^2W .
+\]
+Indeed the commutator is alternating and bilinear in this quotient, and mapping each pair of basis elements to the two generators of the integral Heisenberg group detects their coefficient. A separating curve bounding $U$ is a product of commutators of a geometric symplectic basis. Its image in the displayed quotient is $\pm Z_U$. Conjugation has no effect and reversing orientation changes the sign.
+
+Combine parallel twists and discard zero exponents and inessential circles. The former have the same label $[Z_U]$ when parallel, and an inessential circle has zero label. By McCullough's theorem \cite[Theorem 2]{McC} the boundary product in Lemma~\ref{lem:twists}, which extends over $H$, is induced by twists on disks and annuli whose boundaries belong to the listed isotopy classes. The disk boundaries have zero label. The two boundaries of an annulus are freely homotopic in $H$ up to reversal, hence have identical labels, while the induced exponents on the oriented boundary have opposite signs. Since twists about disjoint, nonparallel essential curves generate a free abelian group, the exponents agree class by class. Dividing by $N$ proves balance. In genus zero or one every separating curve is inessential.
+\end{proof}
+
+\section{Recovering the cabling parameters}
+\label{sec:recover}
+
+In recursive steps we will restrict to an orthogonal summand of $V$ along which $L$ splits, with the corresponding quotient summand of $W$. We do not require this restriction to come from a new three-manifold.
+
+\subsection{Splitting at equal labels}
+
+Let $P_U$ denote the symplectic orthogonal projection onto $V_U$. For any rational coefficients $d_U$ we have
+\begin{equation}\label{eq:split}
+ \sum_U d_U Z_U=0\quad\Longleftrightarrow\quad
+          \left(\sum_U d_U P_U\right)L\subset L.
+\end{equation}
+Indeed $Q^*(W^*)$ is the annihilator of $L$ in $V^*$ and corresponds under $\omega$ to $L^\perp=L$. Evaluating the bivector on two such covectors is, up to a uniform sign, evaluating $\omega((\sum_U d_U P_U)v,w)$ for $v,w\in L$.
+
+Say that $L$ splits along a symplectic summand $B$ if it is the direct sum of its intersections with $B$ and $B^\perp$. These intersections are Lagrangians in the respective summands by dimension. Equivalently the projection onto $B$ preserves $L$.
+
+\begin{lemma}\label{lem:split}
+The following properties hold.
+\begin{enumerate}
+\item If $Z_U=0$, then $L$ splits along $V_U$.
+\item If $U,D$ are disjoint and $[Z_U]=[Z_D]\ne[0]$, then $Z_U=-Z_D$ and $L$ splits along $V_U\oplus V_D$.
+\item If $D$ lies in $U$ and $[Z_U]=[Z_D]\ne[0]$, then $Z_U=Z_D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first assertion is \eqref{eq:split}. In the second, equality with the same sign would imply that $P_U-P_D$ preserves $L$. Its square is $P_U+P_D$, so both projections would preserve $L$, contrary to nonvanishing. Equality with opposite signs gives the desired splitting by \eqref{eq:split}. In the third case, opposite signs would force $P_U+P_D$ to preserve $L$. Subtract this operator from its square to obtain $2P_D$, again a contradiction.
+\end{proof}
+
+Whenever $L$ splits, $W$ splits as the sum of the quotients of the two summands. Bivectors computed in either summand agree with the original ones under the natural inclusion. In particular a nonzero label supported in one summand cannot occur in the other.
+
+\subsection{Isolating the roots}
+
+At the present level take the first return as the monodromy, denoting its action again by $T$. Normalize the coefficients so that $w=1$ for the outermost roots here. The action fixes each such root, and cyclically permutes the copies of its companion, when present. We have $Z_{TU}=T_*Z_U$ by equivariance.
+
+\begin{lemma}\label{lem:roots}
+The roots split into singletons with $Z_R=0$ and disjoint pairs with
+\[
+          Z_R=-Z_{R'}\ne0,\qquad p_R q_R=-p_{R'}q_{R'} .
+\]
+Each singleton or pair gives a splitting of $L$.
+\end{lemma}
+\begin{proof}
+For a root $R$, the bivector $Z_R$ is fixed by $T$. If $Z_R$ is nonzero, an entry strictly below the roots cannot have its label. Such an entry would move to a disjoint copy under $T$ without changing its bivector, contradicting Lemma~\ref{lem:split}(2). This includes the exits of a cable root. Thus balance for $[Z_R]$ involves only root entrances. There must be a second root since $1/(p_Rq_R)\ne0$. There cannot be three with this label, since two would have the same sign. Balance and Lemma~\ref{lem:split} give the two equalities and all the splittings.
+\end{proof}
+
+Remove the root entrance entries. Their contribution to every nonzero label is zero. Balance of the remaining entries holds separately inside each singleton or pair. We analyze one of these parts. A \emph{companion copy} in this analysis is an immediate copy below a cable root of the part. In particular its coefficient at the exit from the root is $-1/q$.
+
+\begin{lemma}\label{lem:copies}
+Suppose some companion copy in the part has nonzero bivector. Then the part consists of two cable roots with parameters $(p,q)$ and $(p,-q)$. The $p$ copies under one root are matched bijectively to those under the other, with opposite nonzero bivectors in each matched pair. The matching is preserved by $T$ and each matched pair gives a splitting of $L$.
+\end{lemma}
+\begin{proof}
+Choose a companion copy $Y$ of maximum bivector rank among the copies in the part. This rank is positive. Consider an entry $D$ with $[Z_D]=[Z_Y]$ contained in a different companion copy $Y'$, allowing $D=Y'$. By Lemma~\ref{lem:split}, $Z_D=-Z_Y$ and $L$ splits along $V_Y\oplus V_D$. Write $V_{Y'}=V_D\oplus B$ orthogonally. Then $B$ is in the complementary summand of the splitting. Consequently
+\[
+        Z_{Y'}=Z_D+Z_B,\qquad
+        \rank Z_{Y'}=\rank Z_D+\rank Z_B .
+\]
+Rank is additive here because the two bivectors are supported in distinct direct summands of the quotient. Maximality gives $Z_B=0$. Therefore $Z_{Y'}=-Z_Y$, and there can be at most one such $Y'$.
+
+Let the root above $Y$ have parameters $(p,q)$. Within $Y$ all entries having its label have its sign by Lemma~\ref{lem:split}(3). The return $T^p$ fixes $Z_Y$. Every entry below a further cabling moves to a disjoint copy under this return. The equal-sign obstruction therefore excludes all those entries from this label. Besides the exit at $Y$, there can only be an entrance of an immediate prime factor of the companion, and at most one such entrance. The contribution from $Y$ is consequently one of
+\[
+                 -\frac{1}{q},\qquad
+                 -\frac{1}{q}+\frac{1}{pab},
+\]
+where $(a,b)$ are the parameters of that prime factor. This includes the case that the entrance and the exit are parallel. Both numbers are nonzero since $p$ does not divide $q$. Balance now forces the existence of $Y'$.
+
+If $Y'$ belonged to the same root, some power of $T$ would carry $Y$ to $Y'$. It would preserve the unordered label and all the coefficients, so the two equal, nonzero local contributions could not cancel. Thus $Y'$ belongs to a second cable root, say with parameters $(r,q')$. Since $T^p$ fixes $Z_Y$, it fixes $Z_{Y'}$ as well. If $r$ did not divide $p$, this would give equal nonzero bivectors on disjoint copies under the second root. Interchanging the roles of the two copies gives $p\mid r$. Hence $p=r$, and Lemma~\ref{lem:roots} gives $q'=-q$. The images of $(Y,Y')$ under $T^j$ for $0\le j<p$ give the matching. Lemma~\ref{lem:split}(2) splits off every pair.
+\end{proof}
+
+\subsection{The direction of reduction}
+
+We will use a simple fact about deleting pairs. If $A\# B\red\emptyk$, then for some $D$
+\begin{equation}\label{eq:freeze}
+                       A\red D,\qquad B\red -D .
+\end{equation}
+Color the top prime summands by their origin in $A$ or $B$. A top summand remains prime or disappears when its interior is reduced. Replay the reductions separately in the two colors, omitting each top-level deletion between different colors and setting aside both summands involved in it. All later moves on the other summands remain available. Only the set-aside pairs remain at the end, proving \eqref{eq:freeze}.
+
+\begin{proof}[Proof of the necessity in Theorem~\ref{thm:graph}]
+We prove by induction on depth the following statement about a collection of marked and unmarked roots. Suppose we have the page homology with its action, an invariant Lagrangian disjoint from the sum of the marked homologies, and balance for every nonzero label. Then the sum of the unmarked roots reduces to the reverse mirror of the sum of the marked roots.
+
+The empty collection causes no difficulty. Apply Lemma~\ref{lem:roots} and work separately in each part after discarding the root entrances. A singleton cannot be marked, nor can both members of a pair be marked, since the part would carry a positive-dimensional Lagrangian supported entirely in the marked homologies.
+
+First suppose every companion copy in the part has zero bivector. This includes parts with no companion copies. Each copy splits off, so any such copy is unmarked. Its exit entry has zero label, and the entries strictly inside it satisfy balance separately. Taking the first return $T^p$ on this copy and multiplying all its internal coefficients by $p$ restores precisely the data of \eqref{eq:table} for the companion. The induction hypothesis thus reduces every such companion to the unknot.
+
+The remaining spaces are those of the one or two capped patterns, with their invariant Lagrangian. The characteristic polynomial of the homological monodromy of a nontrivial torus knot is
+\[
+                \frac{(t^{p|q|}-1)(t-1)}{(t^p-1)(t^{|q|}-1)} .
+\]
+All its roots are simple, nonreal and of modulus one. Hence there is no nonzero invariant rational isotropic subspace. Indeed the complexification of such a subspace would contain an eigenline and its conjugate. These lines pair nontrivially, since only the reciprocal eigenvalue can pair with a given eigenvalue and the symplectic form is nonsingular. For a singleton the pattern must therefore be trivial. For a pair the Lagrangian projects injectively to each pattern space, since each intersection would be invariant and isotropic. The dimensions must be equal. Lemma~\ref{lem:roots} gives equal $p|q|$ and opposite signs of $q$. Equal dimensions $(p-1)(|q|-1)$ now give equal unordered absolute parameter pairs. The resulting torus knots are inverse, including the possibility that both are trivial. This proves the induction statement in this case, and also handles the leaves.
+
+Otherwise Lemma~\ref{lem:copies} applies. In each matched pair the two exit coefficients cancel and can be removed. Balance thus holds for the two companion expressions together, independently of all other copies. Their Lagrangian is preserved by $T^p$, the marking condition restricts to it, and rescaling coefficients by $p$ gives the required data at the next level. We may use any one matched pair. If a root was marked, the other companion reduces by induction to the inverse of the marked companion. The opposite cabling parameters give the claimed reduction at the roots. If neither was marked, induction reduces the sum of the companions to the unknot. By \eqref{eq:freeze} the separate companions can be reduced to $D$ and $-D$. Their cables now cancel, or disappear if both are trivial. This finishes the induction.
+
+For the original data mark exactly the summands of $-J$. Lemmas~\ref{lem:twists} and \ref{lem:balance} and equation~\eqref{eq:directed} give the hypotheses. Thus $K\red J$.
+\end{proof}
+
+\begin{proof}[Proof of the converse in Theorem~\ref{thm:graph}]
+The standard ribbon disk for $X\#(-X)$ gives $\emptyk\le X\#(-X)$. Connected sum with a fixed knot preserves the relation, as is seen by tying the knot along a monotone arc of the concordance. Follow a generic ascending flow line from the lower boundary. One can avoid the finitely many incoming separatrices of the saddles, and there are no maxima, so the flow line reaches the upper boundary.
+
+For clarity, cabling also preserves ordinary ribbon concordance. Choose a normal trivialization of a ribbon annulus inducing the zero framing at both ends. It suffices to set this at one end, since linking number with a parallel is preserved under link concordance. Parametrize the annulus by $(\theta,v)\in(\mathbb R/\Z)\times I$ with product collars at the ends. In its tubular neighborhood use the embedded annulus
+\[
+                 (\theta,v)\longmapsto ((p\theta,v),\delta e^{2\pi iq\theta}).
+\]
+Coprimality ensures injectivity for $\delta>0$. As $\delta$ tends to zero, height converges in $C^2$ to the original Morse height pulled back under a $p$-fold covering. There are only minima and saddles, and the end collars have no critical points. The same holds for small positive $\delta$, with critical values separated by a small perturbation if necessary. Thus all the deletions, at every depth, are realized in reverse by ordinary ribbon concordances. Finally an ordinary ribbon concordance is strongly homotopy-ribbon.
+\end{proof}
+
+\section{The grading and the matching rule}
+
+\subsection{Uniqueness of the expressions}
+We spell out the recognition facts used below. Prime decomposition and the JSJ decomposition with peripheral markings recover the rooted description of a graph knot, up to permutation at sums and exchange of absolute parameters at torus leaves. See Budney \cite[Theorem 4.18 and the preceding discussion]{Bud}. Indeed the outer block of a cable with nontrivial companion has one exceptional fiber of order $p$. Its regular fiber at the knot boundary has slope $pq$, recovering $q$ with sign. On the companion side it has slope $q/p$, different from an integral slope of a torus knot or cable block and from the meridional fiber of a composing block. Thus the companion torus survives in the JSJ decomposition. The inner component with peripheral marking recovers the companion. Such a cable is prime and is distinguished from a torus knot by this torus. Orientation introduces no further choices here, since torus knots are invertible and connected sum and cabling preserve invertibility. In the cabling case an ambient orientation-preserving reversal of the companion negates both peripheral generators and hence reverses the cable.
+
+These facts give injectivity of each fixed cabling operation on graph knots, including the trivial companion, and distinguish any nontrivial prime graph knot from its reverse mirror by the sign of its outer fiber slope. Together with Theorem~\ref{thm:graph} they prove \eqref{eq:cable} as an isomorphism of principal ideals. In fact if $C_{p,q}(B)\le C_{p,q}(A)$, the only possible reductions are inside $A$ until it becomes trivial, after which the result is minimal. This argument also handles $|q|=1$.
+
+\begin{prop}\label{prop:grade}
+Every principal ideal of a graph knot is finite, has a least element and is graded. Two graph knots have a common predecessor if and only if their difference is ribbon.
+\end{prop}
+\begin{proof}
+Finiteness follows by deletion from a finite expression. Define a normal form $\normal$ and a nonnegative integer $\rho$ recursively. For the empty expression they are $\emptyk$ and zero. At each torus leaf record the leaf and cost zero. For a prime cable $C_{p,q}(A)$ record $C_{p,q}(\normal(A))$ and cost $\rho(A)$. In each sum take all recorded nontrivial roots with multiplicities $m_X$ and cancel as many opposite pairs as possible. The surviving sum is $\normal(K)$. Set
+\[
+        \rho(K)=\sum_{\text{roots}}\text{cost}
+               +\sum_{\{X,-X\}}\min(m_X,m_{-X}),
+\]
+where each inverse pair is counted once. Normal form commutes with negation and the integer is unchanged by negation.
+
+Call a deletion elementary when the two roots removed already equal their normal forms. At the sum in which it is performed, an elementary deletion preserves normal form and lowers $\rho$ by one. This propagates to every enclosing sum. In particular, if a companion becomes empty its former normal form was empty, so the recorded cable was already the corresponding torus knot or the unknot. Its cost has just dropped from one to zero.
+
+Every expression reduces to its normal form by elementary deletions, working from the inside out. Also any deletion of $X,-X$ can be refined by first reducing each of them to normal form and then deleting the resulting pair if nontrivial. This works at every depth. Consequently normal form is the least element of the ideal and $\rho$ drops by one on covers. Finally the normal form of $A\#(-B)$ is empty exactly when $\normal(A)=\normal(B)$, by comparing the signed multiplicities. Apply Theorem~\ref{thm:graph} with lower knot $\emptyk$.
+\end{proof}
+
+\subsection{A useful specialization}
+Suppose the prime summands of a sum are all ribbon graph knots. Every nontrivial predecessor of a single such summand is again a prime ribbon graph knot. Indeed the reduction of one summand stays prime until it disappears, and its normal form remains empty. A sum of these summands consequently has a particularly simple order rule. Each nonempty output summand is obtained by reducing a distinct input summand. Conversely, whenever the outputs admit such an injective matching, the matched summands can be reduced independently and every unused input can be reduced to the unknot. This proves the rule even when some inputs are equal or inverse. In the constructions below all comparisons of sums of this kind will use this matching rule.
+
+\section{Realizing face posets}
+\label{sec:faces}
+
+\begin{proof}[Proof of Theorem~\ref{thm:meet}]
+Let $V$ now denote the vertex set of $L$, and $\mathcal M$ its set of facets. Choose distinct odd primes $p_i$ indexed by $V$ and set
+\[
+   T_i=T(2,p_i),\qquad D_i=T_i\#(-T_i),\qquad
+   D(F)=\sumn_{i\in F}D_i \quad(F\subseteq V).
+\]
+In particular $D(\varnothing)=\emptyk$. Use three labels $0,1,2$ represented by the respective sign words $(+,+),(+,-),(-,+)$. For a word $c=(a,b)$ define
+\[
+           W_c(F)=C_{2,a}(C_{2,b}(D(F))),\qquad C=C_{2,1}.
+\]
+Here each sign stands for the integer $1$ or $-1$. Use the same outer cable on the following sums:
+\begin{align*}
+   P&=C\left(W_0(V)\ \#\sumn_{F\in\mathcal M} W_1(F)\right),\\
+   Q&=C\left(W_2(V)\ \#\sumn_{F\in\mathcal M} W_0(F)\right).
+\end{align*}
+Both knots are prime fibered graph knots that reduce to the unknot, and their different labels distinguish them even if $V$ is itself a simplex.
+
+By Theorem~\ref{thm:graph}, the predecessors of $W_c(F)$ are exactly $W_c(G)$ for $G\subseteq F$. Only the two torus summands with the same index can cancel, and both cable layers disappear when the last pair is removed. A nontrivial output recovers its full word and its subset. Thus, inside the outer $C$, comparisons are precisely injective matchings preserving the labels and with each smaller subset included in its match. An inverse pair of entire summands can also be removed independently by reducing each to the unknot. The permutation $0\mapsto2$, $1\mapsto0$, $2\mapsto1$ gives an isomorphism of the two ideals.
+
+A nonempty summand in a common predecessor inside $C$ must have label $0$. There is at most one such summand on the $P$ side and the subset must be contained in some facet on the $Q$ side. Hence the entire intersection consists of the knots
+\[
+                        Z_F=C(W_0(F)),\qquad F\in L,
+\]
+ordered by inclusion of faces. Conversely each such face is realized by the indicated matchings. This proves the assertion about the common predecessors.
+
+To compare Seifert matrices, join two ordered parallel copies of a Seifert surface in its zero framing by a single half-twisted band near the boundary. This gives a surface for either $(2,1)$ or $(2,-1)$ cabling. The two copies of the old basis together give a basis, since the joining band connects different components. Positive push-offs within either sheet give the old matrix $M$. Between sheets the linking numbers are computed by pushing one curve to the higher level, giving $M$ and $M^\top$ in the off-diagonal blocks in an order determined by the levels. The sign of the joining band has no effect on any of these numbers. This operation distributes over block sums up to basis permutation. After forgetting signs the two constructions agree, giving identical integral matrices. The surfaces are minimal by the fiber genus formula, or by comparing their first Betti numbers to the spans of the Alexander polynomials under connected sum and $t\mapsto t^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:sim}
+For $n\ge2$ prescribe a nonempty finite simplicial complex $L_{ij}$ for each $1\le i<j\le n$. There are $n$ distinct prime fibered ribbon graph knots with the same minimal genus Seifert matrix and isomorphic principal ideals whose pairwise ideal intersections are the prescribed face posets. Every triple intersection consists only of the unknot. Individual pairs may instead be required to have just the unknot in common.
+\end{corollary}
+\begin{proof}
+Use distinct words of a common length in the operations $C_{2,\pm1}$, all beginning with $C_{2,1}$, in place of the words of length two. There are as many available as needed. For each pair $i<j$ place two groups of summands in \emph{every} knot before applying the outer $C$. One group consists of the full vertex-set summand for $L_{ij}$, the other of all its facet summands. For a pair requiring only the unknot use a single vertex as a placeholder. In each knot assign distinct words to distinct groups, with a single word throughout each group. Across knots use all private words except for the following identifications. For a prescribed complex identify the word of the full-set group in knot $i$ with that of the facet group in knot $j$ for that pair. Never identify a placeholder word.
+
+Every pair now has at most one shared word and no word occurs in three knots. The preceding proof gives the claimed intersections. Renaming words group by group identifies all principal ideals, and the matrix calculation applies since each knot uses exactly the same list with signs forgotten.
+\end{proof}
+
+\begin{corollary}\label{cor:undec}
+For a pair as in Theorem~\ref{thm:meet}, specified by graph knot expressions, no algorithm decides whether the order complex of the nontrivial common predecessors is simply connected. The analogous contractibility problem is also undecidable.
+\end{corollary}
+\begin{proof}
+Use Novikov's sequence in \cite[Theorem 9.2]{Tan}. For fixed $d\ge5$ one cannot distinguish algorithmically the PL $d$-spheres in that sequence from its complexes with nontrivial fundamental group. Apply the effective construction of Theorem~\ref{thm:meet} directly for the first question. For the second, first reject any complex that is not pure of dimension $d$. In the remaining cases remove an open $d$-simplex. This leaves the fundamental group unchanged. In the sphere case the result is acyclic by the homology sequence of the pair, since the fundamental class has coefficient $\pm1$ at that simplex. It is then contractible by the Hurewicz and Whitehead theorems. In the other case its fundamental group is still nontrivial. Apply the construction to this modified complex. In both reductions the resulting order complex is exactly a barycentric subdivision. Each individual poset in these undecidable problems can be enumerated by the deletion rule.
+\end{proof}
+
+\begin{remark}
+For comparison, unions of ideals permit a simpler realization. Let $L$ have $f$ facets. At every vertex $i$ make $f+1$ summands, each obtained by applying a sign word of a fixed common length to a square knot. For a facet $e$ assign the same word to all vertices of $e$ for the summand corresponding to $e$, and private words to the other vertices. Give the last summand a private word at every vertex. Take words starting with $+$, all distinct except for the specified coincidences. Enclose each resulting sum in $C_{2,1}$ to obtain a prime ribbon knot $P_i$. These knots again admit the same minimal genus Seifert matrix.
+
+Every $\D(P_i)$ is the Boolean lattice on its words. Put $I_i=\D(P_i)-\{\emptyk\}$. A nonempty set of vertices spans a face precisely when the corresponding $I_i$ have nonempty intersection. Every such intersection has a maximum, given by all its common words. The order complexes of the $I_i$ cover the order complex of their union since a chain lies in any ideal containing its largest element. The nerve lemma therefore identifies the latter complex up to homotopy with $L$. This construction only needs subsets of one Boolean lattice. In Theorem~\ref{thm:meet} it was essential to control an intersection whose members need not have a greatest element.
+\end{remark}
+\section{An entire open interval}
+\label{sec:interval}
+
+We construct a single interval from the intersection in Theorem~\ref{thm:meet}. The two possible matchings of the endpoints will give a cover by two contractible subcomplexes. The argument keeps track of chains, since a vertex cover by subposets need not give a cover of the order complex.
+
+\subsection{Auxiliary factors}
+For this section use $P,Q$ from the proof of Theorem~\ref{thm:meet}. Reserve the prime $3$ by taking the vertex primes larger than $3$. Put
+\[
+ D=T(2,3)\#(-T(2,3)),\qquad
+ M_i=C_{a_i,1}(D\#D),\qquad S=P\# M_1,\quad R=Q\# M_2
+\]
+for two new distinct odd primes $a_1,a_2$. The nonempty predecessors of $M_i$ retain their outer winding number $a_i$. Since $\D(M_i)$ is a three-element chain, retaining zero, one or two pairs, the matching rule gives
+\[
+ \D(S)\cong\D(P)\times\{0<1<2\},\qquad
+ \D(R)\cong\D(Q)\times\{0<1<2\}.
+\]
+These two private factors cannot contribute to the intersection. Thus
+\[
+             H=\D(S)\cap\D(R)=\D(P)\cap\D(Q)\cong\F(L).
+\]
+In particular $S,R$ are incomparable. Write $D_0=\D(S)\times\D(R)$ and denote removal of the least and greatest elements by a superscript $\circ$.
+
+\begin{lemma}\label{lem:contract}
+The complex $\Ord(D_0^\circ)$ is nonempty and contractible.
+\end{lemma}
+\begin{proof}
+Replace the first three-element chain coordinate $j$ by $\min(j,1)$. This sends the proper part to itself, is order preserving and is pointwise below the identity. Its image has a maximum, obtained by setting that coordinate to $1$ and all others to their maxima. Pointwise comparable order maps induce homotopic maps on order complexes, by the usual triangulation of the product with an interval. The result follows.
+\end{proof}
+
+\subsection{Two ways to retain a marked pair}
+Let $\alpha=T(2,p)\#(-T(2,p))$ for a fresh odd prime $p$. We use four more winding numbers $\ell,k,h,s$, all new and pairwise distinct, with operations
+\[
+       W=C_{\ell,1},\qquad V=C_{k,1},\qquad
+       U=C_{h,1},\qquad C'=C_{s,1}.
+\]
+Use juxtaposition for composition. Define
+\begin{align*}
+       x&=VW(S)\#VW(R), & b&=VW(\alpha),\\
+       A&=VW(S\#\alpha)\#VW(R),&
+       B&=VW(S)\# V(W(R)\#W(\alpha)).
+\end{align*}
+The pair $\alpha$ can only survive intact or disappear, and cannot arise from the other pieces. In $A$ it lies inside the same $W$ as $S$. In $B$ it lies in its own $W$ alongside $W(R)$. Define the endpoints
+\begin{equation}\label{eq:endpoints}
+     K_-=C'(U(x)\#U(b)),\qquad K_+=C'(U(A)\#U(B)).
+\end{equation}
+Each is a prime fibered ribbon graph knot. We have $x,b\le A,B$ by deleting either the pair $\alpha$ or all the other constituents. Thus the endpoints are comparable. Every element of their closed interval is nontrivial and retains the outer cable, so is itself a prime fibered ribbon graph knot.
+
+\begin{lemma}\label{lem:rect}
+The knots $x,b$ are incomparable, and $A,B$ are incomparable. Moreover
+\begin{align*}
+    [x,A]&=\{x,A\}, & [x,B]&=\{x,B\},\\
+    [b,A]&\cong D_0, & [b,B]&\cong D_0,\\
+    [b,A]\cap[b,B]&=\{b\#VW(z):z\in H\}\cong H .
+\end{align*}
+\end{lemma}
+\begin{proof}
+The two $V$ factors of $x$ and the unique pair $\alpha$ in $b$ give the first incomparability. A comparison between $A$ and $B$ would have to retain the two $V$ factors and preserve the unique occurrence of $\alpha$. A single $W$ cannot become two, so $B\nleq A$. Nor can the separate $W(\alpha)$ of $B$ acquire any other companion summands, so $A\nleq B$.
+
+A reduction ending at $x$ must retain both $V$ factors. The private factors $M_i$ force $S$ and $R$ to occur in their original positions and at full size. Neither can be lost or supplied from the other side. Only the deletion of $\alpha$ remains, giving the first two intervals.
+
+In a reduction ending at $b$ the unique $V$ factor containing $\alpha$ must survive. Thus the elements in the next two intervals are, respectively,
+\begin{align*}
+       &VW(u\#\alpha)\#VW(v),\\
+       &VW(u)\#V(W(v)\#W(\alpha)),
+       \qquad (u,v)\in\D(S)\times\D(R).
+\end{align*}
+Here a cable of an empty companion vanishes. The marked $V$ must match the marked $V$ in any comparison. The remaining data are uniquely recovered by prime decomposition and cable recognition, and every coordinatewise decrease is allowed. These are the product orders claimed.
+
+For a common element the marked $V$ in the second description must have only one nonempty $W$, forcing $v=\emptyk$ there. Its identification with the first marked $V$ then forces $u=\emptyk$ in the first description. The remaining unmarked factor is $VW(z)$ with $z\in H$, and all such $z$ occur with their original order.
+\end{proof}
+
+\subsection{Lifting chains}
+Forget the common outer $C'$ in \eqref{eq:endpoints}. Both $U$ factors must remain nonempty throughout any reduction to the lower endpoint, since a single summand cannot split into two. Forget their common $U$ as well. Thus we have the matching order between the two unordered pairs $\{x,b\}$ and $\{A,B\}$, allowing multiplicities. Consider
+\[
+                 E=[x,A]\times[b,B],\qquad
+                 F=[b,A]\times[x,B].
+\]
+
+\begin{lemma}\label{lem:cover}
+The maps forgetting the order of the entries embed $\Ord(E^\circ)$ and $\Ord(F^\circ)$ as subcomplexes of $\Ord(K_-,K_+)$. They cover the whole complex and intersect in a copy of $\Ord(H-\{\emptyk\})$.
+\end{lemma}
+\begin{proof}
+In $E$ the first entry belongs to $\{x,A\}$, whereas the second cannot be $x$ since $b\nleq x$, and cannot be $A$ since $A\nleq B$. The forgetful map is therefore injective on vertices and takes strict chains to strict chains. For $F$ the same reasoning uses $\{x,B\}$ in the second position.
+
+Given any chain in the open interval, add both endpoints and choose a matching at each consecutive comparison. Follow these matchings downwards from the two ordered entries $A,B$. We obtain two weakly increasing sequences, with at least one strict increase per step. At the bottom the order is either $(x,b)$ or $(b,x)$, so the entire original chain lifts to one of the two proper parts.
+
+At a common vertex, lifts with the same ordering would have first entry in $[x,A]\cap[b,A]=\{A\}$ and second entry in $[b,B]\cap[x,B]=\{B\}$. This gives the excluded top. With the opposite ordering, one entry lies in $[x,A]\cap[x,B]=\{x\}$ and the other in $[b,A]\cap[b,B]-\{b\}$. By Lemma~\ref{lem:rect} these vertices correspond to $H-\{\emptyk\}$. A simplex common to the two images orders the latter entries in $H$, and every such chain lifts in both orders. This proves the claim about the intersection as a subcomplex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval} for the ribbon class]
+Remove $(A,b)$ from $E^\circ$. Lowering the first entry to $x$ is then an order map below the identity whose image has maximum $(x,B)$. The complex of this smaller poset is contractible. In $E^\circ$ the vertex $(A,b)$ is minimal and its strict upper set is isomorphic to $(b,B)\cong D_0^\circ$. By Lemma~\ref{lem:contract}, restoring this vertex attaches a cone along a nonempty contractible subcomplex. Hence $\Ord(E^\circ)$ is contractible. Interchange the coordinates for $F^\circ$.
+
+By Lemma~\ref{lem:cover} the two contractible subcomplexes cover the order complex and meet along the barycentric subdivision of $L$. Inclusions of finite subcomplexes are cofibrations. Their union therefore computes the homotopy pushout, which is homotopy equivalent to $\Sigma |L|$.
+\end{proof}
+
+\begin{corollary}
+Every finitely generated abelian group is the second integral homology group of a simply connected open ribbon interval complex with all other reduced homology zero.
+\end{corollary}
+\begin{proof}
+For each free generator take a circle, and for each finite cyclic factor of order $n$ take the mapping cone of a degree $n$ map of a circle. Their wedge is a connected finite polyhedron, using simplicial circle maps after subdivision. Take a finite triangulation for $L$, or a point for the zero group. Suspension gives the result. In particular $L$ may be a triangulated real projective plane to obtain a single $\Z/2$.
+\end{proof}
+
+\section{Intervals in other concordance classes}
+
+The observation in \cite[Problem 1.54, Remark (2)]{K3} gives order-preserving injections between smooth concordance classes by connected sum. To identify a full interval one needs to exclude extra elements between the images of its endpoints. We do this using the connected sum theorem of Agol and Ren.
+
+\begin{lemma}\label{lem:fiber}
+If $J\sh K$ and $K$ is fibered, then $J$ is fibered and $g(J)\le g(K)$, with equality only for $J=K$.
+\end{lemma}
+\begin{proof}
+We recall the group argument to specify its applicability to $\sh$. The concordance exterior is an integral homology cobordism between the knot exteriors by the homology sequence for the tubular neighborhood and excision. Its handle description makes it a ribbon homology cobordism. The lower knot group injects into its group $G$ and the upper knot group surjects onto $G$ by \cite[Theorem 1.14]{DL}. In particular $G'$ is finitely generated, since the upper knot is fibered. Adding the same number of generators and relations to a deficiency-one presentation of the lower knot group gives a deficiency-one presentation of $G$. Its abelianization is $\Z$, so its deficiency is exactly one. Kochloukova's theorem \cite[Corollary 2]{Koc} implies that $G'$ is free. Thus the lower commutator subgroup is free. Its rational abelianization, the rational Alexander module of $J$, has finite dimension, so its free rank is finite. Stallings' fibering criterion \cite{Sta} gives the assertion about $J$, with the unknot included separately. By \cite[Theorem 1.7]{AR} the compression from $F_K$ to $F_J$ now yields the genus inequality. For equal genera there are no one-handles in the description from below. The product identifies the two relative monodromies, so the oriented open books agree.
+\end{proof}
+
+\begin{lemma}\label{lem:outside}
+Let $\mathcal A$ be a family of prime fibered knots such that all prime summands of any strong predecessor of a member are in $\mathcal A$. For a fibered knot $Y$ write $Y=Y_{\rm in}\#Y_{\rm out}$ according to membership of its prime factors in $\mathcal A$. If $J\sh K$ with $K$ fibered, then
+\[
+                         g(J_{\rm out})\le g(K_{\rm out}).
+\]
+Equality implies $J_{\rm out}=K_{\rm out}$ and $J_{\rm in}\sh K_{\rm in}$.
+\end{lemma}
+\begin{proof}
+A connected sum is fibered precisely when all its summands are fibered. Apply Lemma~\ref{lem:fiber} and \cite[Theorem 1.13]{AR}. Each prime factor of $K$ contributes a row of output factors whose sum is a strong predecessor of that prime. The outputs together are the factors of $J$ and some inverse pairs, after refining into prime factors. The inside rows supply no outside factors. By genus additivity and Lemma~\ref{lem:fiber}, the outside rows can supply at most $g(K_{\rm out})$ total genus. Equality requires that each outside row use its full genus and that no positive genus from it go to inside factors or to discarded pairs. Each such row is therefore the original prime. The remaining rows give $J_{\rm in}\sh K_{\rm in}$ by the converse direction of the same connected sum theorem.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:interval}]
+Given a fibered knot $A_0$, choose the final winding $s$ in \eqref{eq:endpoints} larger than $g(A_0)$. This change leaves the interval type unchanged by \eqref{eq:cable}. Take $\mathcal A=\D(K_+)-\{\emptyk\}$. It consists of primes, is closed under taking nontrivial strong predecessors and all its elements have genus at least $s$, since they retain the final cable. Thus $A_0$ has only outside factors. For
+\[
+                A_0\#K_-\sh Y\sh A_0\#K_+
+\]
+both outside inequalities are equalities. Hence $Y=A_0\#Z$ for $K_-\sh Z\sh K_+$, and comparisons of such $Y$ imply the corresponding comparisons of $Z$ by Lemma~\ref{lem:outside}. By Theorem~\ref{thm:graph} these are ordinary ribbon comparisons of graph knots. Conversely all of them lift to ordinary ribbon comparisons by summing with $A_0$. This proves the interval isomorphism for both relations. Both new endpoints are smoothly concordant to $A_0$.
+\end{proof}
+
+The construction gives local information about a class. It leaves open the comparison of entire order types and the existence and uniqueness of minimal elements in arbitrary classes.
+
+\section*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used in developing the mathematical arguments, searching the literature, testing examples and potential counterexamples, checking proofs, and writing and revising this manuscript. These AI-assisted checks do not constitute independent human verification.
+
+\begin{thebibliography}{99}
+\bibitem{Agol} I.~Agol, Ribbon concordance of knots is a partial ordering,
+\emph{Commun. Amer. Math. Soc.} \textbf{2} (2022), 374--379.
+
+\bibitem{AR} I.~Agol and Q.~Ren, Ribbon concordance of fibered knots and compressions of surface homeomorphisms,
+\href{https://arxiv.org/abs/2603.10884v1}{arXiv:2603.10884v1} (2026).
+
+\bibitem{BHS} J.~A.~Baldwin, J.~Hanselman and S.~Sivek, Ribbon concordance and fibered predecessors, II: the general case, \href{https://arxiv.org/abs/2602.21109}{arXiv:2602.21109} (2026).
+
+\bibitem{K3} R.~I.~Baykur, R.~Kirby and D.~Ruberman (eds.), \emph{K3: A New Problem List in Low-Dimensional Topology}, Math. Surveys Monogr. \textbf{295}, Amer. Math. Soc., Providence, RI, 2026.
+
+\bibitem{Bud} R.~Budney, JSJ-decompositions of knot and link complements in $S^3$, \emph{Enseign. Math.} (2) \textbf{52} (2006), 319--359.
+
+\bibitem{DL} A.~Daemi, T.~Lidman, D.~S.~Vela-Vick and C.-M.~M.~Wong, Ribbon homology cobordisms, \emph{Adv. Math.} \textbf{408} (2022), Paper No.~108580. Numbering in \href{https://arxiv.org/abs/1904.09721v5}{arXiv:1904.09721v5}.
+
+\bibitem{FKLNP} S.~Friedl, T.~Kitayama, L.~Lewark, M.~Nagel and M.~Powell, Homotopy ribbon concordance, Blanchfield pairings, and twisted Alexander polynomials, \emph{Canad. J. Math.} \textbf{74} (2022), 1137--1176.
+
+\bibitem{Gor} C.~McA.~Gordon, Ribbon concordance of knots in the $3$-sphere, \emph{Math. Ann.} \textbf{257} (1981), 157--170.
+
+\bibitem{GorSat} C.~McA.~Gordon, Dehn surgery and satellite knots, \emph{Trans. Amer. Math. Soc.} \textbf{275} (1983), 687--708.
+
+\bibitem{HPiter} J.~Hom and J.~Park, Ribbon knots and iterated cables of fibered knots, \emph{Math. Z.} \textbf{313} (2026), Paper No.~53. Numbering in \href{https://arxiv.org/abs/2507.20455}{arXiv:2507.20455}.
+
+\bibitem{HP} J.~Hom and J.~Park, Ribbon concordance and cabling,
+\href{https://arxiv.org/abs/2608.06625v1}{arXiv:2608.06625v1} (2026).
+
+\bibitem{Koc} D.~H.~Kochloukova, Some Novikov rings that are von Neumann finite and knot-like groups, \emph{Comment. Math. Helv.} \textbf{81} (2006), 931--943.
+
+\bibitem{Mas} G.~Massuyeau, \href{https://ncatlab.org/nlab/files/Massuyeau-MCG.pdf}{A short introduction to mapping class groups}, Strasbourg Master Class on Geometry, lecture notes (2009).
+
+\bibitem{McC} D.~McCullough, Homeomorphisms which are Dehn twists on the boundary, \emph{Algebr. Geom. Topol.} \textbf{6} (2006), 1331--1340.
+
+\bibitem{Miy} K.~Miyazaki, Nonsimple, ribbon fibered knots, \emph{Trans. Amer. Math. Soc.} \textbf{341} (1994), 1--44.
+
+\bibitem{Sta} J.~Stallings, On fibering certain $3$-manifolds, in \emph{Topology of 3-Manifolds and Related Topics} (Proc. Univ. Georgia Inst., 1961), Prentice-Hall, Englewood Cliffs, NJ, 1962, 95--100.
+
+\bibitem{Tan} M.~Tancer, \href{https://kam.mff.cuni.cz/~tancer/thesis.pdf}{Topological and geometrical combinatorics}, Ph.D. thesis, Charles University, Prague, 2011.
+\end{thebibliography}
+\end{document}

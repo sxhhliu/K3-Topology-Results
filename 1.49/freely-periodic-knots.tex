@@ -1,0 +1,1029 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.86in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{25,72,105}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Integral S-equivalence of freely periodic knots in a fixed quotient class},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\La}{\Lambda}
+\newcommand{\bk}{\overline K}
+\newcommand{\bK}{\overline K_0}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\up}{\uparrow}
+\newcommand{\iso}{\cong}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\title[Integral $S$-equivalence of freely periodic knots]{Integral $S$-equivalence of freely periodic knots\\ in a fixed quotient class}
+\author{}
+\date{}
+\subjclass[2020]{Primary 57K10\quad Secondary 57K14, 57K30}
+\keywords{Free period, Seifert matrix, Blanchfield pairing, algebraic concordance, almost concordance}
+\begin{abstract}
+Fix a free cyclic action of order $p$ on $S^3$ and a generator of the first
+homology of the quotient. Which algebraic concordance classes occur as
+connected lifts of knots representing this generator? We prove that all
+classes occur exactly when $p$ is odd. For $p=2m+1$ we can change a given
+lift, up to integral $S$-equivalence, by adding $m+1$ copies of any knot
+and $m$ copies of its concordance inverse. The construction controls the
+integral Alexander modules of both the quotient and the lift. It uses a
+framed unlink in the quotient and an integral splitting of a transferred
+hermitian form. We obtain large families of distinct topological almost
+concordance classes with the same two modules, and hyperbolic knots
+$S$-equivalent to ribbon knots which admit no equivariant orientable
+bounding surface for the specified symmetry.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix a smooth, orientation-preserving free action of $C_p$ on $S^3$,
+where $p\geq 2$, and write $\pi\colon S^3\to Y$ for the projection.
+Throughout, knots are oriented. A knot $\bk\subset Y$ has connected
+inverse image precisely when $[\bk]$ generates $H_1(Y)\iso\Z/p$.
+Write $K=\pi^{-1}(\bk)$ in this case, oriented so that the restriction of
+$\pi$ has positive degree. We retain the action and the class of $\bk$
+throughout the construction.
+
+Tying a local knot $J$ into $\bk$ adds $p$ copies of $J$ to $K$ by
+connected sum. This suggests a divisibility question. Can one add a
+\emph{single} copy of $J$ in the algebraic concordance group while
+keeping the same quotient class? For odd $p$ one can do so while
+retaining all $p$ copies of the Alexander module. The essential choice
+is the sign of the pairing on each copy.
+
+Write $\sim_S$ for integral $S$-equivalence of Seifert matrices,
+$-J$ for the reverse of the mirror of $J$, and $J^{\# b}$ for a sum of
+$b$ copies, with the empty sum understood as the unknot. Let
+$\La_z=\Z[z,z^{-1}]$. The integral Alexander module $\A$ is the first
+homology of the infinite cyclic cover of the exterior, with deck
+variable $s$ upstairs and $t$ downstairs. These variables are
+related by $s=t^p$, with positive meridians representing $s$ upstairs
+and $t^p$ downstairs in the respective abelianizations
+(Lemma~\ref{lem:exterior}). Unmarked homology groups have integral
+coefficients.
+
+\begin{theorem}[Relative realization]\label{thm:main}
+Write $p=dr$, where $d$ is a power of two and $r$ is odd, and set
+$b_\pm=(p\pm d)/2$. Let $\bK\subset Y$ represent a generator of $H_1(Y)$
+and let $J\subset S^3$ be any knot. There is a knot $\bk\subset Y$ with
+$[\bk]=[\bK]$ whose lift satisfies
+\begin{equation}\label{eq:main}
+ K\sim_S K_0\ \#\ J^{\# b_+}\ \#\ (-J)^{\# b_-}.
+\end{equation}
+At the same time,
+\begin{equation}\label{eq:module}
+ \A(\bk)\iso\A(\bK)\oplus
+ \bigl(\La_t\otimes_{\La_s}\A(J)\bigr)
+ \quad\text{over }\La_t .
+\end{equation}
+One may obtain $\bk$ by surgery on a link of at most $2u_a(J)$
+components, each null-homotopic in the exterior of $\bK$, forming a
+$\{\pm1\}$-framed unlink in $Y$. Here $u_a$ is the algebraic unknotting
+number. Alternatively, one may require $K$ to be hyperbolic with volume
+greater than any prescribed constant.
+\end{theorem}
+
+In particular,
+\begin{equation}\label{eq:up}
+ \A(K)\iso\A(K_0)\oplus\A(J)^{\oplus p},\qquad
+ \Delta_K(s)=\Delta_{K_0}(s)\Delta_J(s)^p,
+\end{equation}
+where Alexander polynomials are symmetric and take value $1$ at $1$.
+The first isomorphism also follows by forgetting part of the deck
+action in \eqref{eq:module}. The component bound concerns the surgery
+construction before hyperbolic replacement. Proposition~\ref{prop:sharp}
+shows that two components can be necessary even for a trefoil.
+
+Let $\G$ denote Levine's integral algebraic concordance group of
+Seifert matrices, with class $[K]_{\rm alg}$. A matrix represents
+zero when its form vanishes on a direct summand of half the rank.
+For a generator $h$ of $H_1(Y)$ set
+\[
+ \mathcal I_h=\{[\pi^{-1}(\bk)]_{\rm alg}:[\bk]=h\}\subset\G .
+\]
+We regard this as a set of classes, without assuming closure under addition.
+
+\begin{theorem}[Parity of the image]\label{thm:parity}
+For every $h$ as above and every $x\in\mathcal I_h$ one has
+$x+d\G\subset\mathcal I_h$. For odd $p$ this gives $\mathcal I_h=\G$.
+For even $p$ all the sets $\mathcal I_h$ lie in the kernel of a single
+surjection
+\[
+ \G\longrightarrow \bigoplus_{\ell\ {\rm odd\ prime}}\Z/2.
+\]
+In particular, no such set is all of $\G$.
+\end{theorem}
+
+The obstruction in even order is a consequence of the free-period
+condition of Hartley~\cite{Ha} and its cyclotomic analysis by
+Boyle, Rouse and Williams~\cite{BRW}. The positive assertion in odd
+order uses the full integral pairing. In particular it includes the
+torsion of $\G$, which signature calculations alone do not see.
+
+\subsection*{Consequences}
+For odd $p$, taking $J=-K_0$ gives a lift $S$-equivalent to a connected
+sum of copies of the ribbon knot $K_0\#(-K_0)$. By the criterion of
+Boyle and Musyt~\cite{BM}, in a nonsimple class no such lift bounds
+an invariant orientable surface in the four-ball for the specified
+symmetry. For the scalar action of order five one obtains hyperbolic
+knots $S$-equivalent to the sum of three square knots
+(Example~\ref{ex:five}). Problem~1.49(d) of~\cite{K3} asks for an
+\emph{ordinarily slice} freely periodic knot with no equivariant slice
+disk. Our examples meet the integral $S$-equivalence condition of a
+ribbon knot. Whether they admit ordinary slice disks remains open here.
+
+A second application concerns almost concordance in $Y$. Nagel, Orson,
+Park and Powell~\cite[Theorem C and Section 5]{NOPP} proved infinitude
+in every free homotopy class in a lens space using, in particular,
+signatures of lifts. We obtain a surjection onto $\G/p\G$ in each
+generator class for odd $p$. For any fixed $N$, we also obtain $r^N$
+distinct topological almost concordance classes with a common integral
+Alexander module downstairs and a common one upstairs. The modules
+may depend on $N$.
+
+\subsection*{The two steps in the construction}
+The satellite formula of Livingston and Melvin~\cite[Theorem 2]{LM}
+splits off a companion pairing with the variable changed by the winding
+number. Repeating a local modification in a free orbit gives $p$
+identical contributions. To change their signs we perform surgery on
+curves that can travel between sheets of the covering.
+
+The first step is a relative version of equivariant linking matrix
+realization. Equivariant surgery for periodic knots with a fixed axis
+appears in Davis and Livingston~\cite{DL}. Related surgery descriptions
+and matrix realizations occur in Garoufalidis and Kricker~\cite{GK},
+Moussard~\cite{Mo} and Borodzik and Friedl~\cite{BF}. Here the meridian
+downstairs has divisibility $p$. A pair of opposite twists changes a
+linking entry by $t^k-t^{k+p}$ while preserving the unlink after the
+quotient knot is forgotten. This realizes a congruence condition modulo
+$t^p-1$ inside the given quotient.
+
+The second step is to solve that congruence while prescribing the
+pairing after transfer. Over fields, the odd-degree transfer argument
+of Bayer-Fluckiger and Lenstra~\cite[Proposition 1.2 and (1.3)]{BL}
+splits scalar extension on hermitian Witt groups. The odd cabling
+endomorphism on algebraic concordance is also known to be injective
+\cite[Theorem 6]{CLR}. Our construction needs an isometry over an
+integral ring and a matrix whose reduction is the framing matrix.
+Section~\ref{sec:transfer} gives both by factoring a symmetric sum of
+consecutive powers as a difference of two norms. The factorization
+is used before transfer, where division by this sum would otherwise
+obstruct integral realization.
+
+
+\section{Surgery in the specified quotient}\label{sec:quotient}
+
+\begin{lemma}\label{lem:exterior}
+Let $X$ be the exterior of $\bK$. Then $H_1(X)=\Z$, with positive
+meridian $p$ times a generator. The infinite cyclic covers of $X$ and
+of the exterior of $K_0$ can be identified so that $s=t^p$.
+\end{lemma}
+\begin{proof}
+Meridional filling gives an exact sequence
+\[
+ 0\longrightarrow\Z\langle\mu\rangle\longrightarrow H_1(X)
+ \longrightarrow H_1(Y)\longrightarrow0,
+\]
+by excision and $H_2(Y)=0$. If a class in $H_1(X)$ is torsion, a
+multiple of a representative bounds in $X$. Thus its image in $Y$
+pairs trivially with $[\bK]$ under the torsion linking form. This
+form is nonsingular, and $[\bK]$ generates, so the class lies in the
+infinite cyclic kernel and vanishes. The exterior upstairs is the
+cover given by reduction modulo $p$ because $\pi_1(Y)=H_1(Y)=C_p$.
+Its meridian projects to $\mu$. This proves the claim.
+\end{proof}
+
+For a framed oriented link $C_1,\ldots,C_n$ in $X$ with null-homotopic
+components choose one lift of each to the infinite cyclic cover
+$\widetilde X$. Define
+\begin{equation}\label{eq:link}
+ A_{ij}(t)=\sum_{k\in\Z}
+ \lk(\widetilde C_j,t^k\widetilde C_i^{\,\mathrm{fr}})\,t^k .
+\end{equation}
+The superscript denotes a framed parallel. Linking is defined by
+intersection with a compact bounding chain. Both curves are
+null-homologous, so the number is independent of this chain,
+and proper discontinuity makes the sum finite. With $*$ denoting
+transpose and inversion of the variable, $A^*=A$. Translating the
+chosen lifts changes $A$ by a diagonal monomial congruence.
+
+\begin{lemma}[Relative realization of linking matrices]\label{lem:realize}
+Let $D$ be diagonal with entries in $\{1,-1\}$. Every hermitian matrix
+$A$ over $\La_t$ satisfying
+\begin{equation}\label{eq:cong}
+ A\equiv D\pmod{t^p-1}
+\end{equation}
+is realized by \eqref{eq:link} with null-homotopic components in $X$.
+In $Y$ they form a framed unlink with framing matrix $D$. Surgery
+returns the same $Y$, preserves the class of the knot, and lifts to
+surgery equivariantly identified with the original action on $S^3$.
+\end{lemma}
+
+\begin{proof}
+Start with an unlink in a small ball in $X$, with framing $D$.
+Fix a basepoint and its lift on each component. Choose two short
+disjoint subarcs away from the basepoints, possibly on the same
+component. A path from the arc on $C_j$ to that on $C_i$ has
+\emph{offset} $k$ if its lift starting on $\widetilde C_j$ ends on
+$t^k\widetilde C_i$. Any integer occurs, by inserting a loop and then
+using general position for the path.
+
+Thicken a path of offset $k$ to an embedded rectangle whose two short
+sides are the chosen arcs. Boundary connect sum one long side with a
+small meridian disk of $\bK$ along a thin band. The new rectangle meets
+$\bK$ transversely once. The long sides, both read from $C_j$ to $C_i$,
+now have offsets $k$ and $k+p$, choosing the sign of the meridian.
+For several operations choose distinct arcs and meridian disks first.
+The path cores and the connecting cores to the disks can be chosen
+disjointly in the complement of the link and the knot, with only the
+prescribed attachments. Take thin ribbons after these choices. This
+gives disjoint supports for any finite collection of operations.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,>=stealth,font=\small]
+ \foreach \c in {0,6.15}{
+  \begin{scope}[shift={(\c,0)}]
+   \fill[ink!5] (-1.23,-1.43) rectangle (1.23,1.43);
+   \draw[black!50,thin] (-1.23,-1.43) rectangle (1.23,1.43);
+   \draw[ink,thick] (0,0) circle (.09);
+   \fill[ink] (0,0) circle (.033);
+   \node[text=ink,right] at (.11,0) {$\bK$};
+  \end{scope}
+ }
+ \foreach \x in {-1.23,1.23}{\draw[very thick] (\x,-1.68)--(\x,1.68);}
+ \foreach \y/\k in {-1/k+p,1/k}{
+  \draw[->,ink,semithick,dashed] (-1.18,\y)--(1.17,\y);
+  \node[fill=ink!5,inner sep=1pt,text=ink] at (0,\y) {$\k$};
+ }
+ \node[left] at (-1.29,0) {$C_j$};
+ \node[right] at (1.29,0) {$C_i$};
+ \draw[->,thick] (2.34,0)--(3.79,0);
+ \begin{scope}[shift={(6.15,0)}]
+ \foreach \x in {-1.23,1.23}{
+  \draw[very thick] (\x,-1.68)--(\x,-1.34) (\x,-.40)--(\x,.40) (\x,1.34)--(\x,1.68);
+ }
+ \foreach \y/\e in {-.87/1,.87/-1}{
+  \begin{scope}[shift={(0,\y)},xscale=\e]
+  \foreach \v in {-.47,0}{
+   \draw[very thick] (1.23,\v).. controls (1.23,\v+.03) and (-1.23,\v+.44)..(-1.23,\v+.47);
+   \draw[very thick] (-1.23,\v).. controls (-1.23,\v+.03) and (1.23,\v+.44)..(1.23,\v+.47);
+   \draw[very thick,preaction={draw=white,line width=3.6pt}] (-.30,\v+.181)--(.30,\v+.289);
+  }
+  \end{scope}
+ }
+ \node[right] at (1.3,-.87) {$\sigma_1^2$};
+ \node[right] at (1.3,.87) {$\sigma_1^{-2}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The quotient knot points out of the page. Following the lower
+dashed path and returning along the upper one gives a positive meridian.
+The two pure braids cancel when the transverse strand is forgotten.}
+\label{fig:rectangle}
+\end{figure}
+
+Add collars and thicken the rectangle to a ball. In product coordinates
+the arcs run along $(\pm a,y,0)$ and the knot runs along the $z$-axis.
+In two strips near $y=-b$ and $y=b$, away from $y=0$, insert inverse
+pure two-strand braids $\sigma_1^2$ and $\sigma_1^{-2}$, as in
+Figure~\ref{fig:rectangle}. Forgetting $\bK$, these cancel by an
+isotopy relative to the boundary of the ball. Transport the framing
+by this isotopy. In the complement of $\bK$ each full twist can be
+removed by one passage of a strand through the other, followed by
+isotopy. This is a based homotopy of each component, allowing
+intersections. It preserves null-homotopy and fixes the lift labels
+outside the ball.
+
+For distinct components the two passages occur at the offsets of
+the two long sides. They change $A_{ij}$ by
+$\pm(t^k-t^{k+p})$ and $A_{ji}$ by its conjugate. Reversing both
+twists switches the sign. For a single component and a nonzero
+offset $j$, the crossing between distinct translates contributes
+at both $j$ and $-j$. Write $S_j=t^j+t^{-j}$, including $S_0=2$.
+The diagonal change is $\pm(S_k-S_{k+p})$.
+Indeed, the nonconstant coefficients are determined by the crossings
+between translates, and the value at $1$ is the unchanged framing.
+This determines the constant term also when $k=0$ or $k=-p$.
+
+Off the diagonal the indicated differences generate the entire ideal
+$(t^p-1)$. On the diagonal write a symmetric difference as
+$c_0+\sum_{j>0}c_j S_j$. Reduction modulo $t^p-1$ forces $c_0$ to
+be even. On replacing $c_0$ by $(c_0/2)S_0$, the sum of coefficients
+in every residue class up to sign is zero. For the self-opposite
+residues the corresponding reduced coefficient is twice that sum.
+Using $S_j=S_{-j}$, telescope in steps of $p$ in each class. This
+proves sufficiency of \eqref{eq:cong}.
+
+Finally take disjoint ball neighborhoods of spanning disks for the
+unlink in $Y$. Surgery with coefficient $\pm1$ on the unknot in each
+ball returns a ball relative to its boundary. The knot changes only
+in these balls, so its homology class is unchanged. Each ball lifts
+to $p$ balls. Transport a choice of identification on one lift around
+its orbit by the deck action. The resulting identification is
+equivariant and is the identity outside the lifted balls.
+\end{proof}
+
+\begin{lemma}[The quotient module]\label{lem:mod}
+For the surgery of Lemma~\ref{lem:realize} the new quotient knot has
+\[
+          \A(\bk)\iso\A(\bK)\oplus\cok_{\La_t} A .
+\]
+The same conclusion holds for any framed unlink of the indicated
+type in $Y$ whose components have null-homologous closed lifts in
+$\widetilde X$.
+\end{lemma}
+\begin{proof}
+Delete the interiors of tubes about all translates of the chosen
+lifts, obtaining $Z\subset\widetilde X$. The exact sequence of the pair
+and excision give
+\[
+ \La_t^n\xrightarrow{\ \mu\ }H_1(Z)\longrightarrow
+ H_1(\widetilde X)\longrightarrow0,
+\]
+where $\mu$ sends the standard generators to meridians. Fix compact
+chains $F_i$ with boundary $\widetilde C_i$. A left inverse to $\mu$
+has coordinates
+\[
+             x\longmapsto\sum_k (x\cdot t^kF_i)t^k .
+\]
+The sums are finite and vanish on boundaries in $Z$ since the
+boundaries of the $F_i$ miss $Z$. Thus they give a $\La_t$-linear
+splitting. Each filling slope projects to zero in $H_1(\widetilde X)$,
+and its meridian coordinates form the corresponding column of $A$,
+by moving the framing to the other argument of linking. Filling kills
+exactly these slopes. This is the required infinite cyclic cover after
+surgery since the covering character extends over the fillings, stays
+onto and still assigns $p$ to the positive meridian.
+\end{proof}
+
+
+\section{Integral pairings and surgery upstairs}\label{sec:pair}
+
+\subsection{The coefficient ring}
+Put $R=\La_s[(s-1)^{-1}]$, with involution $\bar s=s^{-1}$.
+For a hermitian matrix $M$ over $R$ with nonzero determinant write
+$\lambda(M)$ for the pairing on $\cok_R M$ given by
+\[
+          (x,y)\longmapsto x^* M^{-1} y\pmod R
+                   \quad\text{in }\Q(s)/R.
+\]
+Congruence by $U\in\mathrm{GL}_n(R)$ induces the isometry
+$x\mapsto U^*x$ from $\lambda(M)$ to $\lambda(U^*MU)$. In particular
+an invertible summand can be omitted.
+
+Use column vectors and the Seifert matrix
+$V_{ij}=\lk(e_i,e_j^+)$ on an oriented Seifert surface. Put
+\[
+ P=V^{\tr}-sV,\qquad
+ \Sigma_V=(1-s)V+(1-s^{-1})V^{\tr}=(1-s^{-1})P.
+\]
+By Trotter's integral classification~\cite[pp.~177--179]{Tr},
+two such matrices $V,W$ are $S$-equivalent precisely when
+$\lambda(\Sigma_V)$ and $\lambda(\Sigma_W)$ are isometric. Indeed,
+Trotter's matrix for skew intersection form is
+$M_V=(s-1)^{-1}(sV-V^{\tr})$, and
+$\Sigma_V=\overline{(s-1)} M_V(s-1)$. We have interchanged the two
+arguments of Trotter's pairing throughout, which preserves the
+isometry criterion. We denote the resulting
+pairing by $\lambda_K$ for a knot $K$. Connected sum gives orthogonal
+sum, and a Seifert matrix for $-K$ is $-V$.
+
+Two features of this criterion are useful. No rational change of
+basis is permitted. Also, $\cok_R\Sigma_V$ is the original integral
+Alexander module with the action extended to $R$. In fact $P$ presents
+the module over $\La_s$, and $\Delta_K$ annihilates it. Since
+$\Delta_K(1)=1$, multiplication by $s-1$ is already invertible
+there. We use the positive meridian consistently for all knots.
+Inverting the variable on just one summand can change integral
+$S$-equivalence, as illustrated by~\cite[Example 5.2]{Tr}.
+
+\subsection{A splitting formula}
+Let $L_0\subset S^3$ be a knot and let $C$ be an oriented framed
+link in its exterior that is an unlink in $S^3$, with framing
+matrix $E=\diag(\pm1,\ldots,\pm1)$.
+Suppose each component has linking number zero with $L_0$ and lifts
+to a null-homologous curve in the infinite cyclic cover. Write $W(s)$
+for \eqref{eq:link} in this cover and $L_1$ for the knot after surgery.
+In particular $W(1)=E$.
+
+\begin{lemma}\label{lem:split}
+In these conventions,
+\begin{equation}\label{eq:split}
+ \lambda_{L_1}\iso\lambda_{L_0}\oplus\lambda(W),\qquad
+ \sigma(L_1)-\sigma(L_0)=\sgn W(-1)-\sgn E ,
+\end{equation}
+where $\sigma(L)=\sgn(V+V^{\tr})$ is the ordinary signature.
+\end{lemma}
+\begin{proof}
+Choose a connected Seifert surface disjoint from $C$. Starting with
+any Seifert surface, one can tube along successive pairs of adjacent
+oppositely signed intersection points on each component. Let $V$
+be its matrix and let $B_{i\alpha}=\lk(e_i,C_\alpha)$. The same
+surface after surgery has matrix
+\[
+                   V'=V-BE^{-1}B^{\tr}.
+\]
+Indeed the surgery slope is the zero longitude plus
+$E_{\alpha\alpha}$ meridians. Puncturing a bounding chain along the
+surgery curves and correcting by these slopes changes the linking
+number of $x$ and $y$ by
+\[
+             -\sum_\alpha\lk(x,C_\alpha)E_{\alpha\alpha}^{-1}
+                                       \lk(C_\alpha,y).
+\]
+
+Choose lifts of all curves in one copy of the exterior cut along
+the surface. Its first homology has coordinates given by linking
+with the $e_i$. The columns of the positive and negative push-offs
+are $V$ and $V^{\tr}$, respectively. The negative side of one copy
+is glued to the positive side of the next. Thus the relations are
+$e_i^- -s e_i^+$, giving the presentation $P=V^{\tr}-sV$ by
+Mayer--Vietoris. The degree-zero map is multiplication by $1-s$
+and is injective. The columns of $B$ represent the lifted curves.
+Consequently
+\[
+                         Z=P^{-1}B\in M_{2g,n}(\La_s)
+\]
+by their null-homology, where $g$ is the surface genus and $n$ is
+the number of surgery curves.
+
+To compute the linking matrix, subtract from the $j$th lifted curve
+the combinations of $e_i^- -s e_i^+$ given by the $j$th column of
+$Z$. The difference bounds in each cut copy. Restore the subtracted
+cycles with annuli in the gluing collars, disjoint from the surgery
+curves. Intersection of the bounding chains with the translates of
+the framed parallels gives
+\begin{equation}\label{eq:W}
+                       W=E-(1-s)B^{\tr}P^{-1}B .
+\end{equation}
+Here $E$ comes from the original linking numbers in a single copy,
+and each of the two push-offs has linking coordinates $B^{\tr}$
+against the surgery curves, with the second term shifted by $s$.
+Other choices of lifts give congruent matrices.
+
+Consider now the hermitian matrix
+\begin{equation}\label{eq:schur}
+ \begin{pmatrix}
+  \Sigma_V &(1-s)B\\
+  (1-s^{-1})B^{\tr}& E
+ \end{pmatrix}.
+\end{equation}
+Eliminating the lower block gives $\Sigma_{V'}\oplus E$. Eliminating
+the upper block gives $\Sigma_V\oplus W$ by \eqref{eq:W}. Both are
+unimodular congruences over $R$, since $E$ is invertible and
+$\Sigma_V^{-1}(1-s)B=-sZ$ is integral. Taking cokernel pairings
+gives the first assertion. Evaluating the congruences at $-1$ gives
+the second since $\Sigma_V(-1)=2(V+V^{\tr})$.
+\end{proof}
+
+\begin{lemma}[Input matrix]\label{lem:input}
+For a knot $J$ there are an $n\times n$ diagonal matrix $D_0$ of
+signs, $n=u_a(J)$, and a hermitian matrix $B(s)$ over $\La_s$ such that
+\begin{equation}\label{eq:H}
+ H=D_0+(s+s^{-1}-2)B(s),\qquad
+ \lambda(H)\iso\lambda_J,\qquad
+ \det H=\det D_0\cdot\Delta_J(s).
+\end{equation}
+Moreover $\cok_{\La_s}H\iso\A(J)$.
+\end{lemma}
+\begin{proof}
+By definition $n$ crossing changes turn $J$ into a knot $U$ with
+$\Delta_U=1$. They can be taken simultaneously on disjoint crossing
+disks~\cite[Definition 1.1 and Proposition 1.5]{Sc}. In the reverse
+direction the crossing circles lie in the exterior of $U$ and form
+a framed unlink in $S^3$. Each circle links $U$ zero times. Their lifts are
+null-homologous since $\A(U)=0$. By Lemma~\ref{lem:split} the
+equivariant linking matrix $H$ presents the required pairing, with
+$H(1)=D_0$ the framing matrix. Taking determinants in the two
+triangular eliminations of \eqref{eq:schur} gives
+$\det H/\det D_0=\Delta_J/\Delta_U$, since the two Seifert
+matrices have the same size. This determinant makes $s-1$ invertible
+on $\cok_{\La_s}H$, so the pairing isomorphism gives the asserted
+integral module as well. This construction is consistent with the
+minimal presentation theorem of~\cite[Theorem 1.1]{BF}.
+
+It remains to make the difference from $D_0$ divisible by $(s-1)^2$.
+The derivative $H'(1)$ is integral skew-symmetric. Congruence by
+$I+c(s-1)E_{ij}$, $i<j$, adds
+$c(D_0E_{ij}-E_{ji}D_0)$ to this derivative, with $E_{ij}$ a matrix
+unit. These operations clear all entries, preserve the determinant
+and are unimodular over $\La_s$. Now divide by
+$(s-1)^2/s=s+s^{-1}-2$ to obtain the hermitian matrix $B$. The
+empty matrix is allowed when $n=0$.
+\end{proof}
+
+
+\section{An integral transfer with prescribed reduction}\label{sec:transfer}
+
+Let $s=t^p$ and let $\rho\colon\La_t\to\La_s$ keep just the terms
+with exponents divisible by $p$, written as powers of $s$. For a
+hermitian matrix $A$ write $A^\up$ for the matrix of
+$\rho(x^*Ay)$ in the basis $1,t,\ldots,t^{p-1}$ in each coordinate.
+This basis is orthonormal for $\rho(\bar x y)$, so $A^\up$ is also
+the matrix of the linear operator $A$ on restriction of scalars.
+For the link of Lemma~\ref{lem:realize} this is exactly the linking
+matrix of the $p$ lifts of each surgery circle in the exterior upstairs.
+Indeed its entry for lifts $t^i\widetilde C_\alpha$ and
+$t^j\widetilde C_\beta$ is
+\begin{equation}\label{eq:transfer}
+              \rho(t^{j-i}A_{\alpha\beta}).
+\end{equation}
+A term with index $k$ in \eqref{eq:link} contributes to $s^l$ precisely
+when $k=pl+i-j$. The framing upstairs is $D\otimes I_p$.
+
+\begin{proposition}\label{prop:transfer}
+With $H$ as in Lemma~\ref{lem:input} there is a hermitian $A$ over
+$\La_t$ of size at most $2n$ satisfying \eqref{eq:cong} for a diagonal
+matrix $D$ of signs, with
+\begin{align}
+ \det A&=\det D\cdot\Delta_J(t^p),\label{eq:detA}\\
+ \cok_{\La_t} A&\iso \La_t\otimes_{\La_s}\A(J),\label{eq:cokA}\\
+ A^\up&\ \iso_R\ H^{\oplus b_+}\oplus(-H)^{\oplus b_-}\oplus U ,
+ \label{eq:forms}
+\end{align}
+where $\iso_R$ in \eqref{eq:forms} means unimodular congruence and
+$U$ is invertible over $R$.
+\end{proposition}
+
+\begin{proof}
+First suppose $p=2m+1$ is odd. Work initially over $\La_t$. Set
+\begin{align*}
+ S&=\sum_{j=-m}^m t^j,&
+ c&=(t+t^{-1}-2)S=t^{-m-1}(t-1)(t^p-1),\\
+ u&=\left(\sum_{j=0}^m t^j,\ \sum_{j=0}^{m-1}t^j\right)^{\tr},&
+ F&=\diag(1,-1).
+\end{align*}
+We have $cS=s+s^{-1}-2$ and $u^*Fu=S$. For the second identity,
+the coefficient of $t^j$ in the norm of a sum of $a$ consecutive
+powers is $\max(a-|j|,0)$. Taking the difference for $a=m+1,m$
+gives the required coefficients.
+
+Define $D=D_0\otimes F$ and
+\begin{equation}\label{eq:A}
+ A=D+c(I_n\otimes u)B(t^p)(I_n\otimes u)^* .
+\end{equation}
+In particular $A$ has the required reduction, since $t^p-1$ divides
+$c$. Let $P$ have columns $Fu$ and $(-\bar u_2,\bar u_1)^{\tr}$.
+Then
+\[
+ \det P=S,\qquad P^*FP=\diag(S,-S),\qquad u^*P=(S,0).
+\]
+Consequently, with a simultaneous reordering of coordinates,
+\begin{equation}\label{eq:block}
+ (I_n\otimes P)^*A(I_n\otimes P)
+       = S H(s)\oplus(-S D_0).
+\end{equation}
+The update in the first block is $cS^2B$. Taking determinants and
+cancelling $S^{2n}$ proves \eqref{eq:detA}. Importantly,
+\eqref{eq:A} itself has no denominators.
+
+Now put $T=\La_t[(t^p-1)^{-1}]$, a free $R$-algebra of rank $p$.
+In $T$ the inverse of $S$ is $t^m(t-1)/(s-1)$, so \eqref{eq:block}
+is a unimodular congruence. It gives \eqref{eq:cokA} over $T$.
+Both sides of \eqref{eq:cokA} are annihilated by $\Delta_J(t^p)$,
+by \eqref{eq:detA} and the presentation of $\A(J)$. As
+$\Delta_J(1)=1$, multiplication by $t^p-1$ is already an automorphism
+on both. Forgetting the localization gives \eqref{eq:cokA} integrally.
+
+To compute the pairing, extend $\rho$ by $R$-linearity. The extra
+factor $S$ in \eqref{eq:block} contributes the $R$-form
+\[
+                 b(x,y)=\rho(\bar x S y)\qquad (x,y\in T).
+\]
+Use the basis $1,t^i-1,t^{-i}-1$ with $1\le i\le m$, grouped by
+the sign of the exponent. This is a basis because the powers from
+$-m$ to $m$ represent all residues and $s$ is a unit. The first vector
+has norm one and is orthogonal to the rest. Both groups of differences
+are totally isotropic. Their mutual pairing is
+\[
+ b(t^i-1,t^{-j}-1)=
+ \begin{cases}
+  0 & i+j\le m,\\
+  s^{-1}-1 & i+j>m .
+ \end{cases}
+\]
+Indeed one extracts the multiples of $p$ in $t^{-i-j}S$ and subtracts
+$1$. After reversing the columns, this cross matrix is triangular
+with unit diagonal entries in $R$. Thus the remaining form is a sum
+of $m$ hyperbolic planes. On the plane with off-diagonal entries $1$,
+let $\alpha=(1-s)^{-1}$. Since $\alpha+\bar\alpha=1$, the vectors
+$(1,\alpha)$ and $(1,\alpha-1)$ are an orthogonal basis of norms
+$1,-1$. We have proved
+\begin{equation}\label{eq:splitb}
+                    b\iso_R I_{m+1}\oplus(-I_m).
+\end{equation}
+In particular this splitting uses no division by $2$.
+
+Restriction of scalars takes the congruence \eqref{eq:block} over $T$
+to a congruence over $R$. Its right side becomes
+$b\otimes H\oplus(-b)\otimes D_0$. The second summand is invertible.
+Equation~\eqref{eq:splitb} proves \eqref{eq:forms} in odd order.
+
+For general $p=dr$, use the odd construction for $r>1$ in the variable
+$v=t^d$, so $v^r=s$. If $r=1$, simply use $A=H(t^p)$ and $D=D_0$.
+Reduction and determinant are unchanged by substitution, and base
+change gives \eqref{eq:cokA}. For transfer, decompose
+\[
+ T=\bigoplus_{i=0}^{d-1}t^i \bigl(R[v]/(v^r-s)\bigr),
+\]
+where the summands mean the images in $T$ under $v\mapsto t^d$.
+They are pairwise orthogonal for the transferred matrix because its
+entries before transfer are polynomials in $v^{\pm1}$. On each
+summand the transfer is the $r$-fold one. The multiplicities are
+$d(r+1)/2$ and $d(r-1)/2$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, apart from hyperbolicity]
+Apply Lemma~\ref{lem:realize} to the matrix in
+Proposition~\ref{prop:transfer}. Lemma~\ref{lem:mod} and
+\eqref{eq:cokA} give the quotient module. The lifted link is a
+framed unlink whose components are null-homotopic in the exterior
+of $K_0$. By \eqref{eq:transfer} and Lemma~\ref{lem:split},
+\[
+ \lambda_K\iso\lambda_{K_0}\oplus\lambda(A^\up)
+ \iso\lambda_{K_0}\oplus\lambda_J^{\oplus b_+}
+                       \oplus(-\lambda_J)^{\oplus b_-}.
+\]
+Trotter's theorem gives \eqref{eq:main}. The matrix size gives the
+component bound. Proposition~\ref{prop:hyp} below proves the remaining
+assertion.
+\end{proof}
+
+\section{How many components are necessary?}\label{sec:sharp}
+
+In this section we count components of a \emph{single} surgery link
+in the exterior of $\bK$. Each component must be null-homotopic
+there, and the link in $Y$ must be a $\{\pm1\}$-framed unlink.
+We impose only the lifted $S$-equivalence in \eqref{eq:main}.
+There is no requirement on the new quotient module. A spanning
+disk of a component in $Y$ may meet the knot many times.
+
+\begin{proposition}\label{prop:sharp}
+Fix $J_0$ with $u_a(J_0)=1$ and $\sigma(J_0)\ne0$. For $k\ge1$ let
+$c_k$ be the minimum number of components as above for
+$J=J_0^{\# k}$. For every initial $\bK$,
+\[
+ c_k\ge k,\qquad c_k=k\ \Longleftrightarrow\ r\mid k .
+\]
+If $r>1$ and $k\equiv\pm1\pmod r$, then $c_k=k+1$. In particular
+these formulas determine all $c_k$ when $r=3$.
+\end{proposition}
+\begin{proof}
+Write $\Delta=\Delta_{J_0}$ and $\delta=\Delta(t^p)$.
+The crossing change to an Alexander polynomial one knot gives
+$|\sigma(J_0)|=2$, since one crossing change alters signature by at
+most two and an Alexander polynomial one knot has zero signature.
+Equivalently apply Lemma~\ref{lem:split} to the one circle used in
+Lemma~\ref{lem:input}. In particular $\Delta(-1)<0$ by that same
+scalar calculation.
+
+Let $A$ be the matrix for a link of $l$ components, $D=A(1)$ its
+framing matrix, and $M=\cok_{\C[t^{\pm1}]} A$. By
+Lemma~\ref{lem:mod} and restriction of scalars, cancellation of the
+common $\A(K_0)$ summand over the PID $\C[s^{\pm1}]$ yields
+\[
+             \operatorname{Res}M\iso
+             \bigl(\C[s^{\pm1}]/(\Delta)\bigr)^{\oplus pk}.
+\]
+Here $J_0$ has cyclic module by Lemma~\ref{lem:input}, and changing
+$V$ to $-V$ preserves its module. In particular $\delta M=0$ and
+$\dim_{\C} M=k\,\operatorname{width}(\delta)$, where width is the
+difference of the largest and smallest exponents. This width is
+positive. The natural surjection
+$(\C[t^{\pm1}]/(\delta))^l\to M$ gives $l\ge k$.
+
+If $l=k$ the surjection is an isomorphism. Thus the image of $A$
+equals $\delta\C[t^{\pm1}]^k$, and $A=\delta G$ for an invertible
+Laurent matrix $G$. The coefficients of $G$ are real by uniqueness
+of division, $G^*=G$, and $G(1)=D$. The transfer $G^\up$ is
+nonsingular all along the unit circle. At $s=1$ it is $D\otimes I_p$
+because $A\equiv D\bmod(t^p-1)$ and $\Delta(1)=1$. This congruence
+holds for every such link by reducing \eqref{eq:link} to the finite
+cover, where the lifted link is a framed unlink. Hence
+$\sgn G^\up(-1)=p\,\sgn D$. Since $A^\up=\Delta(s)G^\up$,
+Lemma~\ref{lem:split} gives
+\[
+              dk\,\sigma(J_0)=-2p\,\sgn D .
+\]
+This forces $r\mid k$.
+
+For the converse, let $H_0$ be the scalar from
+Lemma~\ref{lem:input} for $J_0$. Each block $\pm H_0(t^p)$ gives
+$p$ copies of the corresponding signed pairing upstairs. If $r\mid k$,
+use $k$ such blocks with the number of positive choices minus the
+number of negative choices equal to $k/r$. This is possible since
+$r$ is odd. The total number of copies is $pk$ and the signed
+difference is $dk$, as required.
+
+For $k\equiv\epsilon\pmod r$, $\epsilon=\pm1$, use one two-component
+block from Proposition~\ref{prop:transfer} for the corresponding
+choice of $J_0$ or $-J_0$. It contributes signed difference
+$\epsilon d$. Use $k-1$ scalar blocks with difference
+$(k-\epsilon)/r$. This integer has the parity of $k-1$ and absolute
+value at most $k-1$ (for $\epsilon=-1$ use $r\ge3$ and $k\ge2$).
+Realize the block sum in one application of Lemma~\ref{lem:realize}.
+The lower bound and its equality condition finish the proof.
+\end{proof}
+
+
+\section{The image and applications}\label{sec:apps}
+
+\subsection{Parity}
+\begin{proof}[Proof of Theorem~\ref{thm:parity}]
+Every generator is represented by an embedded circle, by general
+position. Every integral algebraic concordance class is represented by
+a knot, by the realization of Seifert matrices. For the latter fact
+one may put the skew part in standard symplectic form and use a disk
+with bands. Full twists set the diagonal entries and mutual clasps
+set the symmetric changes off the diagonal. By \eqref{eq:main} one
+can add $d[J]_{\rm alg}$ to any initial class in $\mathcal I_h$.
+
+For an odd prime $\ell$ put
+\[
+       \nu_\ell(K)=\operatorname{ord}_{\Phi_{2\ell}}(\Delta_K)\pmod 2 ,
+\]
+where $\Phi_j$ is the $j$th cyclotomic polynomial. These multiplicities
+are additive. A metabolic Seifert matrix has a half-size zero corner,
+so expansion of its Alexander determinant gives a product
+$f(s)f(s^{-1})$ up to a unit. Since $\Phi_{2\ell}$ is reciprocal,
+$\nu_\ell$ descends to $\G$. The combined homomorphism has finite
+support on each class and is onto the indicated direct sum, since
+$\Delta_{T(2,\ell)}\doteq\Phi_{2\ell}$, where $\doteq$ denotes equality
+up to a Laurent unit.
+
+For even $p$ restrict the action to its involution. Hartley's formula
+\cite{Ha} gives
+$\Delta_K(t^2)\doteq B(t)B(-t)$ with $B$ integral Laurent.
+Since $\Phi_{2\ell}(t^2)=\Phi_{4\ell}(t)$ is irreducible and even, the
+two factors on the right contribute the same multiplicity. Coprime
+factors over $\Q$ stay coprime under this substitution. Hence all
+$\nu_\ell(K)$ vanish. This is also the order-two case of
+\cite[Propositions 1.5 and 2.6]{BRW}.
+\end{proof}
+
+\subsection{Hyperbolic representatives}
+We give the covering argument since applying hyperbolic realization
+directly to $K$ would leave the prescribed symmetry uncontrolled.
+
+\begin{proposition}\label{prop:hyp}
+For a generator knot $\bk\subset Y$ and $V_0>0$, there is a knot
+$\bk'\subset Y$ in the same oriented homology class with isomorphic
+integral Alexander module such that $K'\sim_S K$ and $K'$ is
+hyperbolic of volume greater than $V_0$.
+\end{proposition}
+\begin{proof}
+Apply Kawauchi's almost identical imitation theorem
+\cite[Theorem 1.1 and the preceding definition]{Ka2} to $(Y,\bk)$.
+The pair is good since $Y$ is closed. Choose an imitation with
+hyperbolic exterior of volume greater than $V_0/p$, using the
+supremum assertion there. For a single knot the imitation map,
+after forgetting that component, is homotopic to a diffeomorphism.
+Identify the source with $Y$ by this diffeomorphism. We now have a
+map $f\colon(Y,\bk')\to(Y,\bk)$ homotopic on the ambient space to
+the identity and restricting to a diffeomorphism of knots. Orient
+$\bk'$ by this restriction. It follows that $[\bk']=[\bk]$.
+
+By normality in the definition of the imitation, the map respects
+tubular neighborhoods and induces a map of exteriors. Equivalently,
+one can restrict to the complement of a small tube and retract
+radially in the target. The map has degree one on exteriors and sends
+the positive meridian to the positive meridian. Indeed the ambient
+and core degrees are both one, so the local normal degree is one.
+By Lemma~\ref{lem:exterior} the infinite cyclic characters agree.
+Properties I, II and IV of~\cite[pp.~450--451]{Ka1}, applied to the
+complements and their pulled-back covers, give an isomorphism on
+integral homology of the infinite cyclic covers. This proves the
+claim about the quotient module. The ambient $p$-fold cover also
+pulls back to the specified cover since $f$ is homotopic to the
+identity. The map of lifted exteriors has degree one and induces an
+isomorphism of integral Alexander modules by restriction of scalars.
+
+For clarity, this last isomorphism preserves the Blanchfield
+pairings, as in Friedl's argument~\cite[Section 2]{Fr}. If $g$ denotes
+the map upstairs, Poincar\'e duality and naturality of cap product
+give $g_*(g^*a\frown [X'])=a\frown[X]$ for the relative fundamental
+classes of the lifted exteriors. Thus pullback on the dual cohomology
+corresponds to $g_*^{-1}$. The inverse Bockstein for
+$\La_s\to\Q(s)\to\Q(s)/\La_s$, passage from relative to absolute
+cohomology, and evaluation commute with these maps. These are the
+remaining maps defining the pairing. The integral Blanchfield
+criterion~\cite[Theorem 2.1]{Fr} gives $K'\sim_S K$. Finally the
+lifted hyperbolic exterior has $p$ times the volume of the quotient
+exterior.
+\end{proof}
+
+\subsection{Almost concordance}
+Two knots in $Y$ are topologically almost concordant if they are
+related by local knotting and locally flat concordance in $Y\times I$.
+Let $\mathcal C_h^{\rm ac}(Y)$ denote this set of classes for knots
+representing $h$. Here $H_1(Y)$ identifies with the set of oriented
+free homotopy classes because $\pi_1(Y)$ is abelian.
+
+\begin{corollary}\label{cor:ac}
+If $p$ is odd, the map
+\[
+ \mathcal C_h^{\rm ac}(Y)\longrightarrow\G/p\G,\qquad
+ [\bk]\longmapsto [\pi^{-1}(\bk)]_{\rm alg}\bmod p\G
+\]
+is well defined and surjective. For every $p=dr$ and $N\ge1$ there
+are at least $r^N$ distinct classes in $\mathcal C_h^{\rm ac}(Y)$
+with isomorphic integral Alexander modules both downstairs and
+upstairs. The lifts can all be chosen hyperbolic of arbitrarily
+large volume.
+\end{corollary}
+\begin{proof}
+The map is well defined for every $p$. A concordance annulus lifts
+to a connected annulus since its fundamental group maps onto $C_p$.
+Locally flat concordance implies algebraic concordance by applying
+\cite[Theorem 1.1]{COT} to the difference knot. Local knotting
+adds $p$ copies of an ordinary knot upstairs. For odd $p$ surjectivity
+follows from Theorem~\ref{thm:parity}.
+
+For the quantitative statement choose distinct odd primes
+$\ell_1,\ldots,\ell_N$ and a reference knot $\bK$ in the given class.
+Write $T_i=T(2,\ell_i)$. For $0\le j_i<r$ choose as input in
+Theorem~\ref{thm:main} the knot
+\[
+        J_{\boldsymbol j}=
+        \mathop{\#}_{i=1}^N
+        \left(T_i^{\# j_i}\ \#\ (-T_i)^{\#(r-1-j_i)}\right).
+\]
+All these knots have the same integral Alexander module, since $V$
+and $-V$ present identical modules. Equations~\eqref{eq:module}
+and~\eqref{eq:up} give the two common modules.
+
+At a chosen primitive $2\ell_i$th root take half the jump of the
+signature of $\Sigma_V(e^{i\theta})$ as $\theta$ increases. This is
+an integer homomorphism on $\G$, since a metabolic form has zero
+signature wherever nonsingular. For $T_i$ the jump has absolute
+value two, as the determinant has a simple zero, so exactly one
+eigenvalue changes sign. All other $T_j$ have zero jump there.
+The change of the half-jump from the reference lift is therefore
+\[
+                        \pm d(2j_i-r+1),
+\]
+with sign fixed for each $i$. Distinct choices at that coordinate
+are distinct modulo $p=dr$, since $r$ is odd. This separates the
+$r^N$ classes. Proposition~\ref{prop:hyp} preserves all the data used
+in the separation.
+\end{proof}
+
+\subsection{Nonsimple classes and equivariant surfaces}
+For a lens space call a class \emph{simple} if it is represented by
+an oriented core of one of the two solid tori in a genus-one Heegaard
+splitting. An equivariant boundary for a specified free symmetry
+means a knot bounding a smooth properly embedded orientable surface in
+$B^4$ invariant under a smooth extension of the symmetry of the same
+order. Boyle and Musyt~\cite[Theorem 1]{BM} characterize such knots
+by simplicity of the quotient class.
+
+\begin{corollary}\label{cor:ribbon}
+Suppose $p$ is odd and $h$ is a nonsimple generator in the lens space
+quotient. For every reference lift $K_0$ in that class there are
+hyperbolic lifts $K$ in the same class, of unbounded volume, such that
+\[
+           K\sim_S \bigl(K_0\#(-K_0)\bigr)^{\#(p+1)/2}.
+\]
+None is an equivariant boundary for the given action.
+\end{corollary}
+\begin{proof}
+Set $J=-K_0$ in Theorem~\ref{thm:main}. The extra copy of $K_0$
+in \eqref{eq:main} makes the two multiplicities equal. The quotient
+class is unchanged, so the cited criterion applies.
+\end{proof}
+
+\begin{example}\label{ex:five}
+Let $\zeta=\exp(2\pi i/5)$ and act by
+$(z,w)\mapsto(\zeta z,\zeta w)$. The trefoil
+\[
+           K_0(\theta)=2^{-1/2}(e^{2i\theta},e^{-3i\theta})
+\]
+is invariant. Advancing $\theta$ by $2\pi/5$ acts by the square of
+the specified generator, so the class downstairs is $2$ in $\Z/5$.
+Both coordinate cores give the same generator up to orientation.
+Thus the only simple classes are $\pm1$. Corollary~\ref{cor:ribbon}
+gives the sum of three square knots up to integral $S$-equivalence,
+with Alexander polynomial $(s+s^{-1}-1)^6$. Before hyperbolic
+replacement, Proposition~\ref{prop:sharp} shows that exactly two
+surgery components suffice and are necessary in our model. In
+contrast, locally tying $-K_0$ into the quotient gives the same
+Alexander polynomial but signature of absolute value eight.
+The two lifts have isomorphic integral Alexander modules.
+\end{example}
+
+\section*{AI use}
+OpenAI's Codex was used in developing the mathematical arguments,
+including the surgery construction and the transfer calculation, in
+searching and comparing the literature, in testing examples and
+possible counterexamples, and in writing and revising this manuscript.
+Additional AI agents checked parts of the proofs and references.
+These checks do not constitute independent human verification.
+
+\begin{thebibliography}{99}
+\bibitem{BL}
+E.~Bayer-Fluckiger and H.~W.~Lenstra, Jr.,
+\emph{Forms in odd degree extensions and self-dual normal bases},
+Amer. J. Math. \textbf{112} (1990), 359--373.
+
+\bibitem{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3---A New Problem List in Low-Dimensional Topology},
+Mathematical Surveys and Monographs \textbf{295}, American Mathematical
+Society, 2026.
+
+\bibitem{BF}
+M.~Borodzik and S.~Friedl,
+\emph{On the algebraic unknotting number},
+Trans. London Math. Soc. \textbf{1} (2014), 57--84.
+\doi{10.1112/tlms/tlu004}.
+
+\bibitem{BM}
+K.~Boyle and J.~Musyt, \emph{Equivariant cobordisms between freely
+periodic knots}, Canad. Math. Bull. \textbf{66} (2023), 450--457.
+\arx{2111.10678}.
+
+\bibitem{BRW}
+K.~Boyle, N.~Rouse and B.~Williams, \emph{Obstructions to free
+periodicity and symmetric $L$-space knots}, Proc. Edinb. Math. Soc.,
+\doi{10.1017/S0013091526101734}. Numbering as in \arx{2310.01705v3}.
+
+\bibitem{CLR}
+J.~C.~Cha, C.~Livingston and D.~Ruberman, \emph{Algebraic and
+Heegaard--Floer invariants of knots with slice Bing doubles},
+Math. Proc. Cambridge Philos. Soc. \textbf{144} (2008), 403--410.
+
+\bibitem{COT}
+T.~D.~Cochran, K.~E.~Orr and P.~Teichner, \emph{Knot concordance,
+Whitney towers and $L^2$-signatures}, Ann. of Math. (2)
+\textbf{157} (2003), 433--519.
+
+\bibitem{DL}
+J.~F.~Davis and C.~Livingston, \emph{Alexander polynomials of periodic
+knots}, Topology \textbf{30} (1991), 551--564.
+
+\bibitem{Fr}
+S.~Friedl, \emph{Realizations of Seifert matrices by hyperbolic knots},
+J. Knot Theory Ramifications \textbf{18} (2009), 1471--1474.
+
+\bibitem{GK}
+S.~Garoufalidis and A.~Kricker, \emph{A surgery view of boundary links},
+Math. Ann. \textbf{327} (2003), 103--115.
+
+\bibitem{Ha}
+R.~Hartley, \emph{Knots with free period},
+Canad. J. Math. \textbf{33} (1981), 91--102.
+
+\bibitem{Ka1}
+A.~Kawauchi, \emph{An imitation theory of manifolds},
+Osaka J. Math. \textbf{26} (1989), 447--464.
+
+\bibitem{Ka2}
+A.~Kawauchi, \emph{Almost identical imitations of $(3,1)$-dimensional
+manifold pairs}, Osaka J. Math. \textbf{26} (1989), 743--758.
+
+\bibitem{LM}
+C.~Livingston and P.~Melvin, \emph{Abelian invariants of satellite knots},
+in \emph{Geometry and Topology} (College Park, MD, 1983/84),
+Lecture Notes in Math. \textbf{1167}, Springer, 1985, 217--227.
+
+\bibitem{Mo}
+D.~Moussard, \emph{On Alexander modules and Blanchfield forms of
+null-homologous knots in rational homology spheres},
+J. Knot Theory Ramifications \textbf{21} (2012), 1250042.
+
+\bibitem{NOPP}
+M.~Nagel, P.~Orson, J.~Park and M.~Powell,
+\emph{Smooth and topological almost concordance},
+Int. Math. Res. Not. IMRN \textbf{2019} (2019), 7324--7355.
+
+\bibitem{Sc}
+M.~Scharlemann, \emph{Crossing changes},
+Chaos Solitons Fractals \textbf{9} (1998), 693--704.
+
+\bibitem{Tr}
+H.~F.~Trotter, \emph{On $S$-equivalence of Seifert matrices},
+Invent. Math. \textbf{20} (1973), 173--207.
+\end{thebibliography}
+\end{document}

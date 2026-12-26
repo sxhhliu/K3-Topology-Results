@@ -1,0 +1,1892 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,array,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{microtype}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={HOMFLY-PT homology and split concordance subgroups of mixed three-braids},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Kh}{\operatorname{Kh}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\slN}{\mathfrak{sl}}
+\newcommand{\sig}{\sigma}
+\newcommand{\gc}{g_{\mathrm c}}
+\newcommand{\sR}{s_{\mathrm{Ras}}}
+\newcommand{\breadth}{\operatorname{br}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\title{HOMFLY--PT homology and split concordance subgroups\ of mixed three-braids}
+\author{}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the rational reduced HOMFLY--PT homology of the knots
+\[
+ B_{u,v}=\widehat{\sigma_1^{-(2u+1)}\sigma_2
+                     \sigma_1^{2v+1}\sigma_2},\qquad u,v\geq1,
+\]
+in all three gradings. The answer has KR-parity precisely when
+\(u>v\), and is thin precisely when \(u\leq v\); it also determines
+the reduced \(\mathfrak{sl}_N\) homologies for every \(N\geq2\).
+For each fixed \(d>0\), the knots \(K_{d,v}=B_{v+d,v}\) have
+smooth four-ball genus \(d\). We prove that all sufficiently large
+members of this row themselves form a basis of a free direct
+summand of the concordance group, even modulo the subgroup generated
+by knots with cyclotomic Alexander roots. The entire rows work for
+\(d=1,2\). Exclusive signature jumps give weighted lower bounds for
+the stable concordance genus of every finite integral combination.
+The weights have an explicit asymptotic density, and for \(d=1\)
+they equal \(2\lfloor(2v+5)/6\rfloor-1\).
+\end{abstract}
+
+\section{Introduction and statements}
+
+Let \(x=\sigma_1\) and \(y=\sigma_2\) be the positive Artin generators
+of the three-strand braid group. We study
+\begin{equation}\label{eq:family}
+ B_{u,v}=\widehat{x^{-(2u+1)}yx^{2v+1}y},\qquad u,v\geq1.
+\end{equation}
+The permutation of the displayed braid is a three-cycle, so its closure
+is a knot. Specifying the braid fixes our mirror convention throughout.
+This mixed-sign family is a useful setting in which the full triply
+graded homology, parity, and positivity can be compared explicitly.
+
+We use rational reduced HOMFLY--PT homology, normalized to be one-dimensional
+in degree \((0,0,0)\) for the unknot. Write its Poincar\'e polynomial as
+\(\HH(K;q,a,T)\), with the grading conventions of
+Nakagane--Sano \cite[\S2]{NS}. Thus a class of raw degree \((i,j,k)\)
+contributes \(q^ia^jT^\ell\), where
+\begin{equation}\label{eq:gradings}
+ \ell=(k-j)/2,\qquad
+ \Delta=i+j+k=i+2j+2\ell,\qquad
+ h_{\mathrm{KR}}=k/2=\ell+j/2.
+\end{equation}
+The Euler characteristic \(\HH|_{T=-1}\) is the normalized HOMFLY--PT
+polynomial. A knot has \emph{KR-parity} if all nonzero classes have the
+same parity of \(h_{\mathrm{KR}}\); it is \emph{KR-thin} if all classes
+have the same \(\Delta\)-grading. These conditions involve different
+gradings.
+
+For \(r\geq1\), put
+\begin{equation}\label{eq:F}
+ F_r(q)=\sum_{m=0}^{r-1}q^{2r-2-4m},\qquad
+ F_0=0,\qquad F_{-r}=-F_r,\qquad X=q^2+q^{-2}.
+\end{equation}
+In a table indexed by \(\Delta\) and \(j\), an entry is the
+\(q\)-character of that summand. In particular, a term \(c q^i\)
+in that entry represents \(c q^ia^jT^{(\Delta-i-2j)/2}\).
+This convention specifies all three gradings, not just a specialization.
+
+\begin{theorem}\label{thm:homology}
+Let \(u,v\geq1\), and let \(A=F_{u+1}F_v\).
+If \(d=u-v>0\), then
+\begin{equation}\label{eq:positive-table}
+\begin{array}{c|ccc}
+ \Delta\backslash j&4-2d&2-2d&-2d\\ \hline
+ -2d&A&XA&A\\
+ 2-2d&0&F_d&F_{d-1}.
+\end{array}
+\end{equation}
+If \(s=v-u\geq0\), the homology is supported only in \(\Delta=2s\),
+and is given by
+\begin{equation}\label{eq:nonpositive-table}
+\begin{array}{c|ccc}
+ j&2s+4&2s+2&2s\\ \hline
+ \text{character}&A&XA+F_s&A+F_{s+1}.
+\end{array}
+\end{equation}
+Consequently,
+\begin{align*}
+ B_{u,v}\text{ has KR-parity}&\iff u>v,\\
+ B_{u,v}\text{ is KR-thin}&\iff u\leq v,
+\end{align*}
+and
+\[
+ \dim\overline H(B_{u,v})=
+ \begin{cases}
+ (2u+1)(2v+1)-2,&u>v,\\
+ (2u+1)(2v+1)+4(v-u),&u\leq v.
+ \end{cases}
+\]
+In the positive-difference region, \(h_{\mathrm{KR}}\equiv d-1\pmod2\).
+\end{theorem}
+
+For example, put \(K_n=B_{n+1,1}\). The theorem gives
+\(\dim\overline H(K_n)=6n+7\). For \(K_2=B_{3,1}\), set
+\(A=q^6+q^2+q^{-2}+q^{-6}\). Its complete character is
+\[
+\begin{array}{c|ccc}
+ \Delta\backslash j&0&-2&-4\\ \hline
+ -4&A&(q^2+q^{-2})A&A\\
+ -2&0&q^2+q^{-2}&1.
+\end{array}
+\]
+It has rank \(19\), and every \(h_{\mathrm{KR}}\)-grading is odd.
+
+The proof uses the skein triangle at the last crossing in
+\eqref{eq:family}. Its other two links are a connected sum of two
+two-strand torus knots and an even two-strand torus link. Rasmussen's
+results \cite{RaBridge,RaDiff} give a finite fully reduced character
+for the latter. We spell out why the finite-\(N\) exact sequence gives
+a bound in all three HOMFLY--PT gradings. After taking Euler
+characteristics, this bound leaves precisely \(2d+1\) possible
+cancellation pairs when \(d>0\). The \(d_1\) differential and reflection
+symmetry of \cite{NS,CG} force the optional part to be a symmetric
+acyclic complex with only two adjacent \(a\)-gradings; such a complex
+must vanish. The case \(u=v\) uses a separate calculation for the
+two-component unlink.
+
+The support in Theorem~\ref{thm:homology} implies that the spectral
+sequences to reduced \(\mathfrak{sl}_N\) homology collapse for
+\(N\geq3\). In the thin region they also collapse for \(N=2\).
+For \(u>v\), the first \(\mathfrak{sl}_2\) differential has rank
+\(2d-1\), and all later differentials vanish; we give its graded
+rank and the resulting terminal character below.
+
+We next describe a separate application to concordance. All concordances
+are smooth and oriented. We write \(g_3\) for Seifert genus, \(g_4\)
+for smooth four-ball genus, and
+\[
+ \gc(K)=\min\{g_3(L):L\text{ is concordant to }K\}.
+\]
+For \(d,v\geq1\), let \(K_{d,v}=B_{v+d,v}\) and \(M=2v+d+1\).
+Define
+\begin{equation}\label{eq:R}
+R_d(v)=\begin{cases}
+\max\{0,\lceil M/3\rceil-2\},&d=1,\\
+\max\{0,\lceil M/2\rceil-\lfloor M/3\rfloor-2\},&d=2,\\
+\max\{0,\lceil M/d\rceil-\lfloor M/(2d)\rfloor-2\},&d\geq3.
+\end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:concordance}
+For every \(d,v\geq1\), one has \(g_4(K_{d,v})=d\) and
+\[
+ \max\{d,R_d(v)\}\leq\gc(K_{d,v})\leq2v+d+1.
+\]
+For fixed \(d\), the concordance genus therefore grows linearly in
+\(v\); more precisely,
+\[
+\liminf_{v\to\infty}\frac{\gc(K_{d,v})}{v}
+\geq\begin{cases}2/3,&d=1,\\1/3,&d=2,\\1/d,&d\geq3.\end{cases}
+\]
+\end{theorem}
+
+The four-ball genus statement follows from known three-braid
+classifications and is included to identify the genus of these examples.
+The explicit lower bound concerns the whole sequence of parameters
+\(v\), without a subsequence restriction. We do not claim that the
+constants are optimal or that the exact concordance genera are determined.
+
+\begin{theorem}\label{thm:selection}
+Let \((d_i)_{i\geq1}\) be any prescribed sequence of positive integers,
+and let \((T_i)_{i\geq1}\) be any prescribed sequence of finite real
+numbers. There are strictly increasing positive integers \(v_i\) such
+that the classes \([K_{d_i,v_i}]\) are linearly independent over
+\(\Z\) in the smooth knot concordance group and
+\[
+ g_4(K_{d_i,v_i})=d_i,\qquad \gc(K_{d_i,v_i})\geq T_i.
+\]
+Every selected knot has KR-parity, and neither it nor its mirror is
+quasipositive.
+\end{theorem}
+
+Our concordance proofs use the Alexander polynomial and signature jumps,
+and do not depend on Theorem~\ref{thm:homology}. Their common setting
+is the explicit family \eqref{eq:family}. The selection theorem gives
+joint independence across prescribed values of \(d\). We next state
+a stronger conclusion within each fixed row.
+
+
+Within a fixed row, the splitting assertion strengthens the selection theorem.
+Write \(\mathcal A_{\mathrm{cyc}}\) for the subgroup of the concordance
+group generated by knots with only roots of unity in their Alexander
+polynomials. Theorems~\ref{thm:split} and \ref{thm:weighted} show that,
+for each fixed \(d\), the actual classes \([K_{d,v}]\), for all
+sufficiently large \(v\), form a basis of a free direct summand both
+before and after quotienting by \(\mathcal A_{\mathrm{cyc}}\).
+For \(d=1,2\), every \(v\geq1\) is included.
+Moreover, if \(N_{d,v}\) counts the simple upper-unit-circle roots
+of infinite multiplicative order, then every finite integral combination
+satisfies
+\[
+ \widehat g_{\mathrm c}\left(A_0+\sum_v a_v[K_{d,v}]\right)
+ \geq \sum_v |a_v|N_{d,v}\qquad(A_0\in\mathcal A_{\mathrm{cyc}}).
+\]
+Here \(\widehat g_{\mathrm c}\) is stable concordance genus.
+The weights grow linearly, and
+\(N_{1,v}=2\lfloor(2v+5)/6\rfloor-1\) exactly.
+
+The mechanism is visible in the Alexander formula:
+\[
+ (1+\cos\theta)\Delta_{d,v}(e^{i\theta})
+ =\cos((2v+d+1)\theta)+h_d(\theta),
+ \quad h_d=\cos(d\theta)+2\sin(d\theta)\sin\theta.
+\]
+If two different members of a fixed row have a common root on the
+unit circle, its argument is a rational multiple of \(2\pi\).
+A forbidden arc for \(h_d\), together with the conjugates of roots
+of unity, bounds all possible cyclotomic orders in that row.
+There remain linearly many simple roots exclusive to each member.
+At a simple root, the signature half-jump is \(1\) or \(-1\);
+these primitive coordinates give a retraction. Counting every such
+root, rather than choosing just one, gives the weighted genus bound.
+The proof uses classical signatures and does not depend on the
+HOMFLY--PT calculation. The two calculations describe different
+features of the same explicit family.
+
+
+\subsection*{Relation to previous work}
+Lewark studied the corresponding mixed pretzel family using Rasmussen's
+spectral sequences \cite[Theorem~4 and \S6]{Lewark}. In particular,
+the first example, the two-strand skein approach, and partial information
+for the family precede the present calculation. The general symmetry
+and differential structures used here are recalled and developed in
+the works of Rasmussen, Nakagane--Sano, and Chandler--Gorsky
+\cite{RaDiff,NS,CG}; the two-layer character argument below is an
+elementary application of those structures. Li's two-color Ext Soergel
+calculus already provides a framework for arbitrary three-braid
+computations without a parity assumption \cite[\S1.2.1(a)]{Li}.
+The categorical diagonalization results of Elias--Hogancamp
+\cite{EH} provide another general framework. Our purpose is a uniform
+closed character and a proof that determines the otherwise invisible
+terms for the family \eqref{eq:family}, rather than a new general
+three-braid algorithm.
+
+The quasi-alternating and four-ball genus statements used below follow
+from Baldwin and Martin \cite{Baldwin,Martin}; Aceves--Kawamuro--Truong
+already apply the latter approach to a one-parameter subfamily
+\cite{AKT}. We record these inputs with an explicit conjugacy so their
+normalizations can be checked. We do not treat them as new classification
+theorems. Livingston's work \cite{LivingstonI,LivingstonII} establishes
+the importance of signature and Alexander-polynomial obstructions for
+concordance genus, including the general phenomenon of large concordance
+genus at fixed four-ball genus. Here the additional calculation is a
+fixed arc of the unit circle on which an explicit Alexander polynomial
+has a linearly growing number of distinct odd-multiplicity roots for
+every \(v\). It gives the bound \eqref{eq:R} and the joint selection
+in Theorem~\ref{thm:selection}.
+
+The homology formulas and the specified \(x^N-x\) deformation corollary
+below do not determine the Gornik \(x^N-1\) concordance invariant.
+No assertion about that remaining invariant is needed for the theorems
+of this paper.
+
+Stankov's theorem on reciprocal polynomials with fixed central
+coefficients \cite[Theorem~1]{Stankov} supplies the general
+root-density principle underlying our asymptotic count, and its
+proof already gives bounded counting error. Kearney's jump-polynomial
+bounds \cite[Lemma~1 and Propositions~4--6]{Kearney} provide the
+general stable-genus obstruction. Our additional fixed-row statements
+use the exclusion of cyclotomic and multiple roots and the exclusivity
+of the remaining roots, together with the exact genus-one count.
+They concern the displayed knots themselves, not merely the abstract
+existence of infinite-rank concordance subgroups.
+The positivity support bounds of Borodzik--Manikandan
+\cite[Theorems~1.1--1.5]{BM} are complementary: they do not give the
+full character or the signature retractions calculated here.
+
+The paper first proves the character formula, then its finite-rank
+consequences, and next establishes the classical topology of the family.
+The Alexander and signature arguments give explicit bounds and
+independent selections before the final section proves the stronger
+fixed-row splitting and weighted estimates.
+
+Alfieri--Kang--Stipsicz study a different quotient, by the subgroup
+generated by torus and quasi-alternating knots
+\cite[Theorems~1.4--1.7]{AKS}. Every knot considered here is
+quasi-alternating and hence is zero in that quotient. Their
+constructions and the cyclotomic quotient used here therefore concern
+different features of the concordance group.
+
+\section{The fully reduced skein bound}\label{sec:homology}
+
+We first work with all integers \(d=u-v\), where \(u,v\geq1\).
+All vector spaces and polynomial coefficients in this section are over
+\(\Q\). A comparison of characters means a coefficientwise comparison
+in the complete grading \((i,j,\ell)\).
+
+\subsection{The skein triple}
+
+Put \(p=2u+1\) and \(q_0=2v+1\). At the last positive crossing of
+the braid \eqref{eq:family}, the skein triple is
+\begin{equation}\label{eq:skein-triple}
+ L_+=B_{u,v},\qquad
+ L_-=T(2,-p)\mathbin{\#}T(2,q_0),\qquad
+ L_0=T(2,-2d).
+\end{equation}
+Indeed, the braid relation gives
+\(yx^{q_0}y^{-1}=x^{-1}y^{q_0}x\). After changing the last crossing,
+cyclic conjugation therefore gives the closure of \(x^{-p}y^{q_0}\),
+which is the displayed connected sum. The oriented smoothing has braid
+word \(x^{-p}yx^{q_0}\); cyclic conjugation and one Markov
+destabilization identify it with \(T(2,q_0-p)\).
+We keep a marked point away from the crossing. The link term in
+Rasmussen's skein sequence \cite[Proposition~7.6]{RaDiff} is fully
+reduced: after reducing at one component of \(L_0\), one takes the
+cone of multiplication by the variable of its other component.
+
+Write \(\mathcal T_r=\HH(T(2,-2r-1))\), for \(r\geq0\), and let a
+star denote simultaneous inversion of \(q,a,T\). The connected-sum
+formula \cite[Lemma~7.8]{RaDiff} gives
+\begin{equation}\label{eq:connected-character}
+ C:=\HH(L_-)=\mathcal T_u\mathcal T_v^*.
+\end{equation}
+There is no additional factor or overall shift: the normalization
+\(\{-w+b-1,w+b-1,w-b+1\}\) is additive under connected sum, since
+\(w=w_1+w_2\) and \(b=b_1+b_2-1\).
+Two-bridge thinness \cite[Proposition~2.10]{Lewark} places \(C\)
+in \(\Delta=-2d\). Here and below, the signature used for this
+thinness statement is Rasmussen's convention, in which positive
+two-strand torus knots have positive signature.
+
+\subsection{A fixed finite character for the fully reduced link term}
+
+We write \(\xi\) for a marked-point variable, reserving \(X\) for
+\(q^2+q^{-2}\). Finite-rank \(\slN_N\) homology has quantum degree
+\(I\) and homological degree \(J\). The comparison with our variables
+is \(I=i+Nj\) and \(J=\ell\).
+
+\begin{lemma}\label{lem:fully-reduced-character}
+Let \(L_0=T(2,\varepsilon 2m)\), where \(m\geq1\) and
+\(\varepsilon\in\{1,-1\}\). Put
+\(\lambda=\varepsilon 2m\) and \(\sigma=\varepsilon(2m-1)\).
+There is a fixed finite nonnegative character \(L(q,a,T)\), supported
+in \(\Delta=\sigma\), whose specialization at \(a=q^N\) gives the
+fully reduced \(\slN_N\) character of \(L_0\) for every \(N>4\).
+For the two-component unlink the corresponding character is instead
+\begin{equation}\label{eq:unlink-character}
+ L_{U_2}=aT^{-1/2}+a^{-1}T^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both components of \(L_0\) are unknotted,
+\(2\lk(L_0)=\lambda\), and \(\det L_0=2m\neq0\).
+For completeness, its symmetrized Seifert form has the sign
+\(\varepsilon\) and the positive-definite \(A_{2m-1}\) matrix:
+the diagonal entries are \(2\), the neighboring entries are \(-1\),
+and the eigenvalues are \(2-2\cos(r\pi/(2m))\), for
+\(1\leq r\leq2m-1\). Thus its signature in the convention just
+specified is \(\sigma\).
+
+Rasmussen's two-bridge calculation
+\cite[Definition~4.5 and Theorem~5.3]{RaBridge} gives the following
+graded \(\Q[\xi]\)-module for the once-reduced homology:
+\begin{equation}\label{eq:once-reduced-module}
+ H_N(L_0,C_0)=E_N\oplus M_N,\qquad
+ \xi E_N=0,\qquad M_N\cong\Q[\xi]/\xi^{N-1}.
+\end{equation}
+The character of \(E_N\) is \(P_E(q,q^N,T)\), where \(P_E\)
+is a fixed finite nonnegative Laurent character supported in
+\(i+2j+2\ell=\sigma\). More explicitly, if
+\(\widetilde P(L_0)=\sum c_{ij}q^ia^j\) is the finite polynomial
+in that definition, then
+\[
+ P_E=\sum_{i,j}|c_{ij}|q^ia^jT^{(\sigma-i-2j)/2}.
+\]
+The cyclic summand has the precise character
+\begin{equation}\label{eq:cyclic-character}
+ q^\sigma(q^NT^{-1})^\lambda
+       \sum_{r=0}^{N-2}q^{-N+2+2r},\qquad \deg\xi=(2,0).
+\end{equation}
+We use the already normalized reduced character in that definition.\footnote{The
+reduced unknot has quantum degree zero. Relative to the bare quotient
+of the unreduced complex by its marked variable, this includes a quantum
+shift by \(N-1\). This implicit convention can be recovered uniformly:
+\cite[Proposition~3.1(4)]{RaBridge} makes each marked resolved web free
+over \(\Q[\xi]/\xi^N\), so its unreduced character is
+\(q^{N-1}[N]_q\) times the bare quotient character.
+The unreduced Euler normalization in \cite[equation~(21)]{RaBridge}
+is \([N]_qP_L\), whereas the reduced normalization is \(P_L\).
+Consequently the same shift by \(N-1\) is required for every resolved
+web; it has no homological component. Equation~(23) of that paper
+does not display this shift explicitly. It must not be added a second
+time to the character in Definition~4.5.}
+
+In the fully reduced cone of \cite[\S7.3]{RaDiff}, multiplication
+by \(\xi\) goes from a source shifted by
+\((I,J)=(1,-1/2)\) to a target shifted by \((-1,1/2)\).
+The cone long exact sequence gives, in each actual double grading,
+a short exact sequence
+\begin{equation}\label{eq:cone-short-exact}
+0\longrightarrow(\coker\xi)\{-1,1/2\}
+\longrightarrow H(\operatorname{Cone}\xi)
+\longrightarrow(\ker\xi)\{1,-1/2\}
+\longrightarrow0.
+\end{equation}
+The kernel and cokernel here are taken on the homology in
+\eqref{eq:once-reduced-module}. Hence the \(E_N\) summand contributes
+\((qT^{-1/2}+q^{-1}T^{1/2})P_E(q,q^N,T)\).
+The top and bottom elements of \(M_N\) contribute, respectively,
+\[
+ q^{\sigma-1+N(\lambda+1)}T^{-\lambda-1/2},\qquad
+ q^{\sigma+1+N(\lambda-1)}T^{-\lambda+1/2}.
+\]
+Therefore the required fixed character is
+\begin{equation}\label{eq:finite-link-character}
+\begin{aligned}
+L={}&(qT^{-1/2}+q^{-1}T^{1/2})P_E\\
+&+q^{\sigma-1}a^{\lambda+1}T^{-\lambda-1/2}
+ +q^{\sigma+1}a^{\lambda-1}T^{-\lambda+1/2}.
+\end{aligned}
+\end{equation}
+Each of the two shifts of \(P_E\) preserves \(\Delta\), and the two
+remaining monomials have \(\Delta=\sigma\) as well.
+Only the dimensions in \eqref{eq:cone-short-exact} are being added;
+no chain-level splitting, formality, or splitting of module extensions
+is required. Nor do we need to identify \(L\) with the homology of a
+separate fully reduced HOMFLY--PT complex.
+
+For \(U_2\), the nonzero-determinant hypothesis used above fails.
+The unknot and split-union calculations in \cite[\S\S2.9--2.10]{RaDiff}
+give the once-reduced module \(\Q[\xi]/\xi^N\), with its unit in
+\((I,J)=(1-N,0)\). Its top kernel and bottom cokernel, with the same
+cone shifts, lie in \((N,-1/2)\) and \((-N,1/2)\).
+This proves \eqref{eq:unlink-character}; its two terms have
+\(\Delta=1\) and \(-1\).
+\end{proof}
+
+\subsection{Recovering a bound in all three gradings}
+
+\begin{lemma}\label{lem:skein-bound}
+Let \(C\) be \eqref{eq:connected-character}, and let \(L\) be the
+fixed character of the smoothing supplied by
+Lemma~\ref{lem:fully-reduced-character}. Then
+\begin{equation}\label{eq:homological-upper-bound}
+ \HH(B_{u,v})\leq U:=a^2T^{-2}C+aT^{-1/2}L
+\end{equation}
+in every triple grading.
+\end{lemma}
+
+\begin{proof}
+For \(N>2\), introduce the coarse grading
+\[
+ \mu_N(i,j,k)=(i+Nj,[i+j+k]_{N-2}).
+\]
+It is compatible with the finite-rank double grading because
+\[
+ I+2J=\Delta+(N-2)j.
+\]
+We project Rasmussen's grading modulo \(2N-4\) further modulo
+\(N-2\). This gives the same expression for knots and the fully
+reduced two-component link term, whose \(j\)-parity differs from
+that of the knots.
+
+On a fixed finite set \(S\) of triples, \(\mu_N\) is injective for
+all sufficiently large \(N\). Indeed, it suffices that
+\begin{equation}\label{eq:finite-support-threshold}
+ N>\max_{p,q\in S}|i_p-i_q|,\qquad
+ N-2>\max_{p,q\in S}|\Delta_p-\Delta_q|.
+\end{equation}
+Equality of the first coarse coordinate forces \(j_p=j_q\) and then
+\(i_p=i_q\); equality of the second then forces \(\Delta_p=\Delta_q\),
+and hence \(k_p=k_q\).
+
+The skein sequence \cite[Proposition~7.6]{RaDiff} contains
+\[
+ \overline{\overline H}_N(L_0)\xrightarrow{f_N}
+ \overline H_N(B_{u,v})\xrightarrow{g_N}\overline H_N(L_-),
+\]
+where the two degrees in \((I,[\Delta]_{N-2})\) are \((N,1)\)
+and \((-2N,0)\). Set
+\(s_f=(0,1,0)\) and \(s_g=(0,-2,2)\) in raw triple degrees.
+These shifts have precisely the two stated coarse degrees.
+
+Let \(S_B,S_C,S_L\) be the fixed supports of the respective
+HOMFLY--PT or formal characters. The first two are finite by
+\cite[Proposition~7.1]{RaDiff}, and the third is finite by the preceding
+lemma. Apply \eqref{eq:finite-support-threshold} to the shifted union
+\[
+ S=S_B\cup(S_L+s_f)\cup(S_C-s_g).
+\]
+Fix \(u,v\), and choose \(N>4\) satisfying that bound and the general
+large-\(N\) stability thresholds for the two knots
+\cite[Theorem~1 and \S7.1]{RaDiff}. Thus each coarse graded summand
+of the shifted exact sequence contains at most one of these triples.
+Exactness at the middle term gives, for each raw degree \(p\),
+\[
+ \dim\overline H(B_{u,v})_p
+ \leq \dim L_{p-s_f}+\dim C_{p+s_g}.
+\]
+The two character shifts are \(aT^{-1/2}\) and \(a^2T^{-2}\),
+which proves \eqref{eq:homological-upper-bound}.
+The finite support of the unknown knot homology comes from the general
+finite-dimensionality theorem, not from the collapse proved later in
+this paper. One sufficiently large \(N\) for each fixed pair \(u,v\)
+is enough; no compatibility of maps for different \(N\) is used.
+\end{proof}
+
+\section{Determination of the HOMFLY--PT character}\label{sec:character}
+
+\subsection{Two-strand characters and the Euler calculation}
+
+Let \(z=q-q^{-1}\), and write \(P\) for the normalized HOMFLY--PT
+polynomial. In our convention,
+\begin{equation}\label{eq:polynomial-skein}
+ P(L_+)=a^2P(L_-)-azP(L_0).
+\end{equation}
+Set \(Q_n=P(T(2,n))\). Resolving a positive crossing gives the
+invertible recurrence, valid for every integer \(n\),
+\[
+ Q_n=a^2Q_{n-2}-azQ_{n-1},\qquad
+ Q_1=Q_{-1}=1,\qquad Q_0=(a-a^{-1})/z.
+\]
+Together with \(F_{r+1}=XF_r-F_{r-1}\), this proves
+\begin{align}
+ Q_{-(2r+1)}&=a^{-2r}F_{r+1}-a^{-2r-2}F_r
+                  &&(r\geq0),\label{eq:odd-torus-euler}\\
+ zQ_{-2d}&=a^{1-2d}(F_{d+1}-F_d)
+           -a^{-1-2d}(F_d-F_{d-1})
+                  &&(d\in\Z).\label{eq:even-torus-euler}
+\end{align}
+For example, these formulas satisfy the three initial values above;
+substitution verifies the recurrence in both directions, so they
+determine all its terms. The extension \(F_{-r}=-F_r\) includes the
+unlink case \(d=0\) in \eqref{eq:even-torus-euler}.
+
+Thinness and \eqref{eq:odd-torus-euler} determine \(\mathcal T_r\):
+its \(\Delta\)-grading is \(-2r\), and its two columns have characters
+\begin{equation}\label{eq:torus-homology}
+ j=-2r:\ F_{r+1},\qquad j=-2r-2:\ F_r.
+\end{equation}
+This is also the formula of \cite[Lemma~6.2]{Lewark} in our convention.
+The mirror rule \cite[Proposition~2.5]{NS} gives the star in
+\eqref{eq:connected-character}.
+
+The half-integral homological degrees in \(L\) cause no ambiguity
+in the Euler calculation: first shift them by \(1/2\). The source
+and target of the fully reduced cone then have character factors
+\(q\) and \(q^{-1}T\), respectively. It follows that
+\begin{equation}\label{eq:link-euler}
+ \chi(T^{1/2}L)=zP(L_0),\qquad
+ \chi(aT^{-1/2}L)=-azP(L_0).
+\end{equation}
+One may first check these identities at \(a=q^N\) using the actual
+cone and then recover them for the fixed finite characters by
+large-\(N\) injectivity. No value for \((-1)^{1/2}\) is assigned.
+In particular, \(\chi(U)=P(B_{u,v})\).
+
+For \(d>0\), Lemma~\ref{lem:fully-reduced-character} and
+\eqref{eq:even-torus-euler} show that \(L\), in its single grading
+\(\Delta=1-2d\), has columns
+\begin{equation}\label{eq:negative-link-columns}
+ j=1-2d:\ F_{d+1}+F_d,\qquad
+ j=-1-2d:\ F_d+F_{d-1}.
+\end{equation}
+Here adjacent \(F\)'s have disjoint \(q\)-supports modulo \(4\).
+Since \(\Delta,i,j\) determine the homological degree, their absolute
+Euler coefficients determine the indicated nonnegative characters.
+
+The elementary identities
+\begin{align}
+ F_{u+1}F_{v+1}+F_uF_v&=XA+F_{d+1},\label{eq:F-product-one}\\
+ F_uF_{v+1}&=A+F_d,\label{eq:F-product-two}
+\end{align}
+hold for \(A=F_{u+1}F_v\) and \(d=u-v\) of either sign. They follow
+by multiplying \(F_r=(q^{2r}-q^{-2r})/(q^2-q^{-2})\).
+Combining them with \eqref{eq:torus-homology} and
+\eqref{eq:negative-link-columns}, the complete upper bound for \(d>0\)
+is
+\begin{equation}\label{eq:upper-table}
+\begin{array}{c|ccc}
+ \Delta\backslash j&4-2d&2-2d&-2d\\\hline
+ -2d&A&XA+F_{d+1}&A+F_d\\
+ 2-2d&0&F_{d+1}+F_d&F_d+F_{d-1}.
+\end{array}
+\end{equation}
+Independently of the sign of \(d\), the polynomial skein relation gives
+\begin{equation}\label{eq:family-homfly}
+ P(B_{u,v})=-a^{4-2d}A+a^{2-2d}(XA+F_d)
+                     -a^{-2d}(A+F_{d-1}).
+\end{equation}
+Thus neither the upper bound nor this Euler formula assumes the
+homology in Theorem~\ref{thm:homology}.
+
+\subsection{The possible cancellation pairs}
+
+For the rest of this subsection suppose \(d>0\). At fixed \((i,j)\),
+the two rows of \eqref{eq:upper-table} differ by one in \(\ell\),
+so their Euler signs are opposite. Comparing with
+\eqref{eq:family-homfly}, the only possible additions to
+\eqref{eq:positive-table} are pairs in these two rows with the same
+\((i,j)\). Their high-row multiplicities are precisely
+\begin{align}
+ x_r&\in\{0,1\},\quad (i,j)=(2d-4r,2-2d),
+                   &&0\leq r\leq d,\label{eq:optional-x}\\
+ y_s&\in\{0,1\},\quad (i,j)=(2d-2-4s,-2d),
+                   &&0\leq s\leq d-1.\label{eq:optional-y}
+\end{align}
+This list is exhaustive even when the lower-row required term overlaps
+an optional term. If that required multiplicity is \(m\), the upper
+bound is \((m+1,1)\) in the low and high rows and the prescribed
+Euler difference is \(m\). Hence the actual multiplicities must be
+\((m+e,e)\), with \(e\in\{0,1\}\). This also covers \(m=0\),
+so Euler-zero positions do not introduce omitted pairs. The high-row
+supports of adjacent \(F\)'s are disjoint, so there are exactly the
+\(2d+1\) binary choices displayed above.
+
+\begin{lemma}\label{lem:symmetric-acyclic}
+Let a finite-dimensional graded complex be supported in two
+\(a\)-degrees \(J,J-2\), with differential of degree
+\((2,-2,1)\) in \((i,j,\ell)\). If its homology vanishes and the
+\(q\)-character of each \(a\)-degree is invariant under
+\(q\mapsto q^{-1}\), then the complex is zero.
+\end{lemma}
+
+\begin{proof}
+The only possible differential goes from \(J\) to \(J-2\).
+Acyclicity makes it an isomorphism. If the two characters are
+\(X_0(q),Y_0(q)\), then \(Y_0=q^2X_0\).
+Their separate reflection symmetries also give \(Y_0=q^{-2}X_0\).
+The Laurent polynomial ring is an integral domain, so
+\((q^2-q^{-2})X_0=0\) forces \(X_0=Y_0=0\).
+There is no requirement that reflection commute with the differential.
+\end{proof}
+
+The \(\slN_1\) spectral sequence has one-dimensional terminal
+homology in a degree satisfying \(i+j=0\); its \(r\)-th differential
+has degree \((2r,-2r,1)\) in \((i,j,\ell)\)
+\cite[Corollary~2.8]{CG}. Its change in \(\Delta\) is \(2-2r\).
+For \(r=2\), a differential could only go from the high row of
+\eqref{eq:upper-table} to its low row, but would lower \(j\) by \(4\).
+The highest available source has \(j=2-2d\), whereas the lowest
+target has \(j=-2d\), and \((2-2d)-4<-2d\).
+For \(r\geq3\), the change in \(\Delta\) exceeds the support.
+Subquotients cannot create new support, so every higher differential
+vanishes. Equivalently, the support satisfies
+\cite[Lemma~2.16(b)]{CG}. Thus the homology of the first differential
+\(d_1\) is already the one-dimensional terminal page.
+
+The differential \(d_1\) preserves both \(\Delta\) and \(i+j\).
+In the high row, the required \(F_d,F_{d-1}\) terms have
+\(i+j\equiv0\pmod4\), whereas all terms in
+\eqref{eq:optional-x}--\eqref{eq:optional-y} have
+\(i+j\equiv2\pmod4\). The optional high-row part is therefore an
+actual graded summand of the \(d_1\) complex. It cannot interact
+with the low row or the required high-row part, and it cannot contain
+the terminal generator. Consequently it is acyclic.
+
+The reflection of \cite[Proposition~2.4]{NS}, also stated in
+\cite[Theorem~3.26]{CG}, is
+\begin{equation}\label{eq:q-reflection}
+ (i,j,\ell)\longmapsto(-i,j,\ell+i).
+\end{equation}
+It has no overall shift and preserves \(\Delta,j\). Since all
+the relevant \(i\)'s are even, it also preserves \(i+j\) modulo
+\(4\). The two \(a\)-layers of the optional part thus each have a
+reflection-invariant \(q\)-character. Lemma~\ref{lem:symmetric-acyclic}
+forces both layers to vanish. This sets every \(x_r,y_s\) to zero
+and proves \eqref{eq:positive-table}, including \(d=1\), when
+\(F_{d-1}=F_0=0\). The argument is a specific application of the
+known differential and symmetry structures; the general symmetric-block
+description in \cite[Proposition~3.31]{CG} is not needed in a stronger
+chain-level form.
+
+\subsection{The nonpositive-difference region and the unlink boundary}
+
+Suppose first that \(s=v-u>0\). The connected-sum term \(C\) lies
+in \(\Delta=2s\), and the smoothing is the positive link
+\(T(2,2s)\). Applying Lemma~\ref{lem:fully-reduced-character} directly
+to this oriented link places \(L\) in \(\Delta=2s-1\).
+The two terms on the right of \eqref{eq:homological-upper-bound}
+therefore both lie in \(\Delta=2s\). At each \((i,j)\), only one
+homological degree is possible, and the Euler characteristic determines
+the entire multiplicity. Substituting \(d=-s\) in
+\eqref{eq:family-homfly} yields exactly
+\eqref{eq:nonpositive-table}. This uses the positive-link calculation,
+not an unproved extension of the knot mirror rule to the link term.
+
+If \(u=v\), use \eqref{eq:unlink-character} instead. Then
+\[
+ U=a^2T^{-2}C+a^2T^{-1}+1.
+\]
+Writing \(A=F_{u+1}F_u\), the row \(\Delta=0\) has columns
+\(A,XA+1,A+1\) in degrees \(j=4,2,0\), while the only term in
+\(\Delta=2\) is \(a^2T^{-1}\). The Euler formula leaves just one
+optional pair, at \((i,j)=(0,2)\). Its high-row element is isolated
+under \(d_1\) and has \(i+j=2\neq0\). Higher differentials vanish
+by the same degree argument, since the largest high-row \(j\) is
+\(2\) and the smallest low-row \(j\) is \(0\).
+Thus this element cannot survive to the one-dimensional terminal
+page and must be absent. Its low-row partner is absent as well.
+The remaining columns \(A,XA,A+1\), all in \(\Delta=0\), give
+\eqref{eq:nonpositive-table} at \(s=0\).
+
+\subsection{Parity, thinness, and total dimension}
+
+For \(d>0\), the low row of \eqref{eq:positive-table} satisfies
+\(i+j\equiv2\pmod4\), and the high row satisfies
+\(i+j\equiv0\pmod4\). Since
+\(2h_{\mathrm{KR}}=\Delta-i-j\), both rows have
+\(h_{\mathrm{KR}}\equiv d-1\pmod2\).
+Both \(\Delta\)-rows are nonzero, since \(A\neq0\) and
+\(F_d\neq0\), so this region is not thin.
+
+For \(s=v-u\geq0\), the lowest \(a\)-coefficient of the Euler
+polynomial is \(-A+F_{s+1}\). The two nonzero summands have
+\(q\)-degrees respectively congruent to \(2(u+v-1)\) and \(2s\)
+modulo \(4\), which differ by \(2\). Their supports are disjoint,
+so this coefficient has both signs. If all \(h_{\mathrm{KR}}\)
+had one parity, all nonzero coefficients of
+\((-1)^{j/2}[a^j]P\) would have the same sign. This contradiction
+proves the failure of KR-parity, including \(s=0\). Thinness in
+this region was proved above.
+
+Finally, \(F_r(1)=r\) for \(r\geq0\), so the two tables have
+total dimensions
+\[
+ 4v(u+1)+2d-1=(2u+1)(2v+1)-2
+\]
+and
+\[
+ 4v(u+1)+2s+1=(2u+1)(2v+1)+4s,
+\]
+respectively. This completes the proof of
+Theorem~\ref{thm:homology}.
+
+\section{Finite-rank homology and a specified deformation}\label{sec:sl-homology}
+
+In the convention \eqref{eq:gradings}, the \(r\)-th differential
+from HOMFLY--PT homology to reduced \(\slN_N\) homology has degree
+\begin{equation}\label{eq:slN-differential}
+ (\delta i,\delta j,\delta\ell)=(2Nr,-2r,1),\qquad
+ \delta\Delta=2+2r(N-2).
+\end{equation}
+These degrees and the terminal double grading \((I,J)=(i+Nj,\ell)\)
+are the ones in \cite[Theorem~5.1 and Proposition~5.14]{RaDiff};
+see also \cite[Corollary~2.6]{CG}. They give the following explicit
+consequence of Theorem~\ref{thm:homology}.
+
+\begin{proposition}\label{prop:slN-character}
+For every \(u,v\geq1\) and \(N\geq3\), reduced rational
+\(\slN_N\) homology is obtained from Theorem~\ref{thm:homology}
+by setting \(a=q^N\). The same statement holds for \(N=2\)
+when \(u\leq v\).
+
+If \(d=u-v>0\), the \(\slN_2\) spectral sequence has just one
+possibly nonzero differential, its first differential. It has rank
+\(2d-1\) and is onto the high \(\Delta\)-row. Its terminal
+character is obtained by specializing \(a=q^2\) in the following
+table, where \(A=F_{u+1}F_v\):
+\begin{equation}\label{eq:sl2-terminal}
+\begin{array}{c|ccc}
+ \Delta\backslash j&4-2d&2-2d&-2d\\\hline
+ -2d&A-q^{-4}F_d&XA-q^{-4}F_{d-1}&A.
+\end{array}
+\end{equation}
+The homological degree of each entry is recovered by
+\(\ell=(-2d-i-2j)/2\) before specialization.
+\end{proposition}
+
+\begin{proof}
+For \(N\geq3\), the \(\Delta\)-change in
+\eqref{eq:slN-differential} is at least \(4\); neither the single-row
+nor the two-row support permits such a differential.
+When \(u\leq v\), the single row also excludes all \(N=2\)
+differentials.
+
+Now let \(d>0\) and \(N=2\). Every page raises \(\Delta\) by
+\(2\), so a differential can only go from the low row to the high
+row. On the second page, the only possible \(a\)-degree pair is
+\(4-2d\) to \(-2d\). The source \(A\) has
+\(i\equiv2d-2\pmod4\), whereas the target \(F_{d-1}\), if
+nonzero, has \(i\equiv2d\pmod4\). A quantum shift of \(8\)
+cannot connect them. For \(r\geq3\), the required decrease in
+\(j\) is at least \(6\), exceeding the total \(a\)-span. Thus
+only the first differential can be nonzero.
+
+The knots are quasi-alternating by Proposition~\ref{prop:topology},
+whose proof uses the three-braid classification and is independent of
+the homology formula. Their reduced rational Khovanov homology
+therefore has dimension equal to the determinant
+\cite[Theorem~1]{MO}. Evaluating \eqref{eq:family-homfly} at
+\(a=1,q=\sqrt{-1}\), using
+\(F_r(\sqrt{-1})=(-1)^{r-1}r\), gives
+\begin{equation}\label{eq:homology-determinant}
+ \det B_{u,v}=(2u+1)(2v+1)-4d
+             =4v(u+1)-2d+1>0.
+\end{equation}
+Comparison with the HOMFLY--PT dimension in
+Theorem~\ref{thm:homology} forces the first differential to have
+rank \((4d-2)/2=2d-1\). This is the dimension of the entire high
+row, which is the only possible target. Thus it is surjective in
+each target degree. The image characters in degrees
+\(j=2-2d,-2d\) are \(F_d,F_{d-1}\), with rank one at each
+nonzero target triple. The associated source degrees are lower by
+\(4\) in \(i\) and higher by \(2\) in \(j\).
+Removing them leaves exactly \eqref{eq:sl2-terminal}.
+
+Its nonnegativity can also be checked without rank subtraction.
+The product identity
+\[
+ A=\sum_{r=0}^{v-1}F_{u+v-2r}
+\]
+contains \(F_{d+2}\), and
+\[
+ F_{d+2}-q^{-4}F_d=q^{2d+2}+q^{2d-2}.
+\]
+Moreover, \(XF_{d+2}=F_{d+3}+F_{d+1}\), and
+\[
+ F_{d+1}-q^{-4}F_{d-1}=q^{2d}+q^{2d-4}.
+\]
+All other summands have nonnegative coefficients. This also checks
+the boundary \(d=1\), where \(F_{d-1}=0\).
+\end{proof}
+
+The table \eqref{eq:sl2-terminal} records the inherited triple
+grading on a spectral-sequence terminal page. It specifies the actual
+double-graded vector-space dimensions after specialization; it does
+not give ordinary Khovanov homology a new canonical third grading or
+specify a chain-level differential matrix. Our homological variable is
+\(\ell\); in the DGR convention used by Chandler--Gorsky the
+corresponding variable is \(-\ell\).
+
+\begin{corollary}\label{cor:specific-deformation}
+In the normalization of \cite{CG}, the invariant \(S\) and the
+specified deformation invariant satisfy
+\[
+\begin{array}{c|c|c}
+\text{parameters}&S(B_{u,v})&s_{x^N-x}(B_{u,v})\\\hline
+d=u-v>0&2d-2&1-d\quad(N\geq3)\\
+s=v-u\geq0&-2s&s\quad(N\geq2).
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+For \(d>0\), the low \(\Delta\)-row has \(i+j\equiv2\pmod4\)
+and cannot contain the \(\slN_1\) terminal generator.
+In the high row, the top \(q\)-term of \(F_d\) has
+\((i,j,\ell)=(2d-2,2-2d,0)\). It has no incoming arrow and no
+outgoing target, since its prospective target has \(i=2d\), above
+the maximum degree \(2d-4\) of \(F_{d-1}\). It is therefore the
+unique terminal generator. The characterization in
+\cite[Corollary~2.8]{CG} gives \(S=2d-2\).
+For \(s\geq0\), the unique terminal degree is
+\((S,-S,0)\) in \((i,j,\ell)\); the single support value
+\(\Delta=2s\) forces \(S=-2s\).
+Finally, \cite[Proposition~2.13]{CG} gives
+\(s_{x^N-x}=-S/2\) in the displayed ranges of \(N\).
+This corollary specifies the deformation \(x^N-x\); it makes no
+identification with the Gornik \(x^N-1\) invariant.
+\end{proof}
+
+\section{Four-ball genus and positivity}\label{sec:topology}
+
+We record the classical properties of the family that are used in the
+homological and concordance applications. The classification inputs in
+this section are due to Martin and Baldwin. For \(v=1\), the corresponding
+four-ball genus and positivity calculations appear in
+Aceves--Kawamuro--Truong \cite[\S2]{AKT}.
+
+\begin{proposition}\label{prop:topology}
+For all \(u,v\geq1\), the knot \(B_{u,v}\) is quasi-alternating and satisfies
+\begin{equation}\label{eq:rasmussen-genus}
+ \sR(B_{u,v})=2(v-u),\qquad g_4(B_{u,v})=|u-v|.
+\end{equation}
+It is quasipositive if and only if \(u\leq v\). If \(d=u-v>0\),
+neither \(B_{u,v}\) nor its mirror is quasipositive. Its rational reduced
+Khovanov homology is thin and has dimension
+\begin{equation}\label{eq:determinant}
+ \dim_{\Q}\overline{\Kh}(B_{u,v};\Q)
+ =\det(B_{u,v})=(2u+1)(2v+1)+4(v-u).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set \(p=2u+1\), \(q_0=2v+1\), and
+\[
+ \delta=xyx=yxy,\qquad h=\delta^2=(xy)^3.
+\]
+The element \(h\) is central, and conjugation by \(\delta\) exchanges
+\(x\) and \(y\). Substituting \(y=x^{-1}\delta x^{-1}\) twice into
+\(\beta=x^{-p}yx^{q_0}y\) gives the identity in the braid group
+\begin{align*}
+ \beta
+ &=x^{-p-1}\delta x^{q_0-2}\delta x^{-1}
+  =h x^{-p-1}y^{q_0-2}x^{-1},\\
+ x^{-1}\beta x&=h x^{-p-2}y^{q_0-2}.
+\end{align*}
+Conjugating the second line first by \(\delta\), and then by
+\(y^{p+2}\), yields
+\begin{equation}\label{eq:braid-conjugacy}
+ c\beta c^{-1}=h x^{2v-1}y^{-(2u+3)},
+ \qquad c=y^{p+2}\delta x^{-1}.
+\end{equation}
+In particular this calculation uses the Artin relation itself, with no
+identification of a braid from an auxiliary matrix representation.
+
+The right-hand side of \eqref{eq:braid-conjugacy} has the form
+\[
+ h^{\kappa}x y^{-a_1}\cdots x y^{-a_n},\qquad
+ \kappa=1,\quad n=2v-1,\quad
+ a_1=\cdots=a_{n-1}=0,\quad a_n=2u+3.
+\]
+Here \(n\geq1\), every \(a_i\geq0\), and at least one \(a_i>0\).
+Thus Martin's classification \cite[Theorem~4.1(1)]{Martin} applies and
+gives \(\sR=w-2\). Since the writhe of the original braid is
+\[
+ w=-(2u+1)+1+(2v+1)+1=2(v-u)+2,
+\]
+we obtain the first equality in \eqref{eq:rasmussen-genus}.
+Rasmussen's inequality \cite[Theorem~1]{RaSlice} now gives
+\(g_4(B_{u,v})\geq|u-v|\).
+
+Suppose first that \(s=v-u\geq0\). The original braid factors as
+\begin{equation}\label{eq:positive-bands}
+ \beta=(x^{-p}yx^p)x^{2s}y.
+\end{equation}
+This is a product of \(2s+2\) conjugates of positive Artin generators,
+so it is quasipositive. Its standard quasipositive surface in \(B^4\)
+has three disks and \(2s+2\) positive bands. The first and last displayed
+bands connect disk pairs \(\{1,3\}\) and \(\{2,3\}\), respectively:
+indeed \(p\) is odd, and the permutation of \(x^{-p}yx^p\) is \((13)\).
+Hence this surface is connected. Its boundary is the knot \(B_{u,v}\),
+and its Euler characteristic is \(3-(2s+2)=1-2s\); it therefore has
+genus \(s\). This proves the upper bound in this case. In particular,
+\(B_{v,v}\) bounds the disk obtained from three disks and two bands.
+This surface lies in \(B^4\); no claim about a genus-zero Seifert surface
+in \(S^3\) is involved.
+
+If \(d=u-v>0\), change \(d\) negative crossings in the initial power
+of \(x\) to positive crossings. Cancellation within this single-generator
+block changes its exponent from \(-(2u+1)\) to
+\(-(2u+1)+2d=-(2v+1)\), producing \(B_{v,v}\).
+Each crossing change is realized by an oriented genus-one cobordism.
+Composing these cobordisms and the disk just constructed gives a genus
+\(d\) surface for \(B_{u,v}\). This proves the second equality in
+\eqref{eq:rasmussen-genus} for all parameters.
+
+The same normal form also satisfies Baldwin's quasi-alternating
+criterion \cite[Theorem~8.7(1)]{Baldwin}: the permitted central exponents
+are \(-1,0,1\), and here \(\kappa=1\). In particular the zero values
+among the \(a_i\) do not violate either classification theorem.
+Manolescu--Ozsv\'ath \cite[Theorem~1]{MO} then gives thin reduced
+Khovanov homology, and its rational dimension is the determinant.
+For completeness, the Alexander-polynomial formula
+\eqref{eq:alexander-formula}, proved independently in the next section,
+gives, on setting \(d=u-v\),
+\[
+ \Delta_{B_{u,v}}(-1)
+ =(-1)^d\bigl(4v(u+1)+1-2d\bigr).
+\]
+Indeed \(G_n(-1)=n(-1)^{n-1}\) for every integer \(n\), with
+\(G_0=0\). The expression inside the parentheses equals
+\((2u+1)(2v+1)+4(v-u)\), and is positive because it also equals
+\(u(4v-2)+6v+1\). This proves \eqref{eq:determinant}.
+
+It remains to exclude quasipositivity in both mirror conventions when
+\(d=u-v>0\). We first check that the displayed three-braid has minimal
+strand number. Equation~\eqref{eq:alexander-breadth}, also independent
+of the homology calculation, gives
+\[
+ \breadth\Delta_{B_{u,v}}=2(u+v)=4v+2d>0,
+\]
+so the knot is not the unknot. A knot of braid index two is a two-strand
+torus knot \(T(2,m)\), with \(m\) odd. For this knot,
+\[
+ \breadth\Delta_{T(2,m)}=|m|-1,
+ \qquad g_4(T(2,m))=(|m|-1)/2;
+\]
+the genus formula for positive \(m\) is
+\cite[Corollary~1]{RaSlice}, and the negative case follows by mirroring.
+Thus a two-strand representation of \(B_{u,v}\) would force
+\(g_4(B_{u,v})=u+v=2v+d>d\), a contradiction.
+Its braid index, and that of its mirror, is therefore three.
+
+Write \(\operatorname{SL}(K)\) for the maximal self-linking number
+of the knot type \(K\). The generalized Jones inequality of
+LaFountain--Menasco \cite[Theorem~1.2]{LaM} states that, for any braid
+\(\gamma\) of this knot type and any braid \(\gamma_0\) of minimal
+strand number,
+\[
+ |w(\gamma)-w(\gamma_0)|
+ \leq n(\gamma)-n(\gamma_0).
+\]
+It follows that \(w(\gamma)-n(\gamma)\leq
+w(\gamma_0)-n(\gamma_0)\). By the closed-braid description of transverse
+knots, the displayed minimal braid realizes \(\operatorname{SL}\).
+Its writhe is \(2-2d\), while the mirror braid has writhe \(2d-2\),
+so
+\begin{equation}\label{eq:maximal-self-linking}
+ \operatorname{SL}(B_{u,v})=-1-2d,\qquad
+ \operatorname{SL}(mB_{u,v})=2d-5.
+\end{equation}
+Both knots have four-ball genus \(d\). A quasipositive knot satisfies
+\(\operatorname{SL}=2g_4-1\), as recalled in
+\cite[Proposition~1.5]{AKT}. Both values in
+\eqref{eq:maximal-self-linking} are strictly smaller than \(2d-1\),
+excluding quasipositivity in both cases. Together with
+\eqref{eq:positive-bands}, this gives the asserted if-and-only-if statement.
+\end{proof}
+
+\begin{remark}
+The thinness in Proposition~\ref{prop:topology} concerns ordinary reduced
+Khovanov homology. It does not imply HOMFLY--PT thinness, which by
+Theorem~\ref{thm:homology} occurs in this family precisely when \(u\leq v\).
+The proof above is independent of that theorem.
+\end{remark}
+
+\section{Alexander polynomials and concordance genus}\label{sec:concordance}
+
+This section proves Theorems~\ref{thm:concordance} and
+\ref{thm:selection}. The Alexander polynomial calculation and the
+signature argument are independent of the HOMFLY--PT homology calculation.
+We use the symmetric normalization \(\Delta_K(t^{-1})=\Delta_K(t)\)
+and \(\Delta_K(1)=1\). For a nonzero Laurent polynomial, its
+\emph{breadth} is the difference between its largest and smallest exponents.
+
+\subsection{An explicit Alexander polynomial}
+
+For every integer \(r\), write
+\[
+ G_r(t)=\frac{t^r-t^{-r}}{t-t^{-1}}.
+\]
+Thus \(G_0=0\), \(G_{-r}=-G_r\), and, for \(r\geq1\),
+\(G_r=t^{r-1}+t^{r-3}+\cdots+t^{1-r}\).
+
+\begin{proposition}\label{prop:alexander}
+For all \(u,v\geq1\), put \(d=u-v\). Then
+\begin{equation}\label{eq:alexander-formula}
+ \Delta_{B_{u,v}}(t)
+ =(t+t^{-1}-2)G_{u+1}(t)G_v(t)+G_d(t)-G_{d-1}(t).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:alexander-breadth}
+ \breadth\Delta_{B_{u,v}}=2(u+v),
+\end{equation}
+and \(t^{u+v}\Delta_{B_{u,v}}(t)\) is a monic integral polynomial
+with constant term \(1\).
+\end{proposition}
+
+\begin{proof}
+Use the reduced Burau matrices
+\[
+ \mathsf X=\begin{pmatrix}-t&1\\0&1\end{pmatrix},\qquad
+ \mathsf Y=\begin{pmatrix}1&0\\t&-t\end{pmatrix}.
+\]
+The closed-braid Alexander formula, obtained by deleting the braid axis
+in Morton's formula \cite[\S2, pp.~2--4]{Morton}, gives
+\begin{equation}\label{eq:burau-determinant}
+ \Delta_{B_{u,v}}(t)\doteq
+ \frac{\det(I-\mathcal B)}{1+t+t^2},\qquad
+ \mathcal B=\mathsf X^{-(2u+1)}\mathsf Y
+              \mathsf X^{2v+1}\mathsf Y.
+\end{equation}
+Here \(\doteq\) allows multiplication by a unit \(\pm t^k\).
+For any integer \(n\),
+\[
+ \mathsf X^n=
+ \begin{pmatrix}(-t)^n&(1-(-t)^n)/(1+t)\\0&1\end{pmatrix}.
+\]
+Set \(\alpha=-t^{-(2u+1)}\), \(\beta=-t^{2v+1}\), and
+\(U=(1-\alpha)/(1+t)\), \(V=(1-\beta)/(1+t)\).
+The two factors in \(\mathcal B\) are
+\[
+ \begin{pmatrix}\alpha+tU&-tU\\t&-t\end{pmatrix},\qquad
+ \begin{pmatrix}\beta+tV&-tV\\t&-t\end{pmatrix}.
+\]
+Their product has
+\[
+ \operatorname{tr}\mathcal B
+ =\frac{\alpha\beta+t(1+t+t^2)(\alpha+\beta)+t^4}{(1+t)^2},
+ \qquad \det\mathcal B=t^2\alpha\beta.
+\]
+Using \(\det(I-\mathcal B)=1-\operatorname{tr}\mathcal B+
+\det\mathcal B\) therefore yields
+\begin{equation}\label{eq:burau-rational}
+ \frac{\det(I-\mathcal B)}{1+t+t^2}
+ =\frac{1+t-t^2+(t^2+t-1)\alpha\beta-t(\alpha+\beta)}{(1+t)^2}.
+\end{equation}
+Put \(r=t^d\) and \(z=t^{2v+1}\). Multiplying
+\eqref{eq:burau-rational} by \(r\) gives
+\begin{equation}\label{eq:alexander-rational}
+ D(t)=\frac{t(rz+(rz)^{-1})+r(1+t-t^2)+r^{-1}(t^2+t-1)}{(1+t)^2}.
+\end{equation}
+On the other hand,
+\begin{align*}
+ G_{u+1}G_v
+ &=\frac{rz+(rz)^{-1}-rt-(rt)^{-1}}{(t-t^{-1})^2},\\
+ \frac{t+t^{-1}-2}{(t-t^{-1})^2}
+ &=\frac{t}{(1+t)^2},\qquad
+ G_d-G_{d-1}=\frac{r+t/r}{1+t}.
+\end{align*}
+These identities identify \(D(t)\) with the right-hand side of
+\eqref{eq:alexander-formula}. That expression is an integral Laurent polynomial,
+is symmetric under \(t\mapsto t^{-1}\), and takes the value
+\(d-(d-1)=1\) at \(t=1\). It is therefore the required normalization
+of \eqref{eq:burau-determinant}. In particular, the apparent denominator
+at \(t=-1\) in \eqref{eq:alexander-rational} is removable.
+
+The highest exponent of \((t+t^{-1}-2)G_{u+1}G_v\) is \(u+v\),
+with coefficient \(1\). Every exponent of \(G_d-G_{d-1}\) is at most
+\(\max\{d-1,-d,0\}<u+v\), so this leading term cannot cancel.
+Symmetry gives the lowest exponent \(-(u+v)\), also with coefficient
+\(1\). This proves the final assertions.
+\end{proof}
+
+Now restrict to \(K_{d,v}=B_{v+d,v}\), where \(d,v\geq1\), and
+write \(\Delta_{d,v}=\Delta_{K_{d,v}}\) and \(M=2v+d+1\).
+On the upper unit semicircle, \(G_r(e^{i\theta})=\sin(r\theta)/\sin\theta\).
+The product-to-sum identity gives
+\[
+ G_{v+d+1}(e^{i\theta})G_v(e^{i\theta})
+ =\frac{\cos((d+1)\theta)-\cos(M\theta)}{2\sin^2\theta}.
+\]
+Combining this with
+\[
+ (1+\cos\theta)\frac{\sin(d\theta)-\sin((d-1)\theta)}{\sin\theta}
+ =\cos(d\theta)+\cos((d-1)\theta)
+\]
+in \eqref{eq:alexander-formula} gives
+\begin{equation}\label{eq:unit-circle}
+ \begin{aligned}
+ \Delta_{d,v}(e^{i\theta})
+ &=\frac{\cos(M\theta)+h_d(\theta)}{1+\cos\theta},\qquad
+       0<\theta<\pi,\\
+ h_d(\theta)&=\cos(d\theta)+2\sin(d\theta)\sin\theta.
+ \end{aligned}
+\end{equation}
+The denominator is strictly positive on this interval.
+
+\subsection{A linear number of odd-multiplicity roots}
+
+Define the open intervals
+\begin{equation}\label{eq:root-arcs}
+ I_d=(a_d,b_d)=
+ \begin{cases}
+ (2\pi/3,\pi),&d=1,\\
+ (\pi/3,\pi/2),&d=2,\\
+ (\pi/(2d),\pi/d),&d\geq3.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:strict-arcs}
+For every \(d\geq1\), one has \(-1<h_d(\theta)<1\) on \(I_d\).
+\end{lemma}
+
+\begin{proof}
+For \(d=1\), let \(c=\cos\theta\in(-1,-1/2)\). Then
+\[
+ h_1=2+c-2c^2,\qquad
+ h_1-1=(1-c)(2c+1)<0,\qquad
+ h_1+1=(c+1)(3-2c)>0.
+\]
+For \(d=2\), one has \(c\in(0,1/2)\) and
+\[
+ h_2-1=2(1-c^2)(2c-1)<0,\qquad
+ h_2+1=2c(-2c^2+c+2)>0.
+\]
+The last factor is \(2+c(1-2c)>0\).
+For \(d\geq3\), the signs of \(\sin(d\theta)\),
+\(\cos(d\theta)\), and \(\sin\theta\) on \(I_d\) imply
+\[
+ h_d'(\theta)=(2\cos\theta-d)\sin(d\theta)
+                   +2d\cos(d\theta)\sin\theta<0.
+\]
+The endpoint values of the continuous extension are
+\[
+ h_d(a_d)=2\sin(\pi/(2d))\leq1,\qquad h_d(b_d)=-1.
+\]
+Strict monotonicity gives the claim on the open interval, including
+\(d=3\), where the left endpoint value equals \(1\).
+\end{proof}
+
+\begin{lemma}\label{lem:root-count}
+The polynomial \(\Delta_{d,v}\) has at least \(R_d(v)\) distinct
+odd-multiplicity roots in the upper unit semicircle, where \(R_d(v)\)
+is defined in \eqref{eq:R}. Moreover, putting
+\begin{equation}\label{eq:arc-fraction}
+ c_d=\frac{b_d-a_d}{\pi}
+ =\begin{cases}1/3,&d=1,\\1/6,&d=2,\\1/(2d),&d\geq3,\end{cases}
+\end{equation}
+one has
+\begin{equation}\label{eq:linear-count}
+ R_d(v)\geq c_d(2v+d+1)-2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integers whose corresponding cosine extrema lie strictly in \(I_d\)
+range from
+\[
+ j_{\min}=\left\lfloor\frac{Ma_d}{\pi}\right\rfloor+1
+ \quad\text{to}\quad
+ j_{\max}=\left\lceil\frac{Mb_d}{\pi}\right\rceil-1.
+\]
+Thus their number is
+\[
+ N=\max\left\{0,
+       \left\lceil\frac{Mb_d}{\pi}\right\rceil
+       -\left\lfloor\frac{Ma_d}{\pi}\right\rfloor-1\right\}.
+\]
+At \(\theta=j\pi/M\), Lemma~\ref{lem:strict-arcs} and
+\eqref{eq:unit-circle} imply that the sign of \(\Delta_{d,v}\)
+is exactly \((-1)^j\). In particular, none of these extrema is a root.
+Between every two consecutive extrema there is an odd-order zero of
+the real analytic function \(\Delta_{d,v}(e^{i\theta})\): a nonzero
+real analytic function with only even-order zeros cannot change sign.
+These open subintervals are disjoint. Since \(\Delta_{d,v}(1)=1\),
+the polynomial is nonzero and has only finitely many roots, and the
+local change of variable \(\theta\mapsto e^{i\theta}\) has nonzero
+derivative. These odd orders are therefore the multiplicities of the
+corresponding complex polynomial roots. No simplicity assumption is
+required.
+
+The number obtained is at least
+\begin{equation}\label{eq:integer-root-count}
+ \max\{0,N-1\}
+ =\max\left\{0,
+       \left\lceil\frac{Mb_d}{\pi}\right\rceil
+       -\left\lfloor\frac{Ma_d}{\pi}\right\rfloor-2\right\}.
+\end{equation}
+Substitution from \eqref{eq:root-arcs} gives \eqref{eq:R}; for \(d=1\),
+use \(M-\lfloor2M/3\rfloor=\lceil M/3\rceil\).
+The strict endpoint inequalities exclude endpoints even when their
+scaled values are integers. The nonnegative truncation handles all
+cases with fewer than two extrema. Finally,
+\(\lceil b\rceil\geq b\) and \(\lfloor a\rfloor\leq a\) applied
+to \eqref{eq:integer-root-count} prove \eqref{eq:linear-count}, also
+when its right-hand side is negative.
+\end{proof}
+
+\subsection{Signature jumps and concordance genus}
+
+We recall the signature mechanism, specifying the version at roots
+that is needed here. If \(V\) is a Seifert matrix of size \(2g\), let
+\[
+ H_K(\omega)=(1-\omega)V+(1-\bar\omega)V^T,
+ \qquad \sigma_K(\omega)=\operatorname{sign}H_K(\omega).
+\]
+For \(0<\theta<\pi\), define the \emph{total jump} by
+\begin{equation}\label{eq:jump}
+ J_\theta(K)=\lim_{\varepsilon\downarrow0}
+ \bigl(\sigma_K(e^{i(\theta+\varepsilon)})
+       -\sigma_K(e^{i(\theta-\varepsilon)})\bigr).
+\end{equation}
+The limits exist because the signature is locally constant outside
+the finite zero set of the Alexander polynomial.
+
+\begin{lemma}\label{lem:signature-roots}
+For each \(\theta\in(0,\pi)\), the function \(J_\theta\) is a
+homomorphism from the smooth knot concordance group to \(\Z\).
+An odd-multiplicity root \(e^{i\theta}\) of \(\Delta_K\) satisfies
+\(J_\theta(K)\equiv2\pmod4\), and hence has nonzero jump.
+If \(J_\theta(K)\ne0\), then every knot concordant to \(K\) has
+\(e^{i\theta}\) as a root of its Alexander polynomial.
+\end{lemma}
+
+\begin{proof}
+The odd-multiplicity assertion is the knot case of
+\cite[Theorem~2.4]{GL}. For completeness, it follows directly from
+the determinant. The symmetric normalization is
+\(\Delta_K(t)=t^{-g}\det(tV-V^T)\), so
+\begin{equation}\label{eq:hermitian-determinant}
+ \det H_K(e^{i\theta})
+ =(-1)^g\bigl(4\sin^2(\theta/2)\bigr)^g
+       \Delta_K(e^{i\theta}).
+\end{equation}
+Indeed, factor \(1-e^{-i\theta}\) from the matrix and use
+\((1-e^{i\theta})/(1-e^{-i\theta})=-e^{i\theta}\).
+An odd root makes this real determinant change sign. Immediately to
+its left and right, the negative inertia indices consequently differ
+by an odd integer. Since the signature is \(2g\) minus twice the
+negative inertia index, its total jump is \(2\pmod4\).
+This argument allows several eigenvalues to vanish at the same angle.
+
+The average of the two one-sided signatures is a concordance invariant
+at every angle; see \cite[pp.~2--3]{NP}. To pass from averages to total
+jumps, let \(K\) and \(L\) be concordant. Choose sufficiently small
+one-sided neighborhoods of \(\theta\) containing no other roots of
+either Alexander polynomial. On each of these neighborhoods the
+averaged and unaveraged signatures agree and are constant. Equality
+of the averaged signatures therefore gives equality of the left
+limits separately and of the right limits separately. Thus
+\(J_\theta(K)=J_\theta(L)\). Seifert matrices add by direct sum under
+connected sum, so \(J_\theta\) is additive and descends to the
+concordance group. This argument never uses the unaveraged value at
+the root itself.
+
+Finally, if a concordant knot \(L\) had
+\(\Delta_L(e^{i\theta})\ne0\), its Hermitian form would be
+nondegenerate on a neighborhood of that angle. Its signature would
+be constant there, giving \(J_\theta(L)=0\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:concordance}]
+Choose \(R_d(v)\) of the distinct odd-multiplicity upper-semicircle
+roots supplied by Lemma~\ref{lem:root-count}. By
+Lemma~\ref{lem:signature-roots}, every knot \(L\) concordant to
+\(K_{d,v}\) must retain all these roots. Because \(\Delta_L\) has
+real coefficients, it must also retain their distinct conjugates
+in the lower semicircle. Multiplying \(\Delta_L\) by a monomial to
+make its constant term nonzero gives an ordinary polynomial of degree
+\(\breadth\Delta_L\). Hence
+\[
+ 2R_d(v)\leq\breadth\Delta_L\leq2g_3(L).
+\]
+The last inequality follows from any Seifert matrix, and is the usual
+Alexander bound; see also \cite[Theorem~1.3]{LivingstonII}.
+Minimizing over concordant \(L\) gives \(\gc(K_{d,v})\geq R_d(v)\).
+This is the classical signature obstruction to concordance genus
+\cite{LivingstonI,LivingstonII}, here with an explicit count of
+distinct roots; no irreducibility hypothesis is needed.
+Proposition~\ref{prop:topology} gives \(g_4(K_{d,v})=d\), and the
+inequality \(g_4\leq\gc\) supplies the other term in the lower bound.
+
+The displayed three-braid has \(4v+2d+4\) crossings and its oriented
+Seifert smoothing has three circles. Its disk-and-band Seifert surface
+is connected, since the braid closure is a knot and the construction
+has no closed surface components. Its genus is
+\[
+ \frac{(4v+2d+4)-3+1}{2}=2v+d+1.
+\]
+Thus \(\gc\leq g_3\leq2v+d+1\); no minimality of this surface is
+asserted. Finally, divide \eqref{eq:linear-count} by \(v\) and let
+\(v\to\infty\) with \(d\) fixed. The three values of \(2c_d\)
+are exactly the claimed lower slopes.
+\end{proof}
+
+\subsection{Joint independent selections}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+Suppose the first \(i-1\) knots have been selected. By
+\eqref{eq:alexander-breadth}, the Alexander polynomial of each old
+knot \(K_{d_j,v_j}\), after multiplication by a monomial, has degree
+\(4v_j+2d_j\), nonzero constant term, and real coefficients.
+It has at most \(2v_j+d_j\) distinct roots in the upper semicircle.
+The union of all old upper-semicircle root sets consequently has
+cardinality at most
+\[
+ S_i=\sum_{j<i}(2v_j+d_j).
+\]
+Put \(B_i=\max\{S_i,T_i,0\}\) and \(v_0=0\). One explicit
+sufficient choice is
+\begin{equation}\label{eq:selection-recursion}
+ v_i=\max\left\{v_{i-1}+1,\ 1,
+       \left\lceil\frac{B_i+3}{2c_{d_i}}\right\rceil\right\},
+\end{equation}
+where \(c_d\) is given by \eqref{eq:arc-fraction}. Indeed,
+\eqref{eq:linear-count} implies
+\[
+ R_{d_i}(v_i)\geq B_i+1+c_{d_i}(d_i+1)>B_i.
+\]
+In particular, \(R_{d_i}(v_i)>S_i\) and
+\(R_{d_i}(v_i)\geq T_i\). Each step is finite, even when the
+prescribed sequence \((d_i)\) is unbounded.
+
+Lemma~\ref{lem:root-count} now provides an odd-multiplicity root of
+\(\Delta_{d_i,v_i}\) at an angle \(\theta_i\) which is not a root
+of any old Alexander polynomial. Lemma~\ref{lem:signature-roots} gives
+\[
+ J_{\theta_i}(K_{d_i,v_i})\ne0,\qquad
+ J_{\theta_i}(K_{d_j,v_j})=0\quad(j<i).
+\]
+In a nonzero finite integral relation among the selected concordance
+classes, take the largest index \(i\) with nonzero coefficient.
+Applying \(J_{\theta_i}\) leaves the product of two nonzero integers
+equal to zero, a contradiction. Hence all the selected classes are
+jointly linearly independent. Theorem~\ref{thm:concordance} gives the
+requested concordance genus targets and four-ball genera.
+The remaining parity and quasipositivity statements follow from
+Theorem~\ref{thm:homology} and Proposition~\ref{prop:topology}.
+\end{proof}
+
+\begin{remark}
+Enumerating the pairs of positive integers and taking the first
+coordinate as \(d_i\) and the second as \(T_i\) gives a jointly
+independent array with infinitely many members of each positive
+four-ball genus and concordance genus tending to infinity along each
+row. This uses one joint recursion; separately choosing independent
+rows would not by itself prove their joint independence.
+\end{remark}
+
+\section{Split subgroups at fixed four-ball genus}\label{sec:split}
+The selection argument in the preceding section uses a new root at each
+stage. For a fixed value of \(d\), the Alexander formula gives more:
+every unit-circle root of infinite multiplicative order is exclusive
+to one member of the row. Simple exclusive roots provide primitive
+signature coordinates, and hence a retraction rather than just an
+independence obstruction.
+
+Let \(\mathcal C\) be the smooth oriented knot concordance group. Let
+\(\mathcal A_{\mathrm{cyc}}\) be the subgroup generated by classes of
+knots all of whose Alexander roots are roots of unity. This definition
+includes knots with Alexander polynomial \(1\). It refers to a subgroup
+generated by specified representatives; it does not assert that this
+property of the polynomial is invariant under concordance.
+Put
+\[
+ E_d=\{\theta\in(0,\pi):|h_d(\theta)|<1\},\qquad
+ h_d(\theta)=\cos(d\theta)+\cos((d-1)\theta)-\cos((d+1)\theta),
+\]
+and let \(N_{d,v}\) be the number of distinct simple roots of
+\(\Delta_{d,v}\) in the upper unit semicircle that have infinite
+multiplicative order.
+
+\begin{theorem}\label{thm:split}
+For every \(d\geq1\) there is \(V(d)\) such that
+\[
+ \bigoplus_{v\geq V(d)}\Z[K_{d,v}]
+\]
+is a direct summand of \(\mathcal C\). The same specified generators
+form a free direct summand of \(\mathcal C/\mathcal A_{\mathrm{cyc}}\).
+For \(d=1,2\), one can take \(V(d)=1\).
+These assertions hold separately for each fixed \(d\).
+\end{theorem}
+
+\begin{theorem}\label{thm:weighted}
+Fix \(d\geq1\). For every finitely supported sequence
+\((a_v)_{v\geq1}\) of integers and every \(A_0\in\mathcal A_{\mathrm{cyc}}\),
+\begin{equation}\label{eq:weighted}
+ \gc\left(A_0+\sum_{v\geq1}a_v[K_{d,v}]\right)
+ \ \geq\ \sum_{v\geq1}|a_v|N_{d,v}.
+\end{equation}
+The same inequality holds with \(\gc\) replaced by the stable
+concordance genus
+\[\widehat g_{\mathrm c}(K)=\lim_{n\to\infty}\gc(nK)/n.\]
+Moreover, for fixed \(d\),
+\begin{equation}\label{eq:asymptotic-N}
+ N_{d,v}=\frac{2v+d+1}{\pi}|E_d|+O_d(1),\qquad
+ |E_d|\geq2\arctan(1/2),
+\end{equation}
+and in genus one the weight is exactly
+\begin{equation}\label{eq:exact-N}
+ N_{1,v}=2\left\lfloor\frac{2v+5}{6}\right\rfloor-1.
+\end{equation}
+\end{theorem}
+
+The limit defining \(\widehat g_{\mathrm c}\) exists by subadditivity;
+we use Kearney's convention \cite[Definition~1]{Kearney}.
+The root-distribution principle in \eqref{eq:asymptotic-N}, including
+bounded counting error before the exclusions, is an instance of
+Stankov's fixed-central-coefficient reciprocal-polynomial argument
+\cite[Theorem~1 and its proof, pp.~160--162]{Stankov}.
+We include the needed estimates to control simple, noncyclotomic roots.
+The genus estimate uses the classical jump obstruction
+\cite{LivingstonI,LivingstonII,Kearney}; its role here is to turn the
+exclusive root sets of an entire row into simultaneous weighted bounds.
+
+\subsection{Exclusive roots and a finite cyclotomic exceptional set}
+
+\begin{lemma}\label{lem:exclusive}
+For fixed \(d\), two different polynomials \(\Delta_{d,v}\) and
+\(\Delta_{d,w}\) have no common unit-circle root of infinite order.
+There is a finite set \(Z_d\) of roots of unity containing every
+root of unity of every \(\Delta_{d,v}\), \(v\geq1\).
+\end{lemma}
+\begin{proof}
+Neither \(1\) nor \(-1\) is an Alexander root of a knot:
+\(\Delta(1)=1\), and \(\Delta(-1)\) is odd. By
+\eqref{eq:unit-circle}, a common upper-semicircle root satisfies
+\(\cos(M\theta)=\cos(M'\theta)\), with \(M\ne M'\). Thus either
+\((M-M')\theta\) or \((M+M')\theta\) is an integral multiple of
+\(2\pi\), and \(e^{i\theta}\) is a root of unity.
+Conjugation handles the lower semicircle.
+
+Choose an open interval \(U\subset(0,\pi)\) on which \(|h_d|>1\).
+Such an interval exists. For \(d=1\), setting \(c=\cos\theta\) gives
+\(h_1=2+c-2c^2\), which is greater than \(1\) just to the right of
+zero. For \(d\geq2\),
+\[
+ h_d(\pi/d)=-1,\qquad h'_d(\pi/d)=-2d\sin(\pi/d)<0,
+\]
+so an interval immediately to the right works.
+No polynomial \(\Delta_{d,v}\) has a root with argument in \(U\).
+
+Write \(U/(2\pi)=(a,b)\), of length \(\delta=b-a>0\).
+If a primitive \(n\)-th root were a root of \(\Delta_{d,v}\),
+integrality of the polynomial would make every primitive \(n\)-th
+root a root. The number of integers \(k\) with
+\(an<k<bn\) and \(\gcd(k,n)=1\) is, by inclusion and exclusion,
+\[
+ \delta\varphi(n)+e_n,\qquad |e_n|\leq2\,2^{\omega(n)}.
+\]
+Here \(\omega(n)\) is the number of distinct prime divisors of \(n\).
+The elementary prime-power calculation
+\[
+ \frac{\varphi(n)}{2^{\omega(n)}}\geq\sqrt{\frac n{30}}
+\]
+shows that the count is positive for sufficiently large \(n\).
+Indeed, for a factor \(p^a\), the ratio of its contribution to
+\(\sqrt{p^a}\) is \(p^{a/2-1}(p-1)/2\). Its minimum occurs at
+\(a=1\); for \(p\geq7\) it is at least one, while the product of
+the three factors for \(2,3,5\) is \(1/\sqrt{30}\).
+A primitive root would therefore lie in \(U\), a contradiction.
+Only bounded orders can occur, which proves finiteness of \(Z_d\).
+\end{proof}
+
+\subsection{Counting the simple roots}
+
+\begin{lemma}\label{lem:simple-count}
+Equation \eqref{eq:asymptotic-N} holds. In particular,
+\(N_{d,v}>0\) for every sufficiently large \(v\), for each fixed \(d\).
+\end{lemma}
+\begin{proof}
+Write \(F_M(\theta)=\cos(M\theta)+h_d(\theta)\).
+The set \(E_d\) is a finite union of open intervals, because
+\(h_d^2-1\) is a nonzero trigonometric polynomial.
+On each interval of \(E_d\), the values of \(F_M\) at the consecutive
+grid points \(j\pi/M\) have alternating signs. There are
+\(M|E_d|/\pi+O_d(1)\) complete grid cells lying in \(E_d\).
+Each such cell contains a zero.
+
+A multiple zero of \(F_M\) must also be a zero of
+\[
+ Q_M(\theta)=h'_d(\theta)^2+M^2(h_d(\theta)^2-1).
+\]
+This is a trigonometric polynomial of degree at most \(2(d+1)\).
+It is not identically zero: it is strictly positive on the interval
+\(U\) in Lemma~\ref{lem:exclusive}. It has at most \(4(d+1)\)
+distinct zeros in a full period. Thus discarding all cells that
+contain a multiple zero loses only \(O_d(1)\) cells. Discarding the
+finite set \(Z_d\) loses only \(O_d(1)\) further roots. This proves
+the lower bound in \eqref{eq:asymptotic-N}.
+
+For the matching upper bound, put \(H_1=\|h'_d\|_\infty\) and
+\(H_2=\|h''_d\|_\infty\), and take \(M\) large. All zeros of
+\(F'_M\) lie in the small intervals
+\[
+ |\theta-j\pi/M|\leq M^{-1}\arcsin(H_1/M).
+\]
+If \(M^2\sqrt{1-H_1^2/M^2}>H_2\), then \(F''_M\) has a strict,
+constant sign on each such interval, so there is at most one
+critical point in it. An interval \(I\subset E_d\) meets at most
+\(M|I|/\pi+O(1)\) of these intervals. Rolle's theorem therefore
+bounds the number of distinct roots in \(I\) by the same expression.
+All remaining roots in \((0,\pi)\) lie in the finite set
+\(\{h_d=1\}\cup\{h_d=-1\}\). Summing over the finitely many
+components of \(E_d\) proves the upper bound. Finitely many small
+values of \(M\) are absorbed in the constant.
+
+Finally, write \(d\theta=j\pi+s\), \(0<s<\pi\). If
+\(2\arctan2<s<\pi\), then
+\[
+ -1<\cos s+2\sin s\sin\theta<1.
+\]
+The lower inequality follows from \(\cos s>-1\); the upper one is
+equivalent to \(\tan(s/2)>2\sin\theta\). The factor \((-1)^j\)
+does not affect the absolute value. In each of the \(d\) intervals
+of length \(\pi/d\), the indicated subinterval has length
+\((\pi-2\arctan2)/d\). Hence
+\(|E_d|\geq\pi-2\arctan2=2\arctan(1/2)>0\).
+\end{proof}
+
+\subsection{The complete rows of genera one and two}
+
+\begin{lemma}\label{lem:small-d}
+For \(d=1\), all upper-semicircle roots are simple and of infinite
+order, and their number is \eqref{eq:exact-N}.
+For \(d=2\), every \(v\geq1\) has at least one simple
+upper-semicircle root of infinite order.
+\end{lemma}
+\begin{proof}
+When \(d=1\), writing \(c=\cos\theta\) gives
+\[
+ h_1-1=(1-c)(2c+1),\qquad h_1+1=(1+c)(3-2c).
+\]
+Consequently \(E_1=(2\pi/3,\pi)\). A primitive \(n\)-th root
+with \(n>3\) has the conjugate \(e^{2\pi i/n}\) in the region
+\(h_1>1\), so it cannot be an Alexander root. For \(n=3\),
+\(h_1(2\pi/3)=1\), whereas \(\cos(2\pi M/3)\ne-1\).
+The endpoints \(1,-1\) are not roots. Thus no roots of unity occur.
+
+Set \(x=\pi-\theta\), \(L=\pi/3\), and \(M=2v+2\geq4\).
+Every upper-semicircle root lies in \(0<x<L\) and satisfies
+\[
+ \cos(Mx)=C(x),\qquad C(x)=\cos x+2\cos^2x-2.
+\]
+For \(\phi(x)=\arccos C(x)\), one has \(\phi(0)=0\),
+\(\phi(L)=\pi\), and
+\[
+ \phi'(x)=\frac{1+4c}{\sqrt{(3+2c)(2c-1)}},\qquad c=\cos x.
+\]
+This derivative increases strictly from \(\sqrt5\) to infinity.
+For example, the logarithmic derivative of the displayed expression
+with respect to \(c\) has numerator \(4c-14<0\).
+Roots lie on the two branches
+\(Mx+\phi(x)=2\pi k\) and \(Mx-\phi(x)=2\pi k\).
+The first is strictly increasing from zero to
+\((M/3+1)\pi\).
+
+The second branch rises from zero to one maximum, at \(x_M\)
+where \(\phi'(x_M)=M\), and then decreases to
+\(E=(M/3-1)\pi>0\). Since \(x_M\geq x_4=\arccos(7/12)\) and
+\(C(x_4)=-53/72<-1/2\), its maximum exceeds \(E\) by less than
+\(\pi-\phi(x_M)<\pi/3\). Because \(M\) is even, the distance
+from \(E\) to a multiple of \(2\pi\) is at least \(\pi/3\).
+Thus this descending segment crosses no level \(2\pi k\).
+Every crossing of either branch is transverse; the branches do
+not meet at a root because \(0<\phi(x)<\pi\).
+The number of roots is
+\[
+ \left\lfloor\frac{M+3}{6}\right\rfloor+
+ \left\lfloor\frac{M-3}{6}\right\rfloor
+ =2\left\lfloor\frac{M+3}{6}\right\rfloor-1.
+\]
+Transversality implies simplicity of the roots of
+\(\cos(Mx)-C(x)\), since \(\sin\phi(x)\ne0\).
+This proves the first assertion.
+
+For \(d=2\), \(M=2v+3\geq5\) is odd and
+\[
+ h_2=-4c^3+2c^2+4c-1,\quad
+ h_2-1=2(1-c^2)(2c-1),\quad
+ h_2+1=2c(-2c^2+c+2).
+\]
+For a primitive \(n\)-th root with \(n>6\), its conjugate
+\(e^{2\pi i/n}\) has \(h_2>1\), so such orders are excluded.
+Orders \(1,2\) are excluded as above. For order \(3\), one has
+\(h_2=-2\); for order \(4\), \(h_2=-1\) but
+\(\cos(M\pi/2)=0\). For order \(5\), the equation
+\(4c^2+2c-1=0\) gives \(h_2=c\).
+The equality \(\cos(M\theta)=-\cos\theta\) would give
+\(\zeta^M=-\zeta\) or \(-\zeta^{-1}\), impossible in the group
+of fifth roots of unity. The only remaining possible upper
+root of unity is therefore at \(\theta=\pi/3\).
+
+Take \(a=\pi-2\pi/M\) and \(b=\pi-\pi/M\).
+Then \(a\geq3\pi/5\), \(b\geq4\pi/5\), and
+\[
+ F_M(a)=-1+h_2(a)<0,\qquad F_M(b)=1+h_2(b)>0.
+\]
+For the second inequality put \(c_*=(1-\sqrt{17})/4\).
+One has \(\cos(4\pi/5)<c_*<-3/4\), and \(h_2>-1\)
+for \(c<c_*\). If any part of \([a,b)\) has
+\(\theta\leq\arccos c_*\), then there \(h_2\leq-1\)
+and \(\cos(M\theta)<1\), so there is no root.
+On the remainder,
+\[
+ h'_2(\theta)=(12c^2-4c-4)\sin\theta>0,
+\]
+and \(\cos(M\theta)\) is also strictly increasing, with positive
+derivative in the interior. The unique crossing is therefore a
+simple root. Its angle exceeds \(\pi/3\), so it has infinite order.
+\end{proof}
+
+\subsection{Primitive signature coordinates and weighted genus}
+
+\begin{proof}[Proof of Theorems~\ref{thm:split} and \ref{thm:weighted}]
+Define the half-jump \(j_\theta=J_\theta/2\), with \(J_\theta\)
+as in \eqref{eq:jump}. It is integer-valued: signatures of
+nonsingular even-dimensional Hermitian forms are even. It is an
+additive concordance invariant by Lemma~\ref{lem:signature-roots}.
+At a simple Alexander root it equals \(1\) or \(-1\), and generally
+\begin{equation}\label{eq:jump-multiplicity}
+ |j_\theta(K)|\leq
+ \operatorname{mult}_{e^{i\theta}}\Delta_K .
+\end{equation}
+These are the knot cases of \cite[Theorems~2.1 and 2.4]{GL}.
+Alternatively, the nullity bounds the number of eigenvalues that can
+change sign, and the order of the Hermitian determinant is at least
+its nullity; a simple zero has precisely one transverse eigenvalue
+crossing.
+
+By Lemmas~\ref{lem:simple-count} and \ref{lem:small-d}, choose
+\(V(d)\), with \(V(1)=V(2)=1\), so that each \(v\geq V(d)\)
+has a simple infinite-order root \(e^{i\theta_v}\).
+Put \(\epsilon_v=j_{\theta_v}(K_{d,v})\in\{1,-1\}\).
+Lemma~\ref{lem:exclusive} gives
+\[
+ R_d:\mathcal C\longrightarrow\bigoplus_{v\geq V(d)}\Z,\qquad
+ R_d(K)=(\epsilon_vj_{\theta_v}(K))_v,\qquad
+ R_d(K_{d,w})=e_w.
+\]
+This map has finite support on each knot, because a knot has only
+finitely many Alexander roots and the angles \(\theta_v\) are
+distinct. It is therefore a well-defined homomorphism to the direct
+sum, and is a left inverse for the map sending \(e_v\) to
+\([K_{d,v}]\). This proves both freeness and splitting.
+Every generator of \(\mathcal A_{\mathrm{cyc}}\) has zero jump
+at every \(\theta_v\), so \(R_d\) descends to
+\(\mathcal C/\mathcal A_{\mathrm{cyc}}\) and proves the second
+splitting assertion.
+
+For \eqref{eq:weighted}, use all the \(N_{d,v}\) simple
+infinite-order upper roots of each member. These sets are pairwise
+disjoint within the fixed row. At each root belonging to \(K_{d,v}\),
+the half-jump of \(A_0+\sum_w a_w[K_{d,w}]\) has absolute value
+\(|a_v|\). Every representative has Alexander multiplicity at
+least \(|a_v|\) there by \eqref{eq:jump-multiplicity}, and also
+at its conjugate in the lower semicircle. Hence its Alexander
+breadth is at least \(2\sum_v|a_v|N_{d,v}\).
+The Seifert genus bounds half the breadth, proving
+\eqref{eq:weighted}. Apply this inequality to every positive
+multiple of the class, divide by that multiple, and take the
+limit to obtain the stable version. The remaining formulas are
+Lemmas~\ref{lem:simple-count} and \ref{lem:small-d}.
+\end{proof}
+
+\begin{remark}
+The subgroup generated by algebraic knots is contained in
+\(\mathcal A_{\mathrm{cyc}}\): an algebraic knot is an iterated
+torus knot, and the cabling formula for its Alexander polynomial
+has only roots of unity. Thus the same retraction also descends
+modulo the subgroup generated by algebraic knots.
+No simultaneous splitting for different \(d\), optimal genus
+bound, or equality in \eqref{eq:weighted} is asserted.
+\end{remark}
+
+\section*{Use of artificial intelligence}
+This manuscript was developed with substantial assistance from OpenAI
+ChatGPT and Codex. Their use included proposing and developing
+mathematical arguments, searching and comparing literature, implementing
+and checking calculations, adversarial proof review in separate agent
+sessions, and drafting and revising the exposition. The proofs are
+presented explicitly, and finite computations are used as checks rather
+than as substitutes for the general arguments. The review recorded for
+this version is AI-assisted internal review; it does not certify that
+a human has independently checked and understood every argument and
+reference. Authorship and responsibility for any future submission
+remain to be established by the submitting human author.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{AKT}
+E. Aceves, K. Kawamuro and L. Truong,
+\emph{Comparing Bennequin-type inequalities},
+New York J. Math. \textbf{27} (2021), 124--140.
+\url{https://nyjm.albany.edu/j/2021/27-4p.pdf}.
+
+\bibitem{Baldwin}
+J. A. Baldwin,
+\emph{Heegaard Floer homology and genus one, one boundary component open books},
+preprint, arXiv:0804.3624v2 (2008).
+\url{https://arxiv.org/abs/0804.3624v2}.
+
+\bibitem{CG}
+A. Chandler and E. Gorsky,
+\emph{Structures in HOMFLY-PT homology},
+preprint, arXiv:2209.13058v2 (2024).
+\url{https://arxiv.org/abs/2209.13058v2}.
+
+\bibitem{EH}
+B. Elias and M. Hogancamp,
+\emph{Categorical diagonalization of full twists},
+preprint, arXiv:1801.00191v2 (2025).
+\url{https://arxiv.org/abs/1801.00191v2}.
+
+\bibitem{GL}
+P. M. Gilmer and C. Livingston,
+\emph{Signature jumps and Alexander polynomials for links},
+preprint, arXiv:1508.04394v3 (2016).
+\url{https://arxiv.org/abs/1508.04394v3}.
+
+\bibitem{LaM}
+D. J. LaFountain and W. W. Menasco,
+\emph{Embedded annuli and Jones' conjecture},
+preprint, arXiv:1302.1247v2 (2013).
+\url{https://arxiv.org/abs/1302.1247v2}.
+
+\bibitem{Lewark}
+L. Lewark,
+\emph{Rasmussen's spectral sequences and the $\mathfrak{sl}_N$-concordance invariants},
+preprint, arXiv:1310.3100v3 (2014).
+\url{https://arxiv.org/abs/1310.3100v3}.
+
+\bibitem{Li}
+C. Li,
+\emph{The two-color Ext Soergel calculus or: The Ext-dihedral cathedral},
+preprint, arXiv:2211.07802v2 (2025).
+\url{https://arxiv.org/abs/2211.07802v2}.
+
+\bibitem{LivingstonI}
+C. Livingston,
+\emph{The concordance genus of knots},
+Algebr. Geom. Topol. \textbf{4} (2004), 1--22.
+\url{https://msp.org/agt/2004/4-1/agt-v4-n1-p01-s.pdf}.
+
+\bibitem{LivingstonII}
+C. Livingston,
+\emph{The concordance genus of a knot, II},
+preprint, arXiv:0807.0765v2 (2008).
+\url{https://arxiv.org/abs/0807.0765v2}.
+
+\bibitem{Martin}
+G. Martin,
+\emph{Annular Rasmussen invariants: Properties and 3-braid classification},
+preprint, arXiv:1909.09245v1 (2019).
+\url{https://arxiv.org/abs/1909.09245v1}.
+
+\bibitem{MO}
+C. Manolescu and P. Ozsv\'ath,
+\emph{On the Khovanov and knot Floer homologies of quasi-alternating links},
+preprint, arXiv:0708.3249v2 (2008).
+\url{https://arxiv.org/abs/0708.3249v2}.
+
+\bibitem{Morton}
+H. R. Morton,
+\emph{The multivariable Alexander polynomial for a closed braid},
+preprint, arXiv:math/9803138v1 (1998).
+\url{https://arxiv.org/abs/math/9803138v1}.
+
+\bibitem{NP}
+M. Nagel and M. Powell,
+\emph{Concordance invariance of Levine--Tristram signatures of links},
+author manuscript.
+\url{https://www.maths.gla.ac.uk/~mpowell/signConcInvariant.pdf}.
+
+\bibitem{NS}
+K. Nakagane and T. Sano,
+\emph{Computations of HOMFLY homology},
+preprint, arXiv:2111.00388v2 (2024).
+\url{https://arxiv.org/abs/2111.00388v2}.
+
+\bibitem{RaSlice}
+J. Rasmussen,
+\emph{Khovanov homology and the slice genus},
+preprint, arXiv:math/0402131v1 (2004).
+\url{https://arxiv.org/abs/math/0402131v1}.
+
+\bibitem{RaBridge}
+J. Rasmussen,
+\emph{Khovanov--Rozansky homology of two-bridge knots and links},
+preprint, arXiv:math/0508510v2 (2006).
+\url{https://arxiv.org/abs/math/0508510v2}.
+
+\bibitem{RaDiff}
+J. Rasmussen,
+\emph{Some differentials on Khovanov--Rozansky homology},
+preprint, arXiv:math/0607544v2 (2006).
+\url{https://arxiv.org/abs/math/0607544v2}.
+
+
+\bibitem{Kearney}
+M. K. Kearney,
+\emph{The stable concordance genus},
+New York J. Math. \textbf{20} (2014), 973--987.
+\url{https://nyjm.albany.edu/j/2014/20-47p.pdf}.
+
+\bibitem{Stankov}
+D. Stankov,
+\emph{The number of unimodular roots of some reciprocal polynomials},
+C. R. Math. \textbf{358} (2020), 159--168.
+\url{https://doi.org/10.5802/crmath.28}.
+
+\bibitem{BM}
+M. Borodzik and N. Manikandan,
+\emph{HOMFLY-PT homology, positivity and applications via spectral sequence},
+preprint, arXiv:2612.00361v1 (2026).
+\url{https://arxiv.org/abs/2612.00361v1}.
+
+\bibitem{AKS}
+A. Alfieri, S. Kang and A. I. Stipsicz,
+\emph{Connected Floer homology of covering involutions},
+preprint, arXiv:1905.11613v1 (2019).
+\url{https://arxiv.org/abs/1905.11613v1}.
+
+\end{thebibliography}
+
+\end{document}

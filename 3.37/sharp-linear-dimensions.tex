@@ -1,0 +1,1601 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.08in,centering,headsep=18pt]{geometry}
+\usepackage{booktabs,array,xcolor}
+\definecolor{ink}{RGB}{20,57,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sharp linear dimensions of Seifert and geometric three-manifold groups},
+pdfauthor={},pdfsubject={Faithful representations of three-manifold groups}}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\D}{\Delta}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\bH}{\mathbb H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ld}{\operatorname{ldim}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\sph}[1]{S^2(#1)}
+\newcommand{\Sig}{\Sigma(2,3,7)}
+\newcommand{\htwo}{\widetilde{\SL}_2(\R)}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Sharp linear dimensions of three-manifold groups]{Sharp linear dimensions of Seifert\\ and geometric three-manifold groups}
+\date{}
+\begin{abstract}
+The least dimension of a faithful real representation of a compact Seifert
+three-manifold group is ten precisely when the manifold fibers over
+\(S^2(2,3,7)\). Otherwise it is at most eight. This proves Guo's sharpness
+conjecture and gives a gap below the maximum. We determine the real linear
+dimension over every \(S^2(2,3,r)\) with \(r\ge7\). The optimal uniform complex
+bound is seven. Both uniform bounds and the real gap hold also for closed
+geometric three-manifolds. The lower bounds follow from a formula for the
+least dimension in which the fiber of an infinite cyclic central extension
+of a cocompact Fuchsian group has infinite order, assuming that the fiber
+is torsion in the abelianization. Over \(S^2(2,3,7)\) this minimum is
+five over the complex numbers and eight over the reals. Below the faithful
+thresholds we determine all kernels of representations detecting the fiber
+and the least index of a standard integral Heisenberg subgroup in each image.
+\end{abstract}
+\maketitle
+\markboth{Sharp linear dimensions of three-manifold groups}{Sharp linear dimensions of three-manifold groups}
+
+\section{Introduction}\label{sec:intro}
+
+For a group \(E\) and a field \(k\), write \(\ld_k E\) for the least positive
+integer \(n\) such that \(E\) embeds in \(\GL_n(k)\), with value \(\infty\)
+if no such integer exists. Representations are representations of abstract
+groups. We impose no discreteness or complete reducibility condition.
+
+Aschenbrenner, Friedl and Wilton \cite[Question 7.3.1(2) and the paragraph
+following it]{AFW} ask for a uniform real linear dimension bound for
+compact three-manifold groups and single out the Seifert case. The same
+issue occurs in the Kirby problem list \cite[Problem 3.37(b), Remark (2)]{Kthree}.
+The recent proofs of linearity by Wise \cite{Wise} and Wu and Ye
+\cite{WY} involve passing to finite covers whose indices need not be
+controlled by the construction. Even a small representation of a cover
+can therefore give a large induced representation of the original group.
+
+Guo \cite[Theorem 1]{Guo} proved a uniform real bound of ten for compact
+Seifert fibered spaces. He conjectured that ten is sharp and proposed the
+Brieskorn homology sphere \(\Sig\) as a possible witness
+\cite[p.~2]{Guo}. We establish the conjecture, identify all the witnesses
+and determine the next largest value. Throughout, manifolds are connected.
+Both the total space and the base of a Seifert fibration are allowed to
+be nonorientable.
+
+\begin{main}\label{thm:main}
+Let \(M\) be a compact Seifert fibered three-manifold, possibly with
+boundary, or a closed geometric three-manifold. Then
+\[
+  \ld_{\R}\pi_1 M=10
+  \quad\Longleftrightarrow\quad
+  M\text{ admits a Seifert fibration over }\sph{2,3,7}.
+\]
+In all other cases \(\ld_{\R}\pi_1 M\le8\).
+In either class the optimal uniform complex bound is seven.
+Every manifold attaining the real maximum has complex linear dimension
+seven.
+\end{main}
+
+In particular, real linear dimension nine does not occur in either
+class. Here \(\sph{p,q,r}\) denotes a sphere with three cone points of the
+indicated orders. The manifolds over \(\sph{2,3,7}\) give infinitely many
+pairwise nonisomorphic groups. Their commutator subgroups are all isomorphic
+to \(\pi_1\Sig\). The first change of cone order already has a substantial
+effect on linear dimension.
+
+\begin{main}\label{thm:table}
+Let \(E\) be the fundamental group of a closed Seifert fibered
+three-manifold with base \(\sph{2,3,r}\), where \(r\ge7\). For all choices
+of Seifert invariants the real linear dimension is given by the table
+\[
+\begin{array}{@{}lc@{}}
+\toprule
+\text{Condition on }r &\ld_{\R} E\\
+\midrule
+r=7 &10\\
+r\ge9\text{ odd},\quad 3\nmid r&8\\
+r\text{ odd},\quad 3\mid r&7\\
+4\mid r,\quad 3\nmid r&7\\
+r\text{ even},\quad 3\mid r\ \text{or}\ r\equiv2\pmod4&6\\
+\bottomrule
+\end{array}
+\]
+Moreover \(\ld_{\C} E=4\) if \(r\equiv2\pmod4\), and
+\(\ld_{\C} E=5\) if \(3\mid r\) and \(r\not\equiv2\pmod4\).
+\end{main}
+
+For \(r=7,8,\ldots,13\) the real dimensions are \(10,7,7,6,8,6,8\).
+The drop at \(r=10\) comes from a complex character that sends the
+regular fiber to \(-1\). Theorem~\ref{thm:table} leaves some complex
+dimensions undetermined. Theorem~\ref{thm:main} does not give a uniform
+bound for arbitrary three-manifold groups.
+
+\subsection{Detecting the fiber}
+Suppose that \(t\) generates an infinite cyclic central subgroup of \(E\).
+Call a representation a \emph{detector} of \(t\) if it is faithful on
+\(\langle t\rangle\), and write \(d_k(E,t)\) for the least dimension of
+such a representation. A lift of a Fuchsian representation may send \(t\)
+to \(-I\), so merely moving \(t\) does not suffice.
+
+\begin{main}\label{thm:rigid}
+Let \(E\) be as in Theorem~\ref{thm:table} with \(r=7\), let \(t\) be a
+regular fiber, and put \(n=|E_{\ab}|\). Then
+\[
+\begin{array}{c|cc}
+ k&d_k(E,t)&\ld_k E\\ \hline
+ \C&5&7\\
+ \R&8&10
+\end{array}
+\]
+Among detectors of dimension strictly below \(\ld_k E\) there is exactly
+one kernel over \(\C\) and there are exactly two over \(\R\).
+Every such image is discrete and has a largest finite-index
+nilpotent subgroup \(N\), which is normal and of class two.
+The possibilities for the quotient by \(N\) and for \(N\) itself
+are as follows, with only the first row occurring over \(\C\).
+\[
+\begin{array}{@{}cccc@{}}
+\toprule
+\text{Quotient} & g & N & \text{Least index of a standard subgroup}\\
+\midrule
+\PSL_2(\F_7)&3& H_3(4n)&672n\\
+\PSL_2(\F_8)&7& H_7(12n)&6048n\\
+\bottomrule
+\end{array}
+\]
+Here \(H_g(e)\) is generated by \(A_i,B_i\) for \(1\le i\le g\) and a
+central generator \(z\), with \([A_i,B_i]=z^e\) and all other
+basic commutators trivial. The image of \(t\) is \(z^{\pm g}\).
+The standard integral Heisenberg group is \(H_g(1)\).
+The last column measures index in the full image.
+\end{main}
+
+The distinction between the two columns of the first table is essential.
+An infinite fiber image forces a nontrivial Jordan block, since the fiber
+is torsion in the abelianization. We restrict to the kernel of the square
+of its nilpotent part. The resulting three-step filtration has isomorphic
+outer quotients. A trace calculation forces nonvanishing of a first
+cohomology group between two simple factors. Conversely, Poincar\'e
+duality realizes any admissible pair of factors. Over the reals one must
+solve the cup product equation against the entire endomorphism division
+algebra of the outer factor. The precise minimization formula is
+Theorem~\ref{thm:formula}.
+
+For the \((2,3,7)\) group this calculation leaves very few simple factors.
+The two finite groups in Theorem~\ref{thm:rigid} enter through their
+representations of degrees three and seven. The corresponding surface
+covers have genera three and seven. The deck group fixes just one line of
+alternating forms on first homology. The intersection form on that line
+determines the kernel of each detector, down to the integral power of
+the central generator.
+
+\subsection{Related results}
+Gill \cite[Proposition 3.4 and Theorem 9.3]{Gill} uses the same homology
+sphere to obstruct representations in degree two over commutative rings.
+In particular, every degree-two representation over a finite commutative
+ring kills the square of the regular fiber. The small irreducible
+representations of the \((2,3,7)\) triangle group have been studied
+extensively, including by Di Martino, Tamburini and Zalesskii
+\cite[Theorem 1(ii)]{DMTZ}, Plesken and Robertz
+\cite[Section 3]{PR}, and Tamburini and Vsemirnov \cite{TV,TVcorr,TVtwo}.
+We give the short spectral arguments needed here. We use them to control
+extensions of simple factors, including representations on which the fiber
+has a nontrivial semisimple part.
+
+Cup products and two-step nilpotent quotients of central extensions are
+related by a criterion of Stover and Toledo
+\cite[Definition 2.8 and Theorem 2.16]{ST} for closed aspherical manifolds
+with ordinary rational coefficients. For Seifert groups, Guo
+\cite[Proposition 7 and Lemma 8]{Guo} uses a faithful middle module and
+one-dimensional outer blocks. The relative translation construction in
+\cite[Lemmas 3.1--3.2 and Section 5.3]{Graph} also supplies the
+order-seven coefficient system used for a five-dimensional detector.
+Indeed, take the disk with cone orders two and three and treat the last
+boundary circle as a cone of order seven. We will use both nonfaithful
+middle modules and higher-dimensional outer modules, sometimes with
+nontrivial central character. The converse direction of the construction
+is what makes lower bounds possible.
+
+Sections~\ref{sec:detect} and~\ref{sec:triangles} develop the cohomological
+and geometric tools. Sections~\ref{sec:small} and~\ref{sec:seven} prove
+sharpness at \(r=7\). We prove the rest of Theorem~\ref{thm:table} in
+Section~\ref{sec:others} and complete Theorem~\ref{thm:main} in
+Section~\ref{sec:geometry}. Section~\ref{sec:kernel} proves the assertions
+about kernels and integral images.
+
+\section{A minimum for central detection}\label{sec:detect}
+
+Let \(k=\R\) or \(\C\). We use finite-dimensional left modules. A
+simple module over \(\R\) need not be absolutely simple. In this section
+\(\Gamma\) is the orbifold fundamental group of a closed orientable
+hyperbolic two-orbifold, and
+\begin{equation}\label{eq:ext}
+ 1\longrightarrow\langle t\rangle\cong\Z\longrightarrow E
+       \longrightarrow\Gamma\longrightarrow1
+\end{equation}
+is a central extension. Assume that \(t\) has finite order in \(E_{\ab}\).
+
+\subsection{Duality and the dimension formula}\label{sub:duality}
+For a \(\Gamma\)-module \(D\) write \(h^i(D)=\dim_k H^i(\Gamma,D)\).
+We recall the facts about local coefficients we will use. One can
+pass to a torsion-free normal subgroup of finite index in \(\Gamma\),
+corresponding to a closed surface cover
+\cite[Section 2]{Scott}. Restriction identifies cohomology with the
+invariants of the deck group in the cohomology of this cover, since
+positive-degree cohomology of a finite group over \(k\) vanishes.
+Surface duality with local coefficients restricts to a perfect pairing
+on invariants. Indeed, one may average a vector pairing nontrivially with
+a fixed vector. Thus
+\begin{equation}\label{eq:pairing}
+ H^i(\Gamma,D^*)\times H^{2-i}(\Gamma,D)
+ \xrightarrow{\ \smile\ } H^2(\Gamma,k)\cong k
+\end{equation}
+is perfect, with evaluation understood. In particular
+\(H^2(\Gamma,D)\cong ((D^*)^\Gamma)^*\). See also
+Porti \cite[Lemma 2.13 and Theorem 2.14]{Porti}. For a nonorientable
+base the same proof twists the first factor and the target by the
+orientation character, using an orientable normal cover.
+
+Suppose the underlying surface has genus \(l\) and the cone generators
+are \(x_1,\ldots,x_s\). A triangulation with the cone points among its
+vertices lifts to a cellular decomposition of the contractible universal
+orbifold cover. Over \(k\) the cellular chains are projective as
+\(k\Gamma\)-modules, since stabilizers are finite. A cone vertex
+contributes \(\dim D^{x_i}\) to the dimension of the cochains, and each
+ordinary cell contributes \(\dim D\). The Euler characteristic and
+\eqref{eq:pairing} give
+\begin{equation}\label{eq:weil}
+ h^1(D)=(2l-2)\dim D+\sum_{i=1}^s(\dim D-\dim D^{x_i})
+       +\dim D^\Gamma+\dim (D^*)^\Gamma .
+\end{equation}
+This is the form of Weil's formula \cite{Weil} that we need. None of
+these assertions requires semisimplicity.
+
+\subsection{The formula}
+For simple \(kE\)-modules \(U,W\) on which \(t\) acts by the same scalar
+\(\alpha\in k^\times\), the action on \(\Hom_k(U,W)\) factors through
+\(\Gamma\). Put
+\[
+ q_k=\min_{U,W}
+ \big\{2\dim_k U+\dim_k W:
+ H^1(\Gamma,\Hom_k(U,W))\ne0\big\},
+\]
+taking the minimum over such pairs, with value \(\infty\) for the empty
+set. The order of the pair matters.
+
+\begin{thm}\label{thm:formula}
+For the extension \eqref{eq:ext} one has
+\[
+ d_\C(E,t)=q_\C,\qquad d_\R(E,t)=\min\{q_\R,2q_\C\}.
+\]
+More precisely, a detector having a nontrivial Jordan block for an
+eigenvalue \(\alpha\in k\) of \(t\) contains, among its composition
+factors, two copies of \(U\) and one of \(W\) for some pair as above
+with scalar \(\alpha\), counted with multiplicity. Conversely, such a pair
+gives a detector with diagonal blocks \(U,W,U\). In this construction
+\(W\) may be any finite-dimensional module satisfying the scalar and
+cohomology conditions.
+\end{thm}
+
+\begin{proof}
+Choose a normalized section \(s\) and let
+\(s(p)s(q)=t^{c(p,q)}s(pq)\). The image \(e=[c]\) in \(H^2(\Gamma,k)\)
+is nonzero. Otherwise \(c=\dd f\) and \(t^ms(p)\mapsto m+f(p)\)
+would be a homomorphism to the additive group of \(k\), contrary to
+the assumption on \(t\).
+
+Write
+\[
+ R(a,b,z)=\begin{pmatrix}I&a&z\\0&I&b\\0&0&I\end{pmatrix}.
+\]
+The top right entry of a product is \(z+z'+ab'\).
+Suppose \(\rho\) has a nontrivial Jordan block at \(\alpha\).
+Set
+\[
+ T=\alpha^{-1}\rho(t)-I,\qquad B=\ker T^2,\qquad
+ P=T(B),\qquad Q=\ker T/P.
+\]
+These spaces and subquotients are \(E\)-modules. In particular \(P\ne0\)
+even if the original block has length greater than two. Via \(T\),
+the quotient \(B/\ker T\) identifies with \(P\). Splitting the filtration
+as vector spaces, we obtain
+\begin{equation}\label{eq:three}
+ \rho(g)|_B=R(a_g,b_g,z_g)\diag(P_g,Q_g,P_g),
+ \qquad \rho(t)|_B=\alpha R(0,0,I_P).
+\end{equation}
+Here \(P_g,Q_g\) denote the respective actions. The adjacent entries
+\(a,b\) are one-cocycles with values in \(\Hom(Q,P)\) and
+\(\Hom(P,Q)\). They vanish on \(t\), so they descend to \(\Gamma\).
+Writing \(z(p)=z_{s(p)}\) and multiplying \eqref{eq:three} gives
+\begin{equation}\label{eq:cup}
+ \dd z=cI_P-a\smile b,\qquad
+ (a\smile b)(p,q)=a(p)\,(p\cdot b(q)).
+\end{equation}
+We use \((\dd z)(p,q)=z(p)+p\cdot z(q)-z(pq)\).
+Taking traces gives \([\tr(a\smile b)]=(\dim P)e\ne0\). In particular
+\(Q\ne0\) and \(H^1(\Gamma,\Hom(P,Q))\ne0\). Filter \(P,Q\) by
+composition series. Exactness of the vector-space Hom functors and the
+long exact cohomology sequence give simple factors \(U,W\) of \(P,Q\)
+with \(H^1(\Gamma,\Hom(U,W))\ne0\). Their asserted multiplicities follow
+from the filtration of \(B\).
+
+To see that the argument applies to any detector, complexify if necessary.
+On each generalized eigenspace of \(t\) the determinant is a character
+of \(E\). It takes \(t\) to a root of unity, so each eigenvalue is a
+root of unity. Infinite order thus requires a nontrivial Jordan block.
+For a real representation, a nonreal eigenvalue carrying such a block
+costs at least \(q_\C\) dimensions on each of two conjugate generalized
+eigenspaces. A real eigenvalue permits the preceding argument over \(\R\).
+
+For the converse, choose \(0\ne b\in H^1(\Gamma,\Hom(U,W))\) and put
+\(D=\End_E U\). By Schur's lemma \(D\) is a division algebra. Right
+composition with endomorphisms gives an injective \(k\)-linear map
+\[
+ D\longrightarrow H^1(\Gamma,\Hom(U,W)),\qquad f\longmapsto bf,
+\]
+since every nonzero \(f\) acts invertibly. On its image prescribe the
+linear functional \(bf\mapsto(\tr f)e\) and extend it to the whole
+space. The trace pairing of rectangular matrices identifies
+\(\Hom(W,U)\) with the dual of \(\Hom(U,W)\). By \eqref{eq:pairing}
+there exists \(a\in H^1(\Gamma,\Hom(W,U))\) with
+\[
+ \tr((a\smile b) f)=\tr(a\smile(bf))=(\tr f)e
+ \qquad(f\in D)
+\]
+in cohomology. Under the trace pairing on \(\End U\),
+duality in degree two identifies \(H^2(\Gamma,\End U)\) with \(D^*\).
+We have therefore proved \(a\smile b=eI_U\). Testing only at the
+identity would be insufficient for a general real simple module.
+
+Choose normalized cocycle representatives and solve
+\(\dd z=cI_U-a\smile b\). Define, for \(g=t^ms(p)\),
+\begin{equation}\label{eq:build}
+ \rho(g)=R(a(p),b(p),mI_U+z(p))\diag(U_g,W_g,U_g).
+\end{equation}
+Equation~\eqref{eq:cup} verifies multiplicativity, and
+\(\rho(t^m)=\alpha^m R(0,0,mI_U)\) detects the fiber. Restricting scalars
+in a complex detector gives the remaining upper bound over \(\R\).
+\end{proof}
+
+If the projective action of either diagonal module is faithful on
+\(\Gamma\), then \eqref{eq:build} is faithful. The same holds if a
+diagonal module is itself a faithful representation of \(\Gamma\)
+pulled back to \(E\). We will also use the option of adjoining a
+separate representation with kernel contained in \(\langle t\rangle\).
+
+\section{Triangle bases}\label{sec:triangles}
+
+\subsection{The extension and a lift}
+For an orientable base \(\sph{p,q,r}\) with
+\(1/p+1/q+1/r<1\), Seifert theory gives the presentation
+\begin{equation}\label{eq:presentation}
+ E=\langle x,y,z,t\mid t\text{ central},\
+ x^p=t^a,\ y^q=t^b,\ z^r=t^c,\ xyz=t^d\rangle ,
+\end{equation}
+where \((p,a)=(q,b)=(r,c)=1\). Here \(t\) generates the infinite cyclic
+fiber group, and killing \(t\) gives the triangle group \(\D(p,q,r)\).
+See Scott \cite[Lemma 3.2 and Sections 3, 5]{Scott}. Indeed the fiber
+orientation character is trivial on each cone generator by the fibered
+solid torus model, hence on the entire group. We use the same letters
+for the generators of the base. The order of \(E_{\ab}\), when finite,
+is the absolute value of
+\begin{equation}\label{eq:euler}
+ pqr\,d-qr\,a-pr\,b-pq\,c .
+\end{equation}
+This follows by abelianizing \eqref{eq:presentation}. For \(p=2,q=3\)
+it never vanishes, since \(a/2+b/3\) has reduced denominator six whereas
+\(c/r\) has reduced denominator \(r>6\).
+
+\begin{lemma}\label{lem:lift}
+When \(p=2\) there is an absolutely simple real two-dimensional
+\(E\)-module \(U_0\) with \(t\) acting by \(-I\), inducing the uniformizing
+holonomy in \(\PSL_2(\R)\).
+\end{lemma}
+\begin{proof}
+Lift each primitive cone rotation to \(\SL_2(\R)\).
+For an odd order \(j\) choose the sign of the lift to prescribe its
+\(j\)-th power. For even \(j\) either lift has \(j\)-th power \(-I\),
+as required by coprimality. Their product is scalar. Change the sign
+of the first lift if necessary to realize \(xyz=t^d\).
+The holonomy has no fixed point on \(\mathbb P^1(\C)\), which gives
+absolute simplicity.
+\end{proof}
+
+For a lifting criterion in terms of extension classes modulo two see
+Yamaguchi \cite[Theorem 4.3]{Yam}. Our use of the order-two cone makes
+the choice of signs explicit.
+
+\subsection{Spectral tests}
+Let \(\D=\D(p,q,r)\). For two complex modules \(A,B\) of the extension
+with the same scalar action of \(t\), let \(s_i(A,B)\), \(i=x,y,z\),
+be the inner product of the two eigenvalue multiplicity lists at \(i\),
+indexed by eigenvalues. The matrices are semisimple since a positive
+power of each is scalar. The fixed dimension of \(i\) on
+\(\Hom(A,B)\) is \(s_i(A,B)\). Thus \eqref{eq:weil} gives
+\begin{align}
+ h^1(\Hom(A,B))={}&(\dim A)(\dim B)-s_x-s_y-s_z \notag\\
+ &+\dim\Hom_E(A,B)+\dim\Hom_E(B,A).
+ \label{eq:hom}
+\end{align}
+In particular, for a simple complex module of dimension \(j\), the
+three centralizer dimensions in its endomorphism algebra sum to at most
+\(j^2+2\). For two modules of the same dimension \(j\), one of them
+simple, a sum \(s_x+s_y+s_z>j^2\) implies isomorphism. Indeed there is
+a nonzero intertwiner in one direction and it must be an isomorphism.
+For nonisomorphic simple modules the sum cannot exceed the product
+of the dimensions.
+
+Cohomology commutes with complexification here. If a simple real
+module has reducible complexification, a simple complex submodule and
+its conjugate have zero intersection and span the complexification,
+by real simplicity. In particular a simple real module of odd dimension
+is absolutely simple.
+
+We record an elementary obstruction to faithfulness. The group \(\D\)
+has no nontrivial solvable normal subgroup. A nontrivial elementary
+normal subgroup would give an invariant point in \(\bH^2\) or an
+invariant set of at most two points at infinity, and a nonelementary
+discrete subgroup contains a free group of rank two by ping-pong.
+If the inverse image in \(E\) of a nontrivial normal subgroup of
+\(\D\) acts by scalars on each complex composition factor, its image is
+solvable by triangularity. This rules out faithfulness. Also, if every
+composition factor has finite image, the whole image is virtually
+unipotent and cannot be faithful, since \(\D\) contains a surface group
+of finite index and negative Euler characteristic.
+
+\section{Small modules for the Hurwitz triangle group}\label{sec:small}
+
+In this section \(\D=\D(2,3,7)\). We need only those simple
+modules with nonzero first cohomology. The cohomological condition is
+important even in dimension seven. We include finite models to identify
+the kernels in Section~\ref{sec:kernel}.
+
+\begin{prop}\label{prop:small}
+Up to isomorphism, the simple \(\D\)-modules in the indicated ranges
+with \(h^1>0\) are the following. The last three columns give fixed
+dimensions.
+\[
+\begin{array}{@{}cccrrrr@{}}
+\toprule
+\text{Field and range}&\text{Module}&\dim& h^1& x& y&z\\
+\midrule
+\C,\ \dim\le4 & K,\ \overline K&3&1&1&1&0\\
+\R,\ \dim\le7 & K_{\R}&6&2&2&2&0\\
+              & V&7&2&3&1&1\\
+\bottomrule
+\end{array}
+\]
+The two complex modules are dual and inequivalent. They factor through
+\(\PSL_2(\F_7)\), and \(K_\R\) denotes the underlying real module of \(K\).
+The real module \(V\) is absolutely simple and factors through
+\(\PSL_2(\F_8)\).
+\end{prop}
+
+The group \(\D\) is perfect by its presentation. Hence all determinants
+are one, and a representation in which any of \(x,y,z\) is scalar is
+trivial, since its image is abelian. Every complex representation of
+degree two is trivial, since \(x^2=I\) in \(\SL_2(\C)\) forces \(x\)
+to be scalar. Consequently a nontrivial representation of degree three
+is simple. Otherwise all its composition factors would be trivial and a
+perfect group would have a nontrivial solvable image.
+
+\subsection{The Klein pair}
+Write \(\omega=\exp(2\pi i/3)\) and \(\zeta=\exp(2\pi i/7)\).
+In a simple three-dimensional module the spectra of \(x,y\) are
+\((1,-1,-1)\) and \((1,\omega,\bar\omega)\), by the determinant
+condition. Formula~\eqref{eq:weil} gives \(h^1=1-\dim D^z\).
+If this is positive, \(z\) has three distinct eigenvalues, since
+the centralizer bound gives \(5+3+\dim C(z)\le11\), where \(C(z)\)
+is the matrix centralizer. The triples of distinct nonzero residues
+modulo seven summing to zero are \(\{1,2,4\}\) and \(\{3,5,6\}\).
+They give the only possible exponent sets for the eigenvalues of \(z\)
+as powers of \(\zeta\). Each determines the module by
+\eqref{eq:hom}, since \(5+3+3>9\).
+
+For completeness, both possibilities occur over the finite group
+\(F=\PSL_2(\F_7)\) of order 168. Map \(x,y\) to the projective classes
+of \(S,ST\), where
+\[
+ S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+This is a surjection since \(T\) and its conjugate by \(S\) generate
+the elementary matrices. The doubly transitive action on the projective
+line gives a simple augmentation module of dimension seven. If \(B\) is
+a point stabilizer, take a nontrivial character \(\theta\) of its
+diagonal quotient of order three. The induced module
+\(\Ind_B^F\theta\) of dimension eight is simple. Indeed the two double
+cosets have representatives \(1,S\). In the restriction of the induced
+module to \(B\), the first orbit contributes one copy of \(\theta\)
+and the other contributes none by Frobenius reciprocity, since \(S\)
+inverts the diagonal group \(B\cap SBS^{-1}\). Thus the endomorphism
+space of the induced module has dimension one.
+
+The remaining simple degrees have sum of squares
+\(168-1-49-64=54\). They are at least three and cannot all be at least
+four, since 54 is not a sum of squares from \(16,25,36,49\).
+On a simple module of degree three the image of \(z\) is nontrivial and
+conjugate to its square by a diagonal element, as \(2\) is a square
+modulo seven. Its spectrum is therefore one of the two triples above.
+Complex conjugation supplies the other. We denote these modules by
+\(K,\bar K\). Since their images are finite, \(\bar K\simeq K^*\).
+This case also follows from \cite[Theorem 1(ii)]{DMTZ}.
+
+If \(D\) is complex simple of dimension four, \(x\) has multiplicities
+\(2,2\). Positive \(h^1\) would require \(\dim D^y\le1\). The determinant
+condition leaves multiplicities \((0,2,2),(1,3,0),(1,0,3)\) at \(y\).
+The centralizers then have total dimension at least \(8+8+4>18\).
+This proves the complex assertion of Proposition~\ref{prop:small}.
+
+\subsection{Real modules}
+If a simple real module of dimension at most seven has reducible
+complexification and positive \(h^1\), the complex result forces its
+complexification to be \(K\oplus\bar K\). Its real form is \(K_\R\),
+as is seen by projecting the real subspace onto \(K\). Conversely
+\(K_\R\) is simple since conjugation exchanges the two distinct
+constituents.
+
+Now assume the complexification is simple. In dimension \(j\) write
+\(p,q,s\) for the three fixed dimensions. For a nontrivial module
+with \(h^1>0\),
+\[
+ p+q+s<j,\qquad p\equiv q\equiv s\equiv j\pmod2.
+\]
+The parity at \(x\) follows from the determinant, and those at \(y,z\)
+from conjugation and odd order. The complex calculation settles \(j\le4\).
+For \(j=5,7\) we cannot have \(p=1\). Indeed \(xy\) and \(-y\) would
+differ by a matrix of rank one. A repeated eigenspace of \(y\) meets
+the kernel of this difference nontrivially, giving a common eigenvalue.
+But the eigenvalues of \(-y\) have order two or six and those of \(xy\)
+have order dividing seven. This excludes \(j=5\).
+
+For \(j=6\) we have \(p=2\) or \(4\). If \(q=0\) the centralizer
+dimensions sum to at least \(20+18+6>38\). Thus
+\((p,q,s)=(2,2,0)\). Now the lower bound \(20+12+6=38\) forces all six
+nontrivial seventh roots to occur once. Comparing with \(K\) gives
+\[
+ s_x+s_y+s_z=(2\cdot1+4\cdot2)+6+3=19>18,
+\]
+impossible for simple modules of different dimensions.
+
+For \(j=7\) only \((3,1,1)\) remains. The centralizer dimensions sum to
+at least \(25+19+7=51\), so \(z\) has all seven roots once. By
+\eqref{eq:hom} these spectra determine the simple complex module
+uniquely. A real form, if it exists, is unique up to isomorphism.
+Indeed, from an invertible complex intertwiner \(P+iQ\) between real
+modules, one obtains an invertible real intertwiner \(P+sQ\) for
+some \(s\in\R\), by considering its determinant polynomial.
+
+\subsection{The seven-dimensional model}\label{sub:sevenmodel}
+Put \(F=\SL_2(\F_8)=\PSL_2(\F_8)\), of order 504. For
+\(\lambda\in\F_8^\times\setminus\{1\}\), let
+\(u=1+\lambda+\lambda^{-1}\ne0\), since there is no element of order
+three in \(\F_8^\times\). The matrices
+\[
+ x=\begin{pmatrix}1&u\\0&1\end{pmatrix},\qquad
+ y=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+\]
+have orders two and three, and \(xy\) has eigenvalues
+\(\lambda,\lambda^{-1}\). We thus have a homomorphism \(\D\to F\).
+
+We use the character appearing as \(\chi_2\) in
+\cite[Table 1]{Gildea}. Here is a verification. Let \(U\) be the upper
+unitriangular subgroup of order eight and \(T\) the norm-one subgroup
+of \(\F_{64}^\times\) of order nine, acting by multiplication on
+\(\F_{64}\) over \(\F_8\). Choose a nontrivial character \(\psi\) of \(U\)
+and a character \(\theta\) of \(T\) of order three. The virtual character
+\[
+ \chi=\Ind_U^F\psi-\Ind_T^F\theta
+\]
+has degree \(63-56=7\). Nonidentity unipotents form one class with
+centralizer of order eight, so the induced character formula gives
+the value \(\sum_{v\in U\setminus\{1\}}\psi(v)=-1\).
+Nonidentity split semisimple elements give zero. The nonsplit semisimple
+classes meet \(T\) in the four inverse pairs of nonidentity elements,
+and the centralizers have order nine. These class descriptions follow
+by the rational canonical form in dimension two. A conjugating matrix
+can be scaled to have determinant one since squaring is bijective on
+\(\F_8^\times\). At \(v\in T\setminus\{1\}\) the value is
+\(-\theta(v)-\theta(v)^{-1}\), equal to \(-2\) on elements of order
+three and \(1\) on elements of order nine. Hence
+\[
+ \langle\chi,\chi\rangle_F
+   =(49+63+56(4+3))/504=1.
+\]
+The positive degree makes this an irreducible character. It has a real
+form since it is real-valued of odd degree. Indeed a commuting invertible
+antilinear map squares to a real scalar by Schur's lemma, and taking
+determinants shows that scalar is positive.
+
+Restrict this real module to \(\D\). The eigenvalue multiplicities at
+\(x,y\) are \((3,4)\) and \((1,3,3)\). The action of \(\langle z\rangle\)
+is regular since every nonidentity power has trace zero.
+By \eqref{eq:weil}, \(h^1=2+2b\) where \(b\) is the multiplicity of the
+trivial module. If reducible over \(\R\), the restriction is completely
+reducible by finiteness, and the preceding analysis forces \(K_\R\)
+plus a trivial line. That module has \(h^1=2\), whereas \(b=1\)
+would give four. Thus the restriction is real simple, hence absolutely
+simple by odd dimension. This gives \(V\) and finishes the proof of
+Proposition~\ref{prop:small}. We will recover the exact orders of the
+two finite images from the homology of their surface covers.
+
+\section{The extremal groups}\label{sec:seven}
+
+Let \(G=\pi_1\Sig\). Milnor \cite[Lemma 3.1 and Corollaries 3.2, 6.5]{Milnor}
+identifies \(G\) with the commutator subgroup of the preimage of
+\(\D(2,3,7)\) in the universal cover of \(\PSL_2(\R)\).
+The preimage has abelianization of order \(|21+14+6-42|=1\).
+Thus \(G\) equals the preimage and has presentation
+\begin{equation}\label{eq:G}
+ G=\langle X,Y,Z\mid X^2=Y^3=Z^7=XYZ\rangle .
+\end{equation}
+The common value \(h\) generates its infinite cyclic center.
+Write \(\D=G/\langle h\rangle\).
+
+\subsection{A real obstruction from a quaternionic module}
+In applying Theorem~\ref{thm:formula} it is important to allow modules
+on which \(h\) acts by \(-I\). These can carry faithful projective
+holonomy in just two dimensions.
+
+\begin{lemma}\label{lem:minus}
+Suppose \(U,W\) are simple \(G\)-modules with \(h\) acting by \(-I\),
+and \(\dim U=2\). If both are complex and \(\dim W=2\), or both are
+real and \(\dim W\in\{2,4\}\), then
+\[
+ H^1(\D,\Hom(U,W))=0 .
+\]
+\end{lemma}
+\begin{proof}
+All determinants are one by perfectness. A two-dimensional module
+with this central action is simple even over \(\C\), as a one-dimensional
+factor would be trivial. No generator can act by a scalar, by
+\eqref{eq:G}. Hence on each such module the spectra of \(X,Y\) are
+\(\{i,-i\}\) and \(\{\eta,\bar\eta\}\), where \(\eta=\exp(\pi i/3)\),
+and \(Z\) has distinct eigenvalues.
+For two such modules \(s_X=s_Y=2\). If they are nonisomorphic,
+\eqref{eq:hom} gives \(h^1=-s_Z\le0\). If isomorphic, \(s_Z=2\)
+cancels the two invariant terms. This also treats a real \(W\)
+of dimension four whose complexification is reducible, since its
+complex factors have even dimension by the determinant condition.
+
+Suppose then that \(W\) is real of dimension four with simple
+complexification. Write, on \(U\) in a suitable real basis,
+\[
+ X=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+As \(\tr Y=\det Y=1\), we have
+\begin{equation}\label{eq:realspectrum}
+ (\tr XY)^2-3=(b-c)^2-3=(a-d)^2+(b+c)^2\ge0.
+\end{equation}
+Now \(Z=-(XY)^{-1}\). For \(\xi=\exp(\pi i/7)\) its eigenvalues
+are \(\xi^{\pm j}\), \(j=1,3,5\). Only \(j=1\) satisfies
+\eqref{eq:realspectrum}.
+
+On \(W\), the eigenvalues \(i,-i\) of \(X\) have multiplicity two each.
+The eigenvalues \(\eta,\bar\eta\) of \(Y\) have equal multiplicity \(l\),
+with \(4-2l\) remaining copies of \(-1\). Here \(l\ne0\), since
+otherwise \(Y\) would be scalar. If the cohomology were nonzero,
+\eqref{eq:hom} would give
+\[
+ 0<8-4-2l-s_Z .
+\]
+As \(s_Z\) is even by conjugation, we get \(l=1,\ s_Z=0\).
+On \(W_\C\) the centralizer bound gives \(8+6+\dim C(Z)\le18\),
+so all four eigenvalues of \(Z\) are distinct. A single copy of
+\(-1\) cannot occur, since the remaining nonreal eigenvalues come in
+pairs. Thus the spectrum must be \(\xi^{\pm3},\xi^{\pm5}\).
+
+To test this spectrum over \(\R\), put \(v=\tfrac12+i\cos(3\pi/7)\)
+and \(s=(1-|v|^2)^{1/2}\). Define
+\[
+ X_0=\diag(i,-i),\quad
+ Y_0=\begin{pmatrix}v&s\\-s&\bar v\end{pmatrix},\quad
+ Z_0=-(X_0Y_0)^{-1}.
+\]
+The matrices are in \(\SU_2\) and \(\tr Z_0=2\cos(3\pi/7)\).
+They satisfy \eqref{eq:G} with common value \(-I\), defining a
+complex module \(L\). The weights \(3,1,-1,-3\) show that
+\(\Sym^3 L\) has exactly the local spectra of \(W_\C\), using
+\(9\equiv-5\bmod 14\). The sum in \eqref{eq:hom} is \(8+6+4>16\),
+so \(\Sym^3 L\simeq W_\C\) by simplicity of \(W_\C\).
+
+The commuting antilinear map \((u,w)\mapsto(-\bar w,\bar u)\)
+on \(L\) induces one on \(\Sym^3 L\) squaring to \(-I\).
+Every commuting antilinear isomorphism of this simple module is a
+scalar multiple of it, hence squares to a negative real multiple of
+\(I\). This contradicts the existence of the real form \(W\).
+\end{proof}
+
+\subsection{The two thresholds}
+\begin{prop}\label{prop:G}
+For \(G\), the detection dimensions are five over \(\C\) and eight
+over \(\R\). Any complex detector of dimension at most six or real
+detector of dimension at most nine admits a filtration with diagonal
+modules
+\begin{equation}\label{eq:layers}
+ \one^a,\quad W,\quad \one^b,\qquad a,b\ge1,\quad a+b\le3,
+\end{equation}
+where \(W\) is one of the simple modules in
+Proposition~\ref{prop:small} over the corresponding field.
+The image of \(h\) is \(I+T\), where \(T^2=0\) and \(\rank T=1\).
+Moreover \(\ld_\C G=7\) and \(\ld_\R G=10\).
+\end{prop}
+\begin{proof}
+Apply Theorem~\ref{thm:formula}, writing \(u=\dim U,\ w=\dim W\)
+for the extracted pair. Perfectness implies
+\(\alpha^u=\alpha^w=1\) for the common scalar \(\alpha\).
+
+Over \(\C\), \(2u+w\le6\). If \(u=2\), simplicity forces
+\(\alpha=-1\), since \(\D\) has no simple module of degree two.
+Then \(w=2\), excluded by Lemma~\ref{lem:minus}. Thus \(u=1\),
+\(\alpha=1\), and Proposition~\ref{prop:small} forces \(W=K\) or
+\(\bar K\). This accounts for at least five dimensions.
+
+Consequently a nonreal eigenvalue with nontrivial Jordan block in a
+real detector would cost at least ten dimensions. Up to dimension nine
+we may work over \(\R\) with \(2u+w\le9\).
+For \(u=1\), Proposition~\ref{prop:small} gives precisely \(K_\R\)
+or \(V\). For \(u=2\) the preceding argument gives \(\alpha=-1\)
+and \(w=2\) or \(4\), excluded by Lemma~\ref{lem:minus}.
+For \(u=3\) we have \(\alpha=1,\ w\le3\).
+The case \(w=1\) is excluded by Proposition~\ref{prop:small} applied
+to \(U^*\), and \(w=2\) is impossible. If \(w=3\), both modules
+are absolutely simple. The multiplicity products satisfy
+\(s_X=5,\ s_Y=3,\ s_Z\ge1\), since each real three-dimensional
+module has a \(Z\)-fixed vector. For nonisomorphic complexifications
+this forces vanishing in \eqref{eq:hom}. For isomorphic ones the
+three eigenvalues of \(Z\) are distinct, so \(s_Z=3\) and
+\(9-5-3-3+2=0\). Finally, \(u=4\) requires \(w=1\) and
+\(\alpha=1\), excluded again by the proposition applied to \(U^*\).
+
+In every remaining case the three specified composition factors
+account for all but at most one dimension. Any additional line is
+trivial. In a composition series of the full representation, combine
+the factors on either side of the unique nontrivial factor \(W\).
+On each of the two resulting subquotients the action is trivial,
+since a perfect group has no nontrivial unipotent image.
+In the resulting triangular form \(h\) has identity diagonal.
+Its two adjacent blocks intertwine \(W\) and trivial modules by
+centrality, and hence vanish. The top right block must be nonzero.
+This forces \(a,b\ge1\) and, since \(a+b\le3\), the block has rank one.
+This proves \eqref{eq:layers} on the entire space, without assuming
+the truncated submodule in \eqref{eq:three} has a complement.
+
+The diagonal image is finite, so these detectors cannot be faithful.
+Conversely take \(U=\one\) and any of the indicated modules \(W\)
+in \eqref{eq:build}. All these types occur, in particular the
+detectors in dimensions five and eight. Adjoining the two-dimensional
+lift in Lemma~\ref{lem:lift} gives faithful representations in dimensions
+seven and ten, as its kernel lies in the fiber.
+\end{proof}
+
+\subsection{All Seifert invariants over the extremal base}\label{sub:roots}
+Let \(E\) have presentation \eqref{eq:presentation} over \(\sph{2,3,7}\).
+Put \(n=42d-21a-14b-6c\), reversing the choice of \(t\) to make
+\(n>0\). Modulo \(2,3,7\) this number is congruent respectively to
+\(a,b,c\), so \((n,42)=1\). The elements
+\[
+ X=x t^{(n-a)/2},\qquad Y=y t^{(n-b)/3},\qquad
+ Z=z t^{(n-c)/7}
+\]
+have \(X^2=Y^3=Z^7=XYZ=t^n\). The resulting homomorphism
+\(G\to E\) is the identity on the triangle quotient and is injective on
+the center, hence injective. It follows that
+\begin{equation}\label{eq:root}
+ E=(G\times\langle t\rangle)/\langle h t^{-n}\rangle,\qquad
+ [E,E]=G,\qquad [E:G]=|E_{\ab}|=n.
+\end{equation}
+Indeed \(E=G\langle t\rangle\), the intersection is
+\(\langle t^n\rangle\), and \(G\) is perfect. Every positive integer
+coprime to 42 occurs, by taking \(a=b=c=d=n\) in the unnormalized
+Seifert invariants. Equivalently start with the product circle bundle
+over a pair of pants, choose lifts of its boundary curves with product
+\(t^d\), and fill along the primitive slopes \(x^2t^{-a},y^3t^{-b},z^7t^{-c}\).
+
+Restriction to \(G\) gives both lower bounds for detection and both
+for faithfulness. A detector in Proposition~\ref{prop:G} with
+\(h\mapsto I+T\) extends by \(t\mapsto I+T/n\), since \(T\) commutes
+with the image of \(G\). The two-dimensional lift extends by
+\(t\mapsto-I\), as \(n\) is odd. This proves all four dimensions in
+Theorem~\ref{thm:rigid}. In an arbitrary low-dimensional detector of
+\(E\) the rank-one assertion applies to \(t^n\). The image of \(t\)
+itself may carry a finite scalar character over \(\C\).
+
+\section{Varying the third cone order}\label{sec:others}
+
+Let \(E\) be given by \eqref{eq:presentation} with \((p,q)=(2,3)\)
+and \(r\ge8\), and write \(\D_r=\D(2,3,r)\). Retain the lift \(U_0\)
+of Lemma~\ref{lem:lift}. We first give constructions, then exclude
+smaller faithful representations. The determinant \eqref{eq:euler}
+is nonzero, so every character of \(E\) has finite image.
+
+\subsection{An eight-dimensional construction for odd orders}
+Guo's odd-order construction uses an eight-dimensional middle module
+\cite[Lemma 5]{Guo}. We put the uniformizing lift on both outside
+blocks. This leaves room for a real four-dimensional middle module in
+total dimension eight.
+
+\begin{lemma}\label{lem:odd}
+If \(r\ge9\) is odd, then \(\ld_\R E\le8\).
+\end{lemma}
+\begin{proof}
+We seek a real module \(W\) with central scalar \(-1\) whose local
+spectra overlap those of \(U_0\) in multiplicity products \(4,2,0\).
+To separate the spectra at \(z\) use the first two pairs of nontrivial
+\(r\)-th roots, up to a common sign. Put
+\[
+ s=2\cos(2\pi/r),\qquad w=2\cos(4\pi/r),\qquad
+ u=(s+w)/2,\qquad v=\sqrt{s^2+sw+w^2-3}.
+\]
+At \(r=9\), \(s,w\) are distinct roots of \(T^3-3T+1\), so the radicand
+vanishes by subtraction. Both \(s,w\) are positive and strictly
+increasing for \(r\ge9\), so \(v\) is real throughout.
+
+Let \(J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)
+and take two-by-two matrices
+\[
+ A=\tfrac12(I+\sqrt3 J),\qquad
+ B=u(I-\sqrt3 J)+\diag(v,-v),\qquad P=B(I+A)^{-1}.
+\]
+The matrices
+\[
+ X=\begin{pmatrix}P&I\\-I-P^2&-P\end{pmatrix},
+ \qquad Y=\begin{pmatrix}A&0\\0&-I\end{pmatrix}
+\]
+satisfy \(X^2=Y^3=-I_4\). In \(\lambda I-XY\), exchange the two
+block columns, which introduces no sign, and eliminate using the
+upper left identity block. The other diagonal block becomes
+\((I+P^2)A-(\lambda I-P)(\lambda I-PA)=A-\lambda^2 I+\lambda B\).
+Consequently
+\begin{align*}
+ \det(\lambda I-XY)
+ &=\det(\lambda^2I-\lambda B-A)\\
+ &=\lambda^4-2u(\lambda^3+\lambda)+(4u^2-v^2-1)\lambda^2+1\\
+ &=(\lambda^2-s\lambda+1)(\lambda^2-w\lambda+1).
+\end{align*}
+Here \(\det B=4u^2-v^2\) and
+\(\tr(\operatorname{adj}(B)A)=-2u\).
+All four roots are distinct, even at \(r=9\), and \((XY)^r=I\).
+
+Let \(t\) act by \(-I\). Give \(Y\) the sign making its cube
+\((-1)^bI\). Give \(X\) the sign making the \(r\)-th power of
+\((-1)^d(XY)^{-1}\), with the adjusted signs, equal to \((-1)^cI\).
+This is possible since \(r\) is odd and leaves \(X^2=(-1)^aI\).
+We have constructed \(W\). At \(x\) both eigenvalues of \(U_0\)
+occur twice in \(W\). At \(y\) the nonreal pair occurs once, since
+the cube is prescribed. At \(z\) the eigenvalues of \(U_0\) are
+\(\exp(\pm\pi i/r)\) up to a common sign. Neither sign gives overlap
+with the chosen pairs, since \(1\) is incongruent to
+\(\pm2,\pm4\) modulo \(r\). Thus the two invariant terms in
+\eqref{eq:hom} vanish and
+\[
+ h^1(\Hom(U_0,W))=8-4-2=2.
+\]
+Construction~\eqref{eq:build} with outer module \(U_0\) is faithful.
+No simplicity assumption on \(W\) is required.
+\end{proof}
+
+\begin{remark}
+The relation \(X^2=Y^3\) before the sign changes gives a representation
+of the braid group on three strands. Indeed the matrices
+\(Y^{-1}X\) and \(X^{-1}Y^2\) satisfy the braid relation.
+Tuba and Wenzl \cite[Main Theorem 2.9]{TW} classify simple modules of
+degree at most five over algebraically closed fields. Here the explicit
+real matrices allow us to prescribe both the cone spectra and the
+fiber action, including at the endpoint \(r=9\).
+\end{remark}
+
+\subsection{Characters and smaller upper bounds}
+Let \(D\) be the real three-dimensional adjoint module of the
+uniformizing holonomy. Its complexification has eigenvalues
+\(1,\exp(\pm 2\pi i/j)\) at a cone of order \(j\), with multiplicities.
+
+\begin{lemma}\label{lem:chars}
+The following upper bounds hold.
+\begin{enumerate}
+\item If \(3\mid r\), then \(\ld_\C E\le5\) and \(\ld_\R E\le7\).
+\item If \(r\) is even, then \(\ld_\R E\le7\). If \(6\mid r\), this
+improves to \(\ld_\R E\le6\).
+\item If \(r\equiv2\pmod4\), then \(\ld_\C E\le4\) and \(\ld_\R E\le6\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), use the character \(\chi\) of \(\D_r\) with values
+\((1,\omega,\omega^{-1})\) on \(x,y,z\). On \(\Hom(\chi,D_\C)\)
+the fixed dimensions are \(1,1,0\), since \(r>3\). Thus \(h^1>0\)
+by \eqref{eq:weil}. Take outside blocks \(\chi,\chi\) and middle
+block \(D_\C\). Over \(\R\) take the real two-dimensional module
+underlying \(\chi\) and the real module \(D\). The cohomology is
+nonzero by complexification. The construction is faithful in both
+cases because \(D\) is faithful on the base.
+
+For (2) the seven-dimensional bound is Guo's
+\cite[Theorem 2(5) and Lemma 6(iii)]{Guo}. To recall the calculation,
+twist the fourth symmetric power of the uniformizing representation
+by the character \((-1,1,-1)\). The even symmetric power is defined
+on \(\PSL_2(\R)\). Its weights at a cone of order \(j\) are the powers
+\(-2,-1,0,1,2\) of \(\exp(2\pi i/j)\). After twisting, the fixed
+dimensions are \(2,1,0\). The module is projectively faithful, so
+trivial outside lines suffice.
+For \(6\mid r\), use instead the character
+\((-1,\omega,-\omega^{-1})\) of \(\D_r\). Its underlying real plane
+has no fixed vectors at any cone, so has \(h^1=2\). With trivial
+outside lines this gives a four-dimensional detector. Adjoin \(U_0\).
+
+For (3), a character \(\theta\) of \(E\) itself is available. Set
+\[
+ \theta(t)=-1,\quad \theta(x)=i,\quad \theta(y)=(-1)^b,\quad
+ \theta(z)=(-1)^d(\theta(x)\theta(y))^{-1}.
+\]
+The last value is \(\pm i\) and its \(r\)-th power is \(-1=(-1)^c\).
+The local fixed dimensions in \(\Hom(\theta,(U_0)_\C)\) are
+\(1,0,0\). In particular the projective order \(r\) at \(z\) rules
+out the eigenvalues \(\pm i\) on \(U_0\). This gives complex
+dimension four, with \(\theta\) on the outside. For the real
+construction interchange the roles. Use \(U_0\) on the outside
+and the real plane underlying \(\theta\) in the middle.
+The local fixed dimensions in the corresponding Hom space are
+\(2,0,0\), so \(h^1>0\) again. Both representations retain the
+projectively faithful block \(U_0\).
+\end{proof}
+
+\subsection{The complex lower bounds}
+In the rest of the section take a pair \(U,W\) provided by
+Theorem~\ref{thm:formula}, of dimensions \(u,w\). When either is a
+line, twist both by the inverse of that character. The Hom module
+is unchanged, and we are testing \(H^1\) of a simple \(\D_r\)-module
+or its dual. These have the same \(h^1\) by \eqref{eq:pairing}.
+Twisting also preserves projective kernels.
+
+In complex dimension at most four, \(u=w=1\) leaves at most one
+more line, so all composition factors then have finite image.
+The only remaining pair is \(u=1,w=2\). After twisting let \(B\) be
+the resulting simple two-dimensional \(\D_r\)-module. No generator
+can act by a scalar, since the image would be abelian. Thus \(x\)
+has eigenvalues \(1,-1\). Positive \(h^1(B)\) forces \(y,z\) to have
+no fixed vector. The eigenvalues of \(y\) are therefore the two
+primitive cube roots, and \(\det z=-1\).
+This is impossible for odd \(r\). For \(4\mid r\) the roots of \(z\)
+are \(\lambda,-\lambda^{-1}\) with \(\lambda^r=1\), so
+\begin{equation}\label{eq:half}
+ B(z^{r/2})=\lambda^{r/2}I=\pm I .
+\end{equation}
+The inverse image of the normal closure of \(z^{r/2}\ne1\) in
+\(\D_r\) acts by scalars on every composition factor. The obstruction
+at the end of Section~\ref{sec:triangles} excludes faithfulness.
+This proves the complex equalities in Theorem~\ref{thm:table}.
+
+\subsection{Small real modules of the base}
+The abelianization of \(\D_r\) is cyclic of order \(\gcd(6,r)\),
+by abelianizing the free product of the order-two and order-three
+groups and imposing \((xy)^r=1\).
+We isolate several facts for which the field of definition matters.
+
+\begin{lemma}\label{lem:smallreal}
+Let \(B\) be a simple real \(\D_r\)-module.
+\begin{enumerate}
+\item If \(\dim B=1\) or \(3\), then \(h^1(B)=0\).
+\item If \(\dim B=2\), its image is finite. If \(x\) is nonscalar,
+then \(h^1(B)=0\).
+\item If \(\dim B=4\) and \(B\) is absolutely simple, then \(h^1(B)=0\).
+\item For odd \(r\), all such \(B\) of dimension at most five have
+\(h^1(B)=0\), and those of dimension two come from characters of order
+three.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every real character is trivial at \(y\), so the first assertion in
+dimension one follows from \eqref{eq:weil}, including the trivial case.
+In dimension three we have absolute simplicity. The involution \(x\)
+is nonscalar, and \(y\) fixes at least a line. If \(x\) fixes two
+dimensions this suffices. Otherwise \(\det x=\det y=\det z=1\) and
+\(z\) fixes a line as well.
+
+In dimension two, if \(x\) is scalar the image is finite abelian.
+Otherwise \(\det z=\det x=-1\). Both \(x,z\) are then involutions
+with a fixed line, since they have finite order and are real.
+Their product has order dividing three, so the image is finite
+dihedral and \eqref{eq:weil} gives the vanishing.
+
+In dimension four work over \(\C\) under the absolute simplicity
+hypothesis. An eigenspace of \(x\) of dimension at least three
+would meet a repeated eigenspace of \(y\), giving a common eigenline.
+Hence \(x\) fixes two dimensions. If \(y\) has no fixed vector, then
+\(y^2+y+I=0\). For an eigenvector \(v\) of \(xy\) with eigenvalue
+\(\lambda\), we have \(yv=\lambda xv\) and \(yxv=\lambda^{-1}y^2v\).
+Thus \(\langle v,xv\rangle\) is a proper nonzero invariant subspace.
+It follows that \(y\) has a fixed vector and, by realness, at least
+two fixed dimensions. This proves (3).
+
+For odd \(r\), every complex character is trivial on \(x\), so its
+\(h^1\) vanishes. There is no simple complex two-dimensional module,
+since its determinant would force \(x\) to be scalar. This accounts
+for real planes and rules out a real simple four-dimensional module
+with reducible complexification. In real dimension five each fixed
+dimension is odd, since \(\det x=1\) and \(y,z\) have odd order.
+Positive \(h^1\) requires all three to equal one. Then the negative
+eigenspace of \(x\), of dimension four, meets a two-dimensional
+nonreal eigenspace of \(y\) upon complexification. The resulting
+eigenvalue of \(xy\) has even order, contrary to odd \(r\).
+\end{proof}
+
+\subsection{Completing the real lower bounds}
+First a faithful representation of dimension at most five is
+impossible for every \(r\) under consideration. A nonreal eigenvalue
+of \(t\) carrying a nontrivial Jordan block costs at least
+\(2(2+1)=6\) dimensions. For real scalar \(-1\) both \(u,w\) are even,
+since \(x^2=-I\) on both modules, again costing at least six. For
+scalar \(1\) the choices are \(u=1,\ w\le3\) or \(u=2,\ w=1\).
+After twisting, Lemma~\ref{lem:smallreal} leaves only a plane with
+finite image. All the specified factors have finite image and at most
+one dimension remains. Hence the full image is virtually unipotent.
+This proves sharpness in the last row of Theorem~\ref{thm:table}.
+
+It remains to consider odd \(r\), and \(4\mid r\) with \(3\nmid r\).
+In these cases every complex character of \(\D_r\) is trivial at \(x\)
+or \(y\), so \(h^1\) of every character vanishes. The cost of a
+nonreal eigenvalue carrying a nontrivial Jordan block is now at least
+eight, since \(u=w=1\) is impossible after twisting.
+
+For real scalar \(-1\) in dimension at most seven we must have
+\(u=w=2\). Both planes are absolutely simple. Indeed any complex
+character factor on either would take \(x\) to \(\pm i\), and \(y\)
+to a sixth root of unity. The order of the resulting value on \(z\)
+is divisible by four but not by eight. For \(r\) odd its \(r\)-th
+power cannot be a sign, and for \(4\mid r\) that power has odd order
+whereas \(t^c=-I\). Thus \(y\) is nonscalar on both planes and has the
+same nonreal conjugate pair on each, determined by \(y^3=(-1)^bI\).
+We have \(s_x=s_y=2\). As in Lemma~\ref{lem:minus}, \eqref{eq:hom}
+gives zero for nonisomorphic complexifications, and in the isomorphic
+case \(s_z\ge2\) cancels both invariant terms. This argument would
+fail for \(r\equiv2\pmod4\), exactly where the character in
+Lemma~\ref{lem:chars}(3) occurs.
+
+For the remaining scalar \(1\) we distinguish the two cases.
+\begin{itemize}
+\item If \(r\) is odd, the pairs with \(u=1,\ w\le5\) or
+\(u=3,\ w=1\) are excluded by Lemma~\ref{lem:smallreal}(4).
+For \(u=2\) a real simple plane requires \(3\mid r\). In total
+dimension at most six this leaves \(w\le2\), and the complexified
+Hom module is a sum of characters with vanishing \(h^1\).
+Thus the required dimension is at least seven when \(3\mid r\)
+and at least eight otherwise.
+\item Suppose \(4\mid r,\ 3\nmid r\), and the total dimension is
+at most six. For \(u=1,\ w\le4\), after twisting there is no simple
+real plane with nonzero \(h^1\), since the abelianization has order
+two and a simple plane with scalar \(x\) would be abelian.
+By Lemma~\ref{lem:smallreal} only a non-absolutely-simple module of
+dimension four can remain. Its complexification is a pair of conjugate
+simple planes with positive \(h^1\). By \eqref{eq:half} the element
+\(z^{r/2}\) acts by the same sign on both. The three specified real
+factors exhaust the dimension, and the normal closure argument again
+excludes faithfulness. For \(u=2,w=1\) twisting gives the same vanishing
+for a simple plane. For \(u=w=2\) all factors have finite image and
+no dimension remains.
+\end{itemize}
+Together with Lemmas~\ref{lem:odd} and~\ref{lem:chars} and
+Section~\ref{sub:roots}, this proves Theorem~\ref{thm:table}.
+
+\section{The gap below ten}\label{sec:geometry}
+
+We finish the proof of Theorem~\ref{thm:main}. The two cases where
+Guo's bounds outside the family \(\sph{2,3,r}\) exceed eight are
+\(\sph{2,q,r}\) with \(q\ge4\), and a closed nonorientable hyperbolic
+base with orientable total space.
+
+\subsection{The remaining triangle groups}
+Order the cone orders as \(p\le q\le r\) and suppose the base is
+hyperbolic. For \(p\ge3\), the fourth symmetric power of the uniformizing
+representation has one fixed dimension at each cone, since its weights
+are \(-2,-1,0,1,2\). It is projectively faithful, so
+\eqref{eq:weil} and the construction with trivial outside lines give
+a faithful real representation of dimension seven, as in
+\cite[Theorem 2(5)]{Guo}. If the Euler class vanishes over \(\R\),
+the same construction still works with zero cup product.
+
+\begin{prop}\label{prop:24}
+For the extension \eqref{eq:presentation} over a hyperbolic triangle
+orbifold with \(p=2,\ r\ge q\ge4\),
+one has \(\ld_\C E\le6\) and \(\ld_\R E\le8\).
+\end{prop}
+\begin{proof}
+Use the outside module \(U_0\) of Lemma~\ref{lem:lift}.
+Write the traces of \(y,z\) on \(U_0\) as
+\(\delta_y\,2\cos(\pi/q)\) and \(\delta_z\,2\cos(\pi/r)\),
+where the signs are those of the fixed lift.
+We construct a second, complex plane by tripling both angles. Put
+\[
+ X'=\diag(i,-i),\qquad
+ Y'=\begin{pmatrix}u&1\\uv-1&v\end{pmatrix},\qquad
+ Z'=(-1)^d(X'Y')^{-1},
+\]
+where \(u,v\in\C\) solve
+\[
+ u+v=\delta_y\,2\cos(3\pi/q),\qquad
+ i(u-v)=(-1)^d\delta_z\,2\cos(3\pi/r).
+\]
+The determinants are one and the traces at \(y,z\) are the desired
+ones. For \(j=q,r\), the numbers \(\exp(\pm3\pi i/j)\) are distinct
+and have the same \(j\)-th powers as \(\exp(\pm\pi i/j)\).
+Thus \eqref{eq:presentation} holds with \(t=-I\). The new module
+\(W\) need not be projectively faithful. At \(y,z\) its spectrum is
+disjoint from that of \(U_0\) and at \(x\) it agrees with it.
+Equation~\eqref{eq:hom} gives \(h^1(\Hom((U_0)_\C,W))=4-2=2\).
+This yields complex dimension six. Over \(\R\), keep \(U_0\) and
+restrict scalars only in \(W\). The real Hom space is the underlying
+real space of the preceding complex Hom module, so \(h^1=4\).
+This gives real dimension eight. In either case \(U_0\) detects the
+base projectively. The construction uses only the sufficiency part
+of Theorem~\ref{thm:formula}, valid for any extension class.
+\end{proof}
+
+For clarity, a vanishing real Euler class in a central extension
+allows an even simpler argument. If \(c=\dd f\), the homomorphism
+\(t^ms(p)\mapsto m+f(p)\) detects \(t\) on an affine line.
+Together with the faithful three-dimensional adjoint action on the
+base it gives a faithful representation of dimension five.
+
+\subsection{Orientation and the other bases}
+We give the geometric reductions to specify the boundary and
+orientation conventions. We use Seifert fibrations in the sense of
+Scott \cite[Section 3]{Scott}, allowing fibered solid Klein bottles.
+If a compact Seifert fibered space has boundary, the boundary is
+saturated, and doubling by the identity gives a closed Seifert
+fibered space. The fold is a retraction, so the original fundamental
+group embeds in that of the double, even for compressible boundary.
+
+A closed Seifert fibered space carries one of the six Seifert
+geometries \cite[Theorem 5.3(ii)]{Scott}. For \(S^3\) and \(\mathbb E^3\)
+the isometry groups embed in \(\GL_4(\R)\) by orthogonal and affine
+actions. For \(S^2\times\R\) and \(\bH^2\times\R\) take the direct sum
+of the three-dimensional orthogonal or Lorentz action with the affine
+line action. For Nil, exponential coordinates give the multiplication
+\[
+ (v,s)(w,u)=(v+w,s+u+\tfrac12\det(v,w)),
+ \qquad v,w\in\R^2 .
+\]
+Left translation is affine and the stabilizer acts by
+\((w,u)\mapsto(Aw,(\det A)u)\), \(A\in O(2)\). Thus four real
+dimensions suffice. These descriptions of the full isometry groups
+are recalled in \cite[Section 4]{Scott}.
+
+Every isometry of \(\htwo\) preserves orientation. Thus a nonorientable
+Seifert space, after doubling if necessary, is covered by the preceding
+bounds, in agreement with \cite[Corollary 3(2)]{Guo}.
+For an orientable Seifert space with boundary, Guo
+\cite[Theorem 2(1)--(2) and Corollary 3(1)(ii)]{Guo} gives a bound of
+six over either type of base. Here is a direct reduction. No fibered
+solid Klein bottle occurs in an orientable total space. The base is
+a surface with boundary and interior cone points. Eliminating one
+boundary generator shows that its group is a free product of a free
+group and the finite cyclic cone groups. It has a free subgroup of
+finite index, for instance the kernel of the map to the product of the
+cyclic factors that kills the free generators. It therefore has zero
+second cohomology over \(\R\) with arbitrary coefficients. The group
+acts faithfully on \(\bH^2\) by a discrete action when the base is
+hyperbolic, hence has a faithful real three-dimensional representation.
+For nonnegative orbifold Euler characteristic with boundary the
+base group is cyclic or infinite dihedral, as follows by counting the
+cones on the disk, annulus or M\"obius band. These groups likewise
+embed in \(\GL_3(\R)\).
+Pullback to the contractible orbifold universal cover of the base
+gives an ordinary circle bundle. Thus the regular fiber generates an
+infinite cyclic kernel, including for a disk with at most one cone point.
+If \(\tau\) denotes the fiber orientation character, the extension
+cocycle with values in \(\R_\tau\) is \(\dd_\tau f\).
+The map \(t^ms(p)\mapsto (u\mapsto\tau(p)u+m+f(p))\) and the
+base representation give a faithful real representation in dimension
+five. This argument needs no fixed-point-free action of the base group.
+
+For a closed orientable total space it remains to treat
+\(\htwo\). The vertical fibration gives a closed hyperbolic base
+orbifold \cite[Theorem 4.15 and pp.~465--466]{Scott}. A choice of this
+fibration suffices, since the equality condition in
+Theorem~\ref{thm:main} is existence of a fibration.
+If the base is orientable of genus \(l\) with \(s\) cone points and is
+not triangular, the adjoint module \(D\) satisfies
+\(h^1(D)\ge6l-6+2s>0\) by \eqref{eq:weil}. Each cone fixes a line.
+The scalar outside blocks in \eqref{eq:build} give dimension five.
+
+For a nonorientable base let \(k\) denote its number of crosscaps
+and \(s\) its number of cones. The fiber character is the orientation
+character \(\eps\) of the base. Take the real adjoint module \(D\) of
+\(\PGL_2(\R)\) restricted to the base group \(\Gamma\). It is faithful.
+The cellular count of Section~\ref{sub:duality} now gives
+\[
+ h^1(D)\ge 3(k-2)+2s>0.
+\]
+For \(k=1,2\) hyperbolicity requires \(s\ge2,1\), respectively.
+The orientation twist of \eqref{eq:pairing} supplies classes in
+\(H^1(\Gamma,D^*\otimes\eps)\) and \(H^1(\Gamma,D)\) with cup product
+equal to the extension class in \(H^2(\Gamma,\R_\eps)\).
+For cocycles \(a,b\) representing them, solve
+\(\dd_\eps z=c-a\smile b\). The representation is
+\[
+ t^ms(p)\longmapsto
+ R(a(p),b(p),m+z(p))\diag(\eps(p),D_p,1).
+\]
+The top right coordinate transforms with sign \(\eps(p)\), giving
+precisely the fiber exponent \(m+\eps(p)n+c(p,q)\) in a product.
+The resulting five-dimensional representation is faithful.
+
+\subsection{Conclusion of the uniform bounds}
+The bounds over \(\sph{2,3,r}\) are real bounds of at most eight
+except at \(r=7\). To obtain a uniform complex bound of seven also
+in the real dimension eight cases, let \(\zeta=\exp(2\pi i/r)\)
+and \(Y=\diag(1,\omega,\omega^{-1})\). We use a rank-one
+interpolation as in \cite[Lemma 3.2]{Graph}, varying the last order.
+Choose \(X=-I+\mathbf e v^{\mathsf T}\), with \(\mathbf e\) the column
+of three ones, so \(XY\) has eigenvalues \(\zeta,\zeta^2,\zeta^{-3}\).
+Indeed, for \(d_i=Y_{ii}\),
+\[
+ \det(TI-XY)=\prod_i(T+d_i)
+       -\sum_i v_i d_i\prod_{j\ne i}(T+d_j).
+\]
+Evaluation at the three distinct \(-d_i\) determines the coefficients
+for any prescribed monic cubic. The determinant condition gives
+\(v^{\mathsf T}\mathbf e=2\), so \(X^2=I\).
+The three prescribed roots are distinct and different from one for
+\(r\ge7\). With \(Z=(XY)^{-1}\) the fixed dimensions are \(1,1,0\),
+so \(h^1=1\) by \eqref{eq:weil}. This gives a five-dimensional detector.
+Adjoin the complexification of \(U_0\) to obtain dimension seven.
+
+Of the eight geometries only \(\bH^3\) and Sol remain.
+The former has its four-dimensional Lorentz action.
+In Sol coordinates the translations are
+\[
+ (x,y,z)\longmapsto(a+e^{-c}x,b+e^c y,c+z),
+\]
+and the stabilizer of the identity is generated by sign changes of
+\(x,y\) and \((x,y,z)\mapsto(y,x,-z)\) \cite[pp.~470--471]{Scott}.
+Thus the full isometry group is affine in three dimensions.
+This covers orientation-reversing actions and Sol semi-bundles as well.
+All the real representations of dimension at most seven also give
+complex representations of the same dimension. Proposition~\ref{prop:24},
+the preceding interpolation and Section~\ref{sub:roots} finish
+Theorem~\ref{thm:main}.
+
+\section{The kernels and the integral images}\label{sec:kernel}
+
+We now prove the structural part of Theorem~\ref{thm:rigid}.
+We first work over the homology sphere and then adjoin a root of the
+central generator. Throughout this section a low-dimensional detector
+means a complex detector in dimension at most six or a real detector
+in dimension at most nine.
+
+\subsection{Two surface covers}
+Let \(\rho\) be a low-dimensional detector of \(G\).
+Use the filtration \eqref{eq:layers}, write \(F\) for the image on \(W\),
+and set
+\[
+ \Lambda=\ker(\D\to F),\qquad L=\ker(G\to F),\qquad
+ \Pi=\rho(G),\qquad N=\rho(L).
+\]
+Since \(W\) is a composition factor, \(\ker\rho\subset L\).
+Thus \(N\) is normal in \(\Pi\) and \(\Pi/N=F\).
+The quotient maps take the cone generators to elements of exact orders
+two, three and seven, since killing any one would give trivial image.
+Every torsion element of \(\D\) is conjugate to a power of a cone
+generator, by considering its fixed point in the plane. It follows that
+\(\Lambda\) is torsion-free. The surface \(S=\bH^2/\Lambda\) has genus
+\(g\) given by
+\begin{equation}\label{eq:genus}
+ 2g-2=|F|/42 .
+\end{equation}
+For every simple complex \(F\)-module \(B\), restriction and the
+vanishing of positive-degree finite group cohomology give
+\begin{equation}\label{eq:cover}
+ H^1(\D,B)\cong\Hom_F(H_1(S,\C),B).
+\end{equation}
+
+In the Klein case \(|F|\le168\), whereas \(K,K^*\) occur once each in
+homology by Proposition~\ref{prop:small} and \eqref{eq:cover}.
+Hence \(2+|F|/42\ge6\) and equality is forced. In the other case
+\(|F|\le504\) and \(V_\C\) occurs twice, forcing \(2+|F|/42\ge14\),
+again with equality. We conclude that the two finite models used
+in Section~\ref{sec:small} give the full groups, with
+\begin{equation}\label{eq:decomp}
+ (F,H_1(S,\C))\simeq
+ \begin{cases}
+  (\PSL_2(\F_7),K\oplus K^*)&g=3,\\
+  (\PSL_2(\F_8),V_\C\oplus V_\C)&g=7.
+ \end{cases}
+\end{equation}
+In particular the representation on homology is faithful.
+
+The two homology decompositions are classical features of the Klein
+quartic and the Fricke--Macbeath curve. See Jones
+\cite[Section 4]{Jones} and Bisogno, Li, Litt and Srinivasan
+\cite[proof of Proposition 3.4]{BLLS}. Uniqueness of the two finite
+quotient kernels also follows from Macbeath's results \cite{Mac} as formulated in
+\cite[Definition 4.1 and Theorem 4.2]{PR}. Indeed, two distinct kernels
+for a nonabelian simple quotient would give a surjection onto its direct
+square, by considering the image of one kernel in the other quotient.
+Here one can also see uniqueness directly. Any such epimorphism
+preserves the three orders. In the models of Section~\ref{sec:small}
+these orders determine the three spectra up to simultaneous complex
+conjugation. Now apply \eqref{eq:hom} and note that complex conjugation
+leaves the kernel unchanged. What we need is to determine
+the kernel on the infinite central extension, including the part inside
+\(L\).
+
+\subsection{The integral commutator}
+The space of \(F\)-invariant alternating forms on \(H_1(S,\C)\) has
+dimension one. In the first case in \eqref{eq:decomp} the two summands
+are simple, dual and nonisomorphic. In the second, the invariant form
+on \(V_\C\) is symmetric and unique up to scale, by averaging a real
+inner product and applying Schur's lemma. Thus an alternating form is
+given by an alternating form on the two-dimensional multiplicity space.
+In both cases the intersection form \(\Omega\) spans the invariant line.
+
+Plesken and Robertz \cite[p.~232, proof of Corollary 3.4]{PR}
+already encounter a reducible four-dimensional representation of the
+triangle group with image an extension of \(\PSL_2(\F_7)\) by \(\Z^6\).
+We need the central direction as well as the horizontal lattice.
+
+The group \(L\) is the fundamental group of the unit tangent bundle
+of \(S\). Indeed it is the full preimage of \(\Lambda\) in the
+universal cover of \(\PSL_2(\R)\), which acts through \(\PSL_2(\R)\)
+on the unit tangent bundle of the hyperbolic plane. See also
+\cite[p.~202]{Milnor}. The absolute Euler number is \(e=2g-2\).
+Choose signs for a surface basis and the intersection pairing so
+that lifts \(a_i,b_i\in L\) satisfy
+\begin{equation}\label{eq:surface}
+ \prod_{i=1}^g[a_i,b_i]=h^e,\qquad
+ \Omega(\bar a_i,\bar b_j)=\delta_{ij}.
+\end{equation}
+We use \([a,b]=aba^{-1}b^{-1}\) and write bars for the projection
+\(L\to H_1(S,\Z)\). For comparison, collapsing all but one handle of
+such a circle bundle yields a three-dimensional Heisenberg quotient
+detecting the fiber \cite[pp.~13--14]{Stover}. Here the deck action
+will force the entire homology lattice to survive.
+
+In the filtration \eqref{eq:layers}, \(N\) consists of three-block
+upper unitriangular matrices. Its commutators are supported in the
+top right block and are fixed under conjugation by \(\Pi\). Since
+\(\rho(h)\) is central, the commutator descends to an alternating
+bilinear map on \(H_1(S,\Z)\) with values in that additive matrix
+space. It is invariant under \(F\). Applying the preceding uniqueness
+of the alternating form in each coordinate and evaluating at
+\(\bar a_1,\bar b_1\), we find a single element \(c\) such that
+\begin{equation}\label{eq:form}
+ [\rho(u),\rho(v)]=c^{\Omega(\bar u,\bar v)}
+      \quad(u,v\in L),\qquad c^g=\rho(h)^e .
+\end{equation}
+The second equality follows from \eqref{eq:surface}. In particular
+\(c\) has infinite order.
+
+Nondegeneracy of \(\Omega\) shows that \(\rho(u)\) is central in \(N\)
+if and only if \(\bar u=0\). The kernel of \(L\to H_1(S,\Z)\) is
+generated by \(h\) and \([L,L]\). Thus
+\[
+ N/Z(N)\cong H_1(S,\Z),\qquad Z(N)=\langle c,\rho(h)\rangle,\qquad
+ [N,N]=\langle c\rangle.
+\]
+As \(g=3\) or \(7\), \(\gcd(g,e)=1\). Choose integers \(i,j\) with
+\(ei+gj=1\). Then \(z_0=c^i\rho(h)^j\) satisfies
+\[
+ c=z_0^e,\qquad \rho(h)=z_0^g.
+\]
+In particular \(N\cong H_g(e)\). There can be no further relations
+in this presentation. Collecting a word into ordered powers of the
+lifts followed by a central power, a relation first has zero horizontal
+exponents by the integral homology basis, then zero central exponent
+since \(z_0\) has infinite order. The element \(z_0\) is fixed by
+\(\Pi\). As \(F\) has trivial center, \(Z(\Pi)=\langle z_0\rangle\).
+
+\subsection{Kernel and discreteness}
+Every element of the kernel lies in \(L\) and has zero image in
+\(H_1(S,\Z)\). Conversely, take any \(u\in L\) with \(\bar u=0\)
+and write
+\[
+ u=h^s\prod_j[v_j,w_j]\qquad (v_j,w_j\in L).
+\]
+Equations~\eqref{eq:form} give the integral criterion
+\begin{equation}\label{eq:criterion}
+ u\in\ker\rho\quad\Longleftrightarrow\quad
+ gs+e\sum_j\Omega(\bar v_j,\bar w_j)=0 .
+\end{equation}
+The integer is independent of the expression since it is the exponent
+of \(z_0\) in \(\rho(u)\). Thus \(L\) determines the kernel. The two
+kernels are distinct, since their images have finite-index nilpotent
+subgroups of different Hirsch lengths \(2g+1\). More explicitly, the
+rank of the quotient by the center of \(H_g(e)\) remains \(2g\)
+on passage to finite index, by nondegeneracy of the commutator pairing.
+If the two kernels agreed, the intersection of the two finite-index
+subgroups in the same image would have both ranks.
+
+The projection onto the adjacent blocks of \(N\) is additive and
+factors through \(H_1(S,\Z)\). Extend the resulting map to the real
+span, regarding complex matrices as real vectors when necessary.
+The commutator expression \(ab'-a'b\) in the adjacent blocks extends
+bilinearly. By \eqref{eq:form} it gives the real intersection form
+times the nonzero top right block of \(c\). The extended map is
+therefore injective. The horizontal projection of \(N\) is a lattice
+in its real span, and its kernel is \(\langle z_0\rangle\), a discrete
+group of translations. This proves discreteness of \(N\), hence of
+\(\Pi\), a finite union of closed discrete cosets.
+
+\subsection{Adjoining the fiber root}
+Let \(\rho\) now be a low-dimensional detector of \(E\) as in
+\eqref{eq:root}. Keep \(\Pi,N,z_0\) for its restriction to \(G\),
+and put \(T=\rho(t)\). If \(T^s\in\Pi\) then \(T^s=z_0^l\) for some
+integer \(l\) by centrality. Taking \(n\)-th powers gives \(gs=nl\).
+As \((n,42)=1\), this forces \(n\mid s\). It follows that
+\[
+ [\rho(E):\Pi]=n,\qquad \ker\rho=\ker(\rho|_G)\subset G.
+\]
+In particular the kernels counted above neither split nor merge on
+adjoining the root. The extensions constructed in
+Section~\ref{sub:roots} realize both types over \(\R\), and the Klein
+type over \(\C\). The full image remains discrete.
+
+Choose \(u,v\in\Z\) with \(gu+nv=1\) and put \(z_1=T^u z_0^v\).
+Then \(z_1^n=z_0\), \(z_1^g=T\). The subgroup
+\(N_1=\langle N,T\rangle\) is normal with quotient \(F\), and
+\[
+ N_1\cong H_g(ne),\qquad
+ Z(N_1)=\langle z_1\rangle,\qquad [N_1,N_1]=\langle z_1^{ne}\rangle .
+\]
+Indeed a product of an element of \(N\) with a power of \(T\) is
+central in \(N_1\) exactly when its \(N\)-component is central in
+\(N\). This preserves the horizontal lattice, and the normal form
+argument applies again.
+
+Finally, every finite-index nilpotent subgroup \(J\le\rho(E)\) lies
+in \(N_1\). The intersection \(J\cap N_1\) projects to a full-rank
+sublattice of \(N_1/Z(N_1)\). For each \(j\in J\), conjugation on the
+rational horizontal space is unipotent, since sufficiently long iterated
+commutators with \(j\) vanish on \(J\cap N_1\). The action also factors
+through \(F\), so it is trivial. Faithfulness in \eqref{eq:decomp}
+shows \(j\in N_1\).
+
+If \(J\) is a standard integral Heisenberg group of finite index, then
+\[
+ J\cap Z(N_1)\ \subseteq\ Z(J)=[J,J]\ \subseteq\ [N_1,N_1].
+\]
+Thus \([N_1:J]\ge ne\), and equality is attained by the subgroup
+generated by the horizontal basis lifts and \(z_1^{ne}\).
+The minimum index in the full image is \(|F|ne\), equal to \(672n\)
+or \(6048n\). This completes the proof of Theorem~\ref{thm:rigid}.
+
+\subsection*{Use of AI}
+OpenAI's ChatGPT and Codex were used to develop the mathematical
+constructions and proofs, search for counterexamples, check calculations
+and arguments, compare the results with the literature, and draft
+and revise the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AFW}
+M.~Aschenbrenner, S.~Friedl and H.~Wilton, \emph{3-Manifold Groups},
+EMS Series of Lectures in Mathematics, European Mathematical Society (2015).
+\bibitem{Kthree}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3---A New Problem List in Low-Dimensional Topology},
+Math.\ Surveys Monogr.\ \textbf{295}, American Mathematical Society (2026).
+\bibitem{BLLS}
+D.~Bisogno, W.~Li, D.~Litt and P.~Srinivasan,
+\doi{10.46298/epiga.2023.volume7.6849}{\emph{Group-theoretic Johnson classes and non-hyperelliptic curves with torsion Ceresa class}},
+\'Epijournal G\'eom.\ Alg\'ebrique \textbf{7} (2023), article 8.
+\bibitem{DMTZ}
+L.~Di Martino, M.~C.~Tamburini and A.~E.~Zalesskii,
+\doi{10.1080/00927870008827163}{\emph{On Hurwitz groups of low rank}},
+Comm.\ Algebra \textbf{28} (2000), 5383--5404.
+\bibitem{Gildea}
+J.~Gildea,
+\doi{10.1142/S0219498813500163}{\emph{Zassenhaus conjecture for integral group ring of simple linear groups}},
+J.~Algebra Appl.\ \textbf{12} (2013), 1350016. See also \arx{1512.00330v1}.
+\bibitem{Gill}
+M.~S.~Gill, \emph{2-Linearizability of geometric 3-manifold groups over commutative rings},
+\arx{2608.01532v3} (2026).
+\bibitem{Guo}
+Q.~Guo, \emph{A uniform bound for the real linear dimension of Seifert
+manifold groups}, \arx{2612.33821v1} (2026),
+also \href{https://hexagonmath.org/2612.05284v1}{Hexagon 2612.05284v1}.
+\bibitem{Jones}
+G.~A.~Jones, \doi{10.26493/1855-3974.587.3eb}{\emph{Chiral covers of hypermaps}},
+Ars Math.\ Contemp.\ \textbf{8} (2015), 425--431.
+\bibitem{Mac}
+A.~M.~Macbeath,
+\doi{10.1090/pspum/012/0262379}{\emph{Generators of the linear fractional groups}},
+in \emph{Number Theory}, Proc.\ Sympos.\ Pure Math.\ \textbf{12} (1969), 14--32.
+\bibitem{Milnor}
+J.~Milnor, \emph{On the 3-dimensional Brieskorn manifolds \(M(p,q,r)\)},
+in \emph{Knots, Groups and 3-Manifolds}, Ann.\ of Math.\ Stud.\ \textbf{84},
+Princeton University Press (1975), 175--225.
+\bibitem{PR}
+W.~Plesken and D.~Robertz,
+\doi{10.1016/j.jalgebra.2006.02.021}{\emph{Representations, commutative algebra, and Hurwitz groups}},
+J.~Algebra \textbf{300} (2006), 223--247.
+\bibitem{Porti}
+J.~Porti, \doi{10.1007/s10711-025-01011-8}{\emph{Deforming reducible representations
+of surface and 2-orbifold groups}}, Geom.\ Dedicata \textbf{219} (2025), article 54.
+\bibitem{Scott}
+P.~Scott, \doi{10.1112/blms/15.5.401}{\emph{The geometries of 3-manifolds}},
+Bull.\ London Math.\ Soc.\ \textbf{15} (1983), 401--487.
+\bibitem{Stover}
+M.~Stover, \emph{Residual finiteness and discrete subgroups of Lie groups},
+\arx{2407.07680v2} (2025).
+\bibitem{ST}
+M.~Stover and D.~Toledo,
+\doi{10.4310/PAMQ.2022.v18.n4.a15}{\emph{Residual finiteness for central extensions
+of lattices in \(\mathrm{PU}(n,1)\) and negatively curved projective varieties}},
+Pure Appl.\ Math.\ Q.\ \textbf{18} (2022), 1771--1797.
+We use the numbering of \arx{2108.12404v2}.
+\bibitem{TV}
+M.~C.~Tamburini and M.~A.~Vsemirnov,
+\doi{10.1016/j.jalgebra.2006.02.030}{\emph{Irreducible \((2,3,7)\)-subgroups of
+\(\PGL_n(\F)\), \(n\le7\)}}, J.~Algebra \textbf{300} (2006), 339--362.
+\bibitem{TVtwo}
+M.~C.~Tamburini and M.~A.~Vsemirnov,
+\doi{10.1016/j.jalgebra.2008.11.038}{\emph{Irreducible \((2,3,7)\)-subgroups of
+\(\PGL_n(\F)\), \(n\le7\), II}}, J.~Algebra \textbf{321} (2009), 2119--2138.
+\bibitem{TVcorr}
+M.~C.~Tamburini and M.~A.~Vsemirnov,
+\doi{10.1016/j.jalgebra.2009.03.038}{\emph{Corrigendum to \textquotedblleft Irreducible
+\((2,3,7)\)-subgroups of \(\PGL_n(\F)\), \(n\le7\)\textquotedblright}},
+J.~Algebra \textbf{322} (2009), 4161--4162.
+\bibitem{TW}
+I.~Tuba and H.~Wenzl,
+\href{https://msp.org/pjm/2001/197-2/pjm-v197-n2-p11-p.pdf}{\emph{Representations of the braid group \(B_3\) and of \(\SL(2,\Z)\)}},
+Pacific J.~Math.\ \textbf{197} (2001), 491--510.
+\bibitem{Graph}
+\emph{Uniform linearity of graph manifold groups},
+\href{https://hexagonmath.org/2612.04159v1}{Hexagon 2612.04159v1} (2026),
+contributed by W.~Liu.
+\bibitem{Weil}
+A.~Weil, \emph{Remarks on the cohomology of groups},
+Ann.\ of Math.\ (2) \textbf{80} (1964), 149--157.
+\bibitem{Wise}
+D.~T.~Wise, \emph{Linearity of graph-manifold groups},
+\arx{2610.13801v1} (2026).
+\bibitem{WY}
+X.~Wu and S.~Ye, \emph{3-manifold groups are linear},
+\arx{2610.17608v1} (2026).
+\bibitem{Yam}
+Y.~Yamaguchi, \emph{The asymptotic behavior of the Reidemeister torsion for
+Seifert manifolds and \(\PSL_2(\R)\)-representations of Fuchsian groups},
+\arx{1410.2970v1} (2014).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,680 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Direct summands and genus in topological knot concordance},pdfauthor={}}
+\setlength{\textwidth}{5.94in}
+\setlength{\oddsidemargin}{.28in}
+\setlength{\evensidemargin}{.28in}
+\setlength{\textheight}{8.75in}
+\setlength{\topmargin}{-.25in}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\topc}{\mathrm{top}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\gz}{g_{\Z}}
+\newcommand{\nk}{n_{\mathrm{Nak}}}
+\newcommand{\la}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\dual}{^{\perp}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\bb}{\overline}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Bl}{Bl}
+\DeclareMathOperator{\im}{im}
+\begin{document}
+\title[Direct summands and genus]{Direct summands and genus\\ in topological knot concordance}
+\date{}
+\subjclass[2020]{57K10, 57K18, 57K40}
+\keywords{Knot concordance, linking forms, solvable filtration, concordance genus, twisted Alexander polynomials}
+\begin{abstract}
+We construct a free direct summand of the topological knot concordance group on which concordance genus and concordance $\Z$-genus are the same weighted $\ell^1$ norm. Each positive integral weight occurs infinitely often among $1$-solvable knots of four-ball genus one. Both the splitting and the genus formulas persist modulo $1.5$-solvable knots. A second summand consists of algebraically slice, smoothly rationally slice classes. Here triple branched covers suffice to compute concordance $\Z$-genus for every integral combination in a family of unbounded weights. The common tool is a decomposition theorem for finite linking forms equipped with functions. It turns metabolizer constraints on Casson--Gordon signatures and even on mod-two multiplicities of twisted Alexander factors into integer-valued homomorphisms.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\CC$ be the topological knot concordance group, with locally flat concordances in $S^3\times I$. A lower bound on the genus of representatives of one class need not control sums of distinct classes. Even linear independence gives no estimate for the cost of representing a long sum. We construct retractions of $\CC$ onto free abelian subgroups for which the coordinates measure this cost exactly. In particular one can minimize two genera simultaneously after allowing arbitrary changes by $1.5$-solvable knots.
+
+For an oriented knot $K$ write $g_3(K)$ for its Seifert genus and $\gz(K)$ for the minimum genus of a connected, oriented, locally flat, properly embedded surface in $B^4$ with boundary $K$ and infinite cyclic complement group. Write $\nk(K)$ for the minimum number of generators of its integral Alexander module and $u_a(K)$ for the minimum number of crossing changes needed to obtain Alexander polynomial one. If $b$ is any of these four functions and $H\le\CC$, set
+\[
+ b_H(K)=\min\{ b(Z):[Z]-[K]\in H\}.
+\]
+Thus $(g_3)_0$ and $(\gz)_0$ minimize over topological concordance. We also consider minimization over smooth concordance, always using the locally flat definition of $\gz$. Put $\widehat b_H(K)=\lim_{n\to\infty} b_H(\#^n K)/n$. These limits exist by subadditivity. A hat on a four-ball genus denotes the analogous limit on connected powers of the knot itself.
+
+Write $\Fil_r$ for the image in $\CC$ of the $r$-solvable filtration of Cochran, Orr and Teichner \cite{COT}. All sums below have finite support. In a knot representing an integral combination we collect coefficients first and use the reverse mirror for the minus sign.
+
+\begin{thm}\label{main}
+Given $0<\varepsilon<1$, there are $1$-solvable knots $R_{N,j}$, $N,j\ge1$, with the following properties.
+\begin{enumerate}
+\item Each has smooth and topological four-ball genus one and admits a genus $N$ minimal Seifert surface with matrix
+$\bigoplus_{i=1}^N\left(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\right)$.
+\item Their classes freely generate a direct summand of each of
+\[
+ \CC,\qquad \CC/\Fil_{1.5},\qquad \Fil_1/\Fil_{1.5}.
+\]
+A single family of integral coordinate homomorphisms on $\CC/\Fil_{1.5}$ gives all three splittings.
+\item Let $Q=\# a_{N,j}R_{N,j}$ and $D=\sum N|a_{N,j}|$. For $H=\Fil_{1.5}$,
+\begin{align*}
+ (g_3)_H(Q)=(\gz)_H(Q)&=D,\\
+ (\nk)_H(Q)=(u_a)_H(Q)&=2D .
+\end{align*}
+The displayed representative realizes all four minima. The retraction is nonexpanding for both minimized genera.
+\item If the nonzero coefficients have the same sign, then
+\[
+ (1-\varepsilon)\sum |a_{N,j}|
+ \le \widehat g_4^{\topc}(Q)
+ \le \widehat g_4^{\sm}(Q)\le \sum |a_{N,j}|.
+\]
+\end{enumerate}
+\end{thm}
+
+In particular the formulas in (3) hold for both concordance relations and after stabilization. For example, for $i\ne j$ every representative of $[R_{N,i}]-[R_{N,j}]$ modulo $\Fil_{1.5}$ has Seifert genus at least $2N$, even though the two chosen Seifert matrices agree. The sign condition in (4) concerns only the four-ball estimate.
+
+For a second application let $\Sigma_m K$ denote the cyclic branched cover of degree $m$. Define $\BB$ to be the subgroup of $\CC$ generated by fibered knots and by all knots for which $H_1(\Sigma_{3^a} K;\Z)$ has no $5$-torsion for every $a\ge1$. Put
+\[
+ \mathcal P=\{d\text{ prime}: d\equiv 2\text{ or }-2\pmod5\}.
+\]
+
+\begin{thm}\label{rat}
+There are knots $J_{s,k,d}$, indexed by $s=3^h$ with $h\ge0$, $k\ge1$ and $d\in\mathcal P$, with the following properties.
+\begin{enumerate}
+\item Each is algebraically slice and bounds a smooth disk in a smooth rational homology ball. Both four-ball genera in the standard ball are one. One positive and one negative crossing change give a ribbon knot.
+\item All the classes together freely generate a direct summand of $\CC$, and their images do so in $\CC/H$, where $H=\BB+\Fil_2$. In particular they split off the intersection of the kernels of algebraic concordance and topological rational concordance.
+\item For $Q=\# a_{s,k,d}J_{s,k,d}$ put $W_s=\sum_{k,d}k|a_{s,k,d}|$. Then
+\begin{align*}
+ (g_3)_H(Q)&\ge 2\sum_s sW_s,\\
+ (\gz)_H(Q)&\ge\max_s W_s,\qquad
+ (\nk)_H(Q),\ (u_a)_H(Q)\ge 2\max_s W_s,\\
+ \gz(Q)&=\tfrac12\nk(Q)=\tfrac12 u_a(Q)=\sum_s W_s.
+\end{align*}
+In particular, for any one fixed $s$ the three minima in the second line are attained by $Q$, with equality in that line.
+\end{enumerate}
+\end{thm}
+
+These conclusions apply to every multiple, so the lower bounds and the indicated equalities persist under stabilization. For $s=1$, $d=2$ we need only one factor of a twisted Alexander polynomial on the triple cover to recover the entire weighted norm. Allowing $s$ to grow while keeping $k=1$ instead separates the two minimized genera. We obtain no sum formula for $(\gz)_H$ across distinct $s$.
+
+\subsection{Context}
+Livingston \cite[Theorem 1.5 and Section 5]{Liv} constructed algebraically slice knots of four-ball genus one and prescribed concordance genus. Miller and Park \cite[Remark 2.11]{MPark} discussed the corresponding gap for concordance $\Z$-genus and established a smooth concordance gap on topologically slice knots. Our first family uses Livingston's surface. A choice of auxiliary knots makes the signature function on each branched cover retain the full dimension of that cover under every allowable reduction. This gives simultaneous sharp bounds for arbitrary signed combinations. The four-ball estimate is related to the estimates for multiples in Kim and Livingston \cite[Theorem 6.1]{KLg}.
+
+Kim \cite[Theorem 1.1 and Remark 3.5]{Kim} obtained infinite independent families with prescribed algebraically slice Seifert form and nontrivial Alexander polynomial, including independence in the solvable filtration. Davis, Park and Ray \cite[Theorems A and B]{DPR} obtained independence in filtration quotients and direct summands in the smooth filtration subgroups. A retraction on a subgroup need not descend to its filtration quotient. The homomorphisms here are defined on the entire topological group and vanish on $\Fil_{1.5}$ in the first application. Compare Powell's second order algebraic concordance group \cite{Powell} and Wang's genus filtration in smooth concordance \cite{Wang}.
+
+Two other splittings clarify the role of the category. Livingston \cite{Liv03} split a copy of $\Z$ from the smooth group of algebraically slice knots via a smooth invariant. Politarczyk \cite[Proposition 5.4.16]{Pol} used signature jumps to split an infinite-rank subgroup of algebraic concordance inside the kernel of the prime-power linking forms. Both of our families map to zero in algebraic concordance.
+
+Hom, Kang and Park \cite[Question 1.4]{HKP} asked for an element of infinite order in the topological rational concordance kernel. Theorem~\ref{rat} gives such elements. There is already a route to infinite rank by combining the mutation construction of Kirk and Livingston with rationally slice companions, as explained in Remark~\ref{prior}. Our aim here is to split the subgroup integrally and to compute the minimum $\Z$-genus on it even in the presence of the subgroup $\BB$.
+
+\subsection{The two uses of a metabolizer}
+Gilmer \cite[Section 2]{Gil} records a construction of Casson and Gordon using Witt classes of linking forms with functions. We give a decomposition of such a group, with a cyclic action allowed. A function on a direct sum splits along the connected components of a graph on its Fourier support, in the spirit of Miller Eismeier \cite[Section 2]{ME}. Passing to Witt equivalence creates an additional difficulty. An isotropic subgroup used in a reduction can project to degenerate subgroups of both summands. We show that the radicals of those projections act by global periods. Once the two summands are reduced, every further reduction therefore cancels entire pairs of opposite pieces.
+
+In Section~\ref{alg} we use this observation to define signed multiplicities and bound their total weight. In Section~\ref{sig} the function is a rational Casson--Gordon signature. In Sections~\ref{orders}--\ref{finish} it takes values in a vector space over $\F_2$. Although the values in the second application have exponent two, the underlying linking form distinguishes a piece from its negative. This distinction produces integral coordinates in both applications.
+
+\section{Linking forms with functions}\label{alg}
+
+Fix a prime $p$, an integer $m\ge1$ and a vector space $U$ over a field $k$ of characteristic different from $p$. An object $A$ is a finite abelian $p$-group, also denoted $A$, with a nonsingular symmetric pairing $\la_A:A\times A\to\Q/\Z$, an isometry $T_A$ with $T_A^m=1$, and a $T_A$-invariant function $f_A:A\to U$ with $f_A(0)=0$. Isomorphisms preserve all three data. The sum uses the orthogonal sum of pairings, the direct sum action and the function $f_A(x)+f_B(y)$. Negation changes the signs of the pairing and the function, leaving $T$ unchanged.
+
+\begin{defn}
+A relation from $A$ to $B$ is a $T$-invariant subgroup $L=L\dual$ in $A\oplus(-B)$ on which $f_A(x)=f_B(y)$. Write $A\sim B$ if there is such a relation. An invariant isotropic subgroup $D\le A$ is \emph{admissible} if
+\begin{equation}\label{period}
+ f_A(x+d)=f_A(x)\quad (x\in D\dual,\ d\in D).
+\end{equation}
+Reduction along $D$ gives the induced object on $D\dual/D$. Call $A$ reduced if its only admissible subgroup is zero.
+\end{defn}
+
+\begin{lem}\label{unique}
+The relation $\sim$ defines an equivalence relation compatible with addition. The classes form an abelian group $W(U)$. Every class has a unique reduced representative up to isomorphism, obtained by successive reductions.
+\end{lem}
+\begin{proof}
+For any $D\le A\oplus B$ we have
+\begin{equation}\label{pr}
+ \operatorname{pr}_A(D\dual)=(D\cap A)\dual .
+\end{equation}
+Indeed the annihilator on the left consists of the $a$ with $(a,0)\in D^{\perp\perp}=D$. The same identity holds after negating a form.
+
+Suppose $L$ relates $A$ to $B$ and $M$ relates $B$ to $C$. Write $P=L\cap B$ and $Q=M\cap B$. Compose by matching the middle entries. The difference of the middle projections on $L\times M$ has image $P\dual+Q\dual=(P\cap Q)\dual$ by \eqref{pr}. The kernel of the projection of the fiber product to the outer entries is $P\cap Q$. Thus the composed subgroup has order
+\[
+ \frac{|L||M|}{|(P\cap Q)\dual|\,|P\cap Q|}=\sqrt{|A||C|}.
+\]
+It is invariant and isotropic and has equal function values on the outer entries. Its order makes it self-annihilating. Diagonals, transposes and direct sums of relations give the remaining assertions about the group law.
+
+The graph of $D\dual\to D\dual/D$ relates an object to its reduction, by \eqref{period} and the order formula for annihilators. Nonzero reductions strictly decrease order. Also if $D$ is admissible in a sum, $D\cap A$ is admissible in $A$. Indeed any $x$ in the right side of \eqref{pr} completes to $(x,y)\in D\dual$, where we translate by $(d,0)$ for $d\in D\cap A$. A relation is itself admissible. Between reduced objects it therefore intersects both axes trivially and projects onto each by \eqref{pr}. It is the graph of an isomorphism.
+\end{proof}
+
+Choose compatible primitive $p$-power roots of unity in $\bb k$ to define an embedding $\epsilon:\Z[1/p]/\Z\to\bb k^\times$. For $z\in A$ put $e_z(x)=\epsilon(\la_A(x,z))$. Write
+\[
+ \widehat f(z)=|A|^{-1}\sum_{x\in A} f_A(x)e_z(-x),\qquad
+ S=\{z\ne0:\widehat f(z)\ne0\}.
+\]
+We extend scalars on the span of the finitely many function values. Character orthogonality and normalization give
+\begin{equation}\label{fourier}
+ f_A(x)=\sum_{z\in S}\widehat f(z)(e_z(x)-1).
+\end{equation}
+Join two points of $S$ if they pair nontrivially, and join each $z$ to $Tz$.
+
+\begin{lem}\label{components}
+In a reduced object the subgroups generated by the connected components are nonsingular invariant summands. Together with their common orthogonal complement they split the object, including its function. The complement has zero function. Every orthogonal decomposition of the object respecting the action and function assigns each component to a single summand.
+\end{lem}
+\begin{proof}
+Set $P=\gen{S}$. By Fourier uniqueness its annihilator is exactly the group of global periods of $f_A$. Hence $P\cap P\dual$ is admissible and is zero. The component spans are mutually orthogonal and each has radical contained in $P\cap P\dual$. They split $P$, and \eqref{fourier} gives the corresponding sum of restrictions of $f_A$. Conversely the nonzero Fourier support of a sum lies on the two axes. No edge can cross between them.
+\end{proof}
+
+Call the objects on these component spans \emph{visible blocks}. They are reduced, since an admissible subgroup of a summand stays admissible in the sum. Each is indecomposable by Lemma~\ref{components} and the spanning property. A change of $\epsilon$ multiplies frequencies by a common unit modulo the exponent, leaving the spans unchanged. Negation replaces $S$ by $-S$ and the corresponding blocks by their negatives.
+
+\begin{lem}\label{skew}
+Suppose $A$ and $B$ are reduced. Every admissible subgroup of $A\oplus B$ is the graph of an isomorphism $P\to -Q$ between summands $P$ of $A$ and $Q$ of $B$, including their functions. Reduction deletes these summands.
+\end{lem}
+\begin{proof}
+By the argument for Lemma~\ref{unique}, the subgroup $D$ intersects neither axis nontrivially. It is the graph of an equivariant anti-isometry $\psi:P\to Q$ of subgroups whose restricted forms might at first be degenerate.
+
+Let $r\in P\cap P\dual$. Then $(r,0)\in D\dual$. Given any $x\in A$, choose $y$ with $(x,y)\in D\dual$ by \eqref{pr}. Translate $(x+jr,y)$ by $(r,\psi r)$ in \eqref{period}. For every integer $j$ this gives
+\[
+ f_A(x+(j+1)r)-f_A(x+jr)=f_B(y)-f_B(y+\psi r).
+\]
+The right side is constant. Summing over a period and using that the order of $r$ is invertible in $k$ shows it vanishes. Thus every element of the radical is a global period. The radical is invariant and isotropic, hence admissible and zero. This proves nonsingularity on both sides.
+
+For $u\in P\dual$, $v\in Q\dual$ we may translate $(u,v)$ by $(p,\psi p)$. Taking successively $u=v=0$, $v=0$ and $u=0$ gives
+\[
+ f_A(p)=-f_B(\psi p),\quad f_A(u+p)=f_A(u)+f_A(p),\quad
+ f_B(v+\psi p)=f_B(v)+f_B(\psi p).
+\]
+The graph is self-annihilating in $P\oplus Q$, leaving $P\dual\oplus Q\dual$ as asserted.
+\end{proof}
+
+\begin{ex}
+The characteristic assumption matters even for a trivial action. Give each of $A=B=\F_3^2$ the form $(xy'+yx')/3$ and use $\F_3$-valued functions $x+y$ and $-x+y$, respectively. Both are reduced since neither function vanishes on an isotropic line. Yet the line generated by $(1,0,1,0)$ in their sum is admissible and both projections are totally isotropic.
+\end{ex}
+
+Let $\mathcal I$ contain one choice from each two-element orbit of isomorphism classes of visible blocks under negation, and let $\mathcal J$ be the set of fixed classes. On a reduced representative count the copies of $C$ minus those of $-C$ for $C\in\mathcal I$, writing $\mu_C$ for this number. For $C\in\mathcal J$ take the count modulo two, denoted $\eta_C$. Let $d_p(A)=\dim_{\F_p} A/pA$.
+
+\begin{thm}\label{dec}
+Forgetting the function and taking the indicated counts gives an isomorphism
+\[
+ W(U)\ \longrightarrow\ W(0)\oplus
+ \bigoplus_{C\in\mathcal I}\Z\oplus\bigoplus_{C\in\mathcal J}\Z/2.
+\]
+On every representative $A$ we have
+\begin{equation}\label{weight}
+ \sum_{\mathcal I}d_p(C)|\mu_C(A)|+\sum_{\mathcal J}d_p(C)\eta_C(A)
+ \le d_p(A),
+\end{equation}
+where parities on the left are represented by zero or one.
+\end{thm}
+\begin{proof}
+Start with the sum of two reduced representatives. If it admits a nonzero reduction, Lemma~\ref{skew} removes opposite summands. By Lemma~\ref{components} their visible blocks cancel in the counts. The two remaining summands are separately reduced. Induction on order proves additivity. If all counts vanish in a reduced representative, any visible block would admit a partner with which it could be removed by a graph, a contradiction. The function is therefore zero, and its ordinary equivariant Witt class detects the remaining element. Conversely the zero function gives a section of the forgetful map. Subtracting this section applied to the underlying form of $C$ from $[C]$ realizes the pure coordinate of $C$. Finally the reduced group is a subquotient. The generator number of an abelian $p$-group decreases weakly on passage to a subgroup, by counting elements killed by $p$, and on passage to a quotient. Applying this to the block decomposition gives \eqref{weight}.
+\end{proof}
+
+\section{Signature coordinates on the solvable quotient}\label{sig}
+
+\subsection{Conventions and estimates}
+Put $\La=\Z[t^{\pm1}]$ with $\bar t=t^{-1}$. The Alexander module $A_K$ is the first integral homology of the infinite cyclic cover of the exterior, with $t$ acting by a positive meridian. We use
+\begin{equation}\label{nak}
+ \nk(K)\le u_a(K)\le 2\gz(K)\le 2g_3(K).
+\end{equation}
+For the first inequality view a crossing change as surgery on an unknot of linking number zero. Drilling the full orbit in the infinite cyclic cover adds at most one module generator, the orbit of a meridian, by excision. Filling only takes a quotient. Start with the knot of Alexander polynomial one, whose module vanishes. The other inequalities follow from Feller and Lewark \cite[Theorem 1.1]{FL}. In particular a Hermitian presentation of the integral Blanchfield pairing of size $2g$ and signature zero at $1$ gives $\gz\le g$. Our convention for a presentation matrix $P$ uses the form given by $P^{-1}$ modulo $\La$ on its cokernel.
+
+For prime-power $m$ we have $H_1(\Sigma_m K;\Z)=A_K/(t^m-1)A_K$, a finite group. Indeed the exterior cover has in addition the free summand generated by the lift of the meridian power, killed by branched filling. A prime-power cyclotomic factor is excluded by $\Delta_K(1)=\pm1$. Denote the linking pairing by $\la$ and the meridional transformation by $T$. A primary component is orthogonal to all the others. An element $x$ defines the character $\chi_x=\la(x,-)$, written multiplicatively by exponentiating with $2\pi i$ when needed.
+
+Recall that an $n$-solution for a knot has boundary zero surgery, is spin, induces the required isomorphism on $H_1$ from the boundary and admits two dual $n$-Lagrangians in the sense of \cite[Definition 1.2]{COT}. These classes in the cover for the $n$th derived subgroup pair by the equivariant intersection form, with vanishing intersections and self-intersections on each Lagrangian and nonsingular pairing between them. Their images together freely generate ordinary second homology. At $n+0.5$ one requires one of the Lagrangians to lift to an $(n+1)$-Lagrangian. We use the original integral filtration.
+
+On $A=H_1(\Sigma_2 K;\Z)_{(3)}$ take $T=-1$ (since $t-1$ acts invertibly on $A_K$) and
+\[
+ f_K(x)=\sigma_1\tau(K,\chi_x)\in\Q .
+\]
+Here $\tau$ is the Casson--Gordon Witt invariant \cite{CG} and we average the one-sided signatures at $1$. In particular this is a signature of a form over a rational function field. We use the same complex roots when a character is viewed in a larger cyclic group. Such an inclusion just extends coefficients in the defining bordism calculation.
+
+\begin{prop}\label{cg}
+The signature object gives a homomorphism $\CC/\Fil_{1.5}\to W(\Q)$ for $p=3$, $m=2$.
+\end{prop}
+\begin{proof}
+The function is normalized, invariant under negation and additive under connected sum by \cite[Theorems 3.2--3.4]{Liv}. Reverse mirroring negates the pairing and the signature, with the sign of the character immaterial. A slice knot has vanishing signatures on a common metabolizer, also in the locally flat category (see Lemma~\ref{weak} below).
+
+For a $1.5$-solvable knot use \cite[Proposition 9.7, Theorem 9.11 and the note added in proof on p.~511]{COT}, with the double cover. In the original Casson--Gordon conclusion, there is one linking metabolizer such that all prime-power characters killing it have zero rationalized Witt obstruction. See also \cite[pp.~913--915, Theorem 6.1(3)]{Fr}. The note preserves precisely this version. No common choice of a Seifert-form metabolizer across covers is required here. The $3$-primary part of the linking metabolizer is self-annihilating in $A$ and automatically invariant. Each of its elements gives a character killing the whole metabolizer. Thus the object represents zero.
+\end{proof}
+
+\subsection{An estimate using extending characters}
+There is a subtlety in applying four-genus bounds to sums. Lee \cite[Section 3]{Lee} exhibits a failure of a linking-form splitting in Gilmer's argument. We record a coarser estimate sufficient for our purpose. The proof includes the locally flat case and uses no such splitting.
+
+\begin{lem}\label{weak}
+Suppose $K$ bounds a locally flat oriented connected surface $F$ of genus $g$ in $B^4$. Put $Y=\Sigma_2 K$, $W=\Sigma_2(B^4,F)$ and
+\[
+ M=\partial\operatorname{Tor} H_2(W,Y;\Z)\subset H_1(Y;\Z).
+\]
+Then $M$ is isotropic, $M\dual/M$ needs at most $2g$ generators, and $|f_K(x)|\le 8g$ for all $x\in M_{(3)}$.
+\end{lem}
+\begin{proof}
+Write $E$ for the exterior of $F$ and $E_2$ for its double cyclic cover. Choose the normal framing so the linking homomorphism on $F\times S^1$ is projection on the circle. This is possible by changing the framing by a class in $H^1(F;\Z)$, and induces the zero framing on the boundary. Alexander duality gives $H_1(E)=\Z$ generated by a meridian. With $\F_2$ coefficients the meridian circle maps onto $H_1$ also in the double covers. Indeed the relative chain complex downstairs is acyclic through degree one, and the regular module of the deck group over $\F_2$ is an extension of two trivial modules. The lifted circle generates a free summand by the halved linking number. Thus $b_1(E_2)=1$ and $H_1(W)$ is finite, since filling kills this circle. Duality and Euler characteristic give $b_2(W)=2g$. The exact sequence of the pair with linking duality now gives
+\[
+ M\dual=\ker(H_1(Y)\to H_1(W)),\qquad
+ M\dual/M\cong\operatorname{coker}(Q_W),
+\]
+where $Q_W$ is the intersection form on the free part. See \cite[Lemma 3.1]{Lee}. This proves the first assertions.
+
+For $x\in M_{(3)}$, the character extends over $H_1(W)$ with values in a possibly larger cyclic $3$-group by divisibility of $\Z[1/3]/\Z$. It vanishes on the branch surface. Indeed the involution acts as $-1$ on $H_1(W;\Z[1/2])$ since the invariant part is the homology in degree one of the quotient ball. Equivalently the sum of a cycle off the branch locus and its translate is the transfer of its projection in $E$, a multiple of the lifted meridian, which dies in $W$. Curves on the branch surface are fixed.
+
+Let $V$ be a three-dimensional handlebody bounded by $F$ capped by a disk. Attach $V\times S^1$ to $E_2$ along $F\times S^1$ to form $Z$. Its boundary is the double cyclic cover of zero surgery. The finite character extends trivially over the added piece and the halved linking number extends by circle projection. Thus $Z$ carries the coefficient system defining $\tau$. We have $\chi(Z)=4g$, $b_1(Z)=1$ by Mayer--Vietoris since $H_1(F)\to H_1(V)$ is onto, and $b_3(Z)=0$ by duality since $H_1(\partial Z;\Q)\to H_1(Z;\Q)$ is onto. Hence $b_2(Z)=4g$.
+
+Work over $\Q(\zeta_{3^a})(u)$ with finite part the extended character and $u$ recording the infinite cyclic projection. Here $\zeta_b=\exp(2\pi i/b)$. The twisted first homology of $E_2$ vanishes. To see this, reduce the matrices of a finite cellular model modulo $1-\zeta_{3^a}$, retaining $u$. The resulting complex over $\F_3(u)$ computes the localized homology of the infinite cyclic cover of $E$, with $u$ acting by the square of its deck generator. Over $\F_3[t^{\pm1}]$ the first homology of that cover is torsion. Indeed, relative to a meridian the first homology vanishes after specialization at $t=1$, and hence over the fraction field by the rank inequality for matrices. The meridian itself is acyclic over that field. Restricting scalars to $u=t^2$ preserves torsion. Lifting nonzero minors proves the desired vanishing in characteristic zero. Compact topological manifolds have finite CW type \cite[Theorem 3.16]{FNOP}.
+
+The pieces $V\times S^1$ and $F\times S^1$ are acyclic over the coefficient field. Thus twisted $H_1(Z)$ vanishes, as does $H_0$. By duality $H_3$ vanishes too, since the boundary has zero twisted $H_0$. Twisted $H_2$ has dimension $4g$. Consequently the defect of signatures has absolute value at most $8g$.
+
+For clarity, this calculation with a topological bordism gives the signature in the smooth bordism definition as well. Specialize $u$ at roots of unity outside the finite exceptional sets for the matrices and homology of the bordisms and their boundary. The resulting unitary systems have finite image. On a closed oriented topological manifold the signature with such a rank-one system equals the ordinary signature. This is the rank-one case of \cite[Theorem 8.6(2)]{FNOP}. Gluing the appropriate number of copies of $Z$ to the negative of a defining bordism and applying signature additivity therefore gives the same normalized defect. Taking one-sided limits and averaging proves the bound at $1$.
+\end{proof}
+
+\subsection{A family of genus-one surfaces in the ball}
+We use the genus $N$ band surface of Livingston \cite[Figure 2 and Section 5.1]{Liv}. It is the boundary connected sum of $N$ copies of the illustrated genus-one surface. Write $K_N$ for its boundary, and $x_i,y_i$ for the paired band cores. The $x_i$ form a zero-framed unlink. The Seifert matrix is the one in Theorem~\ref{main}. Write $a_i,b_i$ for chosen lifts of small transverse meridians of the $x_i,y_i$ bands, respectively. In particular the circles representing $b_i$ encircle the $y_i$ bands, as in the pairing computation of \cite[Section 5.1]{Liv}. We specify this because the sentence describing $L''$ in Section 5.2 there repeats $x_i$.
+The double cover has group $\F_3^{2N}$ with these basis elements and
+\[
+ [\la(a_i,b_j)]_3=\delta_{ij},\qquad
+ \la(a_i,a_j)=\la(b_i,b_j)=0.
+\]
+Here $[b/p]_p=b\bmod p$ on the subgroup killed by $p$ in $\Q/\Z$. This also follows by inverting the symmetrized Seifert matrix and choosing signs of the meridians.
+
+Infection along an unknotted axis replaces its neighborhood by a knot exterior, identifying the zero longitude of the axis with the positive meridian of the inserted knot and its meridian with the preferred longitude. Use a trefoil $P$ of signature $+2$ at the primitive cube roots. For $r\ge1$ make the following infections, with the labels specifying one lift of each axis.
+\[
+\begin{array}{c|c}
+ \text{lift}&\text{inserted knot}\\ \hline
+ a_N,\ b_1,\ldots,b_N &\#^{2r(N+1)}P\ \text{at each}\\
+ a_i\ (i<N)&\#^{2r}P\\
+ a_i+a_N\ (i<N)&-\#^{2r}P
+\end{array}
+\]
+Call the resulting knot $R(N,r)$. We give some details of the choice of axes. Start with separate small transverse disks on straight stretches of band, using fresh parallel copies for each sum. For the last row join two disks by a thin band in the surface complement. The connecting arcs can all be chosen disjoint by general position. They can avoid the disk interiors by running from their outer edges into the region outside the small band neighborhoods. Lift in a single copy of the exterior cut along the surface and orient the disks to give the indicated sum. In particular the axes bound disjoint disks in $S^3$ and all have linking number zero with the boundary knot. The original Seifert matrix is preserved since the curves and their push-offs miss the axes and the replacing homology solid tori have the same boundary kernels. Collapsing these tori back to solid tori gives a degree-one homology equivalence on the double branched covers, preserving linking forms and the unused lift labels.
+
+Retain just $x_1,\ldots,x_{N-1}$. The first row of disks misses them. Each disk in the other two rows is pierced once by the corresponding retained core and misses the others. Shrinking in the disjoint disks gives paired meridians of this unlink. Thus each component is locally knotted by a knot and its inverse. The trefoil is invertible, so the choice of piercing directions causes no change. The cores bound disjoint smooth disks, and the surface framings are zero. Compressing the pushed-in surface along these disks in a smaller ball gives a genus-one surface. For $N=1$ no compression is needed. The original knot $K_N$ is slice by compressing along all $x_i$. Each inserted knot has Arf invariant zero, and each axis lies in the commutator subgroup of the zero-surgery group at its stage of infection. The remaining axes stay an unlink. Thus \cite[Proposition 3.1]{COT2} gives $1$-solvability.
+
+\subsection{Detecting the entire signature object}
+Put $D_v(x)=\ind_{\la(x,v)\ne0}$, $f_0=f_{K_N}$ and $C_N=\max|f_0|$. Litherland's formula in \cite[Theorem 3.4]{FMP} gives
+\begin{align}
+ f_{R(N,r)}&=f_0+8rG,\qquad q=D_{a_N}+\sum_{i=1}^N D_{b_i},\label{G}\\
+ G&=(N+1)q+\sum_{i<N}(D_{a_i}-D_{a_i+a_N}).\notag
+\end{align}
+Indeed each copy of $P$ contributes $4D_v$, two lifts with the same signature. We have $q=0$ precisely on $B=\gen{b_i:i<N}$, where $G=0$. Elsewhere $G\ge (N+1)q-(N-1)\ge2q$.
+
+In fact $f_0$ vanishes on $\gen{b_1,\ldots,b_N}$. Infect the original knot separately along just the $b_i$ by sufficiently many positive-signature trefoils. All $x_i$ are still available for compression, so the result is slice. Its signature function is $f_0+c\sum D_{b_i}$ for $c>C_N$. The common metabolizer provided by Lemma~\ref{weak} has dimension $N$ and must be contained in $\gen{b_1,\ldots,b_N}$. Equality proves the assertion.
+
+Choose $L>0$ with $L/(L+8)\ge1-\varepsilon$. Require $8r>3C_N$ and $16r-C_N\ge L$. Now $f=f_{R(N,r)}\ge Lq$ and its zero set is $B$. Every admissible subgroup $U$ lies in $B$ by \eqref{period} at zero. But $b_N\in U\dual$, and for $0\ne u=\sum_{i<N}u_i b_i\in U$ we have
+\[
+ G(b_N+u)-G(b_N)
+ =\#\{i:u_i=1\}+2\#\{i:u_i=-1\}>0 .
+\]
+This contradicts admissibility. The object is reduced.
+
+At both nonzero frequencies $\pm v$ of $D_v$ its Fourier coefficient is $-1/3$. All the lines in \eqref{G} are distinct. Since the Fourier coefficients of $f_0$ have modulus at most $C_N$, all these frequencies survive. Each $a_i$ pairs with $b_i$, and $a_i+a_N$ pairs with both $b_i$ and $b_N$. The graph is connected, since the displayed frequencies span and every further nonzero frequency pairs with one of them. We have one visible block. It cannot equal its negative up to isomorphism since $f$ is nonnegative and nonzero. For fixed $N$, take a strictly increasing sequence $r_{N,j}$ satisfying the two inequalities. The maximum of $f$ increases strictly because it is attained where $G>0$. Dimensions distinguish different $N$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $R_{N,j}=R(N,r_{N,j})$. The signed counts of their blocks, denoted $\mu_{N,j}$, give a left inverse to the generator map by Proposition~\ref{cg} and Theorem~\ref{dec}. For every knot $Z$,
+\begin{equation}\label{sigbound}
+ 2\sum N|\mu_{N,j}(Z)|\le\dim_{\F_3} H_1(\Sigma_2 Z;\F_3)
+ \le\nk(Z).
+\end{equation}
+The last inequality specializes at $t=-1$ modulo $3$. For $Z$ representing $Q$ modulo $\Fil_{1.5}$ the left side is $2D$. The connected sum surface and \eqref{nak} give equality in all the desired estimates. Inequality \eqref{sigbound} applied before taking minima proves nonexpansion. In particular each generator is topologically nonslice, so the genus-one upper bounds are sharp.
+
+Finally assume all coefficients are nonnegative and write $\ell=\sum a_{N,j}$. If $Q$ bounds a locally flat surface of genus $g$, the subgroup $M$ of Lemma~\ref{weak} has dimension at least $D-g$ in the elementary abelian group of dimension $2D$. Map $M$ to the list of all the pairing coordinates counted by the functions $q$ on the $\ell$ blocks. The kernel has dimension at most $D-\ell$. Thus the rank $h$ is at least $\ell-g$. Choose $h$ independent coordinates and prescribe the value $1$ on each. A preimage $x\in M$ satisfies
+\[
+ 8g\ge f_Q(x)\ge Lh\ge L(\ell-g).
+\]
+Apply this to all multiples and take limits. Reverse mirroring treats the negative cone.
+\end{proof}
+
+\begin{cor}\label{tails}
+For $b=g_3$ or $\gz$, let $\mathcal G_e$ be generated by knots with $b\le e$. Modulo $\Fil_{1.5}+\mathcal G_e$ the four minima of Theorem~\ref{main} are given by replacing $D$ by $\sum_{N>e}N|a_{N,j}|$. For each integer $e\ge0$ the quotient
+\[
+ (\Fil_{1.5}+\mathcal G_{e+1})/(\Fil_{1.5}+\mathcal G_e)
+\]
+has a free direct summand of countably infinite rank.
+\end{cor}
+\begin{proof}
+The coordinates with $N>e$ kill $\mathcal G_e$ by \eqref{sigbound}. Discard the other terms of $Q$ to attain the bound. Restrict the retraction to the coordinates with $N=e+1$.
+\end{proof}
+
+\section{Integral coordinates from parities of orders}\label{orders}
+
+We now use cyclic covers of degree $m=3s$ with $s=3^h$, $h\ge0$. The function will record parities in the sense of the twisted Alexander obstruction of Kirk and Livingston \cite{KL}. The linking form and action will supply signs and multiplicities lost by parity alone.
+
+\subsection{A family of prime factors}
+For $d\in\mathcal P$ put
+\[
+ H(y)=y^2-5y-25,\qquad
+ \delta_d(z)=1-d^2 y H(y)^2,\quad y=z+z^{-1}-2 .
+\]
+Write $E_a=\Q(\zeta_{5^a})$ for $a\ge1$, with involution complex conjugation, and extend the involution to Laurent rings by inverting the variable.
+
+\begin{lem}\label{primes}
+The Laurent polynomials $\delta_d(\zeta_5^b u)$, $d\in\mathcal P$, $b\in\F_5$, are irreducible and pairwise nonassociate over each $E_a$. They are self-conjugate under the indicated involution and their roots are not algebraic units.
+\end{lem}
+\begin{proof}
+At a prime above $d$ normalize the valuation by $v(d)=1$. This prime is unramified in $E_a$. A root of $1-d^2yH(y)^2$ has negative valuation, and then $v(H(y))=2v(y)$. Thus $v(y)=-2/5$, proving degree five over $E_a$. The discriminant for $z+z^{-1}=y+2$ has norm
+\[
+ N_{E_a(y)/E_a}(y(y+4))=(1+484d^2)/d^4.
+\]
+The numerator lies strictly between consecutive squares and is nonzero modulo $5$. Since the unique quadratic subfield of $E_a$ is $\Q(\sqrt5)$, the norm is nonsquare in $E_a$. This proves degree ten for $z$, and $v(z)=\pm2/5$. The shifts preserve degree and the nonunit property. The highest two coefficients before shifting, at exponents $5$ and $4$, are $-d^2$ and $20d^2$. Their ratio after shifting determines $b$. Evaluation at $u=\zeta_5^{-b}$ fixes the scalar of association and hence determines $d$. Self-conjugacy follows from symmetry in $z,z^{-1}$.
+\end{proof}
+
+\subsection{Functions on primitive parts}
+Let $A=H_1(\Sigma_m K;\Z)_{(5)}$. The endomorphism
+\[
+ e_s=1-\tfrac13(1+T^s+T^{2s})
+\]
+is a self-adjoint idempotent since $T^m=1$ and multiplication by three is invertible. Hence $A_s=e_s A$ is nonsingular. Choose $a\ge1$ with $5^a A=0$. On the degree $m$ exterior cover $X_m K$ use the coefficient system
+\begin{equation}\label{rho}
+ \rho_x(g)=\exp(2\pi i\la(x,[g]))\,u^{\epsilon_K(g)/m},
+ \qquad x\in A_s,
+\end{equation}
+where $[g]$ is the image after branched filling and projection to $A$ and $\epsilon_K$ is linking with $K$. The exponent is the primitive homomorphism on the cover. Let $\Delta_x$ be the order of first homology over $E_a[u^{\pm1}]$ for \eqref{rho}, defined up to units. It is nonzero. Indeed reducing modulo $1-\zeta_{5^a}$ gives the ordinary infinite cyclic cover over $\F_5$ with $u$ acting by $t^m$. Its first homology is a finite-dimensional $\F_5$-space by the Seifert matrix presentation. As in Lemma~\ref{weak}, lifting minors proves the required torsion assertion.
+
+Set $p_d(u)=\delta_d(\zeta_5 u)$ and define a function with values in $U=\bigoplus_{d\in\mathcal P}\F_2$ by
+\begin{equation}\label{parity}
+ f_{K,s}(x)_d=\ord_{p_d}\Delta_x-\ord_{p_d}\Delta_0\pmod2 .
+\end{equation}
+Lemma~\ref{primes} gives independence of the field enlargement and finite support. Deck translation gives isomorphic twisted complexes under the corresponding change of character, so the function is invariant.
+
+\begin{prop}\label{orderhom}
+The objects $(A_s,\la,T,f_{K,s})$ define homomorphisms on $\CC$ with values in $W(U)$ for $p=5$, $m=3s$. All their visible coordinates vanish on $\BB+\Fil_2$.
+\end{prop}
+\begin{proof}
+For connected sum the seam upstairs is an annulus whose core is the meridian power with action $u$. Localizing at $p_d$ makes it acyclic, so Mayer--Vietoris gives additivity of the lengths in \eqref{parity}. Reverse mirroring preserves the linking-number homomorphism and negates the pairing. The function changes to $f_{K,s}(-x)$. Multiplication by $-1$ gives an isomorphism to the negative object since $U$ has exponent two.
+
+By Miller and Powell \cite[Definition 6.2, Lemma 6.5 and Theorem 6.10]{MP}, for a $2$-solution there is a single deck-invariant metabolizer $P$ of the full linking form with the following property. For every nontrivial $5$-power character vanishing on $P$, after increasing $a$ if necessary, the twisted order on zero surgery for the induced representation is a norm up to a unit. This uses metabolicity of the twisted Blanchfield form. Their geometric definition uses a hyperbolic basis of framed embedded surfaces lifting to the second derived cover. Such representatives can be taken for dual Lagrangians by \cite[Lemma 7.4, Remark 7.6 and the proof of Theorem 8.8]{COT}. In particular locally flat slice disks give solutions by their exteriors.
+
+For precision, the induced module on the base has the $m$ meridional cosets as basis. The meridian shifts them, multiplying by $u$ on return, and the commutator group acts diagonally by the $m$ translates of the character. This is induction of \eqref{rho}, so Shapiro's lemma computes the same homology upstairs. Reordering cosets has no effect. If the finite character is written with the opposite exponential convention, use its negative in the theorem. On the filling torus the lifted meridian power acts by $u$ and the preferred longitude acts trivially. The torus and the attached solid torus are acyclic at $p_d$, so passage to zero surgery does not alter these lengths. A norm has even order at $p_d$ by Lemma~\ref{primes}, even over the enlarged field.
+
+For the trivial character the order is, up to units, the norm of the ordinary Alexander polynomial under restriction of scalars $u=t^m$. Indeed one takes the determinant of the Seifert presentation over the free rank $m$ extension. A $2$-solvable knot is algebraically slice, so its Alexander polynomial is a product $a(t)\bb{a(t)}$ up to units, by the block shape of a metabolic Seifert matrix. Restriction of scalars commutes with the involution. The order at $p_d$ is again even.
+
+The subgroup $e_s(P_{(5)})$ is a metabolizer of $A_s$ since $P_{(5)}$ splits under the two orthogonal idempotents. Every one of its elements gives a character killing $P$. The function vanishes on this metabolizer, proving the assertion for $\Fil_2$ and descent to concordance. In this argument we need the norm assertion before rationalizing the Witt group. The rational signature vanishing of Proposition~\ref{cg} alone would lose parity.
+
+For a fibered knot the exterior cover is a mapping torus. On the fiber, the finite character gives a character summand of the homology of a finite cover. The return map lifts since the restricted character is invariant under it. On homology its eigenvalues are algebraic units, as it acts invertibly on an integral lattice modulo torsion. Changing the lift or including a finite scalar preserves this property. The mapping torus exact sequence computes the first order by $\det(I-uR)$ for the twisted return $R$ on first homology. The corresponding map in degree zero is injective over the Laurent ring. Thus none of our primes occurs. The remaining generators of $\BB$ have $A=0$.
+\end{proof}
+
+\subsection{The cost of a block}
+Put $V_K=A_K\otimes\F_5$. Then
+\begin{equation}\label{bounds}
+ d_s(K):=d_5(A_s)=\dim_{\F_5}V_K/\Phi_{3s}(t)V_K,\quad
+ \sum_s d_s(K)\le2g_3(K),\quad d_s(K)\le2s\nk(K).
+\end{equation}
+Indeed $t^{3s}-1$ is square-free modulo $5$, and $e_s$ picks out precisely the factor $\Phi_{3s}$. These factors are pairwise coprime for different $s$, and the span of the Seifert determinant bounds $\dim_{\F_5}V_K$ by $2g_3(K)$. The last estimate uses $\deg\Phi_{3s}=2s$. In fact $\Phi_{3s}$ is irreducible modulo $5$, since $5$ has order $2s$ modulo $3s$. This follows from $v_3(5^{2\cdot 3^j}-1)=1+j$ by induction. In particular only finitely many $s$ have $A_s\ne0$ for any one knot.
+
+\section{Changing many lift classes with two crossing changes}\label{geom}
+
+\subsection{The base and the companions}
+Use the convention that $C_{s,1}$ has winding $s$ and $C_{1,1}$ is the identity. Let
+\[
+ X=\widehat{\sigma_1^3\sigma_2^{-1}\sigma_1\sigma_2^{-1}},
+ \qquad B_s=C_{s,1}(X),\qquad B=\#^k B_s .
+\]
+The braid permutation is a three-cycle. The homogeneous braid and cabling theorems of Stallings \cite[Theorems 2 and 5]{St} give fibered knots. The Alexander polynomial of $X$ is
+\[
+ F(x)=x^4-3x^3+3x^2-3x+1 .
+\]
+Indeed, in the reduced Burau representation take
+$A=\left(\begin{smallmatrix}-x&0\\1&1\end{smallmatrix}\right)$ and
+$B'=\left(\begin{smallmatrix}1&1\\0&-x^{-1}\end{smallmatrix}\right)$
+for $\sigma_1$ and $\sigma_2^{-1}$. The closed braid formula \cite{Morton} gives
+$-x^2\det(I-A^3B'AB')/(1+x+x^2)=F(x)$.
+Changing the isolated positive crossing gives
+$\sigma_1^2\sigma_2^{-1}\sigma_1^{-1}$ by the braid relation. This is conjugate to $\sigma_1\sigma_2^{-1}$, with unknotted closure. Hence $A_X$ is cyclic by the argument for \eqref{nak}.
+
+We will use the integral satellite formula of Livingston and Melvin \cite[Theorem 2]{LM}. For infection along an unknot of positive winding $w$, the original Alexander module and Blanchfield form acquire an orthogonal summand given by the inserted knot with variable replaced by $t^w$. In particular $A_{B_s}=\La/(F(t^s))$. In the quotient by $t^m-1$ the factor $t^s-1$ acts invertibly since $F(1)=-1$. Modulo $\Phi_m(t)=1+t^s+t^{2s}$ we have $F(t^s)=5t^{2s}$. It follows integrally that
+\begin{equation}\label{field}
+ H_1(\Sigma_m B;\Z)=L^k,\qquad
+ L=\F_5[t]/(\Phi_m)=\F_{5^{2s}},\qquad T x=t x.
+\end{equation}
+Here and below $t$ also denotes its residue class. Write $\bar z=z^{5^s}$ on $L$, so $\bar t=t^{-1}$, and set $L_0=\F_{5^s}$. Using the same marking on each summand gives
+\begin{equation}\label{trace}
+ [\la(x,y)]_5=\Tr_{L/\F_5}(\gamma h(x,y)),\qquad
+ h(x,y)=\sum_{i=0}^{k-1} x_i\bar y_i,\qquad \gamma\in L_0^\times .
+\end{equation}
+Indeed on one copy the functional pairing with $1$ is a trace functional. Invariance moves powers of $t$ across the pairing by inversion, and symmetry forces its defining scalar to be fixed. Since the powers span $L$, trace duality shows that every invariant isotropic subgroup is a totally isotropic $L$-space for $h$. Equivariant isometries and anti-isometries between identically marked copies preserve and negate $h$, respectively.
+
+For each $d$ choose the strongly negative amphichiral knot $D_d$ in the construction of Boyle and Chen \cite[Proposition 5.1, equation (5.1), proof of Theorem 6.1 and Figure 14]{BC}, with half polynomial
+\[
+ 1+d vH(v^2)=1+d(\tau^5-10\tau^3+10\tau^{-3}-\tau^{-5}),
+ \qquad v=\tau-\tau^{-1}.
+\]
+In their diagram take the even coefficients zero and the three odd coefficients $0,-10d,d$. We use the one-generator, one-relation presentation from that construction. The ordinary module is obtained by restricting scalars to $z=\tau^2$. In the basis $1,\tau$ multiplication by the relation is given by
+\[
+ \begin{pmatrix}1&d(z-1)H(y)\\ d(1-z^{-1})H(y)&1\end{pmatrix},
+ \qquad y=z+z^{-1}-2 .
+\]
+There is a unit entry. Hence the ordinary module is cyclic of order $\delta_d(z)$. These companions are smoothly rationally slice by \cite[Theorem 1.1]{Lev}. We will use the identities
+\begin{equation}\label{crt}
+ \delta_d(z)\equiv (z^{-1}\Phi_6(z))^5\pmod5,\qquad
+ \delta_d(x^3)\equiv1\pmod{F(x)}.
+\end{equation}
+The first follows from $d^2\equiv-1$ and $H(y)\equiv y^2$. For the second put $w=x+x^{-1}$. Modulo $F$ we have $w^2-3w+1=0$, whence $x^3+x^{-3}-2=5(w-1)$ and $H(5(w-1))=0$. The second congruence holds over the integers.
+
+\subsection{The common translation}
+An axis of linking number $m$ has $m$ lifts to the branched cover. We specify its label in \eqref{field} up to the orbit under multiplication by $t$. The next construction changes any number of such labels by a common vector at a cost independent of their number.
+
+\begin{lem}\label{translation}
+Given $v_0,\ldots,v_{k-1},w\in L^k$, there are two ordered oriented unlinks of $k$ axes for $B$ with linking numbers $m$ and labels respectively $v_i$ and $v_i+w$. The second link together with $B$ can be transformed into the first by isotopy and two crossing changes of opposite signs involving only $B$. The isotopy respects the zero framings of the axes.
+\end{lem}
+\begin{proof}
+Let $\mu$ be a positive meridian. The Alexander module quotient gives a surjection of the exterior group onto $L^k\rtimes\Z$, written
+\[
+ (a,j)(b,n)=(a+t^jb,j+n),\qquad \mu\longmapsto(0,1).
+\]
+For a based axis mapping to $(v,m)$ the chosen lift represents $v$ since $\mu^m$ dies on filling. Conjugating this element changes $v$ only by a deck power.
+
+Choose two short, coherently oriented subarcs of the knot and $k$ further disjoint local meridians. Arrange the based positive meridians to read
+\[
+ x=\mu,\qquad y=g\mu g^{-1},\qquad z_i=g_i\mu g_i^{-1}
+\]
+where $g,g_i$ map to $(a,0),(a_i,0)$ for arbitrary $a,a_i$. To do this start with paths to the local meridians, adjust the paths by loops in the exterior, and separate their interiors by general position. For the last $k$ sites use the $(m-2,1)$ cables of the local meridians in their disjoint balls. These are unknots representing $z_i^{m-2}$, as one sees by retracting the tubular neighborhood onto the local meridian in the complement of the knot.
+
+Take one short arc on each cable and connect the resulting $k+2$ small arc balls to a common root ball along the basing paths. The tubes may avoid all other strands. More explicitly, paths can first be chosen in the knot exterior, then perturbed off the cable curves. The ends on a cable can be chosen on a short parallel of the local meridian with the base path extended in its solid torus. Thus reading the outside arc after closing by the original short arc gives the specified power. The union of balls and tubes is a ball, since its core is a tree. The short arcs have disjoint boundary-parallelism disks in the end balls, away from tube attachments. Mark the ball as a disk times an interval with these arcs vertical. The product directions can be matched along the tubes independently because the tree has no cycles. In a transverse disk put the last $k$ points close together, with common access paths to the two knot points following the tree. Reading a detour around either knot point now uses the same based meridian for every cable, after forgetting the other cables.
+
+First treat the cluster as a single third point. With multiplication in order of travel, let $b,c$ push this point around the first and second points along positive meridians, chosen so $bc$ runs around their outer boundary. Let $A_{12}$ be the positive full twist of the first two strands supported away from the cluster. The product $A_{12}bc$ is central, since simultaneous rotation of all three points can be performed by the inner rotation and the outer circuit in succession. Consequently
+\[
+ (bc)^{-1}cb=A_{12} c A_{12}^{-1}c^{-1}.
+\]
+Replace the moving point by the $k$ points with small fixed transverse offsets. The same offsets work over the compact braid isotopy proving the identity, so no internal twist is introduced. Insert $bc$ or $cb$ in the marked ball. On forgetting the two knot strands the path of the cluster contracts in the disk, giving the original unlink. On forgetting the axes the knot is unchanged. In the expression $bc\,A_{12} c A_{12}^{-1}c^{-1}$, changing one crossing of each of $A_{12}$ and $A_{12}^{-1}$ removes both full twists and leaves $bc$. The crossing balls miss the axes, and the changes have opposite signs. Isotopies preserve the preferred zero framings.
+
+The two words for axis $i$ in the knot group are $xy z_i^{m-2}$ and $yx z_i^{m-2}$, by following parallel out-and-back paths on the tree. Their first coordinates are
+\[
+ t(1-t)a+t^2(1-t^{m-2})a_i,\qquad
+ (1-t)a+t^2(1-t^{m-2})a_i.
+\]
+Choose $a=(1-t)^{-2}w$ and then solve the first equation for $a_i$ with prescribed value $v_i$. The coefficients are invertible since $t$ has odd order $m\ge3$. The second value is $v_i+w$.
+\end{proof}
+
+\subsection{The two infected knots}
+Insert $D_d$ on every axis. Write $Y(v)$ for either of the resulting knots with label list $v$, keeping the choices in Lemma~\ref{translation} understood. The following statements hold for any lists related by that construction.
+
+First, the knot
+\[
+ J=Y(v+w)\ \#\ -Y(v)
+\]
+can be changed to the ribbon knot $Y(v)\#-Y(v)$ by the indicated crossings. Indeed the replacements are outside the crossing balls. The resulting immersed disk in the standard ball has two double points of opposite signs. In the parameter disk join one preimage of each by an embedded arc missing the other preimages. Remove small disks on the other sheets and join their boundaries by the normal circle bundle over this arc. Opposite signs ensure orientability, and taking a sufficiently small tube gives an embedded smooth genus-one surface.
+
+Both infected knots are smoothly rationally concordant to $B$. Puncture a rational slice disk for the companion to get a concordance to the unknot in a rational homology cobordism. Its normal framing can match the two preferred longitudes, since capping with Seifert surfaces gives self-intersection zero in rational homology. Apply the satellite pattern in this product neighborhood. This works one axis at a time since they form an unlink. Cutting the resulting concordance along a spanning arc gives a smooth rational slice disk for $J$.
+
+Second, the integral Blanchfield forms of the two sides agree by \cite[Theorem 2]{LM}. Each is an orthogonal sum of $k$ copies of the form for $B_s$ together with $k$ copies of the form for $D_d$ extended by $z=t^{3s}$. One can also see algebraic sliceness directly. Take a Seifert surface for $B$, and tube consecutive opposite intersection points along each oriented axis until only $m$ positive points remain. At each step the interior of the chosen segment misses the surface, so a sufficiently thin tube works. This does not change the algebraic concordance class of the old matrix. After puncturing at the remaining points attach $m$ parallel Seifert surfaces of the companion along each torus. The old basis misses the punctures, and the new basis curves and their push-offs are null-homologous in the inserted exteriors, giving zero cross terms. Each new diagonal group of $m$ copies has matrix determined solely by the ordered parallel copies of the companion surface, with the two off-diagonal triangles given by its Seifert matrix and its transpose. It contributes the same form on both sides. Hence $J$ is algebraically slice. By \eqref{crt} the module for one copy of each of the two types together is cyclic by the Chinese remainder theorem. Its order is a symmetric normalization $\Delta$ of $F(t^s)\delta_d(t^{3s})$.
+
+\begin{lem}\label{two}
+For this pair of infections, $\gz(J)\le k$.
+\end{lem}
+\begin{proof}
+On the cyclic module of order $\Delta$ let the value of the pairing on a generator be $z/\Delta$ modulo $\La$. Nonsingularity makes $z$ invertible modulo $\Delta$. We can choose $z=\bar z$. Indeed $z-\bar z=\Delta c$ with $c=-\bar c$, and any such integral Laurent polynomial is $b-\bar b$ by taking its positive powers. Subtract $\Delta b$ from $z$.
+
+With generators $e_1,e_2$ for the form and its negative, change basis to $e_1,z^{-1}(e_1+e_2)$ over $\La/(\Delta)$. The pairing matrix becomes
+\[
+ \Delta^{-1}\begin{pmatrix}z&1\\1&0\end{pmatrix}.
+\]
+Its inverse $\Delta\left(\begin{smallmatrix}0&1\\1&-z\end{smallmatrix}\right)$ presents the required module and pairing. It has signature zero at $1$. Apply \cite[Theorem 1.1]{FL} to the sum of $k$ such presentations.
+\end{proof}
+
+\subsection{The order functions after infection}
+Every axis has $m$ lifts because its linking number is $m$. Each replacement upstairs inserts the original companion exterior. Collapsing each inserted exterior to a solid torus induces an isomorphism on first homology by Mayer--Vietoris and preserves the linking pairing by degree one and naturality of the Bockstein. The maps can be chosen equivariantly. Thus \eqref{field} and \eqref{trace} still apply, and $A_s=A$. In the lift labeled $t^j v_i$ the inserted meridian acts by
+$\zeta_5^b u$ for $b=[\la(x,t^j v_i)]_5$. The longitude acts trivially. The power of $u$ is one because the original linking number $m$ is divided by $m$ in \eqref{rho}.
+
+At any of the primes $p_{d'}$ the seam torus and the original solid torus are acyclic, since $\zeta_5^b u-1$ is a unit there. The inserted exterior adds the order $\delta_d(\zeta_5^b u)$ by change of variable in its ordinary Alexander module. The fibered base contributes no such factor. Thus Lemma~\ref{primes} gives zero in all coordinates except $d$, where \eqref{parity} becomes
+\begin{equation}\label{indicator}
+ f_v(x)=\sum_{i=0}^{k-1}\sum_{j=0}^{m-1}
+ \ind_{\{[\la(x,t^jv_i)]_5=1\}}\quad\text{in }\F_2 .
+\end{equation}
+The trivial character contributes zero. For any other $s'$ the primitive part vanishes, since $F(t^s)\equiv\Phi_{3s}(t)^2\bmod 5$ and the roots of $\delta_d$ modulo $5$ have order six by \eqref{crt}. No power of a root of $3$-power order can have order six.
+
+\section{Two bases and the rational concordance kernel}\label{finish}
+
+For each $k$ we need two bases of $L^k$ related by translation. On either basis the function in \eqref{indicator} must retain all $2sk$ dimensions under reduction, and each basis must give a single visible block distinct up to sign from the other one. Orthogonal bases would separate into $k$ blocks. We arrange that each vector except the first pairs nontrivially with the first and is orthogonal to all the others except itself.
+
+\begin{lem}\label{bases}
+Put $\ell=k-1$. For $r=1,2$ there are bases $v^r$ of the form
+\[
+ v^r_0=p_r,\qquad v^r_i=p_r+e_i\quad(1\le i\le\ell)
+\]
+in the standard coordinates of \eqref{trace}, with
+\[
+ h(v^r_0,v^r_0)=r,\quad h(v^r_0,v^r_i)=a_r\ne0,\quad
+ h(v^r_i,v^r_j)=\delta_{ij}\quad(i,j>0).
+\]
+For each basis separately, the difference of any two distinct points of the orbits $\{t^jv^r_i\}_{i,j}$ has nonzero Hermitian norm.
+\end{lem}
+\begin{proof}
+Let $\zeta=t^s$, a primitive cube root in $\F_{25}$. Since $s$ is odd, the involution on this subfield is the fifth power. Use its norm $N$ and trace $\operatorname{tr}$ to $\F_5$. In the table the conditions on $\ell$ are taken modulo five.
+\[
+\begin{array}{c|c|c|c|c}
+ r&\text{condition}& a_r &N(a_r)&
+ (\operatorname{tr}(a_r\zeta^j))_{j=0,1,2}\\ \hline
+ 1&\ell\ne1&-\zeta&1&(1,1,3)\\
+ 1&\ell=1&2+3\zeta&2&(1,0,4)\\
+ 2&\ell\ne2&1&1&(2,4,4)\\
+ 2&\ell=2&-2\zeta&4&(2,2,1)
+\end{array}
+\]
+These entries follow from $\zeta^2+\zeta+1=0$. Since $r-\ell N(a_r)\ne0$, choose $\beta_r\in\F_{25}^\times$ with that norm and set
+\[
+ p_r=\beta_r e_0-\bar a_r\sum_{i=1}^{\ell}e_i .
+\]
+The differences from $p_r$ give the last $\ell$ standard basis vectors and $\beta_r\ne0$. The Gram identities follow from $a_r+\bar a_r=r$.
+
+Two distinct points on a single orbit have anisotropic difference since the vector itself has nonzero norm. Differences between orbits with distinct positive indices have norm two. A zero norm between the first and another orbit would give
+$\Tr_{L/L_0}(a_r\rho)=r+1$ for some $\rho\in\gen{t}$. Both trace and norm of $a_r\rho$ would lie in $\F_5$, so it would solve a quadratic over $\F_5$. Then $\rho\in\F_{25}^\times\cap\gen t=\gen\zeta$, contrary to the last column.
+\end{proof}
+
+\begin{lem}\label{full}
+For either basis, the object with function \eqref{indicator} is a single reduced visible block. The two blocks are distinct up to sign, and neither is isomorphic to its negative.
+\end{lem}
+\begin{proof}
+Choose a primitive fifth root $\xi$ in $\bb{\F}_2$ for the Fourier transform. Each summand in \eqref{indicator} has nonzero frequencies
+\[
+ c\, t^j v_i,\qquad c=1,2,3,4,
+ \qquad\text{with coefficient }\xi^{-c}.
+\]
+Indeed $1/5=1$ in this field. The frequencies are distinct over all triples because the $v_i$ are a basis and $\gcd(4,m)=1$. The four coefficients are independent over $\F_2$, since $\Phi_5$ is irreducible modulo two and multiplication by $\xi$ is invertible.
+
+Let $D$ be admissible. On restriction to $D\dual$ the coefficients add over cosets modulo $D$. Invariance under translation by $D$ requires every coset outside $D\dual$ to have coefficient zero. A frequency in such a coset would therefore have a second frequency with the same $c$ in the same coset, by independence. Dividing their difference by $c$ contradicts Lemma~\ref{bases}, since $D$ is totally isotropic for $h$. Thus all the frequencies belong to $D\dual$. They span the underlying $\F_5$-space, so $D=0$.
+
+Whenever $h(v_i,v_j)\ne0$, any two scaled orbits of these vectors have a pair of points with nonzero linking. Otherwise trace duality in \eqref{trace} and the spanning property of the powers of $t$ would give $h(v_i,v_j)=0$. This includes $i=j$. Together with the $T$-edges the first vector therefore connects the entire graph.
+
+Finally an isomorphism must identify the sets of points with Fourier coefficient $\xi^{-1}$. Negating the object replaces these points by their negatives and reverses the Hermitian form under comparison. For $c=1$, taking one norm per orbit gives respectively the multisets
+\[
+ \{1,\ldots,1\},\qquad \{2,1,\ldots,1\}.
+\]
+They differ even up to overall sign and neither equals its own negative over $\F_5$. This also covers $k=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rat}]
+Use Lemma~\ref{translation} with the two bases of Lemma~\ref{bases}, in the order $v^1,v^2$. Their common difference is $p_2-p_1$. Set
+\[
+ J_{s,k,d}=Y(v^2)\#-Y(v^1).
+\]
+By Lemma~\ref{full} we may count both positive types independently. Denote the signed counts for $v^2,v^1$ by $\nu^+_{s,k,d},\nu^-_{s,k,d}$, respectively. The dimension distinguishes $k$, the nonzero function coordinate distinguishes $d$, and only the designated layer contributes. Hence for triples $i,i'$,
+\[
+ \nu_i^+(J_{i'})=\delta_{ii'},\qquad \nu_i^-(J_{i'})=-\delta_{ii'}.
+\]
+Each knot has only finitely many nonzero counts by \eqref{bounds} and Theorem~\ref{dec}. The positive counts therefore give an integral left inverse with values in a direct sum. Proposition~\ref{orderhom} makes it descend modulo $H$. Its restriction also splits the subgroup in the two kernels by Section~\ref{geom}.
+
+Both sets of counts are needed for sharpness. For $[Z]-[Q]\in H$, \eqref{weight} gives
+\begin{equation}\label{double}
+ d_s(Z)\ge 2s\sum_{k,d} k\bigl(|\nu^+_{s,k,d}(Z)|+|\nu^-_{s,k,d}(Z)|\bigr)
+ =4sW_s .
+\end{equation}
+Applying \eqref{bounds} to all layers for $g_3$, and one layer at a time for $\nk$, proves the lower bounds by \eqref{nak}. Every generator is topologically nonslice, so the smooth upper bound of one from the tubing construction is sharp in both categories.
+
+Lemma~\ref{two} gives $\gz(Q)\le\sum_s W_s$. Even with several layers, specialize the Alexander module of the indicated representative at $t=-1$ modulo $11$. Since $s$ is odd, $F(-1)=11$ and $\delta_d(-1)=1+484d^2\equiv1\bmod 11$, every cyclic pair contributes two dimensions. Thus $\nk(Q)\ge 2\sum_s W_s$. This proves the equalities using \eqref{nak}. The specialization here concerns the specified representative. Inequality \eqref{double} holds after arbitrary changes by $H$.
+\end{proof}
+
+\begin{cor}
+The two families of Theorems~\ref{main} and \ref{rat} together freely generate a direct summand of $\CC$. The same holds in smooth concordance.
+\end{cor}
+\begin{proof}
+The Alexander roots of $R_{N,j}$ modulo $5$ are $2$ and $2^{-1}$, of order four. Thus all its $A_s$ are zero. Conversely $11$ and $1+484d^2$ are prime to three, so the signature objects for the second family have zero underlying group. The two retractions give a joint left inverse. Compose with the map forgetting smoothness for the last assertion.
+\end{proof}
+
+\begin{cor}
+Some integral homomorphism on $\CC$ is unbounded on the set of knots that are algebraically slice, are smoothly rationally slice, have four-ball genus one and become ribbon after two crossing changes.
+\end{cor}
+\begin{proof}
+Keep $s$ and $d$ fixed. For each $k\ge2$ take the first list to be $0,e_1,\ldots,e_{k-1}$, retaining $v^2$ for the second. The common translation is $p_2$. In the first list the zero label contributes nothing to \eqref{indicator}. The remaining object splits as a zero-function summand and $k-1$ identical visible blocks of $L$-dimension one and norm label one, by the one-vector case of Lemma~\ref{full}. The second list still gives a single block of $L$-dimension $k$. Hence the signed count of the fixed one-dimensional type is $-(k-1)$ on the difference. This proves nonsliceness, and Section~\ref{geom} gives the remaining claims.
+\end{proof}
+
+\begin{cor}
+Fix $s$ and let $H=\BB+\Fil_2$. With respect to the stable minimized $\Z$-genus on $\CC/H$, the integral projection onto the $s$-family given by the positive coordinates has norm at most two. After tensoring with $\Q$ there is a projection of norm one.
+\end{cor}
+\begin{proof}
+The target has norm $\sum k|a_{k,d}|$ by Theorem~\ref{rat}. For any input the sum of the two weighted absolute counts is bounded by twice its minimized $\Z$-genus by \eqref{double}, \eqref{bounds} and \eqref{nak}. Here we use the inequality of \eqref{double}, which holds for all knots. Apply this to every multiple. The same bound holds with the stable seminorm and extends by homogeneity to rational coefficients. Now project using $(\nu^+-\nu^-)/2$ in each coordinate. This gives the identity on the target and has norm at most one.
+\end{proof}
+
+\begin{rem}\label{prior}
+We detail the relation to \cite[Section 5, especially pp.~861--863 and 869--878]{KLm}. The proof there starts with a slice base and inserts opposite companions on disjoint unlinked axes. With rationally slice companions this preserves rational concordance to the base by the satellite argument above. The four polynomial requirements on p.~869 can already be met by the negative amphichiral examples in \cite[proof of Theorem 4.16 and Figure 5]{Cha}. Up to units their polynomials are
+\[
+ a^2 t^2-(2a^2+1)t+a^2,\qquad a=1,2,\ldots .
+\]
+Their discriminants $4a^2+1$ are nonsquares and positive, and the only quadratic subfield of $\Q(\zeta_7)$ is imaginary. Thus these are irreducible over that field, distinct up to units, and have no expression as a monomial times a polynomial in $t^7$. Discarding finitely many avoids the factors of the fixed base orders under all seventh-root shifts. This specialization of the argument for independence in \cite{KLm} explains why existence and infinite rank alone are weaker targets. None of our splitting or genus arguments depends on that calculation.
+\end{rem}
+
+\subsection*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used to develop the mathematical arguments, search and compare the literature, test the constructions, perform computational checks, and draft and revise the manuscript. The automated checks cover individual calculations and do not constitute a formal verification of the proofs.
+
+
+\begin{thebibliography}{99}
+\bibitem{BC} K.~Boyle and W.~Chen, Negative amphichiral knots and the half-Conway polynomial, \emph{Rev. Mat. Iberoam.} \textbf{40} (2024), 581--622.
+\bibitem{CG} A.~J. Casson and C.~McA. Gordon, Cobordism of classical knots, in \emph{A la recherche de la topologie perdue}, Progr. Math. \textbf{62}, Birkh\"auser, Boston, 1986, 181--199.
+\bibitem{Cha} J.~C. Cha, The structure of the rational concordance group of knots, \emph{Mem. Amer. Math. Soc.} \textbf{189} (2007), no.~885.
+\bibitem{COT} T.~D. Cochran, K.~E. Orr and P.~Teichner, Knot concordance, Whitney towers and $L^2$-signatures, \emph{Ann. of Math.} (2) \textbf{157} (2003), 433--519.
+\bibitem{COT2} T.~D. Cochran, K.~E. Orr and P.~Teichner, Structure in the classical knot concordance group, \emph{Comment. Math. Helv.} \textbf{79} (2004), 105--123.
+\bibitem{DPR} C.~W. Davis, J.~Park and A.~Ray, Linear independence of cables in the knot concordance group, \emph{Trans. Amer. Math. Soc.} \textbf{374} (2021), 4449--4479.
+\bibitem{FL} P.~Feller and L.~Lewark, Balanced algebraic unknotting, linking forms, and surfaces in three- and four-space, \emph{J. Differential Geom.} \textbf{127} (2024), 213--275.
+\bibitem{FMP} P.~Feller, A.~N. Miller and J.~Pinz\'on-Caicedo, A note on the topological slice genus of satellite knots, \emph{Algebr. Geom. Topol.} \textbf{22} (2022), 709--738.
+\bibitem{Fr} S.~Friedl, Eta invariants as sliceness obstructions and their relation to Casson--Gordon invariants, \emph{Algebr. Geom. Topol.} \textbf{4} (2004), 893--934.
+\bibitem{FNOP} S.~Friedl, M.~Nagel, P.~Orson and M.~Powell, The foundations of four-manifold theory in the topological category, \emph{NYJM Monographs} \textbf{6} (2025).
+\bibitem{Gil} P.~M. Gilmer, Slice knots in $S^3$, \emph{Quart. J. Math. Oxford Ser.} (2) \textbf{34} (1983), 305--322.
+\bibitem{HKP} J.~Hom, S.~Kang and J.~Park, Topologically and rationally slice knots, \emph{Selecta Math. (N.S.)} \textbf{31} (2025), Paper No.~28.
+\bibitem{KLg} S.-G. Kim and C.~Livingston, Knot mutation, $4$-genus of knots and algebraic concordance, \emph{Pacific J. Math.} \textbf{220} (2005), 87--105.
+\bibitem{Kim} T.~Kim, Knots having the same Seifert form and primary decomposition of knot concordance, \emph{J. Knot Theory Ramifications} \textbf{26} (2017), 1750103.
+\bibitem{KL} P.~Kirk and C.~Livingston, Twisted Alexander invariants, Reidemeister torsion, and Casson--Gordon invariants, \emph{Topology} \textbf{38} (1999), 635--661.
+\bibitem{KLm} P.~Kirk and C.~Livingston, Concordance and mutation, \emph{Geom. Topol.} \textbf{5} (2001), 831--883.
+\bibitem{Lee} S.-J. Lee, Linking-form splitting and four-dimensional genera of knots, \href{https://arxiv.org/abs/2610.40183v2}{arXiv:2610.40183v2} (2026).
+\bibitem{Lev} A.~S. Levine, A note on rationally slice knots, \emph{New York J. Math.} \textbf{29} (2023), 1363--1372.
+\bibitem{Liv03} C.~Livingston, Splitting the concordance group of algebraically slice knots, \emph{Geom. Topol.} \textbf{7} (2003), 641--643.
+\bibitem{Liv} C.~Livingston, The concordance genus of knots, \emph{Algebr. Geom. Topol.} \textbf{4} (2004), 1--22.
+\bibitem{LM} C.~Livingston and P.~Melvin, Abelian invariants of satellite knots, in \emph{Geometry and topology} (College Park, MD, 1983/84), Lecture Notes in Math. \textbf{1167}, Springer, Berlin, 1985, 217--227.
+\bibitem{MPark} A.~N. Miller and J.~Park, A note on the concordance $\Z$-genus, \emph{Michigan Math. J.} \textbf{74} (2024), 73--83.
+\bibitem{MP} A.~N. Miller and M.~Powell, Symmetric chain complexes, twisted Blanchfield pairings and knot concordance, \emph{Algebr. Geom. Topol.} \textbf{18} (2018), 3425--3476.
+\bibitem{ME} M.~Miller Eismeier, Fourier transforms and integer homology cobordism, \emph{Algebr. Geom. Topol.} \textbf{24} (2024), 4085--4101.
+\bibitem{Morton} H.~R. Morton, The multivariable Alexander polynomial for a closed braid, in \emph{Low-dimensional topology}, Contemp. Math. \textbf{233}, Amer. Math. Soc., Providence, RI, 1999, 167--172.
+\bibitem{Pol} W.~Politarczyk, Rigidity of linking forms of higher branched covers, \href{https://arxiv.org/abs/2612.12781v1}{arXiv:2612.12781v1} (2026).
+\bibitem{Powell} M.~Powell, A second order algebraic knot concordance group, \emph{Algebr. Geom. Topol.} \textbf{12} (2012), 685--751.
+\bibitem{St} J.~R. Stallings, Constructions of fibred knots and links, in \emph{Algebraic and geometric topology}, Proc. Sympos. Pure Math. \textbf{32}, Part 2, Amer. Math. Soc., Providence, RI, 1978, 55--60.
+\bibitem{Wang} S.~Wang, The genus filtration in the smooth concordance group, \emph{Pacific J. Math.} \textbf{285} (2016), 501--510.
+\end{thebibliography}
+\end{document}

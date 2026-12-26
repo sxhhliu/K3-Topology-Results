@@ -1,0 +1,954 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,tikz}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={Positive factorizations of braid lifts and the covering degree},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\slk}{\operatorname{sl}}
+\DeclareMathOperator{\Mod}{Mod}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\begin{document}
+\raggedbottom
+\title[Positive factorizations and the covering degree]{Positive factorizations of braid lifts\\and the covering degree}
+\date{}
+\subjclass[2020]{Primary 57K20, 57K33; Secondary 57K10, 57M12, 57K43}
+\keywords{Transverse knot, cyclic branched cover, Stein filling, quasipositive braid, positive factorization, smooth concordance}
+\begin{abstract}
+For each degree of the cyclic branched cover of a disk, consider the braids whose lifts factor into right-handed Dehn twists. Two degrees incomparable under divisibility give incomparable monoids in every sufficiently large braid group, even on pure braids. On a finite set of degrees we realize every subset closed under divisors within the set as the locus of failure of positive factorization. For a family of braids with knot closures we classify the failure sets as initial segments of the divisors of the strand number in the given set. We also determine the least number of strands needed for a transverse knot without a quasipositive representative to admit arbitrarily long positive allowable factorizations in every prescribed degree of a finite set. The minimum is five if the set contains degree two, four if its least degree is three, and three otherwise. The five-strand examples can be chosen hyperbolic, with unbounded four-ball genus and unbounded smooth concordance distance from both quasipositive knots and knots of braid index at most four.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A braid determines a mapping class on each cyclic branched cover of the disk. A positive half-twist lifts to a product of right-handed Dehn twists, so a quasipositive braid has a positive lift in every degree \cite{hkp}. If we know only that the lift is positive in one degree, what can we infer about its lift in another? This is the positive-factorization part of a question of Etnyre and Van Horn-Morris about monoids associated to branched covers \cite[Question~7.10]{evhm}.
+
+Let \(B_s\) denote the braid group on \(s\) strands. For \(d\ge2\), take the cyclic cover of the disk defined by sending each positive meridian of a marked point to \(1\in\Z/d\). Write \(\Psi_d\) for the boundary-fixing lift and put
+\[
+ \DD_s(d)=\{\beta\in B_s:\ \Psi_d(\beta)
+            \text{ is a product of right-handed Dehn twists}\}.
+\]
+This is the monoid \(\operatorname{Dehn}^+(s,d)\) studied by Ito and Kawamuro \cite{ikpos}. Separating curves are allowed. Write \(\LL_s(d)\subseteq\DD_s(d)\) for the braids whose lifts admit arbitrarily long positive factorizations along nonseparating curves. The page and the mapping class are fixed as the length varies. In both definitions we impose no symmetry condition on the individual twists.
+
+Let \(P_s\le B_s\) be the pure braid group. A subset \(B\) of a finite set \(F\) of covering degrees is \emph{downward closed in \(F\)} if \(b\in B,\ a\in F,\ a\mid b\) imply \(a\in B\).
+
+\begin{theorem}\label{thm:pure}
+For every nonempty finite \(F\subset\{2,3,\ldots\}\) there is an \(s_0(F)\) such that for every \(s\ge s_0(F)\) and every downward closed \(B\subseteq F\), there is an \(\eta\in P_s\) satisfying
+\[
+ \eta\notin\DD_s(d)\quad(d\in B),\qquad
+ \eta\in\LL_s(d)\quad(d\in F\setminus B).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:divides}
+If \(a,b\ge2\) and \(a\nmid b\), then for every \(s\ge\max\{9,b\}\),
+\[
+          \LL_s(a)\cap P_s\not\subseteq\DD_s(b)\cap P_s .
+\]
+Thus for consecutive degrees \(d,d+1\) the two monoids are incomparable even on \(P_s\) whenever \(s\ge\max\{9,d+1\}\).
+\end{corollary}
+
+
+Thus an inclusion \(\DD_s(a)\subseteq\DD_s(b)\) for arbitrarily large \(s\) requires \(a\mid b\). We leave the converse open. Theorem~\ref{thm:pure} is a realization statement. It does not impose downward closure on the exceptional sets of arbitrary braids.
+
+\subsection{A family with knot closures}
+The examples in Theorem~\ref{thm:pure} are built from pure braids by juxtaposition. To obtain knots, we first study a single block with a cyclic permutation. For \(2\le j\le s\), let \(\rho_j=\sigma_1\cdots\sigma_{j-1}\) and \(D_j=\rho_j^j\), the full twist on the first \(j\) strands. For \(s\ge3\) we use the family
+\begin{equation}\label{eq:braid}
+                 \beta^{(s)}_{A,Q}=D_s^A D_{s-1}^{-Q}\rho_s ,
+                 \qquad A,Q\in\Z_{\ge0}.
+\end{equation}
+The full twists are pure and \(\rho_s\) induces an \(s\)-cycle, so the closure is a knot. All transverse closures are taken in the standard contact three-sphere.
+
+\begin{theorem}\label{thm:class}
+Let \(F\subset\{2,3,\ldots\}\) be finite and nonempty, \(N=\max F\), \(s\ge9\) and \(A\ge N\lceil(s-1)/2\rceil\). List the elements of \(F\) dividing \(s\) as \(d_1<\cdots<d_k\). As \(Q\) ranges over the nonnegative integers, each of
+\[
+ \{d\in F:\beta^{(s)}_{A,Q}\notin\DD_s(d)\},\qquad
+ \{d\in F:\beta^{(s)}_{A,Q}\notin\LL_s(d)\}
+\]
+ranges over precisely the initial segments of \(d_1,\ldots,d_k\), including the empty set. For every initial segment one can choose a single \(Q\) realizing it for both sets such that the transverse closure has no quasipositive braid representative.
+\end{theorem}
+
+In particular, take \(s\ge9\) divisible by every element of \(F\). The monoids \(\DD_s(d)\), \(d\in F\), are pairwise distinct in this one braid group. For \(a<b\) in \(F\), a braid witnessing the distinction has arbitrarily long factorizations in degree \(b\) and no positive factorization in degree \(a\). Section~\ref{sec:compare} determines exactly which subsets of \(F\) can occur in Theorem~\ref{thm:class} when \(s\) varies.
+
+\subsection{An exceptional degree on five strands}
+The distinction is already visible in \(B_5\). For brevity set \(\beta_{A,Q}=\beta^{(5)}_{A,Q}\) and denote its smooth knot type by \(K_{A,Q}\).
+\begin{theorem}\label{thm:five}
+Let \(A\ge2\).
+\begin{enumerate}
+\item For every \(Q\ge0\), \(\beta_{A,Q}\in\LL_5(2)\). The same holds for \(d=3,4\) if \(2d\le A\), and for every \(6\le d\le A\).
+\item In degree five, \(\beta_{A,Q}\in\LL_5(5)\) if \(Q\le5A-6\), whereas \(\beta_{A,Q}\notin\DD_5(5)\) if \(Q\ge5A+1\).
+\end{enumerate}
+\end{theorem}
+
+For example, the lifts of \(\beta_{20,101}\) admit arbitrarily long positive nonseparating factorizations in every degree from two through twenty except five. Its five-fold lift has no positive factorization. Changing \(101\) to \(40\) gives arbitrarily long factorizations in all nineteen degrees. In general our bounds leave at most six exponents undecided in degree five.
+
+\subsection{Simultaneous fillings and the least number of strands}
+The disk open book about the braid axis lifts to a supporting open book for the natural cyclic contact branched cover \((\Sigma_d(L),\xi_d(L))\) of the transverse closure \(L\) \cite{hkp}. A positive factorization is \emph{allowable} if every twist curve is homologically nonzero in the page. A sequence of such factorizations of unbounded length produces Stein fillings with unbounded Euler characteristic. Conversely, the failure of positivity on a given page leaves open the possibility of a Stein filling from another supporting open book. Brejevs and Wand give examples of precisely this phenomenon \cite{bw}.
+
+Let \(p_\infty(F)\) be the least \(s\) for which there is a single \(s\)-braid whose transverse closure is a knot with no quasipositive braid representative in its transverse isotopy class, and whose lift in each degree \(d\in F\) admits arbitrarily long positive allowable factorizations.
+\begin{theorem}\label{thm:min}
+For every finite nonempty \(F\subset\{2,3,\ldots\}\),
+\[
+ p_\infty(F)=\max_{d\in F}p_\infty(\{d\})=
+ \begin{cases}
+  5 & \min F=2,\\
+  4 & \min F=3,\\
+  3 & \min F\ge4 .
+ \end{cases}
+\]
+With \(s\) equal to the displayed minimum, any \(A\ge2\max F\) and \(Q=(7-s)A\) in \eqref{eq:braid} realize the bound using only nonseparating twists.
+\end{theorem}
+
+The five-strand construction also separates smooth concordance classes. Let \(d_{\rm conc}(K,J)=g_4(K\#(-J))\), where \(g_4\) denotes smooth four-ball genus and \(-J\) is the reverse mirror. A smooth knot is quasipositive if it is the closure of a product of conjugates of positive Artin generators.
+\begin{corollary}\label{cor:fill}
+Let \(F\subset\{2,3,\ldots\}\) be finite and nonempty, and let \(A\ge\max\{8,\max F\}\). Let \(L\) be the transverse closure of \(\beta_{A,2A}\). For each \(d\in F\), the contact manifold \((\Sigma_d(L),\xi_d(L))\) admits Stein fillings of unbounded Euler characteristic. The underlying knot \(K=K_{A,2A}\) is hyperbolic, has braid index five and maximal self-linking number \(-4A-1\), and satisfies \(g_4(K)\ge3A-4\). Moreover
+\[
+ \begin{aligned}
+ d_{\rm conc}(K,J)&\ge \lceil(5A-7)/2\rceil &&\text{for every quasipositive knot }J,\\
+ d_{\rm conc}(K,J)&\ge \lceil(A-7)/2\rceil &&\text{if }J\text{ has braid index at most four}.
+ \end{aligned}
+\]
+In particular the least braid index in the smooth concordance class of \(K\) is five.
+\end{corollary}
+
+\subsection{Relation to the seven-strand construction}
+Hedden's Problem~1.64 in \cite{k3} asks whether Stein fillability of a cyclic contact branched cover forces quasipositivity of the transverse branch locus or sharpness of the slice--Bennequin inequality. The double-cover counterexamples already follow from Brejevs and Wand \cite[\S3]{bw}. Liu and Shi \cite[Theorem~1.1 and Remark~1.1]{ls} give simultaneous examples in degrees two and three and state existence for a link depending on the degree.
+
+The companion manuscript, an unpublished revision of \cite{ls}, studies the seven-strand family \(D_7^{12n}D_6^{-18n}\rho_7\). It constructs simply connected fillings in a growing range of degrees and prescribes the changes in their Euler characteristics, signatures and positive and negative indices. The two papers share the lift calculation for nested full twists, the extraction of prescribed factors from long positive words and the use of Feller and Hubbard's braid estimates \cite{fh}. Here we compare the monoids for different degrees, including cases in which the prescribed monodromy has no positive factorization. The proofs are independent of the seven-strand results. In Corollary~\ref{cor:fill} the knot may depend on \(F\).
+
+\subsection{Method}
+The positive words of Dalyan, Korkmaz and Pamuk \cite{dkp} and Baykur, Monden and Van Horn-Morris \cite{bmvhm} for boundary multitwists and related maps allow us to prescribe certain subwords. Which subwords suffice depends on the topology of the complementary surfaces. A lantern or a daisy relation allows us to divide the negative twists into groups. Each group is supported on a partial cut system or on the pair of cuffs treated in Lemma~\ref{lem:pair}. This also gives bounds for the correcting exponents of negative separating twists, as in the question of Portilla Cuadrado \cite[Question~1]{pc}.
+
+For the family in \eqref{eq:braid}, the obstruction arises when the outer part of the page is planar and carries all its boundary components. In this case capping all but one boundary turns two braid factors into roots of the same boundary twist. Comparison on arcs, together with a homology quotient that distinguishes the equal-degree roots, obstructs positivity of the full monodromy. The separation between the resulting bounds in different degrees gives the initial segments of Theorem~\ref{thm:class} without computing any individual transition exactly. To pass to pure braids we omit the cyclic permutation and juxtapose several blocks. Every twist in a positive word must avoid the lifted arcs between blocks up to isotopy, so each obstruction survives juxtaposition.
+
+\section{Lifts of full twists}\label{sec:lifts}
+Write \(\Mod(S)\) for the mapping class group of an oriented surface with its boundary fixed pointwise. All diffeomorphisms preserve orientation. We write \(t_x\) for the right-handed Dehn twist about a simple closed curve \(x\).
+Let \(D\) be an oriented disk with \(s\ge3\) marked interior points in
+order along an interval. Identify \(B_s\) with the mapping class group
+of \(D\) relative to its boundary, allowing permutations of the marked
+points. A positive Artin generator is the positive half-twist along a
+standard adjacent subarc. Mapping classes compose with the rightmost
+factor acting first. Let \(S\) be the cyclic \(d\)-fold cover
+of \(D\) totally branched at the marked points, determined by sending
+each positive meridian to \(1\in\Z/d\). We denote a compact connected oriented surface of genus \(g\) with \(b\) boundary components by \(S_{g,b}\).
+
+Choose the subdisk given by a small regular neighborhood of the standard
+arcs on the first \(s-1\) points and write \(c_0\) for its boundary.
+Thus \(D_{s-1}=t_{c_0}\) in the marked disk. Write \(\Psi_d\) for the
+boundary-fixing lift to \(\Mod(S)\). Given pairwise disjoint curves
+\(a_i\), the order in a product of their twists is immaterial.
+
+\begin{lemma}\label{lem:lift}
+Set \(b=\gcd(s,d),\ h=\gcd(s-1,d),\ e=d/b,\ f=d/h\). The page \(S\)
+has \(b\) boundary components, with
+\begin{equation}\label{eq:page}
+ \chi(S)=s-(s-1)d,\qquad 2g=(s-1)(d-1)+1-b .
+\end{equation}
+Let \(Z\) be the product of right-handed twists parallel to its \(b\)
+boundary components and \(U=\prod_{i=1}^{h}t_{u_i}\), where the \(u_i\)
+are the components of the preimage of \(c_0\). Then
+\begin{equation}\label{eq:twists}
+             \Psi_d(D_s^e)=Z,\qquad \Psi_d(D_{s-1}^f)=U .
+\end{equation}
+Cutting \(S\) along any proper subset of the \(u_i\) leaves it connected.
+When \(h=1\), cutting along its single component yields an inner and an
+outer surface of genera
+\begin{equation}\label{eq:sides}
+                  (s-2)(d-1)/2,\qquad (d-b)/2 ,
+\end{equation}
+respectively. The lift of every positive Artin generator has a
+factorization along nonseparating curves. For \(\beta\in B_s\), the
+open book \((S,\Psi_d(\beta))\) supports
+\((\Sigma_d(\widehat\beta),\xi_d(\widehat\beta))\).
+\end{lemma}
+\begin{proof}
+A braid permutes the conjugacy classes of positive meridians and hence preserves the covering character. The lift fixing one point over the boundary commutes with the deck group, fixes the entire fiber there and therefore fixes all boundary circles pointwise. Extension over ramification points and isotopy lifting give the homomorphism \(\Psi_d\) of \cite[\S2]{ikpos}. The contact structure obtained by modifying the pullback near the branch locus is supported by the lifted disk open book with this monodromy \cite[\S\S2.5, 3.1]{hkp}.
+
+A positive simple loop surrounding \(j\) marked points acts on the
+sheets by addition of \(j\). Thus it lifts to \(\gcd(j,d)\) circles,
+each of degree \(d/\gcd(j,d)\). Applying this to the outer and inner
+circles gives the stated component counts. Riemann--Hurwitz gives
+\(\chi(S)=d-s(d-1)\) and hence \eqref{eq:page}. On a lifted annulus
+of degree \(k\) choose angular coordinates
+\(\theta=k\widetilde\theta\). A \(k\)-fold right-handed twist
+adds \(2\pi k F(t)\) to the base angle, with \(F\) constant equal to
+zero and one near opposite edges. Its lift adds \(2\pi F(t)\) and
+extends by the identity on both sides. Using this lift on every annulus
+over the support of the corresponding full twist gives \eqref{eq:twists}.
+
+The covers of the inner disk and the complementary annulus are connected because
+each contains a branch point with transitive local monodromy. Cutting
+along all \(h\) circles separates these two surfaces, whereas leaving
+one circle uncut joins them. If \(h=1\), the two Euler characteristics
+are \(d-(s-1)(d-1)\) and \(1-d\), and the numbers of boundary circles
+are \(1\) and \(b+1\). This gives \eqref{eq:sides}.
+
+Finally, Harvey, Kawamuro and Plamenevskaya identify the lift of a
+positive half-twist as a chain of \(d-1\) right-handed twists
+\cite[Lemma~3.1]{hkp}. For \(d\ge3\) each chain curve meets a neighboring
+one transversely once, which certifies nonseparation in the whole page.
+For \(d=2\), choose a second standard arc sharing one endpoint with the
+first and otherwise disjoint from it. The double lifts of these two
+arcs are simple closed curves meeting once at the ramification point,
+as is seen in the model \(z\mapsto z^2\). Such an adjacent arc exists
+since \(s\ge3\).
+\end{proof}
+
+For nonnegative integers \(A,Q\), write
+\[
+  r=\lfloor A/e\rfloor,\quad a=A-er,\qquad
+  m=\lceil Q/f\rceil,\quad c=fm-Q .
+\]
+The nonnegative remainders \(0\le a<e,\ 0\le c<f\) give the identity
+\begin{equation}\label{eq:normal}
+ \Psi_d(\beta^{(s)}_{A,Q})=
+ \Psi_d(D_s^a)\,( Z^r U^{-m})\,
+ \Psi_d(D_{s-1}^c)\,\Psi_d(\rho_s).
+\end{equation}
+The remainders are positive braid words or the identity and the tail is positive. To prove positivity it therefore suffices to factor the middle term. The normalization
+works even when the original full twist exponents are not multiples of
+the respective covering degrees of their annuli.
+
+\subsection{From word length to fillings}
+If a monodromy on a compact page \(S\) has an allowable positive
+factorization of length \(\ell\), take the associated Lefschetz
+fibration over the disk. Its total space is obtained from
+\(S\times D^2\) by attaching one two-handle on a separate boundary page
+for each twist curve, with framing one less than its page framing.
+The right-handed twists and homologically nonzero vanishing cycles
+make this a positive allowable Lefschetz fibration. Its total space
+admits a Stein structure \cite[Theorem~2.2]{lp}. Cutting along a homologically nonzero curve leaves every component incident to the original boundary. The curve is thus nonisolating on the doubled page. To specify the contact boundary, realize the curves on separate pages as Legendrian knots with contact framing equal to page framing. The attachments are then Legendrian surgeries and compose the monodromy with the indicated right-handed twists \cite[Theorems~5.6, 5.7 and proof of Theorem~5.11]{etnyre}. Thus the Stein structure can be chosen to induce the given supported contact structure. Its filling \(X\) satisfies
+\begin{equation}\label{eq:chi}
+                        \chi(X)=\chi(S)+\ell .
+\end{equation}
+Selecting a strictly increasing sequence of lengths on a fixed page
+with a fixed monodromy gives pairwise nonhomeomorphic Stein fillings
+of one contact manifold.
+
+\section{Prescribing factors in a positive word}\label{sec:tools}
+
+On \(S_{g,b}\), \(b\ge1\), write \(Z=\prod_{j=1}^b t_{\delta_j}\) for the central boundary multitwist. A collection of
+pairwise disjoint curves is a \emph{partial cut system} if cutting the
+surface along all its members leaves it connected. Any two ordered
+partial cut systems of the same size \(k\) are equivalent by a
+boundary-fixing, orientation-preserving diffeomorphism. Indeed, each cut surface
+is \(S_{g-k,b+2k}\), and one can match the original boundary pointwise
+and the \(k\) pairs of new boundary circles compatibly with regluing.
+
+\begin{lemma}[Ordered extraction]\label{lem:marked}
+Let \(P\) be any ordered subword of a positive twist word \(H\). There are positive words \(R,R'\) such that \(H=RP=PR'\). Each remaining word consists of one conjugate of each unselected twist, in order.
+\end{lemma}
+\begin{proof}
+Read the word from left to right, writing the prefix already read as \(R_0P_0\), with \(P_0\) the selected subword so far. A selected factor extends \(P_0\). For an unselected twist use \(P_0 t_x=t_{P_0(x)}P_0\). Reading from right to left and using \(t_xP_0=P_0t_{P_0^{-1}(x)}\) gives the other assertion.
+\end{proof}
+
+We will use the following explicit form of the relation of Dalyan, Korkmaz and Pamuk \cite{dkp}, as recorded in \cite[Theorem~8, equation~(4)]{bmvhm}. On \(S_{2,2}\) let \(c_1,\ldots,c_5\) be a standard five-chain, \(t_i=t_{c_i}\), with consecutive curves meeting once and nonconsecutive curves disjoint. For its two boundary curves \(\delta,\delta'\) there are positive nonseparating words \(R_j\) of length \(21\) with
+\begin{equation}\label{eq:dkp}
+ t_\delta t_{\delta'}t_4=R_j T_{10j},\qquad
+ T_{10j}=\bigl((t_1t_2t_3)^2t_2t_1t_3t_2\bigr)^j,\qquad j\ge1 .
+\end{equation}
+After capping one boundary, this is a word for \(Zt_4\) on \(S_{2,1}\). One may identify the first four curves with any ordered four-chain filling \(S_{2,1}\) up to a collar. The oriented regular neighborhoods agree by plumbing the chain of annuli, and the identification extends across the collar. We also use the chain relations \cite[Proposition~4.12]{fm}. On the regular neighborhood of a chain of length \(k\), the boundary multitwist is \((t_1\cdots t_k)^{2k+2}\) for even \(k\) and \((t_1\cdots t_k)^{k+1}\) for odd \(k\).
+
+\begin{lemma}\label{lem:single}
+On \(S_{g,1}\), \(g\ge3\), the boundary twist has positive nonseparating words containing \(T_{10j}\) for arbitrarily large \(j\), with the curves in a standard \(2g\)-chain.
+\end{lemma}
+\begin{proof}
+In the even-chain word \((t_1\cdots t_{2g})^{4g+2}\), select the first five factors of each of the first six repetitions and \(t_4\) in the seventh. By Lemma~\ref{lem:marked} we can extract \((t_1\cdots t_5)^6t_4\) intact. The five-chain has a regular neighborhood \(S_{2,2}\). The odd-chain relation identifies the selected word with the left side of \eqref{eq:dkp}. Substitute its right side. Each nonseparating curve in this subsurface meets a dual curve there once, hence stays nonseparating on the page.
+\end{proof}
+
+\begin{lemma}\label{lem:unbounded}
+Suppose either \(g\ge4,\ 1\le b\le2g-4\), or \(g=3,\ b=1\). Let \(a_1,\ldots,a_k\) be a
+partial cut system of size \(k=1\) or \(2\). For every choice of
+integers \(p_i\ge0\), the element
+\[
+                     Z\prod_{i=1}^k t_{a_i}^{-p_i}
+\]
+has arbitrarily long factorizations into right-handed twists about
+nonseparating curves.
+\end{lemma}
+\begin{proof}
+On a one-boundary surface use Lemma~\ref{lem:single}. For \(b\ge2\), start with \(2g-4\) boundary components. The final factorizations in the proof of \cite[Theorem~9]{bmvhm}, for both parities of \(g\), contain the block \(T_{10j}\) of \eqref{eq:dkp} with the first four curves of a chain. All other factors are positive nonseparating twists after expanding the conjugated subwords. In this case cap \(2g-4-b\) boundary
+components. The induced homomorphism takes the original boundary
+multitwist to \(Z\) on \(S_{g,b}\). Every twist curve remains
+nonseparating, since a curve meeting it once persists after capping.
+
+The curves \(c_1,c_3\) form a partial cut system because their intersections
+with \(c_2,c_4\) give a triangular unimodular matrix even after capping
+all boundary components. Indeed, if cutting along them disconnected the capped surface, the oriented boundary of a component incident to another component would give a homology relation with at least one coefficient \(\pm1\). Removing the capping disks preserves connectedness. For \(j\ge\max_i p_i\) mark \(p_1\)
+copies of \(t_1\) and, when \(k=2\), \(p_2\) copies of \(t_3\).
+Lemma~\ref{lem:marked} removes exactly \(\sum_i p_i\) factors from a
+word of length at least \(10j\). A boundary-fixing diffeomorphism takes
+the selected ordered system to \(a_1,\ldots,a_k\) and fixes \(Z\).
+The resulting lengths are unbounded as \(j\) increases.
+\end{proof}
+
+\begin{lemma}\label{lem:sep}
+Assume the genus and boundary hypotheses of Lemma~\ref{lem:unbounded}. Let \(u\) be a separating
+curve and \(m\ge0\) an integer.
+\begin{enumerate}
+\item If both sides of \(u\) have positive genus, then \(Z^2 t_u^{-m}\)
+has arbitrarily long positive factorizations about nonseparating curves.
+\item Suppose \(b\ge2\) and one side of \(u\) is planar and contains
+all \(b\) boundary components of the page. For \(r\ge m+2\), the same
+conclusion holds for \(Z^r t_u^{-m}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On a positive-genus side of \(u\), take a pair of pants adjacent to \(u\)
+whose complement in that side is connected and meets both other cuffs.
+For example, take a regular neighborhood of \(u\) and an arc on that
+side from \(u\) to itself passing once through a handle. Cutting along
+the arc leaves the side connected.
+
+In the first case do this on both sides. The pants form a four-holed
+sphere with cuffs \(v_1,v_2\) from one side and \(w_1,w_2\) from the
+other. The curve \(u\) is a diagonal separating the two pairs.
+Identify the standard lantern with this sphere, taking its last
+diagonal to \(u\), by matching the pants on either side.
+For right-handed twists the lantern relation gives the following identity, with the diagonals ordered as in the positive daisy relation of \cite[Figure~2]{bmvhm} (compare \cite[Proposition~5.1]{fm}).
+\[
+ t_{v_1}t_{v_2}t_{w_1}t_{w_2}=t_x t_y t_u.
+\]
+Both \(x\) and \(y\) separate \(v_1\) from \(v_2\) within the
+four-holed sphere. The connected complementary surface meeting those
+two cuffs reconnects the sides of either cut, so \(x,y\) are
+nonseparating in the page. The boundary twists of the four-holed sphere
+commute with its interior mapping classes, hence
+\begin{equation}\label{eq:lanterncost}
+ t_u^{-m}=(t_x t_y)^m
+       t_{v_1}^{-m}t_{v_2}^{-m}t_{w_1}^{-m}t_{w_2}^{-m}.
+\end{equation}
+For \(i=1,2\), cutting along \(v_i,w_i\) leaves both complementary
+pieces attached to the four-holed sphere along their other cuffs.
+Figure~\ref{fig:pants} records these gluings. Thus \((v_i,w_i)\) is a partial cut system. Multiply
+\eqref{eq:lanterncost} by \(Z^2\) and use
+Lemma~\ref{lem:unbounded} once for each pair. Keeping one resulting
+word fixed and varying the other yields unbounded length.
+
+In the second case attach one pair of pants on the positive-genus
+side to the planar side, obtaining a sphere with boundaries
+\(v,w,\delta_1,\ldots,\delta_b\). Its complement connects \(v\) to
+\(w\). Using the daisy relation with \(v\) as the distinguished boundary
+as in \cite[Figure~2]{bmvhm}, we obtain
+\[
+ t_v^{\,b-1}t_w Z=P t_u,\qquad P=t_{x_1}\cdots t_{x_b}.
+\]
+We label the undistinguished cuffs so that the petal enclosing \(v,w\) comes last. We carry that petal to \(u\) by identifying
+the pair of pants and its planar complement on the two sides of that
+petal. Each \(x_j\) encloses \(v,\delta_j\) and separates \(v\) from
+\(w\) in the subsurface. The complementary connection between \(v,w\)
+makes each \(x_j\), as well as \(v,w\) individually, nonseparating
+in the full page. The left-hand side of the relation is central in the
+subsurface group, so \(P\) commutes with \(t_u\). Therefore
+\begin{equation}\label{eq:daisycost}
+ Z^r t_u^{-m}=P^m Z^{r-m}t_v^{-(b-1)m}t_w^{-m}.
+\end{equation}
+Use one copy of \(Z\) for each of \(v,w\) by the single-curve case of
+Lemma~\ref{lem:unbounded}. Any remaining power of \(Z\) admits a
+positive factorization by the same lemma with exponent zero.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},
+  piece/.style={draw,rounded corners=2pt,inner sep=4pt,fill=white}]
+ \node[piece] (left) at (0,0) {$R_v$};
+ \node[piece] (pv) at (2.6,0) {$P_v$};
+ \node[piece] (pw) at (5.0,0) {$P_w$};
+ \node[piece] (right) at (7.6,0) {$R_w$};
+ \draw (left) to[bend left=22] node[above] {$v_1$} (pv);
+ \draw (left) to[bend right=22] node[below] {$v_2$} (pv);
+ \draw (pv) -- node[above] {$u$} (pw);
+ \draw (pw) to[bend left=22] node[above] {$w_1$} (right);
+ \draw (pw) to[bend right=22] node[below] {$w_2$} (right);
+\end{tikzpicture}
+\caption{The pieces on the two sides of a separating lift.
+The vertices \(P_v,P_w\) are the adjacent pairs of pants and
+\(R_v,R_w\) their connected complements. Edges record the gluing circles.
+Deleting one \(v\)-edge and one \(w\)-edge leaves a connected graph.}
+\label{fig:pants}
+\end{figure}
+
+\subsection{A pair of curves bounding a planar subsurface}
+The page \(S_{3,4}\) needed below lies outside the boundary range of Lemma~\ref{lem:unbounded}. The two cuffs \(v,w\) in \eqref{eq:daisycost} also fail to form a partial cut system. We adapt the extraction in the proof of \cite[Theorem~16, especially equation~(10)]{bmvhm}. Keeping track of both cuffs and applying the resulting identity twice will permit independent exponents.
+
+\begin{lemma}\label{lem:pair}
+Let \(g\ge3,\ b\ge2\). Suppose that cutting \(S_{g,b}\) along \(v,w\) gives \(S_{g-1,2}\) and a planar surface containing all the original boundary components. For all \(p,q\ge0\), the element \(Z^2t_v^{-p}t_w^{-q}\) has arbitrarily long positive nonseparating factorizations.
+\end{lemma}
+\begin{proof}
+Start on \(S_{g,1}\) with boundary \(\delta\) and use Lemma~\ref{lem:single}. The first three chain curves have a regular neighborhood of type \(S_{1,2}\) with boundary curves \(v,e'\). Its complement is connected. Indeed, \(c_4\) crosses \(c_3\) once and misses \(c_1,c_2\), so the segment through the three-chain neighborhood connects its two boundary curves, as does the complementary segment. Equivalently the boundary classes of this neighborhood are, up to signs, \([c_1]\pm[c_3]\), which are nonzero after capping. In the complementary \(S_{g-2,3}\), take a pair of pants about \(v,\delta\) and an arc joining them. Denote its third cuff by \(w\). The remainder is connected, since the arc joins different boundary components.
+
+Attach a planar surface with \(b+1\) boundary circles along \(\delta\). The old pants and this planar surface together have cuffs \(v,w,\delta_1,\ldots,\delta_b\). Their complement is connected through \(e'\) and has type \(S_{g-1,2}\). Thus the constructed ordered pair can be sent to the prescribed pair by a boundary-fixing diffeomorphism, by matching the two cut surfaces.
+
+Fix \(M\ge0\) and put \(L=M+b-1\). In the block \(T_{10j}\), with \(j\ge2L\), select the first six twists in each of \(2L\) repetitions. Extracting them to the right gives the subword
+\[
+                 (t_1t_2t_3)^{4L}=t_v^L t_{e'}^L .
+\]
+Absorb the \(e'\)-twists into the remaining word to obtain \(t_\delta=R_j t_v^{M+b-1}\). The factors of \(R_j\) are nonseparating and their number tends to infinity. This equality extends across the attached planar surface. The daisy relation there, including the adjacent pants, is \(t_v^{b-1}t_w Z=P t_\delta\), with \(P\) a product of nonseparating twists as in \eqref{eq:daisycost}. Consequently
+\[
+             Zt_w t_v^{-M}=P t_\delta t_v^{-(M+b-1)}=P R_j .
+\]
+Interchange the two cuffs by a diffeomorphism preserving the original boundary pointwise. Multiplying the two versions with exponents \(p+1\) and \(q+1\) proves the claim.
+\end{proof}
+
+\section{Comparing covering degrees}\label{sec:compare}
+
+If \(Q'<Q\), then
+\begin{equation}\label{eq:mono}
+ \Psi_d(\beta^{(s)}_{A,Q'})=
+   \Psi_d(D_{s-1}^{Q-Q'})\,\Psi_d(\beta^{(s)}_{A,Q}),
+\end{equation}
+by centrality of the outer full twist. The left multiplier has a positive nonseparating word. Membership in either \(\DD_s(d)\) or \(\LL_s(d)\) therefore persists on decreasing \(Q\).
+
+\subsection{Capping and the order on arcs}
+For properly embedded oriented arcs with fixed endpoints, write \(\alpha\preceq\gamma\) if \(\gamma\) is weakly to the right of \(\alpha\) at their common initial point. We compare isotopy classes relative to the endpoints. The order is read from the terminal points of lifts to the universal cover with a common initial point. It is antisymmetric and invariant under orientation-preserving boundary-fixing diffeomorphisms. A mapping class \(H\) is right-veering if \(\alpha\preceq H\alpha\) for every such arc based at every boundary point. Products of right-handed Dehn twists are right-veering \cite[Definition~2.1 and Lemma~2.5]{hkm}. In particular, capping any collection of boundary circles by disks takes a positive word to a right-veering map on the remaining bordered surface, since each twist becomes positive or trivial.
+
+\begin{lemma}\label{lem:roots}
+On a surface with one boundary component, if \(V^{-1}W\) is right-veering, then \(V^k\alpha\preceq W^k\alpha\) for every arc \(\alpha\) and every \(k\ge1\). If in addition \(V^k=W^k\) for some \(k\ge1\), then \(V=W\).
+\end{lemma}
+\begin{proof}
+Apply \(V\eta\preceq W\eta\) to \(V^{k-1}\alpha,\ldots,\alpha\), translating by successive powers of \(W\). This gives
+\[
+ V^k\alpha\preceq WV^{k-1}\alpha\preceq\cdots
+   \preceq W^{k-1}V\alpha\preceq W^k\alpha .
+\]
+Equality at the ends implies equality in the last comparison, so \(V\alpha=W\alpha\). If this holds for every arc, \(V^{-1}W\) fixes the classes of a disjoint arc system cutting the surface to a disk. Isotope it to fix the system pointwise and apply the Alexander trick to the disk.
+\end{proof}
+
+\begin{proposition}\label{prop:cap}
+Let \(s\ge4\) and \(d\ge2\) with \(d\mid s\). If \(Q>dA\), then
+\(\beta^{(s)}_{A,Q}\notin\DD_s(d)\).
+\end{proposition}
+\begin{proof}
+Here \(b=d,\ h=1\). The unique inner lift \(u\) cuts off a planar side containing all \(d\) boundary components. Cap all but one of them. Both \(Z\) and \(t_u\) become the remaining boundary twist \(T\). Denote the images of \(\Psi_d(D_{s-1})\) and \(\Psi_d(\rho_s)\) by \(V,W\), respectively. We have
+\[
+                    V^d=W^s=T.
+\]
+At \(Q=dA+1\) the capped monodromy is \(T^A V^{-dA-1}W=V^{-1}W\). If this were right-veering and \(d<s\), Lemma~\ref{lem:roots} with \(k=ds\) would give \(T^s\alpha\preceq T^d\alpha\) for every arc. This is impossible since the page has positive genus and a boundary twist moves an essential arc strictly to the right.
+
+For \(d=s\), the lemma would force \(V=W\). We distinguish the two actions on homology after capping the last boundary as well. Every original boundary projects with degree one, so the capped surface \(\bar S\) covers the sphere with \(s\) branch values and no additional branching. Choose a prime \(p\mid s\). There is an equivariant surjection
+\begin{equation}\label{eq:quot}
+ H_1(\bar S;\mathbb F_p)\longrightarrow
+ \frac{\{(x_1,\ldots,x_s)\in\mathbb F_p^s:\sum x_i=0\}}
+      {\langle(1,\ldots,1)\rangle}.
+\end{equation}
+Indeed, first remove the ramification points from the disk cover. Project a closed loop and record its meridional winding numbers modulo \(p\). Their sum vanishes since the loop closes upstairs. A small circle about a ramification point projects to \(s\) times a meridian, and each boundary of the page projects to the sum of the meridians, up to sign. Thus the map descends after filling the punctures and capping the boundary circles. A product of one based meridian and the inverse of another lifts to a closed loop, giving each vector \(e_i-e_j\) in the quotient. This proves surjectivity.
+
+The induced action on the right of \eqref{eq:quot} is the permutation of the branch points. The pure braid \(D_{s-1}\) acts trivially, whereas \(\rho_s\) takes \(e_1-e_2\) to \(e_2-e_3\) in cyclic order. Their difference is nonconstant because \(s\ge4\), even in characteristic two. This rules out equality of the capped maps. We have excluded positivity at \(dA+1\), and \eqref{eq:mono} excludes it for all larger \(Q\).
+\end{proof}
+
+The same capping operation clarifies the cost of the separating twist alone. Under the hypotheses of Lemma~\ref{lem:sep}(2), for \(m\ge1\) let \(k_m\) be the least \(k\ge0\) for which \(Z^kt_u^{-m}\) is positive. Then
+\[
+                         m+1\le k_m\le m+2 .
+\]
+Indeed, keeping any one boundary gives \(T^{k-m}\), which cannot be right-veering for \(k<m\). At \(k=m\) every such image is trivial. Any noncontractible twist curve, including a boundary-parallel one, stays noncontractible for at least one choice of the retained boundary. For a separating curve with a planar side, retain a boundary on that side. A nontrivial positive twist moves some arc strictly to the right, and the other positive factors cannot undo this inequality. Hence there could be no nontrivial factors. The original multitwist is nontrivial, since \(u\) and the boundary curves are pairwise nonisotopic, disjoint, noncontractible curves. The upper bound is Lemma~\ref{lem:sep}(2). This estimate concerns the correction of a negative separating twist in the sense of \cite[\S5]{pc}. The remaining factors in \eqref{eq:normal} must be taken into account for the braid itself.
+
+\subsection{The initial segments}
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+For \(d\in F\) we first establish the implications
+\begin{equation}\label{eq:ranges}
+\begin{aligned}
+ d\nmid s &\ \Longrightarrow\ \beta^{(s)}_{A,Q}\in\LL_s(d) \quad\text{for all }Q,\\
+ d\mid s,\quad Q\le d(A-2)&\ \Longrightarrow\ \beta^{(s)}_{A,Q}\in\LL_s(d),\\
+ d\mid s,\quad Q>dA&\ \Longrightarrow\ \beta^{(s)}_{A,Q}\notin\DD_s(d).
+\end{aligned}
+\end{equation}
+The last line is Proposition~\ref{prop:cap}. In the notation of Lemma~\ref{lem:lift}, \(g\ge4\) and \(b\le2g-4\). For \(d=2\) this follows by taking \(s\ge9\) odd or \(s\ge10\) even. For \(d\ge3\) use \(b\le d\) in \eqref{eq:page}. There are
+\[
+         r=\lfloor Ab/d\rfloor\ge\lceil(s-1)/2\rceil
+\]
+copies of \(Z\) in \eqref{eq:normal}. If \(d\nmid s\) and \(h=1\), both sides in \eqref{eq:sides} have positive genus, so two copies suffice by Lemma~\ref{lem:sep}(1). For \(h=2\) use two singletons. For \(h\ge3\) group the lifts in pairs with at most one singleton. Each group is a proper subset, hence a partial cut system. Apply Lemma~\ref{lem:unbounded} to each group. At most \(\max\{2,\lceil h/2\rceil\}\) copies are used, and any remaining copies have positive words by that lemma with prescribed exponent zero. The negative powers can be grouped in this way because their supports are disjoint and \(Z\) is central.
+
+If \(d\mid s\), then \(r=A\) and \(m=\lceil Q/d\rceil\). The outer side is planar with every boundary component, and \(Q\le d(A-2)\) gives \(r-m\ge2\). Apply Lemma~\ref{lem:sep}(2). This proves \eqref{eq:ranges}.
+
+Since \(A\ge4N\), for \(2\le d<d'\le N\) we have
+\begin{equation}\label{eq:gap}
+              d'(A-2)-dA\ge A-2N>0 .
+\end{equation}
+If a divisor \(d'\) fails even to have arbitrarily long factorizations, then \(Q>d'(A-2)\), so every smaller divisor in \(F\) has no positive factorization at all. Thus both exceptional sets are initial segments. For a nonempty segment ending at \(m_0\), set \(Q=m_0A+1\). Equations~\eqref{eq:ranges} and \eqref{eq:gap} give that segment for both sets. The empty segment is realized by \(Q=\lfloor3A/2\rfloor\le2(A-2)\).
+
+Finally, the exponent sum of the braid is \((s-1)(sA-(s-2)Q+1)\). Bennequin's formula \cite{ben} gives
+\begin{equation}\label{eq:sl}
+ \slk(\widehat{\beta^{(s)}_{A,Q}})=(s-1)(sA-(s-2)Q)-1 .
+\end{equation}
+Both choices satisfy \((s-2)Q>sA\) since for the smaller choice the difference is at least \((s-6)A/2-(s-2)>0\) since \(s\ge9,\ A\ge8\). A quasipositive \(p\)-braid closing to a knot requires at least \(p-1\) positive bands to express its endpoint \(p\)-cycle as a product of transpositions. Its self-linking number is at least \(-1\). Thus \(\slk<-1\) in \eqref{eq:sl} excludes such representatives in the transverse isotopy class.
+\end{proof}
+
+\begin{corollary}\label{cor:lcm}
+Allow \(s,A,Q\) to vary subject to Theorem~\ref{thm:class}. A nonempty \(B\subseteq F\) occurs as either exceptional set if and only if
+\[
+          B=\{d\in F:d\le\max B,\ d\mid\operatorname{lcm}(B)\}.
+\]
+In particular, for a finite set of primes every subset can occur.
+\end{corollary}
+\begin{proof}
+Necessity follows from the initial segment property and \(\operatorname{lcm}(B)\mid s\). Conversely, multiply \(\operatorname{lcm}(B)\) by a prime greater than both \(N\) and nine to obtain \(s\). This adds no divisors from \(F\), so the segment ending at \(\max B\) works. The empty set is always realized.
+\end{proof}
+
+For example, in \(F=\{4,6,10,15\}\), simultaneous failure at \(10\) and \(15\) forces failure at \(6\) in this family, but \(4\) can still have arbitrarily long factorizations. More generally, for \(a\ne b\) the strand numbers for which the family in Theorem~\ref{thm:class} witnesses \(\DD_s(a)\not\subseteq\DD_s(b)\) have natural density
+\[
+ \begin{cases}
+ 1/b & a>b,\\
+ 1/b-1/\operatorname{lcm}(a,b)&a<b.
+ \end{cases}
+\]
+Indeed, \(b\mid s\) is necessary, and if \(a<b\) we also need \(a\nmid s\). The segment ending at \(b\) suffices in every such case. Counting multiples proves the formula. These densities give lower bounds for the corresponding lower densities when all braids are allowed.
+
+\section{Pure braids and simultaneous noninclusions}\label{sec:pure}
+
+\subsection{Cutting along the lifts of separating arcs}
+For braids \(\eta_i\in B_{s_i}\), write \(\eta_1\sqcup\cdots\sqcup\eta_t\) for their juxtaposition on consecutive groups of strands. For quasipositivity, the corresponding restriction theorem is due to Orevkov \cite[Theorem~3.2]{orev}. For the monoids here, adding trivial strands preserves positivity \cite[pp.~355--356]{evhm}. To obtain a converse for juxtaposition we use the fixed-arc observation of \cite[Proposition~3]{bmvhm}. Related applications to adding handles to pages appear in \cite[Remark~5.3]{lisca} and \cite[Remark~1.2]{bw1}.
+
+\begin{lemma}\label{lem:blocks}
+Let \(s_i\ge1\) and \(s=\sum_i s_i\). Then
+\[
+      \eta_1\sqcup\cdots\sqcup\eta_t\in\DD_s(d)
+          \quad\Longleftrightarrow\quad
+      \eta_i\in\DD_{s_i}(d)\quad\text{for every } i .
+\]
+If the block lifts all admit nonseparating positive words, allowing the empty word, and one admits arbitrarily long such words, the juxtaposition belongs to \(\LL_s(d)\).
+\end{lemma}
+\begin{proof}
+Cut the base disk by disjoint properly embedded arcs into disks containing the respective blocks, so each disk meets the original boundary in intervals. Use a representative equal to the identity near the arcs and the boundary. Each cutting arc lifts to \(d\) arcs fixed pointwise because the lift fixes their endpoints and a lift of the arc is determined by its initial point. Cutting along the lifted arcs gives the connected cyclic covers of the block disks. The restricted maps are the normalized block lifts. Each boundary circle of each cut piece contains an interval of the original page boundary because it covers the entire boundary of its block disk.
+
+Positive words on these pieces extend to the whole page. A nonseparating twist curve stays nonseparating, as can be seen from a dual curve in its own piece. This proves one implication and the length assertion.
+
+Conversely, in a positive factorization of the whole lift every twist curve has geometric intersection zero with every fixed arc by \cite[Proposition~3]{bmvhm}. One may isotope each curve off the entire arc system by taking minimal position with respect to the disjoint arcs. Thus the twists are supported in the cut pieces and give a positive word on each one.
+
+To see that these words represent the required block maps relative to the cut boundaries, take the difference between the products and the original maps on the pieces. Their common extension is isotopic to the identity relative to the original page boundary. Each piece is \(\pi_1\)-injective in the page since gluing back the pairs of intervals amounts to attaching one-handles, giving a free product of the piece groups and a free group. In each piece choose disjoint arcs cutting it to a disk, with endpoints in the original boundary intervals, possible by the preceding observation on boundary circles. An arc and its image are homotopic with fixed endpoints on the full page, hence in the piece by injectivity. The arc systems are therefore isotopic relative to the boundary in the piece, by the bigon criterion applied successively. Fixing them pointwise reduces the difference to a disk homeomorphism fixed on the boundary. This proves the reverse implication.
+\end{proof}
+
+\subsection{A block for each principal divisor set}
+The prime multiplier in the proof of Corollary~\ref{cor:lcm} is unnecessary for pure braids. A small adjustment at degrees two and three gives an explicit strand bound.
+
+\begin{lemma}\label{lem:primitive}
+Fix a nonempty finite set \(F\) of degrees, let \(L=\operatorname{lcm}(F)\), and take \(m\in F\cup\{1\}\). Put
+\[
+ t=t(m)=
+ \begin{cases}
+ 7&m=1,\\
+ 6&m=2,\\
+ 9&m=3,\\
+ m&m\ge4,
+ \end{cases}
+ \qquad A=2tL,\qquad Q=(2m+1)tL .
+\]
+The pure braid \(\eta_m=D_t^A D_{t-1}^{-Q}\) fails to belong to \(\DD_t(d)\) for \(d\in F\) dividing \(m\) and belongs to \(\LL_t(d)\) for every other \(d\in F\).
+\end{lemma}
+\begin{proof}
+Fix \(d\in F\). In \eqref{eq:normal} omit the final rotation and use \(s=t\). Since \(d\mid L\), both remainders vanish. If \(d\mid m\) then \(d\mid t\), and the capping calculation of Proposition~\ref{prop:cap} gives \(T^{A-Q/d}\), a strictly negative power.
+
+If \(d\mid t\) but \(d\nmid m\), the possibilities for \((t,d)\) are
+\[
+                (7,7),\ (6,3),\ (6,6),\ (9,9) .
+\]
+They give \((g,b)=(15,7),(4,3),(10,6),(28,9)\), respectively. In each case \(d>m\), hence \(A-Q/d=(2d-2m-1)tL/d\ge t\). Lemma~\ref{lem:sep}(2) applies.
+
+Suppose \(d\nmid t\). We have \(r=Ab/d\ge2t\), more than enough for the grouping argument of \eqref{eq:ranges}. For \(t\ge9\) the argument applies unchanged, as it used only the middle factor. For \(4\le t\le8\), equation~\eqref{eq:page} gives \(g\ge4,\ b\le2g-4\) with three exceptions. Indeed for \(d\ge5\) use \(t\ge4\) and \(b\le d/2\), and for \(d=2,3,4\) substitute directly. Two exceptions, \((t,d)=(4,3),(7,2)\), have page \(S_{3,1}\), also covered by the argument.
+
+For \((t,d)=(5,2)\) write \(C=t_1t_2t_3t_4\) and \(H=(t_1t_2t_3)^4\) on the lifted four-chain. Since \(C^{10}=Z\) and \(A\ge3\), we can write
+\[
+ C^{5A}H^{-Q}=R(Zt_4)H^{-Q},\qquad Rt_4=C^{5A-10}.
+\]
+Equation~\eqref{eq:dkp} after capping supplies \(H^Q\) at the right by collecting the first six letters in each of \(2Q\) repetitions of its ten-letter block. The unselected length tends to infinity with the number of repetitions. This handles the last exception.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pure} and Corollary~\ref{cor:divides}]
+One may take \(s_0(F)=\max\{7,\sum_{m\in F}t(m)\}\). For nonempty \(B\) juxtapose the blocks \(\eta_m\) indexed by its maximal elements under divisibility, adding trivial strands as needed. The union of their exceptional sets is \(B\) by downward closure. For \(B=\varnothing\) use \(\eta_1\) and trivial strands. Apply Lemma~\ref{lem:blocks}.
+
+For \(a\nmid b\), take \(F=\{a,b\}\) and use just \(\eta_b\) and trivial strands. This requires only \(t(b)\le\max\{9,b\}\) strands. For consecutive degrees apply the assertion in both orders.
+\end{proof}
+
+\section{The five-strand transition}\label{sec:five}
+Lemma~\ref{lem:sep}(2), applied with \(r=A\) and \(m=\lceil Q/5\rceil\), gives a sufficient bound \(5A-10\) in degree five. To gain four more exponents we use the positive tail together with the remainder in \eqref{eq:normal}. The local relation that makes this possible also handles the genus-two page of the double cover.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+\emph{Degree two.}
+The page is \(S_{2,1}\). With \(t_i\) the twists in the standard lifted four-chain, put
+\[
+ C=t_1t_2t_3t_4=\Psi_2(\rho_5),\qquad
+ H=(t_1t_2t_3)^4=\Psi_2(D_4).
+\]
+Since \(C^{10}=Z\), moving the final \(C\) to the front by conjugation gives
+\[
+ C^{5A+1}H^{-Q}=R(Zt_4)H^{-Q},\qquad R t_4=C^{5A-9}.
+\]
+Here \(R\) is positive since \(5A-9\ge1\). Use the capped form of \eqref{eq:dkp} for \(Zt_4\). For \(j\ge\max\{1,2Q\}\), in \(2Q\) of the \(j\) repetitions of \(T_{10j}\), select the first six twists. Lemma~\ref{lem:marked} moves the selected word \((t_1t_2t_3)^{4Q}=H^Q\) to the right, cancelling \(H^{-Q}\). The word \(R\) has length \(4(5A-9)-1\). The remaining length is therefore \(20A-16+10j-12Q\), unbounded with \(j\). This argument avoids any assumption that the two components of the inner lift form a partial cut system.
+
+\smallskip\noindent
+\emph{Degrees other than two and five.}
+By \eqref{eq:page}, \(g=2(d-1)\) if \(b=1\), and \(g=2d-4\) if \(b=5\). In both cases \(g\ge4,\ b\le2g-4\). First suppose \(r=\lfloor Ab/d\rfloor\ge2\). This includes the stated cases \(d=3,4\) and all multiples of five between ten and \(A\). In even degree \(h=2\) or \(4\), so use two singletons or two pairs as in the proof of Theorem~\ref{thm:class}. In odd degree the two sides have genera \(3(d-1)/2\) and \((d-b)/2\), both positive since \(d\ne5\). In particular the genera are three and one for \(d=3\). Lemma~\ref{lem:sep}(1) applies.
+
+It remains to consider \(r=1\), so \(6\le d\le A\) and \(b=1\). We will extract \emph{two} boundary multitwists of a smaller surface from a single twist of the whole page. The outer side has Euler characteristic \(1-d\) and \(h+1\) boundary circles, hence genus \((d-h)/2\ge2\). Here \(d=6\) gives \(h=2\), and \(h=4\) requires \(d\ge8\). Remove a pair of pants incident to the original boundary, leaving the outer side connected of genus \((d-h)/2-1\ge1\). The remaining page is \(Y=S_{g-1,2}\), containing all the \(u_i\).
+
+In the even-chain word for \(Z\), the first \(2g-1\) curves have a neighborhood of type \(S_{g-1,2}\) with connected complement. Indeed, tracing a boundary of the chain neighborhood gives its homology class as a sum of the odd-indexed chain classes with coefficients \(\pm1\). It has intersection number \(\pm1\) with the last chain curve \(c_{2g}\), so the complementary pair of pants is connected. Match the neighborhood to \(Y\) by a diffeomorphism. Select the first \(2g-1\) letters in each of the first \(4g\) rounds. Ordered extraction and the odd-chain relation give
+\[
+             Z=(t_1\cdots t_{2g})^{4g+2}
+              = R (t_1\cdots t_{2g-1})^{4g}=R Z_Y^2 ,
+\]
+where \(Z_Y\) is the boundary multitwist of \(Y\). In \(Y\) every proper subset of the inner lifts still has connected cut surface. For \(h=2,4\) apply Lemma~\ref{lem:unbounded} twice on \(Y\), dividing the curves into two equal groups. For \(h=1\) both sides in \(Y\) have positive genus, so apply Lemma~\ref{lem:sep}(1). Thus \(Z_Y^2U^{-m}\) has arbitrarily long positive nonseparating words for every \(m\). They extend to the full page and the prefix \(R\) is positive nonseparating.
+
+\smallskip\noindent
+\emph{Degree five.}
+The page is \(S_{6,5}\), with inner side \(S_{6,1}\) and outer side a sphere with six boundary components. Put \(V_0=\Psi_5(D_4)\) and \(W_0=\Psi_5(\rho_5)\). We have \(V_0^5=t_u\) and \(W_0^5=Z\). At \(Q=5A-6\), set \(m=A-1\), so \(5m-Q=1\). Formula~\eqref{eq:normal} reads
+\begin{equation}\label{eq:fifth}
+             \Psi_5(\beta_{A,Q})=Z^A t_u^{-m}V_0 W_0 .
+\end{equation}
+
+We extract a prefix of the \emph{combined} tail \(V_0 W_0\) by Feller's subword method \cite[proof of Proposition~23]{feller}.
+
+In \(B_4\), abbreviate \(\sigma_i\) to \(i\). The half-twist \(\Delta=(132)^2\) interchanges \(1\) and \(3\) by conjugation, so \(\Delta(D_4\rho_4)\Delta^{-1}=(132)^4\,321\). In the next calculation each equality uses a braid relation or a distant commutation, and each arrow deletes the underlined letter or letters.
+\[
+\begin{aligned}
+ (132)^4\,321
+   &=132132312132321=132123212132321\\
+   &=131213212132321=113213212132321\\
+   &=113231212132321=112\underline{3}21212132321\\
+   &\longrightarrow11221212132321=11212112132321\\
+   &=11121112132321=11121112123221\\
+   &=1112111121\underline{3}221\\
+   &\longrightarrow1112111121221=1112111112121\\
+   &=111\underline{2}111111\underline{2}11\longrightarrow 1^{11}.
+\end{aligned}
+\]
+A deletion retains a positive band at the right, since \(XaY=XY(Y^{-1}aY)\). Conjugating back and appending \(\sigma_4\) gives
+\[
+                D_4\rho_5=\sigma_3^{11}R'\sigma_4 ,
+\]
+where \(R'\) consists of four conjugates of positive generators in \(B_4\).
+
+The lift \(C'=\Psi_5(\sigma_3)\) is supported on the five-fold cover of a two-point disk, a copy of \(S_{2,1}\) inside the inner side. In this subsurface \(C'=t_1t_2t_3t_4\) on a four-chain and
+\[
+                    (C')^{11}=t_{\partial_{\rm loc}}C',
+\]
+where \(\partial_{\rm loc}\) denotes the local boundary. Move the last \(t_4\) of \(C'\) to the front of that four-letter word, retaining \(t_4\) and conjugating the other three factors. Apply the capped relation \eqref{eq:dkp} to \(t_{\partial_{\rm loc}}t_4\). Extracting \(m\) copies of \(t_1\) from its repeated block to the far left gives
+\[
+                          V_0 W_0=t_w^m B_j .
+\]
+Here \(w\) is the resulting first chain curve in the local surface. It meets its neighbor once. All the factors of \(B_j\) are nonseparating and its length tends to infinity. The factor \(t_{\partial_{\rm loc}}\) has been completely expanded.
+
+Cut the inner side along this particular \(w\) and join \(u\) by an embedded arc to one copy of \(w\). A neighborhood of the two circles and the arc determines a pair of pants with cuffs \(u,v,w\) after regluing. Its complement in the inner side is connected and meets \(v,w\), since cutting along the arc joined distinct boundary components. Use these pants in \eqref{eq:daisycost}. On the resulting seven-holed sphere the distinguished exponent is four. Since \(A-m=1\), equation~\eqref{eq:fifth} becomes
+\[
+ \begin{aligned}
+ \Psi_5(\beta_{A,Q})
+     &=P^m\,(Zt_v^{-4m})\,(t_w^{-m}V_0 W_0)\\
+     &=P^m\,(Zt_v^{-4m})\,B_j .
+ \end{aligned}
+\]
+The middle factor \(Zt_v^{-4m}\) is covered by Lemma~\ref{lem:unbounded}. The prefix of \(V_0W_0\) has been used in its original position. The sufficient bound follows by \eqref{eq:mono}. Proposition~\ref{prop:cap} gives the obstruction.
+\end{proof}
+
+In particular, if \(q_\infty(A)\) and \(q_+(A)\) denote the largest exponents \(Q\) giving membership in \(\LL_5(5)\) and \(\DD_5(5)\), respectively, both sets of exponents are initial intervals and
+\[
+             5A-6\le q_\infty(A)\le q_+(A)\le5A .
+\]
+Both ratios \(q_\infty(A)/A\) and \(q_+(A)/A\) tend to five. For \(A=2\) the same argument works even at \(Q=5\). Then \(m=1\) and the tail is just \(W_0\), whose first twist can serve as \(t_w\). The factor \(Zt_v^{-4}\) provides unbounded length. We do not know whether the two thresholds always agree.
+
+The single-boundary argument gives an exact value for a class of the correcting exponents of Portilla Cuadrado \cite[Definition~5.6 and Question~1]{pc}.
+\begin{corollary}\label{cor:correct}
+On \(S_{g,1}\) with \(g\ge5\), let \(u\) separate off a positive-genus surface away from the boundary, and suppose the side containing the boundary has genus at least two. For each \(m\ge1\), the least \(k\ge0\) for which \(Z^k t_u^{-m}\) is positive is one. At \(k=1\) there are arbitrarily long positive nonseparating factorizations.
+\end{corollary}
+\begin{proof}
+Choose a properly embedded arc of positive geometric intersection with \(u\). The negative twist power moves this arc strictly to the left, so \(k=0\) is excluded. Remove a pair of pants from the boundary side as in the proof of Theorem~\ref{thm:five}. Both sides of \(u\) still have positive genus in \(Y=S_{g-1,2}\). Since \(g-1\ge4\), Lemma~\ref{lem:sep}(1) applies to \(Z_Y^2 t_u^{-m}\). The same chain extraction \(Z=R Z_Y^2\) completes the proof.
+\end{proof}
+
+\section{The simultaneous strand minimum}\label{sec:min}
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+For the upper bounds take \(A\ge2\max F\), \(Q=(7-s)A\), where \(s\) is given in the theorem. Equation~\eqref{eq:sl} becomes
+\[
+         \slk(\widehat{\beta^{(s)}_{A,Q}})=-c_s A-1,\qquad
+         (c_3,c_4,c_5)=(2,6,4).
+\]
+This excludes every quasipositive representative of the transverse closure. In each degree \(d\in F\) we have \(r=\lfloor Ab/d\rfloor\ge2\). We check that the lifts have arbitrarily long positive nonseparating words.
+
+\smallskip\noindent
+\emph{Five strands.}
+Here \(Q=2A\). Theorem~\ref{thm:five} applies in all required degrees. If \(5\in F\) then \(A\ge10\), so \(2A\le5A-6\).
+
+\smallskip\noindent
+\emph{Four strands.}
+Now \(Q=3A\) and \(d\ge3\). In degree three the page is \(S_{3,1}\), with three inner lifts. Group two together and use the third singly. The groups are partial cut systems, and Lemma~\ref{lem:unbounded} applies to both. In degree four the page is \(S_{3,4}\). The outside of the unique inner lift is planar and
+\[
+             r=A,\qquad m=\lceil3A/4\rceil,\qquad
+             r-m=\lfloor A/4\rfloor\ge2 .
+\]
+Use the identity \eqref{eq:daisycost} with \(b=4\), which is a relation on the six-holed sphere independent of the genus hypothesis in Lemma~\ref{lem:sep}. Apply Lemma~\ref{lem:pair} to \(Z^2t_v^{-3m}t_w^{-m}\). Each spare \(Z\) is \(\Psi_4(\rho_4)^4\), so has a positive nonseparating word. For \(d\ge5\) we have \(2g=3d-2-b\), \(b\le4\), hence \(g\ge4,\ b\le2g-4\). If \(h=3\), use a pair and a singleton. If \(h=1\), the outer genus \((d-b)/2\) is positive, so Lemma~\ref{lem:sep}(1) applies.
+
+\smallskip\noindent
+\emph{Three strands.}
+Here \(Q=4A\) and \(d\ge4\). In degree four the page is \(S_{3,1}\). For \(d\ge5\), the genus is \(d-1\) if \(b=1\) and \(d-2\) if \(b=3\), with \(d\ge6\) in the latter case. Thus all these pages satisfy the hypotheses of Lemma~\ref{lem:unbounded}. In even degree apply it to the two inner curves individually. In odd degree both sides have positive genus and two copies of \(Z\) suffice by the lantern construction. In all uses of Lemma~\ref{lem:unbounded} the unused copies of \(Z\) can also be factored by taking the prescribed exponent to be zero.
+
+\smallskip\noindent
+\emph{Lower bounds.}
+The one-strand braid is quasipositive. For two strands in every degree, and for at most four strands in degree two, positivity of the lifted monodromy forces quasipositivity of the braid by \cite[Theorems~3.1 and~3.2]{ikpos}. Thus only the obstruction on three strands in degree three remains.
+
+That page is \(S_{1,3}\). Boundedness of allowable length in genus one follows from \cite[Proposition~1]{bmvhm}. We give the capping calculation to record a bound in terms of the braid exponent sum, including separating allowable curves. Let the braid have exponent sum \(E\). In a positive allowable word let \(u\) be the number of nonseparating twists and \(v\) the number of separating twists. Retain the \(i\)-th boundary and cap the other two. The one-holed torus mapping class group has abelianization \(\Z\), generated by a nonseparating twist, with a boundary twist representing \(12\) by the two-chain relation. Each Artin generator lifts to two twists on curves meeting once and so contributes \(2\) after capping. Nonseparating twists stay nonseparating. A separating twist becomes a boundary twist if its planar side contains the retained boundary and becomes trivial otherwise. Calling the first count \(v_i\), we obtain
+\[
+             2E=u+12v_i,\qquad i=1,2,3.
+\]
+The planar side of an allowable separating curve must contain at least one original boundary. Thus \(v\le\sum_i v_i=(2E-u)/4\), giving \(u+v\le2E\). This bounds the length for a fixed braid. The stated lower bounds follow already in the least degree of \(F\).
+\end{proof}
+
+The genus-one argument bounds length and does not decide whether a three-strand example in degree three can admit a single positive allowable factorization. For degree three alone, the minimum for that weaker requirement lies between three and four.
+
+The result also bears on \cite[Question~7.9]{evhm}. Write \(QP(s)\) for the quasipositive submonoid of \(B_s\).
+\begin{corollary}\label{cor:qp}
+For \(s,d\ge2\) the inclusion \(QP(s)\subseteq\DD_s(d)\) is strict whenever
+\[
+       (d=2,\ s\ge5),\qquad (d=3,\ s\ge4),\qquad
+       \text{or}\qquad (d\ge4,\ s\ge3).
+\]
+In all remaining cases except \((s,d)=(3,3)\) equality holds by \cite[Theorems~3.1 and~3.2]{ikpos}.
+\end{corollary}
+\begin{proof}
+Start with the example for \(F=\{d\}\) in Theorem~\ref{thm:min}. To increase the strand number by one, add a trivial strand and multiply by the positive generator joining it to its neighbor. The first step preserves unbounded nonseparating length by Lemma~\ref{lem:blocks}, and the second appends a positive nonseparating word by Lemma~\ref{lem:lift}. This stabilization keeps the closure connected and preserves the difference of exponent sum and strand number, which is less than \(-1\). Iteration gives the claim.
+\end{proof}
+
+\section{Hyperbolicity and concordance distance}\label{sec:smooth}
+
+We combine the endpoint formula of Feller and Hubbard \cite{fh} with the writhe and the Ozsv\'ath--Szab\'o invariant \(\tau\). For the use of the homogenized formula with slice-torus invariants, compare \cite[equations~(3), (8) and Example~14]{fd}. The companion seven-strand manuscript uses the same principle. On five strands the relevant parameter is \(t=1/2\). Smoothing the outer full twists improves the bound for \(2\Upsilon(1/2)-\tau\).
+
+\begin{proposition}\label{prop:smooth}
+Let \(A\ge5\) and \(Q\ge1\) be integers. The knot \(K=K_{A,Q}\) is hyperbolic and has braid index five. Its maximal self-linking number is \(20A-12Q-1\), and \(g_4(K)\ge6Q-9A-4\). For any knot \(J\),
+\[
+ \begin{aligned}
+ d_{\rm conc}(K,J)&\ge\lceil(12Q-19A-7)/2\rceil &&\text{if }\tau(J)=g_4(J),\\
+ d_{\rm conc}(K,J)&\ge\lceil(A-7)/2\rceil &&\text{if }J\text{ has braid index at most four}.
+ \end{aligned}
+\]
+In particular the first estimate holds for every quasipositive knot.
+\end{proposition}
+
+\begin{proof}
+Write \(\omega\) for the fractional Dehn twist coefficient at the boundary of the braid disk, normalized by \(\omega(D_5)=1\). We identify our word using \cite[Example~6.1]{fh}. Let \(D'\) be the full twist on the last four strands. The braid denoted there by \(\beta_{5,Q+1}\) is
+\[
+              \eta=D_5^Q(D')^{-Q}\rho_5,\qquad \omega(\eta)=Q .
+\]
+Since \((D')^{-Q}\rho_5=\rho_5D_4^{-Q}\), our \(\beta_{A,Q}\) is conjugate to \(D_5^{A-Q}\eta\). Conjugacy invariance and translation by the full twist \cite[Proposition~2.1]{fh} yield
+\begin{equation}\label{eq:omega}
+                       \omega(\beta_{A,Q})=A .
+\end{equation}
+This is strictly greater than four, so \cite[Theorem~1.1]{fh} gives braid index five. The exponent sum is \(E=20A-12Q+4\). For any \(p\)-braid representative of \(K\) with exponent sum \(e\), the generalized Jones theorem \cite[Theorem~9 and Corollary~4]{jones} gives \(|e-E|\le p-5\). Its self-linking number \(e-p\) is therefore at most \(E-5\), with equality on the displayed braid. Every transverse representative can be put in closed braid form \cite{ben}.
+
+A reducing multicurve in the punctured disk would give disjoint blocks of punctures enclosed by its outermost components. Their union would be invariant under the five-cycle, hence would contain all five punctures. The blocks would be permuted transitively, with a common size between two and four dividing five. This is impossible. If the braid were periodic, some power \(\beta_{A,Q}^k\), \(k>0\), would be \(D_5^l\). Homogeneity and abelianization would give \(A=l/k=E/20\), which would imply \(12Q=4\). Thus the braid is pseudo-Anosov. The braid disk has connected boundary and the coefficient in \eqref{eq:omega} exceeds one. The closed-braid complement theorem \cite[Theorem~8.4(2)]{ikhyp} gives hyperbolicity in \(S^3\) with the braid axis filled back in. This argument gives a uniform verification. Indeed \(K\) is the twisted torus knot \(T(5,5A+1;4,-Q)\), since the full twist on four strands can be moved cyclically past the closing seam. For \(Q=1\) hyperbolicity also follows from de Paiva \cite[Corollary~1.5]{paiva} with \((p,q,r,k)=(5,1,4,A)\). For \(Q\ge3\) one can interchange the torus directions, since \(4<5\), and apply Lee \cite[Corollary~1.2]{lee} with \((p,q,r,s)=(5A+1,5,4,-Q)\).
+
+\smallskip\noindent
+\emph{Two concordance homomorphisms.}
+Put \(I(H)=2\Upsilon_H(1/2)\) for a knot \(H\). The invariants \(I\) and \(\tau\) are smooth concordance homomorphisms bounded in absolute value by \(g_4\), by \cite[Theorem~1.11 and Corollary~1.12]{oss} and \cite[Theorem~1.2 and Corollary~1.3]{os}. Thus each is \(1\)-Lipschitz for \(d_{\rm conc}\), and \(I\pm\tau\) are \(2\)-Lipschitz.
+
+Suppose \(H\) is the closure of a \(p\)-braid \(\alpha\) with exponent sum \(e\). The Legendrian bound \cite[Theorem~1]{plam}, applied to a Legendrian approximation and its positive transverse push-off, gives \(e-p\le2\tau(H)-1\). Apply it also to the mirror braid and use the mirror symmetry of \(\tau\) \cite[Lemma~3.3]{os}. We obtain
+\begin{equation}\label{eq:taubound}
+                    |\tau(H)-e/2|\le(p-1)/2 .
+\end{equation}
+For the homogenization \(\widetilde\Upsilon_\alpha\), the closure estimate \cite[Lemma~A.1(I)]{fh} applied to \(I\) gives
+\begin{equation}\label{eq:Ibound}
+    \big|I(H)-2\widetilde\Upsilon_\alpha(1/2)\big|\le(p-1)/2 .
+\end{equation}
+At \(t=1/2\) the two branches of \cite[Theorem~1.3]{fh} give, respectively,
+\[
+ 2\widetilde\Upsilon_\alpha(1/2)=
+ \begin{cases}
+  -e/2 & p=4,\\
+  -e/2+\omega(\alpha) & p=5 .
+ \end{cases}
+\]
+Indeed \(1/2=2/4\) ends the first interval for four strands and the second interval for five strands, where \(2\cdot5(1/2-2/5)=1\). In particular, by \eqref{eq:omega} and \eqref{eq:Ibound},
+\begin{equation}\label{eq:fourball}
+       g_4(K)\ge I(K)\ge A-E/2-2=6Q-9A-4 .
+\end{equation}
+
+\smallskip\noindent
+\emph{Distance from quasipositive knots.}
+For quasipositive knots we use Plamenevskaya's equality as stated in \cite[Theorem~1.5 of the preprint]{hed}. To recall the argument, suppose \(J\) is the closure of a quasipositive \(p\)-braid with \(k\) positive bands. The band construction gives a smooth orientable surface in the four-ball with \(p\) disks and \(k\) bands. It is connected since its boundary is a knot and it has no closed components. Its genus and \eqref{eq:taubound} give
+\[
+          (k-p+1)/2\le\tau(J)\le g_4(J)\le(k-p+1)/2 .
+\]
+For any \(J\) satisfying \(\tau(J)=g_4(J)\) we have \((I-\tau)(J)\le0\), since \(I(J)\le g_4(J)\).
+
+For \(K\) we can improve the upper bound in \eqref{eq:taubound} by one. Smooth the \(20A\) crossings in \(D_5^A\) in the oriented manner. Each smoothing is a saddle, and the resulting braid is
+\[
+      D_4^{-Q}\rho_5=\rho_4^{1-4Q}\sigma_4 .
+\]
+After positive destabilization its closure is \(T(4,1-4Q)\). The trace is connected, since it starts with a cylinder and only one-handles are attached. Its two boundary components and Euler characteristic \(-20A\) give genus \(10A\). The mirror \(T(4,4Q-1)\) is a positive four-braid closure of exponent sum \(3(4Q-1)\), so the preceding equality gives \(\tau=6Q-3\) for this mirror. Hence
+\[
+             \tau(K)\le10A+\tau(T(4,1-4Q))=10A-6Q+3 .
+\]
+Together with \eqref{eq:fourball}, this proves
+\[
+ 2d_{\rm conc}(K,J)\ge (I-\tau)(K)-(I-\tau)(J)
+       \ge 12Q-19A-7 .
+\]
+
+\smallskip\noindent
+\emph{Distance from knots of smaller braid index.}
+Adding the estimates \eqref{eq:taubound} and \eqref{eq:Ibound} gives \(|(I+\tau)(K)-A|\le4\). A knot \(J\) of braid index at most four has a four-strand representative by stabilization, so the same estimates give \(|(I+\tau)(J)|\le3\). Consequently \(2d_{\rm conc}(K,J)\ge A-7\). Both distance bounds can be rounded up since smooth four-ball genus is integral.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fill}]
+With \(Q=2A\) and \(A\ge8\), we have \(Q\le5A-6\). Thus Theorem~\ref{thm:five} applies in each degree of \(F\), including degrees three and four since \(A\ge8\). The Euler characteristics \(5-4d+\ell\) in \eqref{eq:chi} are unbounded with \(\ell\). Substituting \(Q=2A\) in Proposition~\ref{prop:smooth} gives \(g_4(K)\ge3A-4\) and the stated distance estimates. The second lower bound is positive, so the displayed five-braid realizes the smallest braid index even within its smooth concordance class.
+\end{proof}
+
+\subsection*{Use of AI}
+OpenAI's ChatGPT and Codex were used to develop the constructions and proofs, test proposed arguments for counterexamples, verify braid calculations, compare the results with the literature, and draft and revise the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{k3}
+R.~\.I.~Baykur, R.~Kirby and D.~Ruberman (editors),
+\emph{K3: A new problem list in low-dimensional topology},
+Mathematical Surveys and Monographs \textbf{295}, American Mathematical
+Society (2026). \doi{10.1090/surv/295}
+
+\bibitem{bmvhm}
+R.~\.I.~Baykur, N.~Monden and J.~Van Horn-Morris,
+\emph{Positive factorizations of mapping classes},
+Algebr. Geom. Topol. \textbf{17} (2017), 1527--1555.
+\doi{10.2140/agt.2017.17.1527}
+
+\bibitem{ben}
+D.~Bennequin, \emph{Entrelacements et \'equations de Pfaff},
+Ast\'erisque \textbf{107--108} (1983), 87--161.
+\href{https://www.numdam.org/item/AST_1983__107-108__87_0/}{Numdam}
+
+\bibitem{bw1}
+V.~Brejevs and A.~Wand,
+\emph{Stein-fillable open books of genus one that do not admit positive factorisations},
+Math. Res. Lett. \textbf{30} (2023), 709--719.
+\doi{10.4310/MRL.2023.v30.n3.a4}
+
+\bibitem{bw}
+V.~Brejevs and A.~Wand, \emph{Stein-fillability and positivity in the
+mapping class group}, J. Symplectic Geom. \textbf{24} (2026), 467--477.
+\doi{10.4310/JSG.260607013316}
+
+\bibitem{dkp}
+E.~Dalyan, M.~Korkmaz and M.~Pamuk,
+\emph{Arbitrarily long factorizations in mapping class groups},
+Int. Math. Res. Not. IMRN (2015), no.~19, 9400--9414.
+\doi{10.1093/imrn/rnu226}
+
+\bibitem{paiva}
+T.~de Paiva, \emph{Hyperbolic knots given by positive braids with at least two full twists},
+Proc. Amer. Math. Soc. \textbf{150} (2022), 5449--5458.
+\doi{10.1090/proc/16035}
+
+\bibitem{jones}
+I.~A.~Dynnikov and M.~V.~Prasolov, \emph{Bypasses for rectangular diagrams.
+A proof of the Jones conjecture and related questions},
+Trans. Moscow Math. Soc. \textbf{74} (2013), 97--144.
+\doi{10.1090/S0077-1554-2014-00210-7}
+
+\bibitem{etnyre}
+J.~B.~Etnyre, \emph{Lectures on open book decompositions and contact
+structures}, in \emph{Floer homology, gauge theory, and low-dimensional topology},
+Clay Math. Proc. \textbf{5}, American Mathematical Society (2006), 103--141.
+\href{https://etnyre.math.gatech.edu/preprints/papers/oblec.pdf}{Author's version}
+
+\bibitem{evhm}
+J.~B.~Etnyre and J.~Van Horn-Morris, \emph{Monoids in the mapping class
+group}, Geom. Topol. Monogr. \textbf{19} (2015), 319--365.
+\doi{10.2140/gtm.2015.19.319}
+
+\bibitem{fm}
+B.~Farb and D.~Margalit, \emph{A primer on mapping class groups},
+Princeton Mathematical Series \textbf{49}, Princeton University Press
+(2012). \doi{10.1515/9781400839049}
+
+\bibitem{feller}
+P.~Feller, \emph{Optimal cobordisms between torus knots},
+Comm. Anal. Geom. \textbf{24} (2016), 993--1025.
+\doi{10.4310/CAG.2016.v24.n5.a4}
+
+\bibitem{fd}
+P.~Feller, \emph{The slice-Bennequin inequality for the fractional Dehn twist coefficient},
+J. Inst. Math. Jussieu \textbf{24} (2025), 273--289.
+\doi{10.1017/S1474748024000276}
+
+\bibitem{fh}
+P.~Feller and D.~Hubbard, \emph{Braids with as many full twists as
+strands realize the braid index}, J. Topol. \textbf{12} (2019),
+1069--1092. \doi{10.1112/topo.12112}
+
+\bibitem{hkp}
+S.~Harvey, K.~Kawamuro and O.~Plamenevskaya, \emph{On transverse knots
+and branched covers}, Int. Math. Res. Not. IMRN (2009), 512--546.
+\doi{10.1093/imrn/rnn138}
+
+\bibitem{hed}
+M.~Hedden, \emph{Notions of positivity and the Ozsv\'ath--Szab\'o concordance invariant},
+J. Knot Theory Ramifications \textbf{19} (2010), 617--629.
+\doi{10.1142/S0218216510008017}
+\href{https://arxiv.org/abs/math/0509499}{arXiv:math/0509499}
+
+\bibitem{hkm}
+K.~Honda, W.~H.~Kazez and G.~Mati\'c,
+\emph{Right-veering diffeomorphisms of compact surfaces with boundary},
+Invent. Math. \textbf{169} (2007), 427--449.
+\doi{10.1007/s00222-007-0051-4}
+
+\bibitem{ikhyp}
+T.~Ito and K.~Kawamuro, \emph{Essential open book foliations and
+fractional Dehn twist coefficient}, Geom. Dedicata \textbf{187}
+(2017), 17--67. \doi{10.1007/s10711-016-0188-7}
+
+\bibitem{ikpos}
+T.~Ito and K.~Kawamuro, \emph{Positive factorizations of symmetric
+mapping classes}, J. Math. Soc. Japan \textbf{71} (2019), 309--327.
+\doi{10.2969/jmsj/78827882}
+
+\bibitem{lee}
+S.~Lee, \emph{Torus knots obtained by twisting torus knots},
+Algebr. Geom. Topol. \textbf{15} (2015), 2817--2836.
+\doi{10.2140/agt.2015.15.2819}
+
+\bibitem{lisca}
+P.~Lisca, \emph{Stein fillable contact 3-manifolds and positive open books of genus one},
+Algebr. Geom. Topol. \textbf{14} (2014), 2411--2430.
+\doi{10.2140/agt.2014.14.2411}
+
+\bibitem{ls}
+W.~Liu and S.~Shi, \emph{Stein-fillable cyclic branched covers of transverse knots without quasipositive braid representations},
+preprint (2026). \href{https://arxiv.org/abs/2612.18051v1}{arXiv:2612.18051v1}
+
+\bibitem{lp}
+A.~Loi and R.~Piergallini, \emph{Compact Stein surfaces with boundary
+as branched covers of \(B^4\)}, Invent. Math. \textbf{143} (2001),
+325--348. \doi{10.1007/s002220000106}
+
+\bibitem{orev}
+S.~Yu.~Orevkov, \emph{Some examples of real algebraic and real pseudoholomorphic curves},
+in \emph{Perspectives in analysis, geometry, and topology}, Prog. Math. \textbf{296}, Birkh\"auser (2012), 355--387.
+\doi{10.1007/978-0-8176-8277-4_15}
+
+\bibitem{oss}
+P.~S.~Ozsv\'ath, A.~I.~Stipsicz and Z.~Szab\'o,
+\emph{Concordance homomorphisms from knot Floer homology},
+Adv. Math. \textbf{315} (2017), 366--426.
+\doi{10.1016/j.aim.2017.05.017}
+
+\bibitem{os}
+P.~Ozsv\'ath and Z.~Szab\'o, \emph{Knot Floer homology and the four-ball
+genus}, Geom. Topol. \textbf{7} (2003), 615--639.
+\doi{10.2140/gt.2003.7.615}
+
+\bibitem{plam}
+O.~Plamenevskaya, \emph{Bounds for the Thurston--Bennequin number from
+Floer homology}, Algebr. Geom. Topol. \textbf{4} (2004), 399--406.
+\doi{10.2140/agt.2004.4.399}
+
+\bibitem{pc}
+P.~Portilla Cuadrado, \emph{Positive factorizations of pseudoperiodic homeomorphisms},
+Math. Ann. \textbf{379} (2021), 1173--1203.
+\doi{10.1007/s00208-020-02110-5}
+
+\end{thebibliography}
+\end{document}

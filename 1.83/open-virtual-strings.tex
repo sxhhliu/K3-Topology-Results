@@ -1,0 +1,547 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=5.78in,textheight=8.62in,footskip=26pt,centering]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Free subgroups and coverings of open virtual strings},pdfauthor={}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Odd}{\mathcal O_{\mathrm{odd}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\delta}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\title[Free subgroups and coverings of open virtual strings]{Free subgroups and coverings\\ of open virtual strings}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a free subgroup of countably infinite rank in the cobordism
+group of open virtual strings. Its elements have vanishing $u$-polynomial
+and trivial $r$-th covering for every $r\ge2$. The subgroup is a retract
+of the group of classes admitting diagrams with all arrow indices odd.
+The retraction comes from a word in a free group. In a cyclic cover,
+disjoint embedded disks pair inverse letters without crossings.
+We also construct integer characters on the full cobordism group.
+They split the inclusion of this free subgroup after abelianization and
+detect a class in the common kernel with no all-odd representative.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An open virtual string records the self-intersections of an oriented
+curve on a surface, with a cut that specifies where to start reading.
+The cut makes concatenation possible. Turaev~\cite[\S\S12--13]{T}
+defined a group $\OO$ of open strings up to cobordism and asked whether
+its multiplication is commutative. Boden posed the question again in
+Problem~1.83(a) of the K3 list~\cite{K3}.
+
+Bouchebaba~\cite[Theorem~B]{B} has given a negative answer.
+His criterion shows that two classes with linearly independent
+$u$-polynomials do not commute. It leaves open the structure of the
+kernel of $u$. Indeed, the determinant in \cite[\S3, (1)]{B} vanishes
+for every commutator of elements of that kernel. We study the
+normal subgroup
+\[
+ \K=\ker\bigl(u\colon\OO\longrightarrow\Z[t]\bigr)
+        \ \cap\ \bigcap_{r\ge2}\ker\bigl(C_r\colon\OO\longrightarrow\OO\bigr),
+\]
+where $C_r$ retains only arrows whose indices are divisible by $r$.
+Here $C_r(g)=1$ requires the covering itself to be slice.
+
+Write $\Odd\le\OO$ for the classes admitting a diagram in which every
+arrow has odd index. For each even integer $m\ge4$, define $X_m$ on
+the $4m$ ordered points $0,\ldots,4m-1$ by the arrows
+\begin{equation}\label{blocks}
+ E_i=(2i,2i+2m),\qquad O_i=(4i+1,4i+3)
+ \qquad (0\le i<m).
+\end{equation}
+An ordered pair lists the tail first. We use the same notation for a
+diagram and its class. Let $F$ be the abstract free group on letters
+$x_m$ indexed by these even integers.
+
+\begin{main}\label{mainA}
+The assignment $x_m\mapsto X_m$ defines a homomorphism
+$\iota\colon F\to\Odd\cap\K$. There is a homomorphism
+$R\colon\Odd\to F$ with $R\iota=\mathrm{id}_F$.
+\end{main}
+
+In particular, the $X_m$ freely generate a group of countably infinite
+rank inside $\K$. The retraction also restricts to $\Odd\cap\K$.
+A separate argument controls the inclusion in the ambient group.
+
+\begin{main}\label{mainB}
+There is a homomorphism $\OO\to\bigoplus_{m=4,6,\ldots}\Z$ sending
+each $X_m$ to the corresponding standard basis vector. Thus $\iota$
+induces split injections of $F_{\ab}$ into both $\K_{\ab}$ and
+$\OO_{\ab}$. Moreover, $\Odd\cap\K$ has infinite index in $\K$.
+\end{main}
+
+Theorem~\ref{mainA} detects every nonempty reduced word, including commutators. The characters of
+Theorem~\ref{mainB} extend to the full group but detect only exponent
+sums on the free subgroup. In fact, within this subgroup, vanishing of
+all exponent sums is equivalent to hyperbolicity of the based matrix
+of the closure (Corollary~\ref{balanced}). We make no claim about
+torsion in $\OO$, the subject of Problem~1.83(b).
+
+\subsection*{Method and related work}
+For a slice curve, the index of a crossing measures the translation
+between two lifts of the curve. When all indices are odd, the other lifts
+meeting a fixed lift are pairwise disjoint. We cap these
+translates by disjoint embedded disks. Their intersections with a disk
+spanning the fixed lift give a noncrossing pairing which remembers the
+\emph{integer} translation and the sign of each crossing. This yields a
+word invariant on $\Odd$. A simple count of tails and heads extracts a
+single free generator from each diagram~\eqref{blocks}.
+
+Manturov and Fedoseev~\cite[Theorem~1 and Example~2]{MF} gave a
+noncrossing pairing criterion for odd free knots and an example with
+five long and five short chords. Our argument takes place in a
+three-manifold and keeps the arrow directions. It does not require a
+choice of integer labels on a pairing obtained after forgetting those
+directions. Related constructions include Manturov's words for long free
+knots~\cite[\S2]{M} and Turaev's homomorphism for nanowords
+\cite[\S4.1]{TW}. In the latter construction the target commutator
+subgroup is trivial for a single orbit of the alphabet involution.
+In our word the subscripts range over signed intersection numbers.
+
+Silver and Williams~\cite[Example~3.2]{SW} distinguished products up to
+homotopy using two ribbon strings. Both become trivial in $\OO$.
+Chrisman's noncommutativity theorem for long virtual knots~\cite{C}
+concerns the group before forgetting overcrossings. For the flat
+question see also Chen~\cite[Problem~6.15]{Ch}. The covering argument
+in~\cite{B} compares triple intersections of lifted disks. A refinement
+for individual double curves appears in~\cite[Theorem~3]{B2}.
+Here the separation of boundary lifts allows us to avoid triple
+intersections and retain the order of all the endpoints.
+
+\section{A word from disjoint disks}\label{wordsection}
+\subsection{Conventions}
+An open string is an oriented interval with finitely many arrows between
+distinct interior points, each used once. Its closure identifies the
+ends. A realization of the closure is a generic oriented immersed
+circle $\gamma$ on an oriented surface. At each double point the two
+tangents, in the order tail then head, form a positive basis.
+For an arrow $e=(a,b)$ let $I_e$ be the open arc from $a$ to $b$ on
+the oriented parameter circle. Its index is
+\[
+ n(e)=\#\{\text{tails in }I_e\}-\#\{\text{heads in }I_e\}.
+\]
+If $s=[\gamma]$ and $[e]$ is the class of the loop along this arc
+with its ends identified, then $n(e)=[e]\cdot s$
+by~\cite[(3.5.1)]{T}. In particular, $n(e)$ is odd precisely when
+the endpoints of $e$ separate an odd number of other endpoint pairs.
+
+A closed string is slice if it has a realization on the boundary of
+a compact oriented three-manifold $M$ that is null-homotopic in $M$.
+An open string is slice if its closure is slice. Write $D'$ for reversal
+of both the interval and every arrow of $D$. In Turaev's group,
+$D$ and $L$ are cobordant precisely when $DL'$ is slice, and $D'$
+represents the inverse of $D$ \cite[\S12.3]{T}. Concatenation preserves
+each index, since any other block contributes equally many tails and
+heads. Reversal changes its sign.
+
+\subsection{The word}
+Let $S=-S\subset\Z$ satisfy
+\begin{equation}\label{separation}
+                   (S-S)\cap S=\varnothing.
+\end{equation}
+The main example is $S=2\Z+1$. Denote by $\OO_S$ the subgroup of
+classes with a representative whose indices all lie in $S$.
+The preceding observations show closure under multiplication and
+inversion. Take the free group $\calF_S$ on distinct symbols $z_j$
+for $j\in S$. In particular $z_{-j}$ and $z_j^{-1}$ are different.
+For such a representative $D$ read its endpoints from left to right,
+writing
+\begin{equation}\label{word}
+      z_{n(e)}\quad\text{at the tail of }e,\qquad
+      z_{-n(e)}^{-1}\quad\text{at its head}.
+\end{equation}
+Write $W(D)$ for the resulting element of $\calF_S$.
+
+\begin{theorem}\label{wordthm}
+Under \eqref{separation}, the rule \eqref{word} defines a homomorphism
+$W\colon\OO_S\to\calF_S$.
+\end{theorem}
+\begin{proof}
+On diagrams $W(DL)=W(D)W(L)$ and $W(D')=W(D)^{-1}$. It suffices
+to show that $W(D)=1$ when $D$ is slice. The empty diagram is clear.
+Fix a slice realization $\gamma\colon S^1\to\partial M$ as above and
+a disk map filling it. The relative integral class of this disk has a
+Poincar\'e--Lefschetz dual $y\in H^1(M;\Z)$, with the overall sign
+chosen so that
+\[
+    y|_{\partial M}(v)=v\cdot[\gamma].
+\]
+This follows from compatibility of duality with the boundary map.
+In particular $y$ evaluates to $n(e)$ on the loop from the tail of
+$e$ to its head.
+
+Take the principal $\Z$-cover classified by $y$, allowing a disconnected
+total space. Choose the generator $T$ so that lifting a loop of value
+$j$ translates by $T^j$. Since $\gamma$ is null-homotopic it has a
+closed lift $\gamma_0$. Put $\gamma_j=T^j\gamma_0$. Every $\gamma_j$
+is null-homotopic upstairs. At $e=(a,b)$ we have
+\begin{equation}\label{lift}
+              \gamma_0(b)=T^{n(e)}\gamma_0(a).
+\end{equation}
+All lifts are embedded, since $0\notin S$. Two distinct translates
+$\gamma_i,\gamma_j$ can meet only if $i-j$ is an index up to sign.
+Consequently the curves $\gamma_j$ for $j\in -S$ that meet
+$\gamma_0$ are pairwise disjoint by~\eqref{separation}. Only finitely
+many occur.
+
+By Dehn's lemma~\cite[Corollary~3.2]{H} these finitely many curves bound
+pairwise disjoint properly embedded disks $D_j$. For completeness,
+choose the disks successively. A new disk transverse to the previous
+ones meets them in circles. A circle innermost on a previous disk
+bounds a subdisk whose interior misses the new disk and every other
+previous disk. Replace the corresponding subdisk of the new disk by
+a parallel copy of this subdisk and smooth the seam. This decreases
+the number of circles and preserves the boundary. One may work in a
+compact submanifold containing collars of the curves and the images
+of a finite set of null-homotopies.
+
+Take a disk map $f$ bounding $\gamma_0$, mapping its interior to the
+interior of the cover. Use product collars and make $f$ transverse to
+the $D_j$ relative to the boundary. The inverse images $f^{-1}(D_j)$
+are disjoint compact one-manifolds in the parameter disk. Their circle
+components play no role. Each arc has opposite boundary signs at its
+two ends, computed by the intersections of $\gamma_0$ with the oriented
+curve $\gamma_j$. Indeed, a coorientation of $D_j$ pulls back to a
+coorientation of the arc, and the collar identifies the two sign
+conventions up to a common sign.
+
+By~\eqref{lift}, the tail of an arrow of index $n$ lies on $\gamma_{-n}$
+when read on $\gamma_0$, and its head lies on $\gamma_n$.
+The ordered tangents of $\gamma_0,\gamma_j$ at a tail are positive
+and at a head negative. Thus an arc over $D_j$ pairs a tail of index
+$-j$ with a head of index $j$. These letters are $z_{-j}$ and
+$z_{-j}^{-1}$. Every endpoint is used exactly once.
+The arcs form a noncrossing pairing. In the linear order given by the
+cut, a pair of minimal span is adjacent, and deleting it leaves the
+same property. Hence the word freely reduces to the identity.
+Applying this to $DL'$ proves independence of the representative.
+\end{proof}
+
+\section{A free retract}\label{free}
+For $k>0$ let $u_k(D)$ be the number of arrows of index $k$ minus the
+number of index $-k$. Then $u(D)=\sum_{k>0}u_k(D)t^k$ is Turaev's
+additive cobordism invariant~\cite[\S12.3]{T}. On $\Odd$, the exponent
+sum of $z_k$ in $W(D)$ is $u_k(D)$ for odd $k>0$. We will use the
+order of the letters even when all these sums vanish.
+
+\subsection{Reading a level of a word}
+Set $S=2\Z+1$. Let $h\colon\calF_S\to\Z$ send every $z_j$ to $1$,
+including those with negative subscript. The image of $W$ lies in
+$\ker h$ since each arrow contributes a tail and a head.
+For a word in $\ker h$, start at height zero and follow its successive
+letters, moving up one for a generator and down one for an inverse.
+Record only passages between heights $0$ and $1$ whose subscript is
+$j\ge3$. Record $x_{j+1}$ on ascent and $x_{j+1}^{-1}$ on descent.
+This defines a homomorphism
+\[
+              P\colon\ker h\longrightarrow F .
+\]
+Indeed, inserting a cancelling pair either inserts a cancelling pair
+in the output or leaves it unchanged. It does not affect subsequent
+heights. Each input of height zero resets the initial height for the
+next factor. Set $R=PW$.
+
+\subsection{The diagrams}
+Write $m=2d\ge4$. The indices in~\eqref{blocks} are
+\begin{equation}\label{index}
+ n(E_i)=m-1-2i,\qquad
+ n(O_i)=
+ \begin{cases}1& i<d,\\-1&i\ge d.\end{cases}
+\end{equation}
+Indeed, the even endpoints strictly between those of $E_i$ give
+$m-1-i$ tails and $i$ heads. The odd endpoints in the same interval
+are $m$ consecutive terms of an alternating sequence of tails and
+heads. The interval of $O_i$ contains just $4i+2$, a tail in the
+first half and a head in the second.
+Thus $X_m$ is all-odd and $u(X_m)=0$.
+
+\begin{proof}[Proof of Theorem~\ref{mainA}]
+All arrows point forward. After any initial segment the height equals
+the number of arrows cut by that segment. Every nonempty proper
+initial segment cuts an arrow. Indeed, the intervals of the $E_i$
+cover $[0,4m-2]$, and $O_{m-1}$ covers the last gap.
+Only the first and last steps cross between heights $0$ and $1$.
+The first letter is $z_{m-1}$ and the last is $z_1^{-1}$.
+Consequently $R(X_m)=x_m$.
+
+The operation $C_r$ of deleting arrows with index outside $r\Z$
+respects cobordism by~\cite[Lemma~12.3.1(iv)]{T}. It is an endomorphism
+because indices are unchanged in a product. For $r\ge2$ all $O_i$
+disappear. If $k$ arrows remain, their order, after relabelling, is
+\[
+              1\,2\cdots k\,1\,2\cdots k ,
+\]
+with all first occurrences tails. Reflection of the interval interchanges
+the ends of the $a$th arrow with those of the $(k+1-a)$th in reverse
+order. This is a ribbon string, hence slice
+\cite[Lemma~5.2.1 and \S12.3]{T}. The case $k=0$ gives the identity
+directly. Thus every $X_m$ belongs to $\K$, as required.
+\end{proof}
+
+\begin{example}[Two eight-arrow strings]\label{old}
+Take $A=X_4$, and take $B$ with arrows
+\[
+ (0,14),\ (1,3),\ (2,10),\ (4,12),\
+ (5,15),\ (6,8),\ (7,13),\ (9,11).
+\]
+In this order their indices are $1,1,3,1,-3,1,-3,-1$.
+Thus $R(A)=x_4$ and $R(B)=x_4^{-1}$, so $R$ alone loses their
+commutator. Yet $W(A)$ is nontrivial and has zero exponent sums,
+while the exponent sum of $z_1$ in $W(B)$ is $3$.
+Two commuting nonidentity elements of a free group are powers of
+a common element, which is impossible here. Hence $[A,B]\ne1$.
+\end{example}
+
+\begin{example}[The all-odd hypothesis]\label{mixed}
+Simply dropping letters of even index from~\eqref{word}, using the
+original indices, fails to give an invariant on arbitrary diagrams.
+On $0,\ldots,17$ keep the six arrows
+\[
+ (2,17),\ (3,16),\ (4,15),\ (7,14),\ (8,13),\ (9,12)
+\]
+fixed. Turaev's move $(c)_s$ \cite[\S2.3]{T} replaces the remaining
+triple
+\[
+   (1,5),\ (6,10),\ (11,0)
+   \quad\text{by}\quad
+   (0,6),\ (5,11),\ (10,1).
+\]
+The triple has indices $3,3,-6$ on both sides and the fixed arrows
+have index zero. The proposed deletion gives
+$(z_3z_{-3}^{-1})^2$ and $z_3^2z_{-3}^{-2}$ respectively.
+Even their images under $P$ differ, being $x_4^2$ and $x_4$.
+\end{example}
+
+\section{Characters of the ambient group}\label{characters}
+\subsection{Correcting for the cut}
+Use the full based matrix of the closure of $D$, with distinguished
+element $s$, arrow generators $e$, and alternating form $b$ given by
+intersection of the corresponding loops. Thus $b(e,s)=n(e)$.
+For an arrow $e$ let $\dd_e$ be $1$ if its tail occurs after its head
+in the interval, and $0$ otherwise. Set
+\begin{equation}\label{lambda}
+ v_e=e-\dd_e s,\qquad V_p=\sum_{|n(e)|=p}v_e,\qquad
+ \lambda_{p,q}(D)=b(V_p,V_q)\qquad (p,q\ge1).
+\end{equation}
+The class $v_e$ runs along the segment between the two endpoints
+inside the open diagram, with a minus sign for a backward arrow.
+
+\begin{prop}\label{char}
+Each $\lambda_{p,q}$ defines a homomorphism $\OO\to\Z$.
+\end{prop}
+\begin{proof}
+We give the product calculation to specify the convention at the cut.
+For arrows $e,f$ let $I_e\cdot I_f$ count arrows with tail in $I_e$
+and head in $I_f$, minus the count with the two arcs interchanged.
+By~\cite[Lemma~4.2.1]{T},
+\begin{equation}\label{arc}
+ b(e,f)= I_e\cdot I_f
+     +\one_{\{\operatorname{tail}(f)\in I_e\}}
+     -\one_{\{\operatorname{head}(f)\in I_e\}} .
+\end{equation}
+Within a block the form is unchanged in a concatenation. An arc
+contains the entire other block or misses it, so an arrow of that
+other block has net contribution zero to the arc product.
+For $e,f$ in different blocks, the last two terms cancel, and
+\[
+               b(e,f)=\dd_f n(e)-\dd_e n(f).
+\]
+In fact, arrows of the block of $e$ contribute $n(e)$ if $I_f$
+contains that block and zero otherwise. Those of the block of $f$
+give the second term. Hence $b(v_e,v_f)=0$ across blocks,
+which proves additivity on diagrams.
+
+If $D$ is slice, Turaev's theorem~\cite[\S7.1 and Theorem~8.1.2]{T}
+gives a simple filling with zero matrix. This is a partition into
+$\{s\}$ and parts of size one or two whose sums pair to zero with
+one another and with $s$. The indices in each part add to zero.
+For $p>0$ the arrows of absolute index $p$ are therefore a union
+of whole parts. Their sum, and hence also $V_p$, lies in the
+isotropic span of the part sums. Thus all $\lambda_{p,q}$ vanish.
+Applying additivity first to $DD'$ and then to $DL'$ for cobordant
+$D,L$ proves the assertion.
+\end{proof}
+
+The product formula uses the backward-arrow convention of
+Chen~\cite[Definition~6.18, (6.1)]{Ch}. For related constructions
+see Turaev's graded based matrices~\cite[\S\S12.4--12.5]{T} and
+Nikonov's sums over classes of a partition~\cite[Definition~10
+and (8)]{N}. On $\ker u$ the correction in~\eqref{lambda} drops out
+of the pairing, since the sum of the indices in each absolute-index
+class is then zero.
+
+\subsection{Evaluation on the free generators}
+For odd $p\ge3$ put $L_p=\lambda_{p,1}$. We compute the full triangular
+array of values of these characters.
+\begin{lemma}\label{triangle}
+For $m=2d\ge4$,
+\[
+ L_p(X_m)=
+ \begin{cases}
+ 1-2(-1)^{(m-1-p)/2}&\text{if }3\le p\le m-1,\\
+ 0&\text{if }p>m-1.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The second case follows from~\eqref{index}. In the first, write
+$i=(m-1-p)/2$, $j=m-1-i$ and $U=\sum_t O_t$. All arrows point
+forward, so
+\[
+ V_p=E_i+E_j,\qquad V_1=E_{d-1}+E_d+U,\qquad
+ i<d-1<d<j.
+\]
+Let $\eta_r$ be $1$ for odd $r$ and $0$ otherwise. For $r<s$,
+\begin{equation}\label{EE}
+                 b(E_r,E_s)=s-r+\eta_r+\eta_s .
+\end{equation}
+Indeed, the contribution of long arrows to the arc product
+in~\eqref{arc} is $s-r-1$, one from each $E_t$ with $r<t<s$.
+The linking term is $1$. A short arrow contributes exactly when
+it straddles $2s$ or $2m+2r$, in each case with sign $+1$.
+The two tests give $\eta_s$ and $\eta_r$, respectively.
+
+For every odd $t$ in $[0,m-1]$ the short arrows centred at $2t$
+and $2m+2t$ enclose the tail and head of $E_t$. The pair contributes
+$\operatorname{sgn}(t-r)$ to $b(E_r,U)$. In the arc product the
+first gives $-1$ when $t<r$ and the second gives $1$ when $t>r$.
+For $t=r$ the two linking terms cancel. Therefore
+\begin{equation}\label{EO}
+             b(E_r,U)=\sum_{t\ \mathrm{odd},\,0\le t<m}
+                      \operatorname{sgn}(t-r)=d-r .
+\end{equation}
+Summing~\eqref{EE} over the four pairs with rows $i,j$ and columns
+$d-1,d$, the distance terms cancel because $i+j=2d-1$.
+The parity terms give $2(\eta_i-\eta_j)=-2(-1)^i$.
+Equation~\eqref{EO} adds $2d-i-j=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainB}]
+The family $(L_{m-1})_{m=4,6,\ldots}$ defines a map to a direct sum,
+since a finite diagram has bounded indices. Its matrix on the $X_m$
+is upper triangular with diagonal $-1$. It restricts to a unimodular
+matrix on every initial segment of the coordinate lattice. The inverses
+agree on nested initial segments, hence define an integral automorphism
+of the direct sum. Composing with this automorphism gives the required
+map. Passing to abelianizations gives both splittings. On the subfamily
+$X_{4l}$ the dual characters have the simple formula
+\[
+           (L_{4k+3}-L_{4k-1})(X_{4l})=\one_{\{k=l\}}
+                 \qquad(k,l\ge1).
+\]
+
+To compute the index, consider the six arrows
+\[
+  Y=\bigl((0,2),(1,5),(3,8),(4,10),(6,11),(7,9)\bigr).
+\]
+Their indices are $(1,1,2,-1,-2,-1)$. The double covering retains
+two interleaved forward arrows and is ribbon. All higher coverings
+are empty. Thus $Y\in\K$. Number the arrows in the displayed order
+starting at $1$. With rows $3,5$ and columns $1,2,4,6$,
+formula~\eqref{arc} gives the submatrix
+\[
+           \begin{pmatrix}-1&-1&2&1\\0&-2&-1&0\end{pmatrix}.
+\]
+Its entries sum to $\lambda_{2,1}(Y)=-2$. Since this character vanishes on
+$\Odd$, the powers $Y^a$ for $a\in\Z$ lie in pairwise distinct
+cosets of $\Odd\cap\K$ in $\K$.
+\end{proof}
+
+\begin{cor}\label{balanced}
+For a word in the $X_m^{\pm1}$, the based matrix of its closure is
+hyperbolic if and only if each exponent sum is zero. In particular
+$[\OO,\OO]\cap\K$ contains a free subgroup of countably infinite rank
+whose nonidentity elements admit nonslice closures with hyperbolic
+based matrices.
+\end{cor}
+\begin{proof}
+A zero filling forces all the characters in Proposition~\ref{char}
+to vanish, so the triangular calculation forces each exponent sum
+to be zero. Conversely, pair each positive block with a negative
+block of the same size and match corresponding arrows under reversal.
+All arrows, including those of the inverse blocks, point forward.
+Thus cross-block entries vanish, and reversing both the interval and
+the arrows negates the entries within a block by~\eqref{arc}.
+Corresponding indices also add to zero. The resulting pairs together
+with $\{s\}$ give a zero filling.
+
+For instance, the commutators $[X_{4k},X_{4k+2}]$ for $k\ge1$
+freely generate such a subgroup. They are nontrivial words on
+disjoint pairs of free generators, so a product of nonzero powers
+with adjacent indices distinct cannot cancel. Their nontriviality
+in $\OO$ follows from Theorem~\ref{mainA}.
+\end{proof}
+
+\subsection*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used to develop the mathematical
+arguments, including the family of strings, the covering-space proof
+and the character computations. They were also used to search the
+literature, test the arguments for counterexamples, write and run
+finite checks, and draft and typeset the manuscript. The proof checks
+performed with these tools do not constitute independent human
+verification or peer review.
+
+\begin{thebibliography}{99}
+\bibitem{K3}
+R.~\.I. Baykur, R.~C. Kirby and D. Ruberman (eds.),
+\href{https://doi.org/10.1090/surv/295}{\emph{K3: A New Problem List in Low-Dimensional Topology}},
+Math. Surveys Monogr. \textbf{295}, Amer. Math. Soc., 2026.
+Problem~1.83, proposed by H. Boden.
+\bibitem{B}
+S. Bouchebaba, \emph{Turaev's group of open virtual strings is not abelian},
+preprint, 24 December 2026, \href{https://doi.org/10.5281/zenodo.25584149}{Zenodo 25584149}.
+\bibitem{B2}
+S. Bouchebaba, \emph{Slice flat knots with at most eight crossings},
+preprint, 24 December 2026, \href{https://doi.org/10.5281/zenodo.25589635}{Zenodo 25589635}.
+\bibitem{Ch}
+J. Chen, \href{https://math.mcmaster.ca/~boden/students/Chen-PhD.pdf}{\emph{Flat knots and invariants}},
+Ph.D. thesis, McMaster University, 2023.
+\bibitem{C}
+M. Chrisman,
+\href{https://doi.org/10.2140/agt.2022.22.2293}{\emph{Milnor's concordance invariants for knots on surfaces}},
+Algebr. Geom. Topol. \textbf{22} (2022), 2293--2353.
+\bibitem{H}
+A. Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf}{\emph{Notes on Basic 3-Manifold Topology}},
+online notes, Chapter~3.
+\bibitem{M}
+V.~O. Manturov, \href{https://doi.org/10.1142/S0218216521500425}{\emph{A free-group valued invariant of free knots}},
+J. Knot Theory Ramifications \textbf{30} (2021), 2150042.
+\bibitem{MF}
+V.~O. Manturov and D.~A. Fedoseev,
+\href{https://doi.org/10.1070/SM9144}{\emph{A sliceness criterion for odd free knots}},
+Sb. Math. \textbf{210} (2019), 1493--1509.
+\bibitem{N}
+I. Nikonov, \emph{Parity on based matrices},
+\href{https://arxiv.org/abs/2110.04915v1}{arXiv:2110.04915v1} (2021).
+\bibitem{SW}
+D.~S. Silver and S.~G. Williams,
+\href{https://doi.org/10.1142/S0218216506004397}{\emph{An invariant for open virtual strings}},
+J. Knot Theory Ramifications \textbf{15} (2006), 143--152.
+\bibitem{T}
+V. Turaev, \href{https://doi.org/10.5802/aif.2086}{\emph{Virtual strings}},
+Ann. Inst. Fourier (Grenoble) \textbf{54} (2004), 2455--2525.
+\bibitem{TW}
+V. Turaev, \emph{Cobordisms of words},
+\href{https://arxiv.org/abs/math/0511513v2}{arXiv:math/0511513v2} (2008).
+\end{thebibliography}
+\end{document}

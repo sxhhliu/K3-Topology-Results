@@ -1,0 +1,604 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=5.86in,textheight=8.82in,centering,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,59,91}
+\usepackage[colorlinks,allcolors=navy,pdfauthor={},pdftitle={Heegaard Floer homology under torus pinches and knot exterior replacements}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HF}{\mathit{HF}}
+\newcommand{\red}{\HF_{\mathrm{red}}}
+\newcommand{\hatF}{\widehat{\HF}}
+\newcommand{\spc}{\operatorname{Spin}^c}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\CF}{\mathit{CF}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title[Torus pinches and knot exterior replacements]{Heegaard Floer homology under torus pinches and knot exterior replacements}
+\newcommand{\HFK}{\widehat{\mathit{HFK}}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\eps}{\varepsilon}
+\begin{abstract}
+Let a rational homology sphere be cut along a torus and replace one piece by a solid torus with the same rational longitude. If the piece removed is a graph manifold, every truncated reduced Heegaard Floer rank, divided by the order of first homology, can only decrease. The other piece is arbitrary. The proof sorts the Alexander gradings in a bordered surgery formula by means of a split square of complexes. For knot exteriors in the three-sphere we also give a direct summand formula, a sharp lower bound for the excess rank and a rigidity criterion. For genus one knots we classify the full two-variable complex left after removing the unknot or trefoil summand. Under arbitrary gluings this remainder contributes only summands of length one.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $Y=M\cup B$ be a rational homology sphere split along a torus. A basic way to simplify $Y$ is to replace $B$ by a solid torus. The rational longitude $\lambda_B$, the primitive slope in the kernel of $H_1(\partial B;\Q)\to H_1(B;\Q)$, specifies a distinguished replacement
+\[
+ Z=M(\lambda_B).
+\]
+Throughout, boundary classes are transported by the specified orientation reversing gluing. When $\lambda_B$ is integrally null homologous in $B$, there is a degree-one map $Y\to Z$ fixed on $M$. Such maps give tests of the question of Lidman and Ni \cite[Problem 3.62, (6)]{K3} about monotonicity of hat and reduced Heegaard Floer ranks under degree-one maps.
+
+We work over $\F=\Z/2$, forget absolute gradings on closed manifolds, and sum over all $\spc$ structures. Put
+\[
+ h_X=|H_1(X;\Z)|,\qquad K_c(X)=\dim_{\F}\ker(U^c\mid \red(X)).
+\]
+We take $c$ a positive integer and write $K_\infty=\dim_{\F}\red$. Equivalently we can use
+\begin{equation}\label{J}
+ J_c(X)=\dim_{\F}H(\CF^-(X)/U^c)=c h_X+2K_c(X).
+\end{equation}
+Indeed the free rank of $\HF^-$ is $h_X$ and its torsion is the reduced group up to grading by the infinity exact sequence \cite{OS}. The kernel and cokernel of $U^c$ on each finite block have equal dimension. Equation \eqref{J} follows from the exact sequence of multiplication by $U^c$, also for the completed complex. In particular $J_1=\dim\hatF$. The functions $K_c$ determine the finite block lengths, since $K_c-K_{c-1}$ counts lengths at least $c$, with $K_0=0$.
+
+\begin{theorem}\label{graph}
+Let $M,B$ be compact connected oriented rational homology solid tori, and suppose $Y=M\cup B$ is a rational homology sphere. If $B$ is a graph manifold, then $Z=M(\lambda_B)$ is a rational homology sphere and
+\begin{equation}\label{comparison}
+ \frac{K_c(Y)}{h_Y}\ \ge\ \frac{K_c(Z)}{h_Z}\qquad(1\le c\le\infty).
+\end{equation}
+More explicitly, let $n$ be the order of $\lambda_B$ in $H_1(B;\Z)$ and $m$ the order of the torsion subgroup of this group. Then $h_Y=nmh_Z$ and $J_c(Y)\ge nmJ_c(Z)$ at every finite order.
+\end{theorem}
+
+Here the graph manifold condition means that after sphere decompositions one can cut along tori into Seifert pieces. No condition is imposed on the geometry of $M$. Hanselman, Rasmussen and Watson \cite[Theorem 7.15]{HRW} proved the $J_1$ inequality with exactly this factor for \emph{arbitrary} $B$. Binns and Ghosh \cite{BG} treat related hat comparisons with the twisted interval bundle over the Klein bottle. A hat inequality alone gives no control over lengths greater than one. In a different direction, Karakurt and Lidman \cite[Theorem 1.2]{KL} treated total reduced rank for vertical pinches of Seifert integral homology spheres, and Karakurt, Lidman and Tweedy \cite[Corollary 1.4]{KLT} obtained a sum bound for splicing two positively oriented Seifert integral homology spheres along fibres.
+
+Theorem~\ref{graph} includes arbitrary changes of fibre slope across the internal tori of $B$. Its main step concerns a product of a punctured disc with a circle, with the inner boundaries filled. In the bordered surgery formula of Zemke \cite{Z1,Z2}, the inner fillings produce a family of sequences of rational Alexander gradings. A pair of changes in different positions gives a short exact sequence of mapping cones. Its rank inequality lets us sort all these sequences simultaneously. Away from the ends of a finite collection of rows, the answer after sorting is precisely the rational longitude filling with multiplicity. We prove a separate local formula near each nonlongitudinal direction to handle the exceptional slopes.
+
+\subsection{Replacing knot exteriors}
+A second source of comparisons is the part of a two-variable knot complex supported at the origin. Let $f,s$ be an integral basis on $\partial M$, with conventions so that the meridian and preferred longitude of a knot $O\subset S^3$ are sent to $f,-s$. Write $Y_O$ for this gluing and assume $Z=M(s)$ is a rational homology sphere. Then $h_{Y_O}=h_Z$. The slope $f$ may be the rational longitude of $M$.
+
+Write $C_O$ for the full doubly graded knot Floer complex over $R_0=\F[u,v]$ and $C_M$ for the two-variable complex of the core of $M(f)$, completed over $R=\F[[u,v]]$. Use $U=uv$ and put
+\[
+ r_O=\dim_{\F}\HFK(S^3,O),\qquad d_M=\dim_{\F}H(C_M/(u,v)).
+\]
+The latter definition uses just a doubly pointed diagram even for a homologically essential core.
+
+\begin{theorem}\label{summand}
+Suppose $O,G\subset S^3$ and there is a bigraded chain homotopy equivalence
+\[
+ C_O\simeq C_G\oplus E
+\]
+over $R_0$, with $E$ finite free. Then, as ungraded $\F[U]$-modules,
+\begin{align}
+ \HF^-(Y_O)&\cong \HF^-(Y_G)\oplus F,\qquad
+ F=H(C_M\otimes_{R_0} E),\label{split}\\
+ K_c(Y_O)-K_c(Y_G)&=\dim_{\F} F[U^c]\ \ge\ \frac{d_M(r_O-r_G)}4 .\label{fourth}
+\end{align}
+The module $F$ has finite length and $F[U^\infty]$ means $F$. Equality in \eqref{fourth} at one order, including infinity, implies equality at every order and $uF=vF=0$. If $M(f)$ is a rational homology sphere, equality at one order is equivalent to $E$ being a sum of shifted Koszul complexes on $u,v$ up to bigraded homotopy.
+\end{theorem}
+
+In particular a single unit surgery can test equality for all gluings under the splitting hypothesis. The factor $1/4$ is sharp. The splitting applies to knots $\nu^+$-equivalent to a knot with a single staircase complex, including all smoothly slice knots with $G$ the unknot. Combining it with Theorem~\ref{graph} whenever the exterior of $G$ is a graph manifold gives
+\[
+ K_c(Y_O)\ \ge\ K_c(M(s)) + d_M(r_O-r_G)/4 .
+\]
+This includes Floer thin knots and all genus one knots. In these applications both exterior pieces in $Y_O$ can be hyperbolic.
+
+\begin{theorem}\label{one}
+Suppose $O$ has Seifert genus one. According as $\tau(O)=1,0,-1$, let $G$ be the right-handed trefoil, the unknot or the left-handed trefoil. Then \eqref{split} holds and $UF=0$ for every $M,f,s$ as above. In particular
+\[
+ \HF^-(Y_O)\cong\HF^-(Y_G)\oplus
+  (\F[U]/U)^{(\dim\hatF(Y_O)-\dim\hatF(Y_G))/2}.
+\]
+\end{theorem}
+
+The distinction between $G$ and the unknot is important. For nonzero $\tau$ the further comparison from $Y_G$ to $M(s)$ is an inequality. We classify the remainder $E$ by a graded nilpotent operator and give a formula for its multiplicity in Theorem~\ref{one} without computing either closed group. Sato \cite{Sato} identifies the three $\nu^+$-classes. Petkova \cite{Pet} describes the staircase and squares in the thin case. Popovi\'c \cite{Pop,Width} classifies complexes modulo $uv$ and full complexes of knot Floer width two, respectively. Here the constraint is on the Alexander support of the minimal generators, and the classification retains the mixed terms over the polynomial ring. We do not require that every algebraically possible remainder occur for a knot.
+
+The first part of the paper proves Theorem~\ref{graph}. The second uses the same pairing at a single idempotent and proves Theorems~\ref{summand} and~\ref{one}. Neither part gives an inequality for general degree-one maps.
+
+\section{A single bordered module and many fillings}\label{pairing}
+
+\subsection{The topological model}
+Write $P_0$ for a disc with $k\ge1$ open discs removed. Glue $P_0\times S^1$ to $M$ on its outer boundary and fill the inner boundaries. Use the oriented fibre $f$ and choose section circles $s_i$ so that the outer section $s$ is homologous to $\sum_i s_i$. On the $i$th inner boundary kill $p_i s_i+q_i f$. Write
+\[
+ x_i=q_i/p_i,\quad p_i>0,\quad (p_i,q_i)=1,\quad
+ P=\prod_i p_i,\qquad r=\sum_i x_i=q/p\quad\text{in lowest terms}.
+\]
+Take $p>0$. Denote the result by $Y(\mathbf x)$. The section and fibre are taken with the basis convention of the surgery pairing below. Reversing one basis direction reverses all parameters and does not restrict the fillings. The rational longitude is $ps+qf$. With $Z=M(ps+qf)$ we have
+\begin{equation}\label{det}
+ h_{Y(\mathbf x)}=(P/p)h_Z .
+\end{equation}
+In fact if $s,f$ map to integers $s_*,f_*$ in the free quotient of $H_1(M)$, adjoining the $s_i$ with the $k$ filling relations and $\sum s_i=s$ gives determinant of absolute value $P|s_*+rf_*|$. For the single filling the corresponding determinant is $p|s_*+rf_*|$. Both orders include the same torsion factor and both manifolds are rational homology spheres exactly when the determinant is nonzero.
+
+\subsection{Conventions for the pairing}
+We spell out the input from the two surgery formulae of Zemke. Numbering refers to \cite{Z1}, version 6, and \cite{Z2}, version 1. This will also specify the module action in Section~\ref{secE}. Regard $M$ as the exterior of the core of $M(f)$, framed by $s$. Use the one-knot diagram of \cite[Sections 3 and 4]{Z2}. The two idempotents of the knot surgery algebra $\cK$ give vertex complexes $C,D$ with finitely many intersection generators. Before completion the coefficient rings are
+\[
+ R_0=\F[u,v],\qquad S_0=\F[U,T,T^{-1}],\qquad U=uv .
+\]
+At vertex one the original variables of \cite{Z1} are $UT^{-1},T$. The $\sigma,\tau$ arrows give maps $V,H:C\to D$ semilinear, respectively, for
+\begin{equation}\label{semi}
+ \begin{array}{c|cc}
+    &u&v\\ \hline
+ V&UT^{-1}&T\\
+ H&T^{-1}&UT
+ \end{array}
+\end{equation}
+by \cite[(3.2)]{Z2}. The two arrow types are independent, so the type-D relations give the two chain map identities. In particular both maps respect $U$.
+
+We use the chiral topology of \cite[Definition 7.3 and Remark 7.4]{Z1}. To distinguish completion of the algebra from completion in a filling, the vertex-one ideal at level $a$ of the algebra is $(U^a)$. For the two arrow spaces the monomial $U^iT^l$ is allowed at that level for $i\ge a$ or, respectively, $l\ge a-i$ for $\sigma$ and $l\le i-a$ for $\tau$. The coefficient spaces in the \emph{closed pairing} are
+\[
+ R=\F[[u,v]],\qquad \mathcal D=\prod_{l\in\Z}\F[[U]]T^l
+\]
+as in \cite[Sections 4.3--4.4 and Remark 7.3]{Z2}. In the second space only shifts, admissible coefficient actions and coefficientwise sums are used. We never multiply two infinite bilateral series.
+
+\begin{proposition}\label{cone}
+For $b=(b_i)$, $0\le b_i<p_i$, define
+\[
+ b^+=(b_i+q_i\bmod p_i)_i,\qquad k_b=\sum_i\fl{(b_i+q_i)/p_i}.
+\]
+Using the preceding completed spaces, form the cone from $\bigoplus_b C_b$ to $\bigoplus_b D_b$ with the following two components from each copy of $C$:
+\begin{equation}\label{two}
+ C_b\xrightarrow{\ V\ }D_b,\qquad
+ C_b\xrightarrow{\ T^{k_b}H\ }D_{b^+}.
+\end{equation}
+Its homology, with multiplication by $U$, is the completed minus homology of $Y(\mathbf x)$. If the latter is a rational homology sphere, the cone modulo $U^c$ has homology of dimension $J_c(Y(\mathbf x))$.
+\end{proposition}
+
+\begin{proof}
+We give details of the gluing and of how the closed variable is retained.
+
+\smallskip
+\noindent\emph{The inner fillings.}
+A single arm is the rational solid torus of \cite[Section 18.2, Proposition 18.5]{Z1}. In the conventions above its two sets of generators $x_j^0,x_j^1$ have $0\le j<p_i$, with the only arrows
+\[
+ \delta(x_j^0)=x_j^1\otimes\sigma+
+ x_{j+q_i\bmod p_i}^1\otimes T^{\fl{(j+q_i)/p_i}}\tau .
+\]
+For the sign, an unknot framed by $a$ has disc boundary framing minus $a$ times meridian. The gluing matches meridians and negates framings, giving the unoriented slope $s+af$. Eliminating a chain of framed unknots changes $a$ to $a-1/y$, with $y$ the coefficient of the remaining chain. This gives $p_i s+q_i f$ in the rational case. For a nonintegral coefficient $x$ one can always take $a=\fl x$, $y=-1/(x-a)$, so each recursive input has negative sign and smaller denominator.
+
+Cutting $P_0$ along separating arcs from the outer boundary to itself gives annuli, one per inner boundary. Their products with the circle exhibit the filled piece as the connected sum of framed core exteriors along meridional annuli, with the sections added. Here the meridian for each core is $f$. We claim the resulting bordered module has just one step,
+\begin{equation}\label{arm}
+ x_b^0\longmapsto x_b^1\otimes\sigma+x_{b^+}^1\otimes T^{k_b}\tau .
+\end{equation}
+
+To apply \cite[Theorem 15.1]{Z1} within its stated hypotheses, keep integral surgery link descriptions in $S^3$ of the inputs, with one distinguished component in each. Take their framed connected sum on these components with $\alpha,\beta$ input arcs and $\alpha$ output. Auxiliary components can be filled before performing the algebraic merger, since their filling acts on disjoint factors. More precisely the $\alpha$ description is identified by \cite[Remark 1.4 and Theorem 7.1]{Z2}, with successive auxiliary fillings by \cite[Theorem 9.1(2)]{Z2}. The second distinguished arc is changed using \cite[Theorem 14.1]{Z1} on the link description. The interchange uses the external product of the two independent, split Alexander graded inputs and the filling modules with only the ordinary action on the auxiliary factors, as in \cite[Proposition 3.7, Remark 3.8, Sections 7.5--7.6, Proposition 7.12, Remark 7.15 and Lemmas 8.3, 15.2]{Z1} and the proof of \cite[Theorem 9.4]{Z2}. On algebraic tensors the two orders agree term by term by Remark 3.8 since the auxiliary filling has only the ordinary action. Continuity gives the same identity on the completed external products. In particular no assertion of the connected sum theorem for arbitrary ambient manifolds is needed.
+
+After filling, on an input of the form \eqref{arm} the arc change has identity linear action and the correction requires three successive arrows. It therefore has no effect. In the external product the differential takes a step in one factor at a time, so there are at most two successive arrows. The four-input operation of \cite[display following (15.1)]{Z1} vanishes. The idempotents must agree, and there are no internal arrows. The operation with two algebra inputs in \cite[Section 8.3]{Z1} keeps one ordering of two $\sigma$ arrows and one of two $\tau$ arrows. Mixed terms vanish, and the powers of $T$ in the latter case multiply. This proves \eqref{arm} by induction. At every stage the unfilled link description is available for the next use of Theorem 15.1.
+
+\smallskip
+\noindent\emph{The final pairing.}
+For clarity we describe the closure in the proof of \cite[Theorem 9.4]{Z2} directly. Both distinguished boundary components disappear. This avoids relying on the printed count of output factors there. Present the framed core on the $M$ side by surgery on auxiliary components in $S^3$ as well. Take the last connected sum with $M$ first and the module \eqref{arm} second, as just explained. After the auxiliary fillings, apply the zero-framing filling module to the one remaining component. Topologically this is the meridian-matching, framing-reversing gluing. The closed complex computes the completed minus theory by \cite[Corollary 6.2 and Theorem B.1]{Z2}.
+
+Use the version of this filling with a right $\F[U]$ action \cite[Section 8.2 and Proposition 8.8]{Z1}. By \cite[Proposition 15.3]{Z1}, the last merge followed by filling can be replaced by the type-A identity of \cite[Section 8.4]{Z1} with that action. Its ordinary product gives the internal differentials. Its next operation pairs matching connecting arrows and applies the two substitutions \eqref{semi} to the first input. The external product contains both possible orders, of which exactly one contributes for each matching pair. Thus \eqref{arm} gives precisely \eqref{two}, with the action of $uv$ at zero and $U$ at one. This argument needs compatibility on homology, so compatibility of the linear equivalence with the right action up to homotopy suffices.
+
+Finally $U^c$ is injective on both chain spaces of this actual cone. The exact sequence of multiplication by $U^c$ and \eqref{J} give the last statement. This step avoids reducing a comparison of completed homologies modulo $U^c$.
+\end{proof}
+
+\subsection{A rational grading}
+Until Corollary~\ref{cont} suppose $f$ is not the rational longitude of $M$. Then $M(f)$ is a rational homology sphere. We need a grading with compatible fractional parts, without choosing an identification of individual closed $\spc$ structures.
+
+\begin{lemma}\label{grading}
+There are rational degrees of the intersection generators, in $\Gamma=d^{-1}\Z$ for some $d>0$, for which
+\[
+ \deg u=-1,\quad \deg v=\deg T=1,\quad \deg U=0,
+\]
+the two internal differentials and $V$ have degree zero, and $H$ has constant degree $\kappa\in\Gamma$.
+\end{lemma}
+\begin{proof}
+We give the rational version of the coning argument of \cite[Lemma 7.4, (7.3)--(7.5)]{Z2}, since the statement there uses $S^3$. Push the oriented core into the beta handlebody to obtain $K_\beta$, and choose a rational two-chain $S$ with $\partial S=-K_\beta$. Cone the attaching circles using compressing discs in their handlebodies, using the same beta handlebody for the two beta systems. As in that argument join each intersection point to the corresponding disc centres by radial segments. The sum for a generator $x$ gives a chain $\gamma_x$ between the collections of centres. At each vertex $\eps$ choose a reference tuple $x_\eps^*$ and set
+\[
+ A_\eps(x)=(\gamma_x-\gamma_{x_\eps^*})\cdot S .
+\]
+Differences at a fixed vertex are cycles regardless of the absolute structure.
+
+For a contributing triangle with corners $x,\theta,y$ the domain capped along its edges by the coning sectors has boundary $\gamma_y-\gamma_x-\gamma_\theta$. Denote it by $\widehat D$. The coefficient degree is the signed intersection of the beta boundary with the knot, by the local coefficient rule of \cite[p.~41]{Z2}. Pushing into the handlebody gives this number as
+\[
+ -\widehat D\cdot\partial S=-\partial\widehat D\cdot S .
+\]
+Here the last intersection uses the two-chain $S$. One can clear denominators throughout and then divide back. Adding the output degree and subtracting the input degree leaves
+$(\gamma_\theta+\gamma_{x_0^*}-\gamma_{x_1^*})\cdot S$.
+Only the choice of the $\sigma$ or $\tau$ corner matters. For internal discs the reference terms cancel and there is no third corner. Shift the degree at vertex one to make $V$ homogeneous of degree zero, and take a common denominator.
+\end{proof}
+
+\section{A rank inequality for sequences of gradings}\label{sort}
+Fix $c$. In the cone modulo $U^c$ let $C(a)$ and $D(a)$ denote the layers in degree $a\in\Gamma$. Each is finite free over $\F[U]/U^c$. For a generator $x$ with $a-A(x)$ integral, the corresponding basis element is $u^i v^j x$ with $j-i=a-A(x)$ and $\min(i,j)=0$, or $T^{a-A(x)}x$ at the second vertex. The truncated completed spaces are products of these layers.
+
+For a sequence $a=(a_t)_{t\in\Z}$ in $\Gamma$ satisfying
+\[
+ a_{t+1}-a_t-\kappa\in\Z,\qquad a_t=\delta t+O(1),\qquad\delta\ne0 ,
+\]
+let $X(a)$ be the cone with products of layers and arrows
+\begin{equation}\label{row}
+ C(a_t)\longrightarrow D(a_t)\oplus D(a_{t+1}),
+ \qquad (V,T^{a_{t+1}-a_t-\kappa}H).
+\end{equation}
+Write $\cE(a)=\dim_{\F} H(X(a))$. These sequences are allowed to be unrelated to any surgery description.
+
+\begin{lemma}\label{tails}
+For $a>R_*$ sufficiently large only $V$ can be nonzero on $C(a)$ and it is a quasi-isomorphism to $D(a)$. For $a<-R_*$ only $H$ can be nonzero and it is a quasi-isomorphism to $D(a+\kappa)$. In particular $\cE(a)$ is finite and depends on only a finite window, uniform for a fixed $\delta$ and a common bound on $|a_t-\delta t|$.
+\end{lemma}
+\begin{proof}
+On high layers all the exponents $j$ above are at least $c$, so $H$ vanishes by \eqref{semi}. Multiplication by $v,T$ identifies consecutive high $V$ arrows. On low layers use $i\ge c$ and multiplication by $u,T^{-1}$ for $H$. To see the quasi-isomorphism statements, choose any integer $N$ for which $M(s+Nf)$ is a rational homology sphere and apply Proposition~\ref{cone} with a single arm. Each sufficiently high arrow and each sufficiently low arrow is isolated in that cone, since the shift $\kappa+N$ is fixed and the opposite arrow vanishes throughout the corresponding tail. A nonzero cone homology for one would recur at infinitely many layers, contradicting finiteness. Multiplication by $T^N$ merely identifies the pertinent target layers.
+
+For \eqref{row} remove the two tails of isolated acyclic pairs. If $C$ is retained on a sufficiently large interval $[l,h]$, the retained $D$ indices are $[l+1,h]$ when $\delta>0$ and $[l,h+1]$ when $\delta<0$. Products of vector spaces are exact. The indicated uniformity follows by taking both endpoints well into the two tails.
+\end{proof}
+
+\begin{lemma}[Sorting two rows]\label{square}
+Suppose $a,a'$ have the same drift $\delta$ and $a_t-a'_t\in\Z$ for every $t$. Then for the coordinatewise minimum and maximum,
+\begin{equation}\label{submod}
+ \cE(a\wedge a')+\cE(a\vee a')\le \cE(a)+\cE(a').
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i<j$ put $X_{\alpha\beta}=X(a+\alpha e_i+\beta e_j)$, where $e_i$ adds one at position $i$. The following table gives chain maps when the grading at position $k$ alone changes. Away from $k$ the entry acts on both layers.
+\[
+ \begin{array}{c|cccc}
+ &t<k&C_k&D_k&t>k\\ \hline
+ -1&U&u&UT^{-1}&1\\
+ +1&1&v&T&U
+ \end{array}
+\]
+For a decrease the incoming exponent of $T$ drops by one and the outgoing exponent increases by one. The left multiplier $U$ accounts for the first change, while $H(ux)=T^{-1}H(x)$ cancels the second. The arrow at the same position uses $V(ux)=UT^{-1}V(x)$. For an increase the incoming exponent rises by one, $V(vx)=TV(x)$ and $H(vx)=UT H(x)$ leaves a factor $U$ on the right.
+
+Use the decrease at $i$ and the increase at $j$. Their nonidentity multipliers have disjoint supports, even when $j=i+1$, and the square commutes. There is a short exact sequence
+\[
+ 0\longrightarrow X_{10}\longrightarrow X_{00}\oplus X_{11}
+ \longrightarrow X_{01}\longrightarrow0 .
+\]
+Indeed at every position one pair of parallel maps is the identity, giving a splitting on chain groups. The sum of the two middle homology dimensions is at most the sum at the ends, with difference twice the rank of the connecting homomorphism. This proves the two-coordinate case of \eqref{submod}.
+
+For finitely many changes, start at $a\wedge a'$ and add the disjoint increments needed for $a$ and $a'$, one unit at a time. The two-coordinate inequality says that the change of cost for adding a unit in one set can only decrease after additions in the other set. Summing gives \eqref{submod}. In general make the two sequences equal outside a sufficiently large interval. Lemma~\ref{tails} preserves all four costs since the common bound on deviations from the drift is preserved.
+\end{proof}
+
+\begin{proposition}\label{armprop}
+Suppose $Y(\mathbf x)$ is a rational homology sphere, $f$ is not the rational longitude of $M$, and $\delta=\kappa+r\ne0$. Then
+\[
+ J_c(Y(\mathbf x))/P\ge J_c(M(ps+qf))/p .
+\]
+\end{proposition}
+\begin{proof}
+Decompose the cone \eqref{two} into orbits of the bijection
+\[
+ (a,b)\longmapsto(a+\kappa+k_b,b^+).
+\]
+Starting at $(\rho+m,b)$ with $\rho\in\Gamma\cap[0,1)$ and $m\in\Z$ gives a row \eqref{row} with
+\begin{equation}\label{offset}
+ a_t=\rho+m+t\kappa+d_b(t),\qquad
+ d_b(t)=\sum_i\fl{(b_i+tq_i)/p_i}.
+\end{equation}
+Choose $N$ divisible by $d,p,p_1,\ldots,p_k$ and put $L=|N\delta|$. After $N$ steps only $m$ has changed, by $N\delta$. Thus the action is free, with finitely many orbits, and each orbit is counted exactly $N$ times among states with $m$ taken modulo $L$. Changing the starting point preserves the cost. In particular
+\begin{equation}\label{period}
+ \lim_{A\to\infty}\frac{1}{2A+1}
+ \sum_{\rho,b,\,-A\le m\le A}\cE(a)=\frac NL J_c(Y(\mathbf x)).
+\end{equation}
+The same $N,L$ work for the single arm $q/p$.
+
+Fix $\rho$ and $A$ and sort this finite set of rows in each column by the same sequence of pairwise comparisons, for example by successive passes of adjacent comparisons. Each comparison replaces two rows by their minimum and maximum. By Lemma~\ref{square} the sum of the costs never increases. We identify all but a bounded number of the output rows, uniformly in time.
+
+After removing $\rho+t\kappa$, column $t$ consists of the numbers $m+d_b(t)$, with
+\[
+ \sum_b d_b(t)=Ptr,\qquad |d_b(t)-tr|<k.
+\]
+The first equality follows by summing the floors over a complete residue system. For $-A+k\le m\le A-k$ and $0\le j<P$ let
+\[
+ l=P(m+A)+j,\qquad w=m+\fl{j/P+tr}.
+\]
+Since $|w-m-d_b(t)|<k+1$ and this difference is integral, $w-d_b(t)$ lies in $[-A,A]$ for every $b$. Hence the numbers of entries strictly below $w$ and at most $w$ are respectively
+\[
+ P(w+A-tr)\le l,\qquad P(w+A+1-tr)>l.
+\]
+The row numbered $l$ starting at zero therefore has entries
+\[
+ \rho+m+t\kappa+\fl{\frac{\fl{j/(P/p)}+tq}{p}}
+\]
+for \emph{all} $t$. These are precisely the single-arm rows, each repeated $P/p$ times. Discard the nonnegative costs of the omitted ends. Dividing by $2A+1$ and passing to \eqref{period}, the bounded number of omitted target rows is immaterial by periodicity. Cancelling $N/L$ proves the proposition.
+\end{proof}
+
+\section{Exceptional slopes and graph manifolds}
+
+\subsection{A formula on the two ends}
+For a rational vector which is a positive multiple of a primitive nonlongitudinal filling slope, extend $J_c(M(\cdot))$ by positive homogeneity and symmetry. We will only need continuity along rational vectors at such slopes. It follows from the same cone, independently of estimates at the rational longitude.
+
+\begin{lemma}\label{end}
+If $M(f)$ is a rational homology sphere, there are constants $I_{\eps,c}$ for $\eps=\pm1$, depending only on $M,s,f,c$ and the sign, such that
+\begin{equation}\label{linear}
+ J_c(Y(\mathbf x))=\eps Pr J_c(M(f))+P I_{\eps,c}
+\end{equation}
+whenever $\eps(\kappa+k_b)>2R_*+1$ for all $b$ and $Y(\mathbf x)$ is a rational homology sphere. Here $R_*$ is a positive integer as in Lemma~\ref{tails}. In this range Proposition~\ref{armprop} is an equality.
+\end{lemma}
+\begin{proof}
+Put $d_\rho=\dim H(D(a))$ for $a\equiv\rho$ modulo one. Multiplication by $T$ makes this well defined. We have
+$\sum_\rho d_\rho=J_c(M(f))$.
+Indeed take all layers sufficiently high and use $V$ to replace $D(a)$ by $C(a)$. With the bases in Section~\ref{sort}, both ends of every differential lie on the positive $v$ axis. A term $u^iv^j$ then acts by $U^i$ in the indicated bases. Over all phases this is the one-pointed complex obtained by forgetting $z$, modulo $U^c$, by the $u^{n_w}v^{n_z}$ convention of \cite[proof of Lemma 3.5]{Z2}.
+
+Fix a current tuple $b$ with predecessor $b^-$ and let $w=\kappa+k_{b^-}$. For positive sign, select in each orbit the first layer $a\ge-R_*$. At $b$ this means
+$a\in[-R_*,-R_*+w)\cap\Gamma$.
+For negative sign select the first layer $a\le R_*$, giving
+$a\in(R_*+w,R_*]\cap\Gamma$.
+The increments have constant sign, so these selections count each orbit exactly once. Both intervals include the entire central window $[-R_*,R_*]$, and the neighbouring positions are in opposite tails.
+
+If the selected layer is outside the window, the positive case leaves two quasi-isomorphisms into the same $D(a)$, with cone homology of dimension $d_\rho$. The negative case leaves just an isolated $D(a)$, of the same cost. For a central layer in the positive case the two adjacent tail arrows hit the current and next $D$ by quasi-isomorphisms. Their cones form an acyclic subcomplex and the quotient is $C(a)$ up to a shift. In the negative case the adjacent arrows point away, leaving the cone of
+\[
+ C(a)\xrightarrow{(V,H)}D(a)\oplus D(a+\kappa)
+\]
+after identifying the next layer by a power of $T$. Thus in either case the correction to $d_\rho$ within the window depends only on $a$ and the sign.
+
+At a fixed phase the number of selected layers in the half-open interval is $\eps k_{b^-}$ plus a constant depending only on the phase, $\kappa,R_*$ and the sign. This follows by moving the variable endpoint by integers. Summing and using $\sum_b k_{b^-}=Pr$ proves \eqref{linear}. For a single arm the carries are the two roundings of $r$ (one if integral). They lie between the extreme multi-arm carries, whose mean is $r$. Hence the single arm has the same formula with $P$ replaced by $p$.
+\end{proof}
+
+\begin{corollary}\label{cont}
+For every nonlongitudinal rational direction, the homogeneous extension of $J_c$ is continuous there along rational vectors.
+\end{corollary}
+\begin{proof}
+Take the primitive direction to be $f$. For $\alpha s+\beta f$ near $f$, $\alpha\ne0$, the one-arm formula gives
+$|\beta|J_c(M(f))+|\alpha|I_{\operatorname{sgn}(\beta/\alpha),c}$
+since $|\beta/\alpha|$ is large. This has the required limit.
+\end{proof}
+
+\begin{proof}[Completion of the disc case]
+If $\kappa+r=0$ with $f$ nonlongitudinal, vary only the last arm through rational coefficients converging to its value and avoiding this equality and singular homology. With the other fillings fixed, the last exterior is a rational homology solid torus since one filling is a rational homology sphere. Thus $J_c(Y(\mathbf x))/P$ is the homogeneous filling function evaluated at $s_k+x_k f$, divided by the product of the other denominators. Likewise the right side of Proposition~\ref{armprop} is the homogeneous filling function of $M$ at $s+rf$. Both sides are continuous by Corollary~\ref{cont}.
+
+If $f$ is the rational longitude, take a knot $\eta$ in the interior of $M$ representing a generator modulo torsion of $H_1(M)$. It is still essential over $\Q$ in $M(f)$, whose first Betti number is one. Its exterior there is a rational homology solid torus with longitude the meridian $\mu$ of $\eta$. Indeed the intersection map from $H_2(M(f);\Q)$ to $\Q$ is onto, killing the meridian in the exterior sequence. Surgery on $\eta$ along $N\mu+\lambda$ for an integral framing $\lambda$ therefore makes $M_N(f)$ a rational homology sphere. Here $M_N$ denotes the same surgery in $M$, so $M_N$ is a rational homology solid torus with $f$ nonlongitudinal.
+
+The exteriors of $\eta$ in $Y(\mathbf x)$ and $Z$ are also rational homology solid tori. For all sufficiently large integers $N$ the two corresponding surgeries are rational homology spheres. Apply the proved comparison with $M_N$, divide both sides by $N$ and take the limit using Corollary~\ref{cont} at $\mu$ in both exteriors. This proves the comparison in every disc case.
+\end{proof}
+
+\subsection{Passing to the tree}
+First, for any rational homology solid torus $B$, choose a complementary curve to $\lambda_B$ mapping to an integer of absolute value $d_0$ in the free quotient of $H_1(B)$. The image of the boundary has index $d_0m/n$. By the pair sequence and duality this index is $|H_1(B,\partial B)|=m$. Thus $d_0=n$. In the gluing relations for $H_1(Y)$ the determinant on the free parts is multiplied by $n$ relative to filling by a solid torus, and there is an additional torsion factor $m$. This proves the order formula in Theorem~\ref{graph}. For $n=1$ the prescribed circle coordinate on the boundary of the replacement solid torus extends over $B$ by the free quotient homomorphism. Its disc coordinate extends by contractibility. The boundary map has relative degree one, yielding the asserted degree-one map after gluing. Conversely such a fixed-boundary extension requires $d_0=1$.
+
+\begin{proof}[Proof of Theorem~\ref{graph}]
+We use $J_c/h$ throughout. Closed connected sum factors on the removed side can be discarded by the connected sum formula \cite[Theorem 6.2]{OS}. Indeed each free minus tower of the discarded factor gives a copy of the retained module in the tensor product, and first homology orders multiply. This follows also by splitting the free complex over the principal ideal ring $\F[U]$ into singletons and elementary pairs.
+
+Every cutting torus separates in the closed rational homology sphere and both sides are rational homology solid tori by Mayer--Vietoris. Thus the Seifert pieces of $B$ form a tree rooted at the boundary next to $M$. We may take the bases planar. An orientable handle would give a nonseparating vertical torus. For nonorientable bases cut off disjoint M\"obius bands around the crosscaps away from the exceptional fibres. Their inverse images are orientable twisted interval bundles over the Klein bottle and admit the Seifert structure over a disc with two order-two points. In the model $(S^1\times S^1\times[-1,1])/((z,w,t)\sim(-z,\bar w,-t))$ the two descriptions follow by projecting away $w$ or $z$, respectively.
+
+Inductively replace each subtree attached to the root by its rational longitude solid torus, keeping everything else. The rational kernel on the outer boundary is unchanged because the identical rational relation is imposed at the replaced torus. Each step preserves the rational homology sphere condition and cannot increase $J_c/h$. At the root there remain a product over a punctured disc and solid torus fillings, including the original exceptional fibres. If there are no inner holes the replacement is the identity. If none is filled along the fibre, apply the disc case and \eqref{det}.
+
+There can be at most one fibre filling. Two would allow a nonzero rational cohomology class with opposite values on the two section circles and zero on the fibre, all other circles and $M$. Regard the fibre-filled hole as the outside of the planar base. Filling along the fibre on the outside of $D^2\times S^1$ gives $S^3$, and the cores of the removed internal tori are an unlink. To see this, join their projected points to the outer circle by disjoint arcs, take products with the fibre and cap by meridian discs in the filling. The complement is an interior connected sum of solid tori with compressing slope $f$ on each boundary. Gluing in the remaining pieces gives $M(f)$ connected summed with the other closed fillings. Here $f$ is precisely the kernel slope on the boundary at $M$. The connected sum argument applies again. This proves the $J_c$ comparison, hence \eqref{comparison} by \eqref{J} and eventual stabilisation.
+\end{proof}
+
+\section{A summand at the zero idempotent}\label{secE}
+
+We now use $f,s,O,G$ as in Theorem~\ref{summand}, with no restriction on $M(f)$. We fix bigradings on $R_0$ by
+\[
+ \deg u=(-2,0),\qquad \deg v=(0,-2),\qquad \deg\partial=(-1,-1).
+\]
+The Alexander degree is half the first degree minus half the second. A finite free complex below means a finite rank free module with square-zero differential, with the indicated gradings when used. All tensor differentials are sums in characteristic two.
+
+\begin{lemma}\label{zero}
+Under the hypothesis $C_O\simeq C_G\oplus E$, the bordered module for the zero-framed $O$ splits up to homotopy as the bordered module for $G$ and the complex $E$ supported at idempotent zero, with no connecting arrows.
+\end{lemma}
+\begin{proof}
+For this side, a single knot in $S^3$, use \cite[Section 8.5]{Z1} and \cite[Theorem 7.1]{Z2}. The two vertices are $C_O$ and $C_O[v^{-1}]$. The first connecting map is inclusion. The second uses the change between the two one-pointed descriptions, with semilinearity as in \eqref{semi}. We first work over polynomial and Laurent polynomial rings.
+
+At either specialisation $u=1$ or $v=1$, the knot complexes of both $O$ and $G$ have homology a single polynomial tower. Thus the specialisation of $E$ has zero homology and is contractible over the one-variable principal ideal domain. The identifications $\theta,\rho$ in the proof of \cite[Lemma 6.7]{Z1} express the two localisations as these one-pointed complexes extended by a Laurent variable, using $x\mapsto T^{A(x)}x$ on homogeneous generators in the corresponding coordinates. Consequently $E[u^{-1}]$ and $E[v^{-1}]$ are contractible. In these coordinates the second connecting arrow factors through the one-pointed transition tensored with the identity on Laurent powers, since the framing is zero.
+
+We explain why the surviving transition is the correct one for $G$. Cancel homogeneous unit pairs and work with minimal complexes. A homotopy equivalence of minimal complexes is invertible modulo $(u,v)$ and is an isomorphism here. Indeed, the two multisets of generator degrees agree and the determinant of a degree-zero comparison matrix is a homogeneous polynomial of degree zero with nonzero constant term. Hence the splitting can be realised by a homogeneous basis change after cancellation. In the bordered description unit cancellations at either vertex transfer the connecting arrows by inclusion and projection. No term can pass through two connecting arrows since they all go from zero to one.
+
+Delete the contractible localised $E$ at vertex one. On the remaining summands the inclusion transfers to the inclusion for $G$. For the second arrow the two specialisations of the splitting are one-pointed homotopy equivalences after projection. The transferred transition is therefore a homotopy equivalence between the one-pointed complexes for $G$. Each retracts onto one copy of $\F[U]$, and the only automorphism of that module is the identity. The transferred transition is homotopic to the usual one for $G$. Lift this homotopy in the $\theta,\rho$ coordinates, restoring the powers of $T$. In particular we did not choose an arbitrary equivalence of Laurent complexes, where an extra power of $T$ would matter.
+
+Both arrows out of $E$ are null homotopic through the corresponding contractible localisations. These are semilinear homotopies. Replacing connecting maps by homotopic ones gives an isomorphism by the triangular change of basis with the homotopies in the off-diagonal position, whose square off the identity is zero. All the matrices used before completion are finite polynomial or Laurent matrices of the appropriate types, hence extend continuously to the indicated pairing. No specialisation at one is performed on a power series.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{split}]
+Apply the closure in Proposition~\ref{cone}, now with the $\alpha$ arc on the $M$ side and the $\beta$ arc on the single $S^3$ knot side. For a single knot in $S^3$ the two arc descriptions agree \cite[p.~10]{Z1}. On the $M$ side the zero vertex is precisely $C_M$ by \cite[(9.1) and Corollary 9.2]{Z2}. This does not require a rational Alexander grading. The isolated summand of Lemma~\ref{zero} pairs only at $0|0$. Only the ordinary multiplication acts there, since the next operation needs connecting arrows. The extra closed complex is therefore
+\[
+ D_E=C_M\otimes_{R_0}E
+\]
+over $R$, with $U$ acting by $uv$ by \cite[Section 8.4 and Proposition 15.3]{Z1}. The other summand is the completed complex for $Y_G$.
+
+The finitely generated $R$-module $F=H(D_E)$ vanishes after inverting either variable, by the contractions above. Hence powers of $u$ and $v$ separately annihilate it, so it has finite length. The uncompleted minus groups of the two rational homology spheres consist of free towers and $U$-primary blocks, which are determined by their completions. This proves the uncompleted statement.
+\end{proof}
+
+\subsection{A sharp bound and its equality case}
+Let $Q$ denote the Koszul complex with basis $x,y,z,t$ and differential
+\[
+ \partial x=0,\qquad \partial y=ux,\qquad
+ \partial z=vx,\qquad \partial t=vy+uz .
+\]
+When paired with any finite free complex $C$ over $R$, it gives $H(C\otimes Q)\cong H(C/(u,v))$. Indeed, the first cone projects quasi-isomorphically to $C/u$ by injectivity on chains, and the second uses injectivity of $v$ there.
+
+\begin{lemma}\label{eqcase}
+Put $e=r_O-r_G$. Then $4\dim F[U^c]\ge d_M e$ for all $c$. Equality for one $c$ is equivalent to $D_E$ being homotopy equivalent over $R$, forgetting gradings, to a sum of copies of $Q$.
+\end{lemma}
+\begin{proof}
+Set $A=H(D_E/u)$. The field K\"unneth formula gives $\dim H(D_E/(u,v))=d_M e$. The exact sequence of multiplication by $u$ makes $A$ finite length, with dimension $2\dim F[u]$. Applying multiplication by $v$ on $D_E/u$ gives
+\[
+ d_M e=2\dim A[v]\le2\dim A=4\dim F[u]
+ \le4\dim F[uv]\le4\dim F[U^c].
+\]
+The same proof works at infinity. Equality forces $vA=0$ and $F[u]=F[uv]$. Interchanging variables gives $F[v]=F[uv]$ too. Now $v$ acts injectively on $uF$, since $vux=0$ implies $ux=0$. It is nilpotent, so $uF=0$, and likewise $vF=0$.
+
+For each basis class of $F$ choose a representative $x$ and solve $\partial y=ux$. Since $vA=0$, we can write $vy=\partial t+uz$. Differentiating and cancelling $u$ gives $\partial z=vx$. Thus we have a map from a sum of copies of $Q$ inducing an isomorphism on homology. Its cone is contractible. Indeed for an acyclic finite free differential module $P'$ with cycles $Z'$ the sequence $0\to Z'\to P'\to Z'\to0$ splits by dimension shifting, since $R$ has global dimension two. This gives a contracting homotopy. The converse follows immediately from the homology of $Q$ and its reduction modulo $(u,v)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{summand}]
+It remains to recover the polynomial remainder in the equality case. Suppose $C_M$ has a differential direct factor $C'$ of odd free rank. Then $R\otimes E$ is a retract of $(C')^\vee\otimes_R D_E$ by inserting coevaluation into $(C')^\vee\otimes C'$ and including $C'$ in $C_M$, then projecting back to $C'$ and evaluating. Their composite is multiplication by the rank of $C'$, hence the identity. By Lemma~\ref{eqcase}, multiplication by each of $u,v$ is null homotopic on $D_E$, and hence on the retract. Reducing the latter homotopy modulo $u$ also kills $v$ on $H((R\otimes E)/u)$.
+
+The polynomial modules $H(E)$ and $H(E/u)$ are supported at $(u,v)$, by contractibility after localising, and completion is flat and faithful on such finite length modules. Thus $uH(E)=vH(E)=vH(E/u)=0$ already over $R_0$. Repeat the construction of $x,y,z,t$ in Lemma~\ref{eqcase} with homogeneous representatives, taking the required homogeneous component in each equation. The same dimension shifting over $R_0$ gives a homotopy equivalence, with contraction taken in the required bidegree. Conversely each shifted $Q$ contributes exactly $d_M$ length-one blocks and four to $e$.
+
+For $M(f)$ a rational homology sphere, take the factor at any absolute structure of the first basepoint. The number of generators there is congruent modulo two to the rank of the one-pointed hat homology in that structure. That rank is odd by the single tower and the paired torsion contributions in \eqref{J}. This supplies $C'$ and proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{unit}
+Under the splitting hypothesis of Theorem~\ref{summand}, equality of the difference of total reduced ranks of the same sign unit surgeries on $O$ and $G$ with $(r_O-r_G)/4$ is equivalent to equality in \eqref{fourth} for all gluings and all orders.
+\end{corollary}
+\begin{proof}
+Take $M$ to be an unknot exterior, $f$ its meridian as a knot and $s$ its longitude plus or minus $f$. Then $M(f)=S^3$ and $d_M=1$. Either unit surgery can be realised this way. Apply the rigidity assertion and then the Koszul calculation.
+\end{proof}
+
+\section{Staircases and sharp examples}\label{stairs}
+
+\begin{proposition}\label{stair}
+Suppose $C_G$ is a single staircase, its dual or a single point. If $O$ and $G$ are $\nu^+$-equivalent, the splitting of Theorem~\ref{summand} holds.
+\end{proposition}
+\begin{proof}
+Use the two grading-preserving doubly filtered quasi-isomorphisms of \cite[Theorem 2.37]{Sato} over $\F[U,U^{-1}]$. With representatives at $(0,A(x))$, lift an entry $x\mapsto U^n y$ to
+\[
+ x\longmapsto u^n v^{n+A(x)-A(y)} y.
+\]
+The exponents are nonnegative by the two filtration inequalities. Their differences telescope under composition, so this also lifts the differential, identities and filtered homotopies. We obtain bidegree-zero maps $i:C_G\to C_O$ and $\pi:C_O\to C_G$ on minimal polynomial models.
+
+Along the staircase path the two Maslov degrees change strictly in opposite directions. For example an arrow of weight $u^a$ changes them by $(2a-1,-1)$, and one of weight $v^b$ by $(-1,2b-1)$, with arrow directions alternating along the path. Multiplication by a monomial only lowers the two degrees. Thus $\pi i$ is diagonal with constant entries. The chain condition makes all entries equal, and the quasi-isomorphism on the Laurent complex forces them to be one. The same argument applies to the dual and point. Hence $C_O=C_G\oplus\ker\pi$. The graded projective kernel is free. Lift a homogeneous basis modulo $(u,v)$, use graded Nakayama for the negative sum grading, split the resulting surjection and apply graded Nakayama to its kernel.
+\end{proof}
+
+Smoothly concordant knots are $\nu^+$-equivalent \cite{Sato}. In particular every smoothly slice knot yields a splitting off $\HF^-(M(s))$, even if it is not known to be ribbon. A map between $Y_O$ and $Y_G$ realising the splitting is not asserted.
+
+\begin{proposition}\label{thin}
+If $O$ is Floer thin over $\F$, take $G$ to be the unknot when $\tau(O)=0$, and otherwise the two-strand torus knot $T(2,2\tau(O)+\operatorname{sgn}\tau(O))$. Then
+\[
+ F\cong(\F[U]/U)^{b d_M},\qquad b=(r_O-2|\tau(O)|-1)/4 .
+\]
+The same conclusion holds when the oriented torsion order of $O$ is one.
+\end{proposition}
+\begin{proof}
+In the thin case all generators of a minimal model have constant Maslov minus Alexander degree. An arrow $x\mapsto u^a v^b y$ therefore has $a+b=1$. The changes of basis at equal positions in the thin decomposition of Petkova \cite[Section 3.1, Lemmas 5 and 7]{Pet} preserve both variables. They give the unit staircase (possibly dual or a point) and $b$ squares $Q$. The end tower gradings and $\tau$ determine the staircase shift. Now apply \eqref{split}.
+
+For the second assertion the torsion order condition means that the nonzero torsion in $H(C_O/v)$ is killed by $u$. We use the unit staircase and square description modulo $uv$ of \cite[Lemma 2.8]{CZZ} and \cite[Proposition 3.4]{Zhu}. For slice knots compare the full-ring statement of \cite[Proposition 3.6]{HKP}. We include the lifting argument since higher mixed terms are invisible modulo $uv$.
+
+Write the minimal polynomial differential as $d_1+d_2+\cdots$ by total polynomial degree. The equivalence of minimal models modulo $uv$ has invertible constant part. Since the ideal $(uv)$ has no term of polynomial degree one, this constant part already intertwines the linear differentials over the full ring. In the resulting homogeneous constant basis, $d_1$ is the staircase and square differential, which already squares to zero over $R_0$. After eliminating degrees $2,\ldots,n-1$, the degree $n+1$ relation gives $[d_1,d_n]=0$. The staircase-to-staircase component of $d_n$ vanishes by thinness of the staircase. Each other Hom complex has a $Q$ at one end. By Koszul self-duality up to shift, it is $Q\otimes L$ for the other factor or its dual. Projection to $L/(u,v)$ is a quasi-isomorphism as above and kills all positive-degree entries. Thus $d_n=[d_1,H_n]$, taking the degree $n-1$ polynomial part and bidegree $(0,0)$ of a primitive. Such $H_n$ strictly raises the sum of the degrees of the underlying basis elements. It is nilpotent. Conjugation by $1+H_n$ removes $d_n$ without changing lower terms. There is a finite bound on the polynomial degrees of homogeneous differential entries between this finite list of generators, so the process terminates.
+\end{proof}
+
+\begin{example}
+The figure-eight knot has a point and a single square. Taking $M$ to be the unknot exterior in Corollary~\ref{unit} gives excess one, proving sharpness of $1/4$. Instead let $M$ itself be the figure-eight exterior, with $f$ the meridian and $s$ the preferred longitude plus $f$. Then $d_M=5$ and $K_c(M(s))=1$ by the unit surgery calculation. Gluing another figure-eight exterior gives $K_c(Y_O)=6$ at every order. Both pieces are hyperbolic.
+\end{example}
+
+\section{The full remainder in genus one}\label{classification}
+
+For a knot of genus one, Sato's theorem \cite[Theorem 1.2]{Sato} gives exactly the choices of $G$ in Theorem~\ref{one}. Apply Proposition~\ref{stair}. We describe the complementary minimal complex $E$ over $R_0$. Unlike a splitting of the hat bordered invariant or a splitting over $R_0/(uv)$, the polynomial complex retains information needed for arbitrary truncations. For the relation between the latter two types of splittings see Guth and Kang \cite[Section 4]{GK}.
+
+\begin{theorem}\label{model}
+Let $E$ be a finite free minimal bigraded complex as above whose generators have Alexander degrees in $[-1,1]$ and which is contractible upon inverting either variable. Put $L=H(E)$. Then $L$ is a finite dimensional vector space supported in Alexander degree zero, with an intrinsic nilpotent endomorphism $N$ of bidegree $(-1,-1)$. Up to bigraded homotopy, $E$ is the following model $P(L,N)$. For a homogeneous basis of $L$ introduce $x_i,y_i,z_i,t_i$ with
+\begin{equation}\label{P}
+ \partial x_i=0,\quad \partial y_i=ux_i,\quad
+ \partial z_i=vx_i,\quad
+ \partial t_i=vy_i+uz_i+\sum_j N_{ji}x_j .
+\end{equation}
+Here $x_i,t_i$ have the degree of the basis class, and $y_i,z_i$ have shifts $(-1,1),(1,-1)$ from it. In particular the graded Jordan chains of $N$ classify the remainder.
+\end{theorem}
+
+\begin{proof}
+Finite length follows from the two localisations. If the highest Alexander degree $a$ of $L$ is positive, choose a homogeneous cycle $x$ representing a nonzero class there. Then $vx=\partial y$ with $A(y)=a+1>1$. Every monomial in $y$ must contain $v$, by the generator bound. Cancelling $v$ makes $x$ a boundary, a contradiction. The bottom degree argument with $u$ is identical. Hence $uL=vL=0$.
+
+Choose $\partial y=ux$ and $\partial z=vx$ for each homogeneous class and set
+\[
+ N[x]=[vy+uz].
+\]
+The expression is a cycle. Changing either primitive adds a multiple of a cycle by $v$ or $u$, zero in homology. Changing $x$ by $\partial w$ allows changing $y,z$ by $uw,vw$, leaving the expression unchanged. This also proves naturality under chain maps. Its bidegree implies nilpotence.
+
+Using the chosen cycles and primitives, the last right hand side of \eqref{P} maps to a boundary by definition of $N$, so a homogeneous image of $t_i$ exists. This gives a chain map $P(L,N)\to E$. Filter by a graded flag strictly lowered by $N$. The associated graded is a sum of Koszul complexes, and all their homology representatives $x_i$ lift to cycles. Hence the map is a quasi-isomorphism, and thus a homotopy equivalence by the acyclic cone argument of Lemma~\ref{eqcase}. Homogeneous Jordan chains exist by taking homogeneous bases adapted to the kernels and images of successive powers. Conversely the displayed construction recovers $N$ from the model.
+\end{proof}
+
+The generator condition holds for our $E$ by the genus bound for $\HFK$ \cite{genus} and minimality. For completeness the choice of a staircase splitting makes no ambiguity in the remainder. Minimal complexes up to bigraded isomorphism have cancellation. Degree-zero endomorphism spaces are finite dimensional and idempotents split by graded freeness. The Fitting decomposition, obtained by factoring the minimal polynomial into a power of the variable and a factor prime to it, shows that an endomorphism of an indecomposable is invertible or nilpotent. Thus the endomorphism ring is local, and the usual Krull--Schmidt argument applies. Equivalently, on comparing two decompositions, the identity of an indecomposable is a sum of composites of inclusions and projections, one of which must be invertible. One cancels that factor and continues.
+
+Let $P_n$ correspond to one chain of length $n$, and write $n_1,\ldots,n_p$ for the lengths, $l=\sum_i n_i$. Reducing \eqref{P} modulo $(u,v)$ leaves only $t\mapsto Nx$, giving
+\[
+ \dim\HFK(O,1)=|\tau(O)|+l,\qquad
+ \dim\HFK(O,0)=1+2p,\qquad r_O-r_G=2(l+p).
+\]
+Here $\HFK(O,j)$ denotes the group in Alexander degree $j$. More explicitly, for $Nx_i=x_{i-1}$, $Nx_1=0$, cancel the pairs $t_{i+1}\to x_i$ for $i<n$. Retain $\partial t_1=vy_1+uz_1$ and $\partial y_n=ux_n$, $\partial z_n=vx_n$. The remaining arrows are
+\[
+ \partial y_i=uvy_{i+1}+u^2z_{i+1},\qquad
+ \partial z_i=v^2y_{i+1}+uvz_{i+1}\qquad(i<n).
+\]
+In particular the same basis is simplified on both axes in this genus range, a point related to \cite[Question 1.2]{Width}.
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+Realise $P(L,N)$ as the exterior algebra on two generators tensored with $L$ and $R_0$, with contractions $a,b$ and corresponding exterior multiplications $e_1,e_2$. The differential is $d=ua+vb+Nab$. In characteristic two
+\[
+ [d,e_1]=u+Nb,\qquad [d,e_2]=v+Na .
+\]
+The contractions and $N$ commute with $d$, so $uv$ is homotopic to $N^2ab$. On each Jordan chain let $W$ multiply the $j$th vector by $j\bmod2$. Then $NW+WN=N$, and $[d,NW]=N^2ab$. Thus $uv$ is chain null homotopic, also after tensoring with $C_M$. Every added block has length one, and \eqref{J} gives the stated formula.
+\end{proof}
+
+\section{Counting the genus one summands}
+The description in Theorem~\ref{model} separates the data of the knot from the data of $M$. The following computation illustrates this separation and distinguishes Jordan block lengths that need not be determined by the three Alexander ranks alone.
+
+\begin{proposition}\label{count}
+For fixed $M,f$ there are nonnegative $h'$ and a finite list of positive integers $a_j$ with $h'+2\#\{j\}=d_M$ such that for every $n\ge1$,
+\[
+ b_M(n):=\dim H(C_M\otimes_{R_0}P_n)
+   =h'n+2\sum_j\min(n,a_j).
+\]
+The multiplicity in Theorem~\ref{one} is $\sum_i b_M(n_i)$.
+\end{proposition}
+\begin{proof}
+Let $X=C_M\otimes Q$ with differential $d_0$ and form the complex of formal series over $\F$ with differential $d_t=d_0+tab$, where $a,b$ are the two contractions on $Q$. This squares to zero, and modulo $t^n$ multiplication by $t$ gives the length $n$ Jordan block. The resulting differential is precisely the one on $C_M\otimes P_n$.
+
+Over $\F$ split $X=B\oplus H\oplus D$ into boundaries, homology representatives and a complement on which $d_0:D\to B$ is an isomorphism. Here $\dim H=d_M$. Projection of $d_tD[[t]]$ to $B[[t]]$ is invertible by recursively solving for coefficients using the constant term. The subcomplex $D[[t]]\oplus d_tD[[t]]$ is contractible and split on underlying modules, also after reduction modulo $t^n$. Its quotient is free of rank $d_M$ over $\F[[t]]$, with differential zero modulo $t$. This argument takes series of vector spaces coefficient by coefficient and requires no finite dimensionality of $X$.
+
+Smith reduction of the inclusion of boundaries into cycles gives $h'$ singletons and two-generator complexes of weights $t^{a_j}$. Reduction modulo $t^n$ proves the formula. The assertion on multiplicity follows by summing \eqref{split}.
+\end{proof}
+
+\begin{corollary}
+For a nonzero integral surgery on a genus one knot $O$ the additional number of length-one summands over the same surgery on $G$ equals $\dim\HFK(O,1)-|\tau(O)|$.
+\end{corollary}
+\begin{proof}
+The retained side is the unknot exterior with $f$ the knot meridian. Thus $C_M$ is one free point and $H(P_n)$ has dimension $n$. Now sum the lengths.
+\end{proof}
+
+\begin{proposition}
+Consider two genus one knots $O,O'$ in $S^3$ and glue their exteriors matching the meridians, with preferred longitudes differing, up to orientation, by a nonzero integral multiple of the common meridian. Use the two associated staircases $G,G'$ and put $s_G=2|\tau(O)|+1$, and similarly for $G'$. Let the Jordan lengths be $n_i,m_j$ of sums $l,l'$. Relative to the same gluing for $G,G'$, the minus module has exactly
+\begin{equation}\label{double}
+ s_{G'}l+s_G l'+2ll'+2\sum_{i,j}\min(n_i,m_j)
+\end{equation}
+additional length-one blocks, and no other change.
+\end{proposition}
+\begin{proof}
+The nonzero multiple ensures a rational homology sphere. Apply \eqref{split} successively on the two sides. Since the meridians agree the other core complex each time is just the knot complex of the other side. A reversal of knot orientation interchanges $u,v$ and leaves the calculation unchanged. For $S=C_G$ write the differential as $uA+vB$. For a point and either trefoil one has $A^2=B^2=AB=BA=0$. Conjugating the differential of $P_n\otimes S$ by $(1+e_1 A)(1+e_2 B)$ gives
+\[
+ ua+vb+N(a+A)(b+B).
+\]
+The constant exterior-degree-zero subspace with coefficients independent of $u,v$ has zero differential. Filtering by powers of $N$ shows that its inclusion is a quasi-isomorphism of vector spaces, since on the associated graded it gives the Koszul representatives. This contributes $ns_G$.
+
+For $P_n\otimes P_m$ record the two Jordan operators by $x,y$ in $D'=\F[x,y]/(x^n,y^m)$. In the four contractions change basis to
+$\alpha=a_1+a_3$, $\beta=a_2+a_4$, $\gamma=a_1$, $\eta=a_2$, using the dual exterior basis. The differential is
+\[
+ u\alpha+v\beta+x\gamma\eta+y(\alpha+\gamma)(\beta+\eta).
+\]
+The subcomplex constant in $u,v$ involving only the exterior generators dual to $\gamma,\eta$ has differential $(x+y)\gamma\eta$. Its inclusion is again a quasi-isomorphism by filtering by powers of $(x,y)$ and using the Koszul representatives on the associated graded. The cokernel of $x+y$ on $D'$ has dimension $\min(n,m)$. Thus the dimension of homology is $4nm-2(nm-\min(n,m))$. Summing gives \eqref{double}.
+\end{proof}
+
+When both $\tau$ invariants vanish the two reference exteriors are solid tori, so \eqref{double} gives $K_c$ itself for every $c$. In general the reference term must still be included. The formula only concerns the additional blocks and is independent of the nonzero longitude difference.
+
+\section*{Use of artificial intelligence}
+OpenAI ChatGPT and Codex were used extensively in this work. Their contributions included developing mathematical arguments, testing examples and proposed proofs, searching and comparing literature, drafting the text and reviewing the manuscript. These checks were AI-assisted. No claim of independent human verification is made here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BG} F.~Binns and S.~Ghosh, \emph{Degree-1 maps and rank inequalities in Heegaard Floer homology}, \ax{2504.19871}.
+\bibitem{CZZ} D.~Chen, I.~Zemke and H.~Zhou, \emph{Unknotting number and L-space satellite operations}, \ax{2609.14520v1}.
+\bibitem{GK} G.~Guth and S.~Kang, \emph{Invariant splitting principles for the Lipshitz--Ozsv\'ath--Thurston correspondence}, \ax{2404.06618v2}.
+\bibitem{HRW} J.~Hanselman, J.~Rasmussen and L.~Watson, \emph{Bordered Floer homology for manifolds with torus boundary via immersed curves}, \ax{1604.03466v3}.
+\bibitem{HKP} J.~Hom, S.~Kang and J.~Park, \emph{Ribbon knots, cabling, and handle decompositions}, \ax{2003.02832v2}.
+\bibitem{KL} \c{C}.~Karakurt and T.~Lidman, \emph{Rank inequalities for the Heegaard Floer homology of Seifert homology spheres}, \ax{1310.0760}.
+\bibitem{KLT} \c{C}.~Karakurt, T.~Lidman and E.~Tweedy, \emph{Heegaard Floer homology and splicing homology spheres}, \ax{1904.03777}.
+\bibitem{K3} T.~Lidman and Y.~Ni, Problem 3.62, in \emph{K3 problem list}, pp.~175--176, \href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{editors' electronic version}.
+\bibitem{OS} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Holomorphic disks and three-manifold invariants: properties and applications}, Ann. of Math. \textbf{159} (2004), 1159--1245, \ax{math/0105202}.
+\bibitem{genus} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Holomorphic disks and genus bounds}, \ax{math/0311496}.
+\bibitem{Pet} I.~Petkova, \emph{Cables of thin knots and bordered Heegaard Floer homology}, Quantum Topol. \textbf{4} (2013), 377--409, \ax{0911.2679v3}.
+\bibitem{Pop} D.~Popovi\'c, \emph{Link Floer homology splits into snake complexes and local systems}, \ax{2306.05546}.
+\bibitem{Width} D.~Popovi\'c, \emph{Knots of low knot Floer width}, \ax{2405.08993}.
+\bibitem{Sato} K.~Sato, \emph{The $\nu^+$-equivalence classes of genus one knots}, \ax{1907.09116v2}.
+\bibitem{Z1} I.~Zemke, \emph{Bordered manifolds with torus boundary and the link surgery formula}, \ax{2109.11520v6}.
+\bibitem{Z2} I.~Zemke, \emph{A general Heegaard Floer surgery formula}, \ax{2308.15658v1}.
+\bibitem{Zhu} K.~Zhu, \emph{Torsion order and the next-to-top term of knot Floer homology}, \ax{2611.24539v2}.
+\end{thebibliography}
+\end{document}
+

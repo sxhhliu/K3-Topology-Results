@@ -1,0 +1,440 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=5.86in,textheight=8.64in,centering,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,59,91}
+\usepackage[colorlinks,allcolors=navy,pdfauthor={},pdftitle={Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HF}{\mathit{HF}}
+\newcommand{\red}{\HF_{\mathrm{red}}}
+\newcommand{\hatF}{\widehat{\HF}}
+\newcommand{\spc}{\operatorname{Spin}^c}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\CF}{\mathit{CF}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title[Degree bounds for truncated Floer homology]{Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds}
+\begin{abstract}
+For a map of absolute degree $D>0$ between Seifert fibred rational homology spheres, the dimension of the kernel of $U^{Dc}$ on reduced Heegaard Floer homology of the source bounds the dimension of the kernel of $U^c$ on the target. In degree one the comparison holds after division by the order of first homology. We determine the best possible ratio at any pair of truncation orders. Even free cyclic actions along the fibres require the full dilation $c\mapsto Dc$. The proof uses a variational formula for graded roots, a grouping lemma for signed local degrees of sphere maps and an estimate for the multiplicities with which different Floer summands use the same source data.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A degree-one map between rational homology spheres induces an epimorphism on first homology. What part of the information beyond the order of this group, retained by Heegaard Floer homology, is also monotone? Lidman and Ni ask in Problem 3.62 of the K3 list \cite[equation (6)]{K3} whether degree one implies rank inequalities for the hat and reduced groups of closed oriented three-manifolds. We answer both questions for Seifert fibred rational homology spheres over $\F=\Z/2$ and determine a sharp dependence on degree within this class.
+
+For a rational homology sphere $X$ put
+\[
+ h_X=|H_1(X;\Z)|,\quad K_c(X)=\dim_{\F}\ker(U^c\mid\red(X)),\qquad
+ K_\infty(X)=\dim_{\F}\red(X).
+\]
+Here $\red$ is the quotient of $\HF^+$ by its towers. We sum over \emph{all} $\spc$ structures. A summand $\F[U]/U^\ell$ contributes $\min(c,\ell)$ to $K_c$. Thus the successive differences of these dimensions determine the ungraded reduced module. Inequalities between the dimensions do not in general give inequalities between their successive differences.
+
+\begin{theorem}\label{main}
+Let $f:Y\to Z$ be a continuous map of absolute degree $D>0$ between closed connected oriented Seifert fibred rational homology spheres. For every positive integer $c$,
+\begin{equation}\label{scale}
+ K_{Dc}(Y)\ \ge\ K_c(Z).
+\end{equation}
+In particular $K_\infty(Y)\ge K_\infty(Z)$. If $D=1$, then for $1\le c\le\infty$,
+\begin{equation}\label{norm}
+ \frac{K_c(Y)}{h_Y}\ \ge\ \frac{K_c(Z)}{h_Z},\qquad
+ \frac{\dim\hatF(Y)}{h_Y}\ \ge\ \frac{\dim\hatF(Z)}{h_Z}.
+\end{equation}
+\end{theorem}
+
+The unnormalised inequalities in degree one follow since $h_Z$ divides $h_Y$. Indeed, cap product with the fundamental class and naturality show that $f_*$ is split surjective on homology, up to sign. At arbitrary degree we have
+\[
+ \dim\hatF(Z)-h_Z\le D\big(\dim\hatF(Y)-h_Y\big)
+\]
+by $K_D\le D K_1$ and the identity $\dim\hatF=h+2K_1$. The correction by $h$ matters. In particular a rational homology sphere may be a free quotient of an integral homology sphere.
+
+\begin{theorem}\label{sharp}
+Fix positive integers $D,c,u$. Over the maps of Theorem~\ref{main} of absolute degree $D$ with $K_c(Z)>0$,
+\[
+ \inf\frac{K_u(Y)}{K_c(Z)}=\min\left\{1,\frac{u}{Dc}\right\}.
+\]
+There exists a map attaining the infimum if and only if $u\ge Dc$. Both statements hold even upon restricting the class of maps to free cyclic fibre quotients. For $u\le Dc$ one may further require $h_Y=1$.
+\end{theorem}
+
+Consequently $Dc$ is the least universal truncation order on the source. For $D>1$ the analogous infimum for the ratio of \emph{normalised} kernels is zero, even among covers and even for total reduced rank (Example~\ref{horiz}).
+
+\subsection{Relation to earlier results}
+Karakurt and Lidman \cite[Theorems 1.1, 1.2 and 1.9]{KL} proved inequalities for branching along singular fibres, vertical pinches and nonzero degree maps of Seifert \emph{integral} homology spheres. In the latter setting they obtain the stronger factor $D$ on total reduced rank. For equality rigidity when both integral homology spheres are aspherical see Karakurt, Lidman and Tweedy \cite[Theorem 1.5]{KLT}. A free quotient in Theorem~\ref{sharp} can preserve nonzero total reduced rank in every degree. Thus this factor does not extend to our setting. The issue already arises for fibrations over a sphere. A congruence class for the time parameter in a single graded root upstairs can carry the data for an entire structure downstairs.
+
+Hanselman, Rasmussen and Watson \cite[Theorem 7.15]{HRW} proved a normalised hat inequality for replacement of a rational homology solid torus by its rational longitude filling on the complementary side. This includes the hat comparison in the elementary merging operation used below. Binns and Ghosh \cite[Theorem 1.2]{BG} give a hat inequality for 2-pinches, involving replacement by the twisted interval bundle over the Klein bottle. For regular prime-power covers, the Smith inequalities of Lidman and Manolescu \cite[Corollary 1.3 and Theorem 1.4]{LM} compare a structure with its pullback over the field of the corresponding prime order. Distinct structures can have the same pullback, so these inequalities cannot simply be summed. We use the graded roots of N\'emethi \cite{N}. The use of subsequences of difference functions for cyclic actions has a precedent in Baraglia and Hekmati \cite[Lemma 6.3]{BH}, who compare with a distinguished structure on the quotient. Our task requires a simultaneous comparison of all truncations across many structures, even for maps that are not covers.
+
+\subsection{Outline}
+We turn the lengths of finite branches into an optimisation over two labels. Two operations then become accessible. Sorting labels across different structures compares a group of Seifert fractions to its sum, and sampling in time compares a fibration to the result of multiplying its Seifert invariants. Degree one requires only sorting and a description of the induced homomorphism on fundamental groups.
+
+For larger degree, a sphere map constructed from this homomorphism has signed local degrees. In Section~\ref{secgroup} we group them into positive integers with a bound on total ramification. Different rows of the target can still give the same row in the comparison. A branched cover built from the group of these coincidences controls both their number and the average rounding errors in the rows. The sharp examples in Section~\ref{examples} come from explicitly partitioning semigroup elements among residue classes.
+
+\section{Truncating a graded root}\label{roots}
+
+The chain group $C_c(X)=\ker(U^c\mid\CF^+(X))$ is the truncation with indices $0,\ldots,c-1$. Since $U^c$ is surjective on chains, its exact sequence gives
+\begin{equation}\label{J}
+ J_c(X):=\dim H(C_c(X))=c h_X+2K_c(X).
+\end{equation}
+Indeed, on each tower $U^c$ is surjective with kernel of dimension $c$, and on the finite quotient its kernel and cokernel have equal dimension. We use the standard tower theorem \cite[Theorem 10.1]{OS}. Here $J_1=\dim\hatF$. The orientation-reversal pairing \cite[Lemma 5.1]{OSd} pairs generators at indices summing to $-1$ in the infinity complexes. Shifting one argument by $U^c$ gives a perfect pairing of the two finite truncations, with index sum $c-1$. The discarded negative terms pair to zero. Thus $J_c$ and $K_c$ are independent of orientation.
+
+\subsection{Rows}
+Choose the orientation of a Seifert rational homology sphere $X$ over $S^2$ so that its data satisfy
+\[
+ X=(e_0;\omega_1/\alpha_1,\ldots,\omega_s/\alpha_s),\quad
+ e=e_0+\sum_i\omega_i/\alpha_i<0,\qquad
+ h_X=-eP_X,\quad P_X=\prod_i\alpha_i .
+\]
+Fractions are reduced with positive denominator. We may move integer parts to $e_0$ and insert ordinary markings of denominator one. The order formula follows from the determinant of the abelianised filling relations in Section~\ref{maps}.
+For a state $b=(b_0,b_1,\ldots,b_s)$ with $b_0\in\Z$ and $0\le b_i<\alpha_i$ integral for $i>0$, set
+\[
+ d_b(t)=1+b_0-te_0+\sum_i\fl{\frac{b_i-t\omega_i}{\alpha_i}},
+ \qquad t\in\Z .
+\]
+Replacing $b_i$ by the least residues of $b_i-r\omega_i$ and $b_0$ by $d_b(r)-1$ defines $T^rb$. Division with remainder gives $d_{T^rb}(t)=d_b(t+r)$ and $T^{r+r'}=T^rT^{r'}$. The number $b_0+\sum_i b_i/\alpha_i$ increases by $-re$, so the action is free. We call the sequence at a state a row.
+
+Every orbit has one state with its first strictly positive entry at time zero. Its conditions $b_0\ge0$ and $d_b(-i)\le0$ for all $i>0$ are exactly the reduced representative conditions of N\'emethi \cite[Propositions 11.5--11.6 and Corollary 11.7]{N}. In particular the orbits index the $\spc$ structures. By \cite[Theorem 8.3 and Sections 11.12--11.13]{N}, $\HF^+(-X)$ in the corresponding structure, up to grading, is read from the path of heights
+\[
+ u_0=0,\qquad u_{t+1}=u_t+d_b(t),\quad t\ge0.
+\]
+The computation over $\Z$ is free as an abelian group, so reduction of coefficients introduces no extra terms.
+
+More explicitly, filter this path by its sublevel sets. At a merger keep a component born at the smallest height, breaking ties consistently. Each finite lifetime $\ell$, the difference of merger and birth heights, contributes one summand $\F[U]/U^\ell$ to the reduced group. Indeed the rays in the root at two vertices agree at height $h$ exactly when all intervening heights are at most $h$. Inserting leaves in order of birth therefore gives the splitting of \cite[Sections 3.4 and 3.5, Proposition 3.5.2]{N} with these lengths. Zero lengths can be ignored.
+
+For later use, a pair $d_b(t)>0>d_b(t+n)$ with $n>0$ satisfies
+\begin{equation}\label{gap}
+ 2\le d_b(t)-d_b(t+n)\le ne+\sum_i(1-1/\alpha_i)=ne+2-\chi_{\rm orb},
+\end{equation}
+by bounding the fractional parts. Thus nonzero reduced homology requires negative orbifold Euler characteristic. With fewer than three exceptional fibres the manifold is a lens space (possibly $S^3$), and the same rule gives zero, as required by \cite[Proposition 3.1]{OS}.
+
+\subsection{A binary optimisation}
+For an integer sequence $d_0,\ldots,d_{n-1}$ write $z^\pm=\max(\pm z,0)$. Define
+\begin{equation}\label{energy}
+ E_c(d)=\min_{x\in\{0,1\}^n}
+ \left(\sum_{i=0}^{n-1}\big[x_i d_i^++(1-x_i)d_i^-\big]
+ +c\sum_{i=0}^{n-2}(1-x_i)x_{i+1}\right).
+\end{equation}
+
+\begin{lemma}\label{binary}
+If $u_{i+1}-u_i=d_i$, then $E_c(d)=\sum_\ell\min(c,\ell)$ over the finite lifetimes of the path $u$.
+\end{lemma}
+\begin{proof}
+Prepend a step from the maximum height $M$ to $u_0$. Its label can be taken to be one for free, and deleting it cannot increase cost. It adds no finite lifetime. Relabel so that $u_0=M$.
+Subtracting the cost in \eqref{energy} from $V=\sum d_i^-$ gives the sum of net drops over runs of ones, less a fee $c$ to start each run except at the first edge. Let $A_i$ be the best gain at vertex $i$ with no run open, and $B_i$ the best gain with a run open, including its starting height pending subtraction of its final height. Then
+\[
+ A_0=0,\quad B_0=M,\qquad
+ A_i=\max(A_{i-1}, B_{i-1}-u_i),\quad
+ B_i=\max(B_{i-1}, A_{i-1}+u_i-c).
+\]
+A run closing and reopening at one vertex cannot improve the gain. Hence $V-E_c=A_n$. The difference $v_i=B_i-A_i$ is $v_{i-1}$ clipped to $[u_i-c,u_i]$, and $A_i-A_{i-1}=(v_{i-1}-v_i)^+$.
+
+For each integer $h<M$, count crossings from above $h$ to at most $h$. For $u$ these count components of the sublevel set at $h$. For $v$, a value $u_i\le h$ forces passage to the lower side if needed, a value $u_i>h+c$ forces the upper side, and intermediate values leave the side unchanged. Hence the second count is the number of components at $h+c$ that contain a vertex at level at most $h$. The difference counts the components born by $h$ and dying in $(h,h+c]$. Summing over $h$ gives $V-A_n$ on one hand and $\sum_\ell\min(c,\ell)$ on the other.
+\end{proof}
+
+\begin{lemma}\label{window}
+For every finite positive $c$,
+\[
+ K_c(X)=\lim_{N\to\infty}\frac1N\sum_b E_c\big((d_b(t))_{0\le t<N}\big).
+\]
+\end{lemma}
+\begin{proof}
+For each $N$ only finitely many states contribute, since for fixed residues varying $b_0$ just adds a constant. In each orbit take the representative above. If it has no negative entry after time zero, every window has cost zero. Otherwise let $L$ be its last negative time. The interval $[0,L]$ has the full cost of the orbit by Lemma~\ref{binary}. Labelling the left tail by one and the right tail by zero extends any optimal labelling at no cost. Restriction cannot increase cost. Among windows of length $N>L$, precisely $N-L$ contain the interval and $N+L$ meet it. Windows missing it cost zero. Divide by $N$ and sum over the finitely many orbits.
+\end{proof}
+
+\section{Two operations on the Seifert data}
+
+\begin{proposition}[Merging fractions]\label{merge}
+Replace any group of fractions on $Y$ by its sum, expressed as a reduced fraction $B/s$, to obtain $Z$. Let $R$ be the product of the denominators in the group. Then
+\[
+ K_c(Y)\ge (R/s)K_c(Z),\qquad R/s=h_Y/h_Z.
+\]
+\end{proposition}
+\begin{proof}
+Fix the outside residues and a time window. Vary the centre $b_0=m$ and the $R$ tuples of inside residues. In column $t$ the entries are $m+\eta_j(t)$, where
+\[
+ \eta_j(t)=C_t+\sum_{i\ \mathrm{inside}}\fl{\frac{b_i-t\omega_i}{\alpha_i}},
+\]
+and $C_t$ contains all common terms. On the other side use $\eta'_j(t)=C_t+\fl{(b-tB)/s}$ with $0\le b<s$, each repeated $R/s$ times. Both sums of offsets are $RC_t-RtB/s$ since $\sum_{b=0}^{a-1}\fl{(b-v)/a}=-v$ for integer $v$.
+
+Take an integer $H$ greater than the absolute values of all offsets and restrict to $-M\le m\le M$ with $M>3H$. Sort each source column increasingly. Retain its number of labels one, moving them to an initial segment. The site cost cannot increase since switching from zero to one adds the signed entry. The number of rises between two columns is now the positive part of the difference of their counts of ones, the smallest possible. Start with optimal source labels.
+
+The target columns are already sorted in the common order by $(m,b)$, with copies consecutive. At every integral threshold $|z|\le 2H$ the number of entries at most $z$ on either side is
+\[
+ R(z+M+1)-\sum_j\eta_j(t).
+\]
+Thus the sorted columns agree throughout the target rows $|m|\le H$ (all their values lie strictly inside the threshold range). Use the new labels on these rows. All remaining target rows have a constant weak sign and cost zero. We obtain the asserted inequality of window sums. Lemma~\ref{window} gives the result since $e$ is unchanged.
+\end{proof}
+
+\begin{proposition}[Sampling]\label{sample}
+Let $X$ be given by multiplying $e_0$ and every fraction of $Y$ by a positive integer $k$ and reducing. Then
+\[
+ K_{kc}(Y)\ge (P_Y/P_X)K_c(X).
+\]
+\end{proposition}
+\begin{proof}
+On a window of length $kN$, restrict an optimal labelling to the $k$ subsequences with times $kt+r$, $0\le r<k$. Every rise in a subsequence crosses an original rise, and each original edge lies in at most $k$ of these intervals. The sum of the subsequence costs at order $c$ is therefore at most the original cost at order $kc$.
+
+For each $r$ apply the bijection $T^r$ first. With $g_i=\gcd(k,\alpha_i)$, replace each resulting residue $a_i$ by $\fl{a_i/g_i}$ and leave the centre unchanged. This gives exactly the sampled row for $X$ since
+\[
+ \fl{\frac{a_i-tk\omega_i}{\alpha_i}}
+ =\fl{\frac{\fl{a_i/g_i}-tk\omega_i/g_i}{\alpha_i/g_i}}.
+\]
+Each state of $X$ occurs $\prod g_i=P_Y/P_X$ times for each $r$. Sum and divide by $kN$ in Lemma~\ref{window}.
+\end{proof}
+
+\section{Extracting signed degrees from a map}\label{maps}
+
+If $Z$ is an L-space then \eqref{scale} and \eqref{norm} follow at once. Otherwise the underlying base of $Z$ is $S^2$. Indeed a rational homology sphere surjects on the homology of its base, leaving only $S^2$ and $\R P^2$, and the latter case gives L-spaces by Boyer, Gordon and Watson \cite[Proposition 18]{BGW}. By \eqref{gap} the target orbifold is hyperbolic.
+
+Use ordinary markings to absorb the integer terms. Write $\beta_i/q_i$ on the source and $\gamma_j/p_j$ on the target. The following construction records the data needed from the map. It avoids any assumption that a factorisation into geometric pinches and branched covers passes through rational homology spheres.
+
+\begin{proposition}\label{geodata}
+With $Z$ as above, $Y$ has orientable base. Orient both manifolds with negative Euler numbers. There are positive integers $k,m$ with
+\[
+ D=km,\qquad k e_Y=m e_Z .
+\]
+After adding ordinary markings there are assignments $i\mapsto j(i)$ and integers $u_i$ with
+\begin{equation}\label{local}
+ \sum_{i\mapsto j}u_i=m,\qquad
+ k\beta_i/q_i\equiv u_i\gamma_{j(i)}/p_{j(i)}\pmod{\Z}.
+\end{equation}
+Over each exceptional target marking, the nonzero $u_i$ are the complete list of local degrees of a single map $S^2\to S^2$ of degree $m$ with finite fibres at these markings.
+\end{proposition}
+
+\begin{proof}
+The target has a central infinite cyclic fibre subgroup generated by $H$ with quotient a cocompact Fuchsian group $\Gamma$. Indeed the pullback to the universal orbifold cover is a circle bundle over the hyperbolic plane, hence trivial. In particular $Z$ is aspherical and its fundamental group torsion free. Every finite order element of $\Gamma$ is conjugate to a power of a cone generator, by looking at its fixed point. A finite index subgroup of $\Gamma$ has trivial centraliser in $\Gamma$, as one sees using two hyperbolic elements with disjoint sets of endpoints.
+
+The image of $\varphi=f_*$ has finite index, since otherwise $f$ lifts to a noncompact cover. The regular fibre $h$ of $Y$ cannot map to the identity. Otherwise $\varphi$ would factor through the base orbifold group, killing the cone generators by torsion freeness and, for a projective plane, killing the remaining generator whose square would be trivial. Since $h$ centralises a subgroup of index at most two, $\varphi h=H^k$ with $k\ne0$. An orientation reversing loop of a nonorientable base would conjugate $h$ to its inverse. This is impossible, so the source base is a sphere. Reverse the orientations of the source base and fibre together if needed to get $k>0$.
+
+On each punctured sphere choose a section and based oriented boundary loops $x_i$ or $y_j$, ordered with product one. Filling kills $x_i^{q_i}h^{\beta_i}$ or $y_j^{p_j}H^{\gamma_j}$. Projecting to $\Gamma$ and applying the preceding finite order description gives
+\[
+ \varphi x_i=W_i y_j^{u_i}W_i^{-1} H^{v_i},\qquad
+ p_j\mid q_i u_i,\quad
+ v_i=u_i\gamma_j/p_j-k\beta_i/q_i.
+\]
+Here $j=j(i)$, and $W_i$ can be represented by a word in the punctured target sphere, since a central power makes no difference. Assign a trivial projection to an ordinary target mark with $u_i=0$.
+
+The product of the conjugated boundary powers projects to the identity in $\Gamma$. In the punctured sphere group it can therefore be completed to the identity by appending conjugates of $y_j^{\pm p_j}$. For each such factor insert a source mark $(q_i,\beta_i)=(1,0)$ with $u_i=\pm p_j$ and $v_i=\pm\gamma_j$, so its total space image is trivial. The product relation in the target now gives $H^{\sum v_i}=1$, hence $\sum v_i=0$.
+
+Map the punctured spheres by sending the access arcs to paths specified by the words $W_i$ followed by the chosen target access arcs, and the boundary circles by maps of degrees $u_i$. The cut-open disc extends because its boundary word is trivial. The resulting map $g$ has relative degree $m$ equal to the sum over each target boundary by naturality of the boundary map. There is also a circle map $\theta$ on the punctured source sphere with boundary degrees $v_i$, since their sum vanishes. On the product use
+\[
+ (z,w)\longmapsto(g(z),\theta(z)w^k).
+\]
+Each meridian goes to $q_i u_i/p_j$ times a meridian, so the map extends over the solid tori, each going into the corresponding target solid torus. The extension induces $\varphi$, and hence is homotopic to $f$ by asphericity. Its degree in absolute value is $|km|$, computed over the product interior. Summing the equations for $v_i$ gives $k e_Y=m e_Z$, so $m>0$. Finally cap the base map separately by power maps or conjugate power maps of the indicated degrees, taking constant boundary maps and constant caps when $u_i=0$. This gives the asserted sphere map.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} in degree one]
+Now $k=m=1$. Merge the fractions in each group assigned to the same target marking. By \eqref{local} their sum modulo one is the target fraction, and the Euler numbers are equal. Proposition~\ref{merge} gives the first comparison in \eqref{norm}. Use \eqref{J} for the second.
+\end{proof}
+
+\section{Grouping signed local degrees}\label{secgroup}
+
+\begin{lemma}\label{group}
+Let a degree $m>0$ map of oriented two-spheres have finite fibres over $\nu\ge1$ distinct values $C_j$. For each $j$ its list of signed local degrees can be partitioned into groups of positive sums $a_i$ such that
+\[
+ \sum_{i\mapsto j}a_i=m,\qquad B:=\sum_i(a_i-1)\le 2m-2.
+\]
+\end{lemma}
+\begin{proof}
+Allow a finite disjoint union of oriented spheres as domain and preserve the lists, including multiplicities, across the union. Choose a further point $b$ and minimise the number of simple preimages of $b$, called roots, among such maps transverse to $b$. These maps exist by working in small discs around the prescribed preimages, straightening their boundary loops in punctured discs and approximating off them relative to smaller discs. The approximation there can avoid all $C_j$. For local degree zero one may use a radial map to an interval having its endpoint at the prescribed value. We may take a small closed disc about $b$ whose entire preimage consists of root discs mapping homeomorphically onto it. Roots on different spheres cannot have opposite signs. Otherwise delete their discs and glue the boundaries by matching images. This forms a sphere and removes two roots.
+
+Remove the interiors of the root discs and of the target disc about $b$. Cut the remaining target disc $D_0$ along $\nu-1$ disjoint properly embedded arcs with distinct endpoints into discs $D_j$, each containing one marked value and meeting the outer boundary in an open segment. Make the map transverse to the arcs relative to the root boundaries. Circular preimages can be removed by cutting along them and capping both sides. The image loop contracts in the target arc and the caps can be pushed slightly to the respective sides using a collar. These changes avoid the marked values and the roots, and yield spheres after restoring the root discs. Any sphere without roots has degree zero and its list at each marked value sums to zero. Set those lists aside.
+
+We describe the cancellation used twice below. Suppose two opposite root boundaries are joined by an embedded arc with interior disjoint from the root discs and marked preimages. Suppose its endpoints have the same image and its image contracts relative to its endpoints in $D_0\setminus\{C_j\}_j$. A thin band along this arc and the two root discs form a disc. The image of its boundary avoids $b$ and the $C_j$ and is homotopic there to a small circle about $b$ and its inverse joined along the contractible path. It extends over a disc missing all those values. This lowers the number of roots, a contradiction.
+
+Every remaining preimage arc goes between the two different ends of its target arc. Indeed, if both ends mapped to the same endpoint, they would lie on distinct root boundaries since each maps homeomorphically. Transversality gives opposite root signs in that case. To see the sign rule, orient the preimage arc by pulling back a coorientation of the target arc and using the surface orientation. Its two boundary signs are opposite, each being the sign at the target endpoint multiplied by the corresponding root sign. The image would contract within the target arc, contradicting cancellation. Thus each preimage arc joins roots of the same sign. We may straighten its restriction to a homeomorphism, interpolating the tangential coordinate in a thin strip while preserving the side of the normal coordinate. This is done relative to endpoints and off the marked values.
+
+Cut the domain along the preimage arcs. Each region maps into one $D_j$, and each boundary component covers $\partial D_j$. In fact root segments and straightened arcs run over successive boundary segments, with transversality giving the two adjacent sides at each corner. The sign of such a covering agrees with the sign of its incident roots, using the induced orientations on both punctured surfaces.
+
+Suppose a region has boundary components of opposite signs. Take a point $w$ on an open outer segment of $\partial D_j$. Join lifts on these two components by a simple arc in the region avoiding the marked preimages. Orient the arc from the first endpoint to the second. If its image has winding $n$ about $C_j$, move the first endpoint along its boundary by the lift of $n$ turns in the same sense about $\partial D_j$. The new image represents the inverse of the endpoint track followed by the old image, so its winding is zero. This keeps the arc embedded even for arbitrarily many turns. In an unmarked collar with circle coordinate $\theta$ and inward coordinate $t$, apply the homeomorphism
+\[
+ (\theta,t)\longmapsto(\theta+\lambda(t)d,t)
+\]
+where $d$ is the total lifted displacement and $\lambda$ decreases from one to zero. The interior stays in the interior of the region, so the arc remains embedded upon regluing. The resulting endpoint may be on another root of the same sign. The image path now contracts in $D_j\setminus\{C_j\}$, again contradicting cancellation.
+
+Consequently signs agree within a region and across every common cut edge. They agree throughout each sphere with roots, and the initial gluing argument makes all of them positive since $m>0$. There are exactly $m$ roots. If there are $l$ spheres with roots, their punctured Euler characteristic is $2l-m$. Each target cutting arc has $m$ preimage arcs, by counting at an endpoint. The sum of the Euler characteristics of the regions is therefore $2l+(\nu-2)m$. Each region has Euler characteristic at most one and positive degree over its target disc, equal to the sum of its boundary degrees and hence of the local degrees inside. Use these regions as groups and attach each discarded zero-sum list to any group for the same value. There are at least $2l+(\nu-2)m$ groups, giving $B\le 2m-2l$.
+\end{proof}
+
+\section{The multiplicity estimate}\label{mult}
+
+Apply Lemma~\ref{group} to the exceptional target values in Proposition~\ref{geodata}. Write $X$ for the result of multiplication by $k$ on the data of $Y$. After this multiplication the markings with $u_i=0$ or ordinary target value have integral fractions. Merge the remaining fractions as in the lemma, now using $i$ to index the resulting groups. The manifold $W$ so obtained has data
+\[
+ e_0(W)=m e_0(Z),\qquad \text{fractions }\ a_i\gamma_j/p_j\quad (i\mapsto j),
+\]
+where we have returned to a presentation of $Z$ with exceptional markings only. Indeed \eqref{local} gives the fractions modulo integers and the Euler number is $m e_Z$. We keep the displayed fractions without moving integer parts. Define
+\begin{equation}\label{groupG}
+ d_j=\gcd\big(p_j,(a_i)_{i\mapsto j}\big),\qquad
+ G=\ker\left(\prod_j(\tfrac1{d_j}\Z/\Z)\xrightarrow{\;\sum\;}\Q/\Z\right),
+ \qquad \kappa=|G|.
+\end{equation}
+
+\begin{proposition}\label{horizontal}
+We have $\kappa\le m$ and $K_{\kappa c}(W)\ge K_c(Z)$.
+\end{proposition}
+\begin{proof}
+For a state $b$ on $Z$ put $x_j=b_j/p_j$. Assign to it the state on $W$ with centre and residue fractions
+\[
+ A_0=m b_0+\sum_{i\mapsto j}\fl{a_i x_j},
+ \qquad \frac{A_i}{p_j/\gcd(a_i,p_j)}=\{a_i x_j\}.
+\]
+Here and below an unrestricted sum over $i\mapsto j$ runs through all groups with their assigned indices, and braces denote fractional parts. Two states have the same residue image exactly when each difference of the $x_j$ is a multiple of $1/d_j$. In that case the difference of the new centres is $m$ times the change of $b_0+\sum_j x_j$. Thus each nonempty fibre is a torsor for $G$, translating the residues modulo one and adjusting $b_0$ uniquely.
+
+Let $e'_j$ be the order of the $j$th coordinate character of $G$ and set $S=\sum_j(1-1/e'_j)$. These characters generate the dual group because they separate points, and their sum is zero. Their translations on the dual group give transitive monodromy around the target markings. Completing the corresponding punctured sphere cover by discs gives a connected closed orientable surface of Euler characteristic $\kappa(2-S)$. Since $e'_j$ divides each $a_i$ over $j$,
+\begin{equation}\label{S}
+ 2-2/\kappa \le S \le B/m\le 2-2/m .
+\end{equation}
+Indeed $a_i-1\ge a_i(1-1/e'_j)$. This proves $\kappa\le m$.
+
+Fix a time $t$ and a state in the image. Let $w$ be its entry on $W$ and $z$ the entry of any preimage on $Z$. Expanding the floors gives
+\[
+ w=mz-m+1+C,\qquad
+ C=\sum_{i\mapsto j}\fl{a_i\{x_j-t\gamma_j/p_j\}},\qquad 0\le C\le B.
+\]
+It follows that $z\ne0$ forces the same sign for $w$ and $|w|\ge|z|$. To sum over the fibre we need a stronger estimate. In the fibre the fractional part at $j$ runs uniformly through $y_0+l/e'_j$, $0\le l<e'_j$, with $0\le y_0<1/e'_j$. The mean of the corresponding floor is
+\[
+ \fl{a_i y_0}+\frac{a_i}{2}(1-1/e'_j).
+\]
+As $0\le\fl{a_i y_0}\le a_i/e'_j-1$, the mean of $C$ satisfies
+\[
+ m-m/\kappa\le mS/2\le\overline C\le B-mS/2\le m-2+m/\kappa
+\]
+by \eqref{S}. When $w>0$, all $z\ge0$ and
+\[
+ \sum z=\frac{\kappa}{m}(w+m-1-\overline C)
+ \le 1+\frac{\kappa}{m}(w-1)\le w .
+\]
+For $w<0$ the upper bound on $\overline C$ gives $\sum(-z)\le |w|$ in the same way, and $w=0$ forces all $z=0$.
+
+Use an optimal label sequence at order $\kappa c$ on each row of $W$ for every row over it at order $c$. We have just proved that the site costs are bounded after summation. Each rise is charged at most $\kappa$ times. Summing over states and using Lemma~\ref{window} proves the claim.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Propositions~\ref{sample}, \ref{merge} and \ref{horizontal} give the more precise estimate
+\[
+ K_{k\kappa c}(Y)\ge (P_Y/P_X)K_{\kappa c}(X)
+ \ge (P_Y/P_W)K_{\kappa c}(W)
+ \ge (P_Y/P_W)K_c(Z).
+\]
+The multiplier is a positive integer and $k\kappa\le km=D$. Taking $c$ sufficiently large also gives the total rank assertion.
+\end{proof}
+
+\section{Sharpness and free actions}\label{examples}
+
+\subsection{Strictness below the threshold}
+For a non-L-space $Y$ in our class, there is always at least one length-one summand. Indeed a positive entry followed by a negative one at distance $l$ gives a drop of at least two. With the first entry translated to zero time, the drop is largest when all residues vanish. Thus the row $d$ of the zero state has $d(0)=1$ and $d(l)<0$. Take its first negative time $l_0>0$. No intermediate time $i$ can have $d(i)>0$, since the same argument would give $d(l_0-i)<0$. For $t<0$ one has $d(t)\le 1-te<1$. The initial valley therefore has height zero and joins a valley of height at most zero at height one. One finite lifetime is exactly one, including in the case of a tie.
+
+If $K_c(Z)>0$, Theorem~\ref{main} ensures that this applies to $Y$. For $1\le u<Dc$, each length $\ell$ satisfies $Dc\min(u,\ell)\ge u\min(Dc,\ell)$, with excess $Dc-u$ when $\ell=1$. Hence
+\begin{equation}\label{strict}
+ Dc K_u(Y)\ge uK_c(Z)+Dc-u .
+\end{equation}
+
+\subsection{A family of integral sources}
+If $D$ is coprime to every multiplicity of $Y$, the group $\mu_D$ of $D$th roots of unity in the fibre circle acts freely. The quotient $Z$ has Seifert fractions and integer term multiplied by $D$, as follows by applying the fibre power map on the boundary tori. There is no cancellation of denominators. On the same state space the quotient translation is $T^D$. Each source row thus gives $D$ rows downstairs by taking subsequences modulo $D$.
+
+\begin{proposition}\label{family}
+Choose $p\ge2$ coprime to $D$ and an integer $M\ge2c$. Put
+\[
+ q=MDp+1,\quad A=pq,\quad F=A-p-q,\qquad r=DA+1.
+\]
+For the Brieskorn integral homology sphere $Y=\Sigma(p,q,r)$ and $Z=Y/\mu_D$, one has $h_Z=D$ and
+\begin{align}
+ K_u(Y)&=Du\big(F-p(u-1)\big) &&(1\le u\le Dc),\label{source}\\
+ K_v(Z)&=K_{Dv}(Y) &&(1\le v\le c).\label{target}
+\end{align}
+Each structure on $Z$ contributes $1/D$ of the total in \eqref{target}.
+\end{proposition}
+\begin{proof}
+The three multiplicities are pairwise coprime and prime to $D$. Choose inverses $a=q^{-1}\bmod p$, $b=p^{-1}\bmod q$ in the standard positive ranges. Then $aq+bp=A+1$, and the data
+\[
+ (-1;(p-a)/p,(q-b)/q,D/r)
+\]
+have Euler number $-1/(Ar)$. In particular there is one orbit upstairs. Put $S=\langle p,q\rangle\subset\Z_{\ge0}$. We give the arithmetic of its zero row directly, in the spirit of the semigroup description of Can and Karakurt \cite[Theorem 1.3]{CK}.
+
+For $t=Aj+n$ with $0\le j<DF$ and $0\le n<A$, put $h=\fl{j/D}$. Then
+\begin{align*}
+ d(t)&=1+\fl{an/p}+\fl{bn/q}-n-\ce{(Dn-j)/r}\\
+ &=\mathbf 1_{\{n\in S\}}-\mathbf 1_{\{n>h\}}.
+\end{align*}
+Indeed $|Dn-j|<r$ and the sum of floors less $n$ is $\fl{n/A-\{an/p\}}$. If $i$ is the least residue of $an$ modulo $p$, membership in $S$ is equivalent to $n\ge iq$. Also $F-n$ has least coefficient $p-1-i$ of $q$ modulo $p$, so $F-n\in S$ exactly when $n<iq$. There are no gaps above $F$. The negative-time tail is nonpositive. The expression of $d(t)$ as $1+t/(Ar)$ less three fractional parts shows there are no negative entries for $t>A(DF-1)+F$.
+
+Thus in each block indexed by $j$ the positive entries occur at $n\in S$ with $n\le h$, followed by negative entries at $n=F-n'$ with $n'\in S$, $n'\le F-1-h$. All are unit steps. Let their counts be $P_h,Q_h$ respectively. A block costs $\min(P_h,Q_h,u)$ at order $u$. Constant labels pay $P_h$ or $Q_h$, and a change from zero to one between the two parts costs $u$. Without such a rise one of the two parts must be paid in full. Since $P_h$ increases weakly and $Q_h$ decreases weakly, optimal choices concatenate without extra rises. Use constant ones early, a rise in each middle block, and constant zeros late. This also matches the tails.
+
+The first $Dc$ elements of $S$ are $0,p,\ldots,(Dc-1)p$, and $2p(Dc-1)<F=MDp(p-1)-1$. Thus the number of blocks contributing to the $u$th difference of the kernel dimensions is
+\[
+ D\#\{h:p(u-1)\le h\le F-1-p(u-1)\}=D(F-2p(u-1)).
+\]
+Summing gives \eqref{source}.
+
+For $1\le v\le c$, the first $Dv$ elements occupy each residue class modulo $D$ exactly $v$ times. Both translation by $Aj$ and reflection preserve this balance. If $P_h<Dv$, each subsequence has at most $v$ positive and at least $v$ negative entries in that block. Use constant ones. If $Q_h<Dv$, use constant zeros by the reverse argument. Otherwise both counts in every subsequence are at least $v$ and we use a rise. The three regimes occur in order. These optimal choices concatenate and their sum per block is $\min(P_h,Q_h,Dv)$. Finally, at each fixed $h$, the $D$ translations $Aj$ visit all residues. This proves \eqref{target} and the equal contributions.
+\end{proof}
+
+\begin{remark}
+The range of \eqref{target} matters. Take $D=3$, $p=4$, $M=2$, $c=1$. Then $q=25$, $r=301$, $F=71$. One obtains
+\[
+ K_3(Y)=K_1(Z)=567,\qquad K_9(Y)=1095,\quad K_3(Z)=1089 .
+\]
+Here is a way to check the second comparison. Up to $35$ the semigroup consists of $0,4,\ldots,32$ in steps of four and $25,29,33$. At $h=35$ the residue counts are all four. Thus for $h\le35$ the negative part in each class contains at least four entries and the order-three cost uses the positive counts clipped at three. For $h>35$ the roles reverse. In the first half the difference between clipping the sum at nine and summing the clipped counts occurs only at $h=28$, where the counts are $3,4,2$. Each half contributes three units of difference. The source value follows by summing $3(71-2n)$ over the first nine elements. The same block choices concatenate as in the proposition.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+The lower bound and strictness follow from Theorem~\ref{main} and \eqref{strict}. For $u\le Dc$, let $M$ tend to infinity in Proposition~\ref{family} with $p=D+1$. The ratio tends to $u/(Dc)$ and is identically one when $u=Dc$.
+
+For attainment above the threshold take a multiple $s\ge4$ of $D$, put $a=s-1$, $b=s+1$ and use
+\[
+ Y=(-2;1/a,(b-1)/b,(b-1)/b),\qquad Z=Y/\mu_D .
+\]
+This action is free. Here $e=1/a-2/b<0$. By \eqref{gap} a positive-to-negative pair has separation $l\le(1-1/a-2/b)/(-e)=s$. The drop is at most $\ce{l/a}-2\fl{l/b}$, so $l=s$. At this separation a drop of two requires all three residues zero at the first time, since $s=a+1=b-1$. The centre must also vanish, giving exactly $1,-1$. Thus there is just one such pair up to translation, contributing a single lifetime one. The two times agree modulo $D$, so the same pair survives in exactly one of the quotient subsequences. Both kernels have dimension one at every positive order.
+\end{proof}
+
+\begin{example}[Failure of normalised bounds in degree greater than one]\label{horiz}
+For $D\ge2$ and $n\ge4$, take
+\[
+ Z=(-1;1/(2D),1/(2D),1/n).
+\]
+The degree $D$ sphere cover fully branched at the first two cone values is an orbifold cover, with multiplicities upstairs $2,2,n,\ldots,n$. Pulling back the Seifert fibration gives an unbranched cover with
+\[
+ Y=(-D;1/2,1/2,\underbrace{1/n,\ldots,1/n}_{D}).
+\]
+Indeed the boundary degree $D$ at the first two values multiplies the corresponding Seifert fractions by $D$, and the Euler number multiplies by the base degree. At separation $l\ge2$ the row increments downstairs and upstairs are bounded below respectively by
+\[
+ l-3\ce{l/4},\qquad D(l-\ce{l/4})-2\ce{l/2}.
+\]
+Both are at least $-1$, by splitting $l$ modulo four. At separation one, a positive-to-negative pair occurs on each side only at the zero state, with entries $1,-1$. Hence $K_u(Y)=K_c(Z)=1$ at all positive orders including infinity. But $h_Y/h_Z=n^{D-1}/D$ tends to infinity.
+\end{example}
+
+\section*{Use of artificial intelligence}
+OpenAI ChatGPT and Codex were used extensively in this work. Their contributions included developing mathematical arguments, testing examples and proposed proofs, searching and comparing literature, drafting the text and reviewing the manuscript. These checks were AI-assisted. No claim of independent human verification is made here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BH} D.~Baraglia and P.~Hekmati, \emph{Brieskorn spheres, cyclic group actions and the Milnor conjecture}, \ax{2208.05143v3}.
+\bibitem{BG} F.~Binns and S.~Ghosh, \emph{Degree-1 maps and rank inequalities in Heegaard Floer homology}, \ax{2504.19871}.
+\bibitem{BGW} S.~Boyer, C.~McA.~Gordon and L.~Watson, \emph{On L-spaces and left-orderable fundamental groups}, Math. Ann. \textbf{356} (2013), 1213--1245, \ax{1107.5016}.
+\bibitem{CK} M.~B.~Can and \c{C}.~Karakurt, \emph{Calculating Heegaard--Floer homology by counting lattice points in tetrahedra}, \ax{1211.4934v2}.
+\bibitem{HRW} J.~Hanselman, J.~Rasmussen and L.~Watson, \emph{Bordered Floer homology for manifolds with torus boundary via immersed curves}, \ax{1604.03466v3}.
+\bibitem{KL} \c{C}.~Karakurt and T.~Lidman, \emph{Rank inequalities for the Heegaard Floer homology of Seifert homology spheres}, \ax{1310.0760}.
+\bibitem{KLT} \c{C}.~Karakurt, T.~Lidman and E.~Tweedy, \emph{Heegaard Floer homology and splicing homology spheres}, \ax{1904.03777}.
+\bibitem{K3} T.~Lidman and Y.~Ni, Problem 3.62, in \emph{K3 problem list}, pp.~175--176, \href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{editors' electronic version}.
+\bibitem{LM} T.~Lidman and C.~Manolescu, \emph{Floer homology and covering spaces}, \ax{1603.00584v2}.
+\bibitem{N} A.~N\'emethi, \emph{On the Ozsv\'ath--Szab\'o invariant of negative definite plumbed 3-manifolds}, Geom. Topol. \textbf{9} (2005), 991--1042, \ax{math/0310083}.
+\bibitem{OS} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Holomorphic disks and three-manifold invariants: properties and applications}, Ann. of Math. \textbf{159} (2004), 1159--1245, \ax{math/0105202}.
+\bibitem{OSd} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Holomorphic triangles and invariants for smooth four-manifolds}, Adv. Math. \textbf{202} (2006), 326--400, \ax{math/0110169}.
+\end{thebibliography}
+\end{document}
+
+

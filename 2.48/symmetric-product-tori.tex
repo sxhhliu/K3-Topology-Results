@@ -1,0 +1,709 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=5.85in,textheight=8.65in,centering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,65,102}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Triple cup products and isotopy of product tori in symmetric products of surfaces},pdfauthor={}}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Triple cup products and isotopy of product tori]{Triple cup products and isotopy of product tori\\ in symmetric products of surfaces}
+\date{}
+\begin{document}
+\begin{abstract}
+A system of $g$ disjoint circles on a closed surface of genus $g$ gives a torus in its $g$th symmetric product. We show that a single integral triple cup form enters the classification of these tori in three different ways. For complete cut systems with the same homology span, its vanishing characterizes free homotopy after reparametrization. For systems of smaller rank the tori are always homotopic at fixed span. They are smoothly isotopic except for a parity obstruction in genus four and rank three. In every deficient rank the integral form detects precisely when a Lagrangian isotopy exists for a range of fixed symplectic forms. In genus two the span classifies all three relations, and the kernel of the smooth action on the closed symmetric square is the Torelli group. The parity obstruction survives on unparametrized boundaries of solid tori and occurs even when every circle is nonseparating and no two are parallel.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $S$ be a closed connected oriented surface of genus $g\ge 2$. Fix a complex structure $j$ compatible with the orientation and put $X=\Sym^g S$, with complex structure $J=\Sym^g j$. A system $\alpha$ of $g$ pairwise disjoint smooth embedded circles determines an embedded torus
+\[
+ T_\alpha=\{p_1+\cdots+p_g\mid p_i\in\alpha_i\}\subset X.
+\]
+In Problem 2.48(b) of \cite{K3}, Lipshitz and Perutz ask when two such tori are smoothly isotopic and when they are Lagrangian isotopic for an appropriate symplectic form. The question includes separating circles, parallel copies and circles bounding discs. We work in the closed symmetric product throughout. Intermediate maps and embeddings may meet the big diagonal and any prescribed point divisor.
+
+Write $H=H_1(S;\Z)$, identified with $\pi_1 X$ by moving one point. Orienting the circles temporarily, set
+\[
+ L_\alpha=\langle [\alpha_1],\ldots,[\alpha_g]\rangle\subset H.
+\]
+This primitive isotropic sublattice is the image of the torus on fundamental groups. Two tori are called homotopic if their inclusions are freely homotopic after a diffeomorphism of the source. Isotopies are unparametrized and smooth. A Lagrangian isotopy is a path of Lagrangian embeddings for a single symplectic form, with no restriction on flux.
+
+Suppose $L_\alpha=L_\beta=L$ has rank $r$. On each side choose $r$ independent circles and complete them to a cut system, that is, $g$ circles with connected complement. The resulting marked handlebodies give an oriented three-manifold $Y=V_\alpha\cup_S(-V_\beta)$, where $\partial V_\alpha=\partial V_\beta=S$. For $a\in L$, the class $y\mapsto y\cdot a$ on $S$ extends uniquely to $z_a\in H^1(Y;\Z)$. Define
+\begin{equation}\label{cup}
+ D_{\alpha\beta}(a,b,c)=\langle z_a z_b z_c,[Y]\rangle .
+\end{equation}
+We prove in Section~\ref{sec:cup} that this alternating form on $L$ is independent of all auxiliary choices. At full rank it is the entire triple cup form of the Heegaard splitting. Write $\eta$ for the class of the divisor of configurations containing a given point and $\theta$ for the pullback of the principal polarization by the Abel--Jacobi map.
+
+\begin{theorem}\label{main}
+If $L_\alpha\ne L_\beta$, the tori are not homotopic. For equal sublattices the following table gives necessary and sufficient conditions in every entry except those explicitly marked as necessary. Write $D=D_{\alpha\beta}$.
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+ &\text{Homotopy}&\text{Smooth isotopy}&\text{Lagrangian isotopy}\\
+\midrule
+ r=g,\ g\ge3&D=0&D=0\ \text{necessary}&D=0\ \text{necessary}\\
+ r=g=2&\text{always}&\text{always}&\text{always}\\
+ (g,r)=(4,3)&\text{always}&D\equiv0\pmod 2&D=0\\
+ r<g,\ (g,r)\ne(4,3)&\text{always}&\text{always}&D=0\\
+\bottomrule
+\end{array}
+\]
+For the last column, given $j,\alpha,\beta$, there is an $\epsilon>0$ such that for every $0<\lambda<\epsilon$ there exists a K\"ahler form in $\eta+\lambda\theta$ making both tori Lagrangian. The column holds for \emph{every} fixed symplectic form in this class taming $J$ and making both tori Lagrangian.
+
+In deficient rank, $D=0$ is also equivalent to regular homotopy through totally real immersions for $J$, up to reparametrization. In particular the obstruction to Lagrangian isotopy holds for any form taming $J$ for which both ends are Lagrangian.
+\end{theorem}
+
+The genus-two calculation also gives a kernel theorem for the \emph{ambient} action in Problem 2.48(a). The action is defined by smooth transport in the relative symmetric product. A nonholomorphic diffeomorphism acting pointwise need not give a smooth automorphism across the diagonal.
+
+\begin{theorem}\label{kernel}
+For a closed surface of genus two the kernel of
+\[
+  \operatorname{Mod}(S)\longrightarrow
+  \pi_0\operatorname{Diff}(\Sym^2 S)
+\]
+is the Torelli group. For every $\lambda>0$ fix a symplectic form in $\eta+\lambda\theta$ taming $J$. The symplectic monodromy obtained through taming forms in this class has the same kernel after passage to the group of components of symplectomorphisms.
+\end{theorem}
+
+The blow-up description suggested in \cite[Problem 2.48, Remark (4)]{K3} must be made compatible with families. In Section~\ref{sec:two} we extend the marked family over a disc in Siegel space, allowing decomposable polarizations in the interior. This explains the strict inequality on the symplectic parameter in Theorem~\ref{kernel}.
+
+For complete systems the homotopy test is equivalently equality of the two meridian kernels in the class-two nilpotent quotient of the surface group. A sufficient condition for both isotopies at full rank is equality of the lattices together with $g-2$ common circles (Corollary~\ref{common}). We leave the general full-rank isotopy problem open in genus at least three. No assertion of Hamiltonian isotopy or of a uniform lower bound on $\epsilon$ over all pairs is intended.
+
+\begin{corollary}\label{realize}
+Fix a primitive isotropic $L$ of rank $r$ and a system with this span as origin. The values of \eqref{cup} relative to the origin exhaust $\Hom(\Lambda^3 L,\Z)$. At full rank these values parametrize homotopy classes. In rank three on a surface of genus four there are precisely two smooth classes, each containing infinitely many distinct totally real regular homotopy classes. Both smooth classes admit representatives with pairwise nonparallel nonseparating circles.
+\end{corollary}
+
+The distinctions by totally real regular homotopy give Lagrangian distinctions for every finite collection in one common form. In Section~\ref{sec:ex} we also give a realization of infinitely many Lagrangian classes in a single symplectic manifold by transporting the individual tori.
+
+\subsection{Relation to previous work}
+The Heegaard tori of Ozsv\'ath and Szab\'o \cite{OS} arise at full rank. Perutz proved a Lagrangian handleslide theorem with a precise additional area condition for Hamiltonian isotopy \cite[Theorem 1.2]{PH}. His construction uses the vanishing circle bundle of a relative Hilbert scheme \cite[Theorem 3.10 and Lemma 3.13]{PI}. Lekili identified compositions of such correspondences with product tori in broken fibrations \cite[Lemma 26 and the discussion following it]{Lek}. We use this geometry to lift isotopies through successive compressions, including separating compressions with prescribed distributions of points. This requires control of a closed form on the total space and of its restrictions on both sides. Clarkson's obstruction \cite[Corollary 7.3]{Clark} concerns the Fukaya category of a punctured symmetric product and Hamiltonian isotopy. The freedom to cross the missing divisor is essential here.
+
+The relation between triple products and the first Johnson homomorphism is classical, see \cite[Proposition 3.7]{HM} and \cite[Proposition 4.15]{Kay}. Kayali gives a formula from a Heegaard diagram and a description using Turaev's homotopy intersection form. Massuyeau's splitting formula already contains the additivity of the full-rank form \cite[Lemma 4.4]{Mass}. For the projection of the Johnson homomorphism along a handlebody see Vera \cite[Proposition 4.2]{Vera}. After matching the meridian bases the nilpotent condition above is the second stage of Levine's Lagrangian filtration for a marking fixed on a disc \cite[Definition 3.1]{Lev}. Our question is what these products detect about maps and embeddings into $X$. For the homotopy problem we use the cellular models of Kallel and Salvatore \cite{KS} and the covering-space viewpoint of B\"okstedt and Rom\~ao \cite{BR}. The first-order part of a lifted cycle detects the obstruction. Two Koszul differentials then account for every higher-order term. A circle bundle over the covering of the closed target turns this calculation into a homotopy.
+
+The loss of one homology generator changes the problem. A compression replaces one factor by a small circle. The resulting torus bounds a disc bundle over a subcritical isotropic torus. Its relative complex framing recovers the same triple products from the universal divisor of a surface bundle. Forgetting complex structure retains only one exceptional parity. To see why this parity persists even if the filling is forgotten, we close a singular comparison of the boundaries by a putative isotopy and count double points on a regular slice of its source.
+
+\section{The relative triple cup form}\label{sec:cup}
+
+We also use systems of $m\le g$ circles. Cut $S$ along them and let $G$ be the connected dual multigraph, with one edge for each circle. If there are $v$ vertices, then
+\begin{equation}\label{graph}
+  r=m-v+1,\qquad \sum_{F}g(F)=g-r .
+\end{equation}
+Indeed the relations on the circles are the oriented boundaries of the cut components, by the homology sequence of the pair consisting of $S$ and the circles. They form the row space of the incidence matrix. The second identity follows by Euler characteristic. A subset of $r$ independent circles has connected cut surface, since otherwise the boundary of a component gives a nonzero relation. The complementary edges therefore form a spanning tree. Conversely the edges outside any spanning tree give an integral basis of the span. Summing boundaries on one side of each tree edge expresses it integrally in that basis. Dual curves crossing each chosen circle once and missing the other chosen circles show primitivity.
+
+\begin{lemma}\label{well}
+The form \eqref{cup} is well defined for systems of equal span. It satisfies $D_{\alpha\gamma}=D_{\alpha\beta}+D_{\beta\gamma}$ and is natural under simultaneous orientation-preserving changes of marking.
+\end{lemma}
+\begin{proof}
+Every meridian of a completion is orthogonal to $L$. Thus each test class extends over both handlebodies, and $H_1(S)\to H_1(Y)$ is surjective. This also proves uniqueness when $H_1(Y)$ has torsion.
+
+First fix the independent subsystem on each side. Realize a triple of test classes by one map $S\to\T^3$ and extend it across the two compression bodies obtained by attaching two-handles to the independent circles. Extension is possible since the target is aspherical and the attaching circles map trivially on $\pi_1$. On each compressed surface the map is nullhomotopic. Its one-cycles can be represented off the caps and have intersection zero with the chosen basis. Make the map constant on a collar there and extend constantly over any remaining handlebody. The degree on the glued manifold is independent of those fillings. In this description it is the difference of the integrals of the same normalized volume form over the two extended maps, which proves additivity.
+
+There is a marked handlebody in which \emph{all} the original circles bound disjoint discs. Attach handles to all circles and fill each compressed component by a handlebody. Reversing this construction joins handlebodies by one-handles. In this handlebody the discs of any independent subsystem cut to a connected handlebody, by connectedness of the cut boundary. They can thus be completed inside this same handlebody. This compares all choices of subsystem. Naturality follows from the definition.
+\end{proof}
+
+A slide replacing one circle by its band sum with another, with band disjoint from the other circles, preserves the marked handlebody of a cut system. Indeed the band sum bounds the disc obtained by sliding one meridian disc over the other. For independent systems any elementary integral column addition or subtraction can be achieved this way. In the connected cut surface one can join either prescribed pair of banks by an embedded arc. Together with permutations and orientation changes these operations realize $\GL_r(\Z)$. We shall use them both for changing bases and for comparing completions.
+
+\section{Complete systems and the point divisor}\label{sec:full}
+
+Assume $r=g$ and $L_\alpha=L_\beta$. Choose a point $p$ off the two systems, write $D_p=p+\Sym^{g-1}S$ and $U=X\sm D_p$. All homology groups in this section have integral coefficients unless specified. We use the same letter $\eta$ for the relative Thom class of $D_p$ and its image in $X$.
+
+\subsection{The lifted cycles}
+Choose a standard bouquet marking of $S\sm\{p\}$ adapted to $\alpha$. Its meridians $a_i$ are based versions of $\alpha_i$, and the complementary generators $b_i$ freely generate $F=\pi_1(V_\alpha)$. Such a marking follows by cutting along $\alpha$ and identifying the resulting sphere with holes with the standard one. The peripheral word is $\prod_i[a_i,b_i]$ up to conjugation and inversion, with $[u,v]=uvu^{-1}v^{-1}$. Write
+\[
+ \begin{gathered}
+ H=A\oplus B,\qquad A=L,\qquad B\cong H/L,\\
+ R=\Z[B]=\Z[t_1^{\pm1},\ldots,t_g^{\pm1}],\qquad
+ x_i=t_i-1,\qquad I=(x_1,\ldots,x_g).
+ \end{gathered}
+\]
+Here $a_i,b_i$ also denote the corresponding basis vectors and $t_i$ is the image of $b_i$ in the deck group. A subscript $L$ on a space over $X$ denotes pullback of the connected cover classified by $H\to H/L=B$.
+
+The model of \cite[Lemmas 2--3 and Theorem 6]{KS} replaces a symmetric product of a bouquet by the corresponding skeleton of the product of circles, multiplying points on the same petal. The maps commute with adding configurations. Consequently $U_L$ has cellular model
+\[
+ C_k=R\otimes\Lambda^k(A\oplus B),\quad 0\le k\le g,\qquad
+ \partial a_i=0,\quad\partial b_i=x_i,
+\]
+with the derivation differential. We also use the untruncated exterior algebra. For a word $w$ let $c(w)$ be the chain of its lift starting at the identity sheet. Then $c(uv)=c(u)+t^{\bar u}c(v)$, where $\bar u\in B$ is the image of $u$. Up to a unit the peripheral chain is
+\[
+ \delta=\sum_i x_i a_i .
+\]
+Indeed $c([a_i,b_i])=-x_i a_i$. Put $v_i=c(\beta_i)$ after choosing based representatives. These are cycles. A lifted fundamental cycle of $T_\beta$ is their exterior product. To see this, homotope each factor along a basing path in the punctured surface and subdivide the product into cubes of letters. A cube with repeated petal maps to a lower skeleton. For distinct petals its orientation gives the exterior sign and its initial sheet is the product of the initial sheets of its edges.
+
+If the homology columns of $\beta$ in the $a$-basis form $C\in\GL_g(\Z)$, reparametrize by $C^{-1}$. Algebraically replace the columns $(v_i)$ by $(v_i)C^{-1}$, which multiplies the product by the correct determinant. Now $\varepsilon v_i=a_i$ under augmentation. This change is only a chain calculation. Set
+\[
+ Z_u=u\,v_1\wedge\cdots\wedge v_g-a_1\wedge\cdots\wedge a_g
+ \qquad(u\in B).
+\]
+Then $\partial Z_u=0$ and $\delta\wedge Z_u=0$ in the untruncated algebra. For the second equality use a bouquet adapted to $\beta$. Since every $\beta_i$ has trivial image in $B$, its commutator with a dual generator has chain a multiple of $c(\beta_i)$. Thus the same peripheral chain lies in the span of the $v_i$.
+
+\begin{lemma}\label{linear}
+There exists $u$ with $Z_u\in I^2 C_g$ if and only if each $\beta_i$ maps to $\Gamma_3 F=[F,[F,F]]$ in $V_\alpha$. This is equivalent to $D_{\alpha\beta}=0$.
+\end{lemma}
+\begin{proof}
+Modulo $I^2$, the component with one $b$ records the $B$-part of each column separately, by the missing $a$-factor. This part is unchanged by erasing the $a$-letters in the original words. In $F$ the words have zero abelianization, and the basic commutators give independent tensors $x_j b_k-x_k b_j$ for $j<k$. Triple commutators vanish modulo $I^2$ by the product rule. As the basic commutators generate $\Gamma_2 F/\Gamma_3 F$, this proves the claimed test on the columns. The integral column change is invertible. The remaining pure $A$ coefficient has zero augmentation, and multiplication of the first exterior product by a deck monomial can correct any element of $I/I^2$.
+
+Let $\pi=\pi_1 Y=F/\langle\!\langle\beta_i\rangle\!\rangle$. Its abelianization is $B$. The five-term homology sequence for $\pi\to B$ and the surjection $H_2(Y)\to H_2(\pi)$ give an exact sequence
+\[
+ H_2(Y)\longrightarrow \Lambda^2 B\longrightarrow
+ \Gamma_2\pi/\Gamma_3\pi\longrightarrow 0 .
+\]
+The second arrow sends exterior products to commutators. Its kernel is generated by the relators modulo $\Gamma_3 F$, since these are central in the class-two quotient. The first arrow is dual to cup product of degree-one classes. As $H_1(Y)$ is free, Poincar\'e duality identifies its vanishing with vanishing of all triple products. The test classes from $L$ give the whole of $H^1(Y)$.
+\end{proof}
+
+In particular the condition says the two normal meridian subgroups have the same image in $\pi_1(S)/\Gamma_3\pi_1(S)$. The relator test gives containment in one direction, and symmetry of the vanishing condition gives the reverse.
+
+
+
+\subsection{What a homotopy in the closed target forces}
+
+\begin{lemma}\label{necessary}
+A homotopy in $X$ of the aligned maps forces $Z_u\in I^2 C_g$ for some deck transformation $u$.
+\end{lemma}
+\begin{proof}
+Every admissible end reparametrization induces the prescribed matrix on $H_1$, since at full rank the map to $H$ is injective. It is homotopic to that linear map. Lift the homotopy to $X_L$ starting at the chosen lift. Its trace defines
+\[
+ z\in H_{g+1}(X,U;R/I^2),\qquad \partial z=[Z_u\bmod I^2],
+\]
+where we use the local system from the deck group. On the source the local system is trivial. Write $f:\T^g\times[0,1]\to X$ for the homotopy. Under augmentation, followed by the Thom isomorphism and inclusion of $D_p$, the class of the trace becomes
+\[
+ f_*\big(f^*\eta\frown [\T^g\times[0,1],\partial]\big)
+ \in H_{g-1}(X;\Z).
+\]
+Here the relative class caps into absolute homology. Since $f$ retracts up to homotopy to the initial map, this is a sum of classes of coordinate faces of $T_\alpha$.
+
+The map $H_{g-1}(D_p)\to H_{g-1}(X)$ is injective. Indeed, in the reduced symmetric product model of \cite[Theorem 6 and Corollary 12]{KS} for the usual one-vertex surface, the integral cellular differential is zero, since the attaching word abelianizes to zero. Adding a basepoint includes the cells of weight at most $g-1$ into those of weight at most $g$. The same face products with the omitted point replaced by $p$ represent the indicated classes in $D_p$, since a fixed point can be moved to $p$. Thus the augmented Thom image is their sum already in $D_p$.
+
+Lift these faces and add a small transverse disc at $p$ to get a relative class $z_0$ with the same augmentation as $z$. Its boundary has only $A$-factors, by the peripheral chain formula. By the coefficient sequence $0\to I/I^2\to R/I^2\to\Z\to0$, the difference $z-z_0$ comes from coefficients $I/I^2$, a trivial local system. Its boundary vanishes since $H_g(U;\Z)\to H_g(X;\Z)$ is injective. In fact the composite with the Abel--Jacobi map identifies the homology of the $g$-skeleton in degree $g$ with that of the torus, as the map on fundamental groups is the standard one. This also works with the free abelian group $I/I^2$ as coefficients.
+
+There are no cellular boundaries into dimension $g$ in the model of $U$. Hence the one-$b$ part of $Z_u$ vanishes modulo $I^2$. Adjusting the deck monomial to remove the pure $A$ part as in Lemma~\ref{linear} gives the result.
+\end{proof}
+
+\subsection{Eliminating the higher terms}
+
+\begin{lemma}\label{koszul}
+If $Z\in I^2 C_g$ satisfies $\partial Z=0$ and $\delta\wedge Z=0$, then
+\[
+ Z=\delta\wedge\partial y\qquad\text{for some }y\in C_g .
+\]
+\end{lemma}
+\begin{proof}
+Decompose by the number $k$ of $B$-factors. A volume form on $A$ identifies $\Lambda^{g-k}A$ with $\Lambda^k A^*$. On the two factors the operations become, up to degree signs, contraction by $x=(x_1,\ldots,x_g)$. Use commuting tensor differentials $d_1,d_2$, absorbing the overall sign into each preimage. Clear Laurent denominators by a monomial in the $t_i$. Over $P=\Z[x_1,\ldots,x_g]$ the coefficients still have order at least two, since the $1+x_i$ are units modulo $(x)^2$.
+
+Let $K$ be the Koszul resolution of $\Z=P/(x)$, with the variables and the exterior generators both of degree one. In $K_k\otimes_P K_k$ the first cycle condition and the order assumption put the element in $U_k\otimes_P K_k$, where $U_k=dK_{k+1}$, including $U_0=(x)$. The obstruction to writing it as $d_2$ of an element of $U_k\otimes_P K_{k+1}$ lies in
+\[
+ H_k(U_k\otimes_P K)=\Tor^P_k(U_k,\Z).
+\]
+The resolution of $U_k$ with term $K_{k+1+i}$ in degree $i$ shows that this group is concentrated in internal degree $2k+1$ (or is zero). All terms in our cycle have degree at least $2k+2$. Hence the required preimage exists, and lifting it along $d_1$ proves the double boundary assertion. Restore the volume identification and divide by the clearing monomial in $R$.
+\end{proof}
+
+\subsection{A circle bundle and the last obstruction}
+Let $P_L\to X_L$ be the unit circle bundle in the pullback of $\OO(D_p)$. Over $U_L$ it has the section obtained by normalizing the defining section.
+
+\begin{lemma}\label{transfer}
+If $Z_u=\delta\wedge\partial y$, the two lifted tori, with the second translated by $u$, have the same fundamental class in $H_g(P_L;\Z)$ under the canonical section.
+\end{lemma}
+\begin{proof}
+Use the cover induced by the same deck homomorphism on $\Sym^{g-1}(S\sm\{p\})$. The chain $\partial y$ is a cycle there in the bouquet model. Represent it by a finite singular cycle $Z'$ in the actual cover. Adding a fixed point $q\ne p$ gives zero in $H_{g-1}(U_L)$ because this map on the models is homotopic to skeleton inclusion and $\partial y$ bounds one degree higher. Moving $q$ to $p$ in $S$, with lifted addition, shows that $p+Z'$ bounds in $X_L$.
+
+Choose a coordinate disc at $p$ missing every configuration in the support of $Z'$. Adding its boundary to $Z'$ represents $\delta\wedge\partial y$ up to a common unit, by the cubical product calculation above. This calculation applies to any cellular cross product since the lifted addition is coordinate multiplication in the skeleton model, with deck translations multiplied. Use the lift of addition on the disc times the cover of the configurations avoiding it, chosen at one point and extended over the disc. Under addition of the whole disc the defining section pulls back to $z$ times a nowhere-zero section, where $z$ is the disc coordinate. This holds over the entire open set of remaining configurations avoiding the disc, because the pulled-back divisor is simple. In this trivialization radially contract the boundary in the base while keeping its fibre angle. In $P_L$ the resulting cycle is the circle transfer of $p+Z'$. The transfer is the inverse homological Thom isomorphism for the disc bundle followed by the boundary map, so it vanishes on this nullhomologous cycle, also for ordinary finite chains on the cover. Any common deck translate or change of sign has the same vanishing. The difference of section classes is therefore zero.
+\end{proof}
+
+\begin{proposition}\label{homfull}
+For complete cut systems the tori are homotopic if and only if $L_\alpha=L_\beta$ and $D_{\alpha\beta}=0$.
+\end{proposition}
+\begin{proof}
+Necessity follows from Lemmas~\ref{linear} and~\ref{necessary}. For sufficiency apply Lemmas~\ref{linear}--\ref{transfer}. It remains to justify that the equality in the circle bundle detects the last homotopy obstruction.
+
+The map $X\to\Sym^\infty S$ is $g$-connected. In the reduced model each cell has dimension at least its weight, and the successive inclusions add only weights greater than $g$. By the Dold--Thom theorem \cite{DT}, $\pi_1X=H$, and in degrees $2\le i<g$ the only possible nonzero group is $\pi_2=\Z$. The class $\eta$ maps $\pi_2X$ onto $\Z$, isomorphically for $g>2$. Indeed collapsing the complement of a disc about $p$ gives a degree-one map to the sphere, and on symmetric products the hyperplane of configurations containing the image of $p$ pulls back with multiplicity one. Stabilization to $\C P^\infty$ and naturality give the assertion, including surjectivity at $g=2$. The homotopy sequence now gives $\pi_1 P_L=L$ and a $(g-1)$-connected universal cover $W$ of $P_L$.
+
+The lifted maps from $\T^g$ induce the same isomorphism onto $L$. After a homotopy on the $(g-1)$-skeleton the last obstruction lies in
+\[
+ H^g(\T^g;\pi_g W)\cong (\pi_g W)_L\cong H_g(W)_L.
+\]
+The first isomorphism is duality with local coefficients, the second Hurewicz. The edge map $H_g(W)_L\to H_g(P_L)$ is injective in the covering spectral sequence. All possible incoming terms vanish by connectivity except possibly $H_{g+1}(L;\Z)$, which is zero since $L\cong\Z^g$. The image of the obstruction is the difference of fundamental classes. Indeed, glue the two maps on a top cube using the side homotopy, lift this sphere, and project its Hurewicz cycle back down. Opposite side prisms cancel. Lemma~\ref{transfer} gives zero, so the homotopy exists and projects to $X$.
+\end{proof}
+
+\section{Compression in a fixed symplectic form}\label{sec:compression}
+
+We now allow the degree $n$ and the genus $h$ of the connected surface $C$ to vary independently. A form on $\Sym^n C$ will be called adapted to specified product tori if it tames the given complex structure and the tori are Lagrangian. For a pair of systems, consider the following property. For each marked complex structure and all sufficiently small positive $\lambda$ the two tori are Lagrangian isotopic for every adapted symplectic form in $\eta+\lambda\theta$. The upper bound may depend on the pair and the complex structure. We call this property $(*)$.
+
+\subsection{Changing the working form}
+
+\begin{lemma}\label{working}
+For any prescribed compact set off the big diagonal, there are K\"ahler forms in $\eta+\lambda\theta$ agreeing there, on a neighborhood, with the sum of the pointwise area forms scaled by $1+(h+n-1)\lambda$, for all sufficiently small positive $\lambda$. The original area form on $C$ may be any one of total area one. In proving $(*)$ one may pass to another marked complex structure and one chosen adapted form there for each small $\lambda$. One may concatenate any finite sequence of comparisons satisfying $(*)$.
+\end{lemma}
+\begin{proof}
+For $n>1$ let $\Delta$ be the reduced big diagonal and $q:C^n\to\Sym^n C$ the quotient. If $P_i$ is the point class in factor $i$, then
+\begin{equation}\label{diagonal}
+ q^*\eta=\sum P_i,\qquad
+ \tfrac12 q^*[\Delta]=\sum_{i<j}[\Delta_{ij}]
+ =(h+n-1)\sum P_i-q^*\theta .
+\end{equation}
+Indeed the generic ramification has order two. Expand the polarization in a symplectic basis of one-forms after summing the Abel maps. The diagonal terms give $h\sum P_i$, and for each pair the mixed term is $P_i+P_j-[\Delta_{ij}]$ by the K\"unneth formula for the diagonal. Pullback is injective over $\R$ by degree. For $n=1$ use $\Delta=\varnothing$ and $\theta=h\eta$.
+
+Smooth the quotient area form near the diagonal as in \cite[Proposition 7.1 and Corollary 7.2]{PH}, normalizing the pushforward by $n!$. This gives a K\"ahler form $\zeta$ in $\eta$ equal to the sum away from that neighborhood. Choose a curvature representative $\tau$ of $[\Delta]$ supported there, using the defining section as unit frame outside. Then
+\[
+ (1+(h+n-1)\lambda)\zeta-\tfrac{\lambda}{2}\tau
+\]
+has the required properties by compactness.
+
+For forms $\omega_s$ in one cohomology class keeping the two tori Lagrangian, let $\phi_s^*\omega_s=\omega_0$ be a Moser isotopy. In $\omega_0$ join the first torus to $\phi_1^{-1}$ of itself, use the transported isotopy at $s=1$, then reverse the corresponding path for the second torus. At fixed complex structure the straight segment between adapted forms is admissible by tameness.
+
+For varying $j_s$ use the smooth relative symmetric product. It has local coordinates given by elementary symmetric functions in fibrewise holomorphic coordinates varying smoothly with the parameter. Such coordinates on the surface follow from the parameter-dependent Beltrami equation, or from harmonic coordinates and their conjugates on small discs. A trivialization along the interval may be taken to preserve the underlying configurations near the finite union of end tori. Off the diagonal the ordinary product trivialization is smooth, so extend its horizontal lift there by a cutoff. In this identification $\eta,\theta$ are constant, as is seen from the point divisor and the induced marking on first homology. A working form at one parameter stays taming in a neighborhood. For uniformity first choose the forms $\zeta$ at $\lambda=0$ and neighborhoods with compact closure on which tameness persists, then use a finite subcover and shrink the positive bound. A partition of unity in the parameter gives a smooth family, with prescribed end forms joined by convex interpolation at the ends. The Moser argument applies again. Finally a single working form can protect all intermediate tori in a finite chain.
+\end{proof}
+
+\subsection{Lifting through one compression}
+
+Compress a circle $d\subset C$ by cutting and capping, with normalization components $C_i$ of genera $h_i$. There is one component with two caps, or two components with one cap each. Suppose two systems both contain $d$ and have the same number $m_i$ of remaining circles in each $C_i$. Write $k_i$ for the number of caps there.
+
+\begin{proposition}\label{lift}
+If the remaining systems have property $(*)$ on each component with $m_i>0$, then the original systems have property $(*)$. The comparison downstairs may cross caps and diagonals.
+\end{proposition}
+\begin{proof}
+We give the construction because the purely smooth matching of \cite[Lemma 3.13]{PI} allows a two-form that need not be closed. The multidegree matters for a separating compression.
+
+\smallskip\noindent\emph{The degeneration.}
+Choose complex structures on the $C_i$ and small coordinate discs at the two cap centers away from all the remaining circles. Plumb by $uv=t$ over a small disc to obtain a proper family $E\to\mathbb D$ with smooth total space, central node $o$ and normalization $\nu:\coprod C_i\to E_0$. The annulus is marked so that $d$ is $|u|=|v|$ at a small positive $t_*$. Outside the neck collars the family is constant. We use a line bundle $A$ on $E$ of high degrees $D_i$ on the normalization components, equal in the separating case, and write $D_0=\sum_i D_i$.
+
+Here are details ensuring that the marking and the horizontal paths are independent of $\lambda$. Choose line bundles on $C_i$ of degrees
+$D_i\ge 2h_i+3(n+1)+1$ with positive curvature of integral $D_i$, Euclidean on the small discs. This follows by prescribing an area form and changing the metric by a potential on the curve. Use local holomorphic frames with metric potentials $|u|^2$ and $|v|^2$, and glue to a trivial bundle on the plumbing region by these frames. There take the potential $|u|^2+|v|^2$. On the $u$-collar use $|u|^2+\chi(|u|)|t/u|^2$ with cutoff one inside and zero outside, and interchange $u,v$ on the other collar. Add $M|t|^2$ to all potentials. The collar curvature is positive vertically at $t=0$, hence on a smaller disc, and a large $M$ makes it positive on the total space. Denote the resulting normalized curvature by $D_0\alpha$, using the convention that curvature represents the first Chern class. The horizontal flow is stationary on the exterior and the neck circle collapses radially to the node.
+
+\smallskip\noindent\emph{A closed form on the relative Hilbert scheme.}
+Put $\mathcal H=\Hilb^n(E/\mathbb D)$. We use the smoothness and critical-set description of \cite[Proposition 3.6 and Theorem 3.10]{PI}, see also \cite[Theorems 2--3]{Ran}. Denote by $A^{[n]}$ the rank-$n$ tautological bundle of sections on the length-$n$ subscheme. Let $N_A$ be the pullback by Hilbert--Chow of the descent of the external product of $A$ on the ordered fibre power. Permutations stabilizing a tuple act trivially on the tensor line. The product metric gives $c_1(N_A)/D_0$ a continuous local potential, with curvature denoted by $\eta_0$. On the locus of distinct support it is the sum of the pullbacks of $\alpha$, restricted to the fibre power, hence positive even if one point is the node. Its potentials are plurisubharmonic everywhere by continuity and removability across the proper analytic subset $B$ of nonreduced schemes.
+
+The line $\det A^{[n]}$ admits a positive metric. To verify this, the evaluations of sections of $A_t$ onto schemes of length at most $n+1$ are surjective. On the smooth fibres this follows by degree. On the central curve an ideal of colength at most $n+1$ at the node contains $\mathfrak m_o^{n+1}$. It suffices to prescribe jets of length $n+1$ on both branches with common constant term, together with the remaining evaluations. The chosen degrees suffice by Riemann--Roch on each component. The same normalization sequence gives $H^1(E_t,A_t)=0$, so the spaces of sections form a vector bundle by base change. For $Z$ of length $n$, $I_Z A_t$ is globally generated. Otherwise a one-dimensional quotient at a point annihilating the global sections gives, by taking the kernel, a length-$n+1$ enlargement of $Z$ contradicting surjectivity. The map to the Grassmannian of evaluation quotients together with the base parameter is an immersion. A tangent vector in its kernel is vertical and preserves the kernel of evaluation to first order. All its generating sections would still vanish on the deformation, forcing the deformation to equal the constant family by flatness and equal length. Trivialize the bundle of sections over a smaller disc and pull back the Pl\"ucker metric, adding a positive base potential.
+
+Protect the compact trajectories of the one collapsing point and the remaining, stationary configurations from both ends, including their limits. They miss $B$. Near $B$ retain the positive determinant metric just constructed, and outside a slightly larger neighborhood disjoint from the protected set use the product metric on the determinant of the separate fibres. The latter is well defined since ordering changes its frame only by sign. Interpolate the metrics by their logarithms and denote the curvature by $\beta$. With $H_0=h+n-1$ take
+\begin{equation}\label{total}
+ \widetilde\Omega=(1-\lambda(D_0-H_0))\eta_0+\lambda\beta .
+\end{equation}
+Near $B$ its continuous potentials are strictly plurisubharmonic. In the transition region strict positivity follows by compactness for small positive $\lambda$, working over a disc with compact closure in the original one. Outside, the form is exactly $(1+\lambda H_0)\sum\alpha$. The smoothing lemma \cite[Lemma 7.5]{PH} with the smooth open set $\mathcal H\sm B$ gives a cohomologous smooth K\"ahler form $\Omega$, unchanged near the protected trajectories. Only the continuous potentials are smoothed in this argument.
+
+\smallskip\noindent\emph{The two restrictions.}
+For a degree-$a$ line bundle $A'$ on a smooth genus-$b$ curve and degree $m>0$,
+\begin{equation}\label{det}
+ c_1(N_{A'})=a\eta,\qquad
+ c_1(\det (A')^{[m]})=(a-b-m+1)\eta+\theta .
+\end{equation}
+On the ordered power add the graphs one at a time in the universal divisor. The kernel of restriction to the preceding sum at step $j$ is the $j$th line twisted by $-\sum_{\ell<j}\Delta_{\ell j}$. This exact sequence of Cartier divisors also holds at collisions. Sum the first Chern classes and apply \eqref{diagonal}. It follows from \eqref{total} that the smooth fibre has class $\eta+\lambda\theta$.
+
+On the critical component $\prod_i\Sym^{m_i}C_i$ the ideal for a divisor $R'$ on the normalization is
+\[
+ I_{R'}=\nu_*\OO(-p_+-p_--R')\subset
+ \mathfrak m_o=\nu_*\OO(-p_+-p_-),
+\]
+where $p_\pm$ are the two preimages of the node. Indeed the quotient of $\mathfrak m_o$ by this ideal is the pushforward of the restriction of $\OO(-p_+-p_-)$ to $R'$. This gives a flat family of length $n$ after adding the length-one quotient at $o$. It agrees with the critical-set identification on the dense open set off the caps and collisions, hence everywhere. Thus $N_A$ restricts with the original degrees $D_i$, whereas the tautological bundle is an extension of the constant node line by the sum of the tautological bundles with each cap subtracted once. Applying \eqref{det} componentwise gives
+\begin{equation}\label{critical}
+ [\Omega_{\rm crit}]=\sum_{m_i>0}(s_i\eta_i+\lambda\theta_i),\qquad
+ s_i=(1+\lambda H_0)D_i/D_0-\lambda(h_i+m_i+k_i-1).
+\end{equation}
+In the connected case $s_1=1$. In the separating case each $s_i$ tends to $1/2$. A degree-zero component is a point. In particular the positive parameters $\lambda/s_i$ on all active components tend to zero. This calculation uses the chosen component of the critical set throughout.
+
+\smallskip\noindent\emph{Transport.}
+Theorem 3.10 of \cite{PI} gives an embedded hypersurface $V$ in the smooth fibre and a circle bundle $\rho:V\to\prod_i\Sym^{m_i}C_i$ over this critical component with
+\[
+ \Omega|_V=\rho^*\Omega_{\rm crit}.
+\]
+On the protected configurations horizontal transport for the sum form is the product of the transports on the individual points. Indeed their horizontal lifts have the same base velocity and the sum pairs trivially with every vertical vector. Hence over each configuration of either end the fibre contains the entire circle obtained by adding $d$. This embedded circle fills the connected circle fibre. In particular the critical end tori are Lagrangian and their inverse images are exactly the prescribed tori.
+
+On the critical product first use the sum of working forms scaled by $s_i$, with parameters $\lambda/s_i$. The hypothesis gives an isotopy there. Interpolate to the actual critical restriction by Lemma~\ref{working}, using \eqref{critical}. Pull back the circle bundle over the resulting isotopy and transport in the interval direction to obtain embeddings of its initial total space. Their images are Lagrangian by the restriction identity. This uses the entire bundle, even when a trajectory meets a cap. If a local vanishing construction starts on a shorter ray, ordinary parallel transport over the regular part extends it to $t_*$, with the same protected trajectories. The marking was fixed before choosing $\lambda$, so Lemma~\ref{working} on the original surface completes the proof.
+\end{proof}
+
+\begin{corollary}\label{shrink}
+For $n=h=g$ and rank $r<g$, a circle $c$ can be replaced by a small circle bounding an empty disc, preserving the span and satisfying $(*)$ for the comparison. The relative form between these two systems is zero.
+\end{corollary}
+\begin{proof}
+By \eqref{graph} the cut surface has $g-r+1$ components of total genus $g-r$. Choose a planar component and an incident edge $c$ leading to another vertex. Such an edge exists since the graph is connected and has at least two vertices. The boundary relation expresses $[c]$ by the remaining classes. After compression of the other $g-1$ circles the chosen side of $c$ is a disc, possibly containing cap centers. Choose a small closed disc in the original interior of that side. In the fully compressed surface isotope $c$ to its boundary. This is a Lagrangian isotopy of circles for every area form. Lift in reverse order by Proposition~\ref{lift}. At a separating step $c$ and its replacement lie on the same side since they still do after all compressions. Other factors stay fixed. Finally an independent subsystem can be chosen among the unchanged curves, so the same completion works at both ends.
+\end{proof}
+
+\begin{corollary}\label{slide}
+A slide of one member of a cut system over another along a band disjoint from the others satisfies $(*)$.
+\end{corollary}
+\begin{proof}
+Compress the circle slid over. The pair of pants defining the slide becomes an annulus by capping its boundary on that circle, using parallel copies if needed. The annulus misses all other circles. The isotopy through the annulus, with all other factors fixed, is Lagrangian for a working form by Lemma~\ref{working} applied to the compact union of its configurations. Lift by Proposition~\ref{lift}.
+\end{proof}
+
+\section{The closed symmetric square}\label{sec:two}
+
+\subsection{Transport and the Torelli group}
+For an orientation-preserving diffeomorphism $f$ use a path $j_s$ from $j$ to $f^*j$, constant on end collars, and glue the last fibre to the first by $f$. Smooth transport gives the monodromy component of the relative symmetric product. For the symplectic version one chooses a family of fibre forms in the indicated class compatible with the gluing and uses Moser transport. We take components in the symplectomorphism group. Perutz's construction \cite[Section 1.1]{PII} also keeps track of a quotient by Hamiltonian maps, which we do not need.
+
+For clarity, fibre forms in a fixed class taming the fibre complex structures form convex sets. Local families exist whenever the class is K\"ahler on each fibre, by extending one representative in a local smooth trivialization and using openness of tameness. The class is locally constant in the cohomology system. A partition of unity gives families over a path or a homotopy of paths, also relative to prescribed data on collars. On intervals the cohomology is constant in a trivialization and Moser primitives may be chosen smoothly, for instance by a fixed Hodge splitting. Two symplectic transports with the same starting identification differ by a path of symplectomorphisms. These facts give independence on components and invariance under isotopy of $f$, since the space of marked complex structures before taking the quotient by diffeomorphisms is contractible. Fix the initial taming form and prescribe its pullback at the other end. Concatenating paths, pulling the next segment back by the preceding marking, gives the group law for monodromy with the corresponding order of composition. These observations also identify the component obtained by transport for a closed relative K\"ahler form with the one used here.
+
+\begin{proof}[Proof of Theorem~\ref{kernel}]
+For a genus-two curve $C$, use $K_C$ to translate $\operatorname{Pic}^2(C)$ to its Jacobian. The Abel map
+\[
+ \Sym^2 C\longrightarrow \operatorname{Jac}(C),\qquad
+ D\longmapsto \OO(D)\otimes K_C^{-1}
+\]
+presents the source as the blow-up at zero. We recall the family argument, compare \cite[Section 3.4.2]{PI} for a nodal degeneration. Riemann--Roch gives a unique divisor away from zero and the pencil $\mathbb P H^0(K_C)$ over zero. The vertical differential is the connecting map for
+\[
+ 0\to\OO\longrightarrow\OO(D)\longrightarrow\OO_D(D)\to0
+\]
+by differentiating the transition functions of the divisor. Its image has annihilator $H^0(K_C(-D))$ under duality. Thus along $D=\operatorname{div}\xi$ it has rank one with image the line annihilating $\xi$, also at a doubled point.
+
+The pencil is a smooth relative divisor. Indeed the maps from the projective bundles of canonical sections are smooth in the parameter, with injective fibre differentials since an infinitesimally unchanged divisor changes a section only by a scalar. In fibrewise holomorphic coordinates varying smoothly, divide the Abel map near zero by a local defining equation of the pencil. The quotient is smooth in the parameter by integration of the normal derivative and is nonzero on the pencil. This lifts the map to the blow-up. On the pencil the lift is the projective isomorphism $[\xi]\mapsto[\operatorname{Ann}\xi]$, with nonzero transverse derivative. It is a fibrewise isomorphism natural under the endpoint gluing. The curve $p+C$ maps to a smooth translate of the theta divisor through zero with multiplicity one. Consequently, for $\Theta$ the pulled-back principal polarization and $e$ the exceptional class,
+\begin{equation}\label{kaehler}
+ \eta+\lambda\theta=(1+\lambda)\Theta-e .
+\end{equation}
+
+If $f$ is Torelli, the marking of the Jacobian closes up without a lattice change. The family of blow-ups therefore comes from a loop in the Siegel space of marked principally polarized abelian surfaces. This space is contractible. Its universal marked torus family has a smooth zero section, and the fibrewise blow-up along it extends the given smooth bundle over a disc. This already proves triviality of smooth monodromy. For the marked-torus blow-up construction compare also \cite[Section 1]{Sm}.
+
+Even over a decomposable polarization the class \eqref{kaehler} is K\"ahler for every $\lambda>0$. To check this, let $B$ be an irreducible curve of multiplicity $m\ge1$ at the origin. Its normalization has genus at least one. Adjunction on the blow-up gives $B^2\ge m(m-1)$, so by the Hodge index theorem
+\[
+ (\Theta\cdot B)^2\ge 2m(m-1)\ge m^2 \qquad(m\ge2).
+\]
+For $m=1$ use integral ampleness. The class is thus positive on strict transforms, positive on the exceptional curve, and has positive square. Apply Nakai--Moishezon for rational $\lambda$, then interpolate. The family of taming forms extends over the disc relative to the boundary by the preceding convex construction. Symplectic transport along radii trivializes the bundle symplectically, so the boundary transport lies in the identity component. Conversely on $\pi_1 X=H$ both monodromies induce $f_*$, which forces a kernel element to be Torelli.
+\end{proof}
+
+\subsection{From the action to tori}
+If $f$ is Torelli and $\beta=f\alpha$, then the two tori satisfy $(*)$ in genus two. Along $j_s$ the configurations of $\alpha$ define a constant family away from the diagonal. Choose forms making this family Lagrangian, starting at a common working form $\omega$ for the two systems and ending at $f^*\omega$. Lemma~\ref{working} gives them for all sufficiently small positive parameters. Pull the family back by symplectic transport from the initial fibre. It joins $T_\alpha$ to the inverse monodromy applied to $T_\beta$. Finish by Theorem~\ref{kernel}.
+
+Suppose now $r=g=2$. Use Corollary~\ref{slide} to make the two ordered oriented bases of $L$ identical in homology. A diffeomorphism taking the first marked cut system to the second exists by the classification of the cut surfaces. Its symplectic matrix in an adapted basis has diagonal blocks $I$, lower left block zero, and upper right block an integral symmetric matrix. Twists in the two initial curves and in a disjoint curve surrounding one bank of each on the cut surface realize all such matrices. Indeed the classes $a_1,a_2,a_1+a_2$ give the three rank-one forms generating the symmetric matrices. Precompose with the appropriate inverse correction to obtain a Torelli map. This proves the full-rank genus-two assertion. The other ranks will follow from the general argument below.
+
+\begin{corollary}\label{common}
+Two complete systems spanning the same lattice and sharing $g-2$ geometric circles satisfy $(*)$ and are smoothly isotopic.
+\end{corollary}
+\begin{proof}
+Compress the common circles, which are jointly nonseparating. For their span $M$ the compressed homology is $M^\perp/M$, and the two remaining pairs are complete systems with common span $L/M$. Apply the genus-two result and lift successively. Isotopy extension gives ambient smooth isotopy.
+\end{proof}
+
+\section{Relative frames of the cores}\label{sec:frames}
+
+Suppose now $r<g$. By Corollary~\ref{shrink} we can compare tori of the form
+\[
+ U_a=\partial B_p+T_a,\qquad
+ k_a:Q=\T^d\longrightarrow X,\qquad
+ k_a(x)=p+\sum_{i=1}^d a_i(x_i),\qquad d=g-1 .
+\]
+Here $B_p$ is a small disc centered at $p$ missing all $d$ circles. Its addition to $T_a$ fills $U_a$ and $k_a$ is the core. Orientations and order identify each circle with $\R/2\pi\Z$. Write $\ell_a:H_1(Q)\to L$ for the homology map of the core. It is onto. Adding the small circle does not change the relative triple form. In dimension four the small-tube implication from homotopic cores to Lagrangian isotopy is also a case of Ivrii's solid-torus criterion \cite[Theorem 6.1]{DGI}, since for a working form split near both fillings the cores determine the homotopy classes of the fillings and the characteristic monodromy on the disc is trivial. In higher dimensions we must compare the framings.
+
+By splitting the two integral epimorphisms and choosing bases of their kernels, linearly reparametrize so $\ell_a=\ell_b=\ell$. The cores are homotopic. Both avoid a common point divisor, and the $g$-skeleton of a torus has the same homotopy classification of maps from a $d$-complex as the torus itself, by cellular approximation of maps and homotopies. This also proves the deficient-rank homotopy assertion by collapsing the small circles. A smooth homotopy of cores can be perturbed relative to its ends to an isotopy. The rank-defect locus for the differential in the $Q$ variables has codimension $2g-d+1>d+1$, and the expected dimension of equal-time double points is $2d+1-2g=-1$.
+
+\subsection{The relative class}
+Use the $d$ images of the coordinate tangent fields and a fixed nonzero vector in $T_pS$ as an ordered complex frame of $k_a^*TX$. Use the analogous frame at the other end. A homotopy $K$ of the cores gives a bundle $E_K$ on $Q\times S^1$ by identifying the endpoint fibres of $K^*TX$ in these frames. For $j\ge1$ put
+\[
+ \sigma_j(K)=\ch_j(E_K)/[S^1]\in H^{2j-1}(Q;\mathbb Q).
+\]
+Here the time direction is last. Positive Chern components have a time factor because they vanish on the seam. Slants add on concatenating cylinders with matching frames. One can see this by trivializing along each interval and multiplying the clutching matrices. After stabilization matrix multiplication represents block sum. Pullback by a linear change of parameters gives the usual pullback on cohomology, since the extra constant matrix in the frame is path connected to the identity over $\C$.
+
+\begin{proposition}\label{relative}
+There is a linear alignment of the two cores and a homotopy between them such that
+\[
+ \sigma_2(K)=\pm\ell^*D_{ab},\qquad \sigma_j(K)=0\quad(j\ge3).
+\]
+For any fixed alignment the slants with $j\ge2$ are independent of the homotopy. For $j=2$ the formula holds for every alignment. The sign is common to the three-coordinate evaluations and depends on the direction of comparison.
+\end{proposition}
+
+\subsection{A tangent formula}
+We first give the calculation in a smooth family of curves over a circle, also allowing a constant family. Let $Y$ be its relative degree-$g$ symmetric product, $\pi$ the projection from the fibre product of $Y$ with the curve family to $Y$, $\xi$ the class of the universal divisor, and $e_v$ the vertical Euler class of the curve. Then
+\begin{equation}\label{grr}
+ \ch(T_vY)=\pi_*\left((\exp\xi-1)\frac{e_v}{1-\exp(-e_v)}\right).
+\end{equation}
+For a direct proof pull back to the ordered fibre power. Its degree $g!$ gives rational injectivity. Let $\gamma_i$ be the graph classes of the ordered points and $b_i=\sum_{j\le i}\gamma_j$. At a divisor $D$ the tangent space is $H^0(\OO_D(D))$, as follows from first-order changes of its local equation. The sheaf of principal parts $\OO(D)/\OO$ has successive quotients $\OO(D_i)|_{\Gamma_i}$ on adding the graphs, where $D_i$ is the partial divisor. The filtration gives vector bundle quotients on pushing forward. Indeed for a cluster of $m$ points with monic equation $P(z)$ the principal parts $z^j/P(z)$ for $0\le j<m$ give smooth local frames even at collisions. The sequences are exact on fibres with constant ranks. The self-intersection class of $\Gamma_i$ is $e_v|_{\Gamma_i}$. Thus
+\[
+ \pi_*\left((\exp b_i-\exp b_{i-1})\frac{e_v}{1-\exp(-e_v)}\right)
+ =\exp(b_i|_{\Gamma_i}).
+\]
+Indeed factor out $\gamma_i$ and restrict the remaining series to the graph. Summation proves \eqref{grr} without requiring a complex structure on the parameter space.
+
+For one fixed surface the formula reads
+\begin{equation}\label{mac}
+ \ch(TX)=g-1+(1-\theta)\exp\eta,\qquad c_2(TX)=\theta^2/2
+ \quad\text{in rational cohomology}.
+\end{equation}
+To see this write $\xi=\eta+\gamma+gP$ with $P$ the surface point class. The mixed component $\gamma$ satisfies $\pi_*(\gamma^2/2)=-\theta$ by the symplectic basis expansion of \eqref{diagonal} applied to the ordered graphs. Substitute $e_v=(2-2g)P$. This also agrees with \cite{Mac}. For a loop of maps starting at a core or a product torus, both $\eta$ and $\theta$ restrict to zero at the starting slice, by a missing point and isotropy. Their pullbacks both have a time factor. Hence all higher slants, $j\ge2$, vanish on the loop. Comparing two cylinders by reversing one proves homotopy independence with fixed end frames.
+
+\subsection{Normalizing the end configurations}
+
+Consider a move involving $k\le2$ circles and the distinguished point, with all other circles fixed. Suppose the active configurations lie in one component $W$ of the complement of the fixed circles, and the two homology maps to $H_1(W)$ agree after an integral linear change of the active variables. Then the active maps of $\T^k$ are homotopic in $\Sym^{k+1}W$. Indeed $W$ retracts onto a graph, so the skeleton argument applies. If $W=S$ remove an unused point first, which leaves first homology unchanged. Adding the fixed factors gives a homotopy with $\sigma_j=0$ for $j\ge2$. Over the product of these disjoint regions the tangent bundle splits. The fixed lines are framed by their tangents and the active bundle with frames glued is pulled back from $\T^k\times S^1$, of dimension at most three.
+
+In particular the distinguished point may be moved anywhere, crossing one circle at a time and counting it as active. An empty small circle can also be moved across another circle. Move the distinguished point into the active region first, and compare the configurations on either side of the crossing there. The small circle has zero class on both sides. A band slide is another allowed move, since its pair of pants gives the required relation in $W$. Finally a circle nullhomologous in the complement of the other circles can be replaced there by a small circle. These are comparisons by maps with end frames. We do not ask for immersions during these moves.
+
+Choose $r$ independent circles in the core. The other edges form a tree in the dual graph. Ignore any circles already converted to small circles, moving them out of the region of the next operation first. At a leaf component $F$ of the remaining tree the incident tree edge $c$ occurs once on $\partial F$. Band the corresponding bank successively to every other boundary bank of $F$, along arcs in the remaining cut surface. In more detail, start with collars of the boundary components and join the growing collar of $c$ to a new collar at each step. The new inner boundary is a slide of the previous one over the circle of that bank. An arc between distinct boundary components leaves the cut surface connected, so the construction continues, even when both banks of another circle occur. At the end the new circle bounds the part of $F$ left over, with one boundary and no other circles in it. Replace it by a small circle. Ignoring this small circle contracts the tree edge. Iteration leaves precisely the chosen basis and $d-r$ small circles.
+
+Slides among the basis circles now align them in homology on the two sides. Small circles can be placed in disjoint discs outside the bands. Even if a band meets auxiliary meridians, the chosen discs slide to a disjoint independent family in the same handlebody, where we can complete them afresh. The changes of basis preserve the completion used for \eqref{cup}, by the disc slides of Section~\ref{sec:cup}. The comparison homotopies use linear changes at each step, hence induce a linear alignment on the original cores. In the resulting normal form the first $r$ columns are the common ordered basis of $L$ and the other columns are zero.
+
+\subsection{Computing the relative class}
+\begin{proof}[Proof of Proposition~\ref{relative}]
+Choose a diffeomorphism $f$ carrying the first normalized configuration to the second, preserving orientations and parametrizations of the independent circles and matching the small discs and distinguished point. Such a diffeomorphism follows by cutting along the independent circles and matching the labeled boundary components. The remaining discs and point can be matched in the connected complement. Only $f_*|_L=\id$ is needed.
+
+Take a homotopy from the second core to the first. Write
+\[
+ M_f=S\times[0,1]/((z,1)\sim(f(z),0)).
+\]
+Vary the complex structure from $j$ to $f^*j$ along the homotopy. We obtain a map $Q\times S^1\to\Sym^g_{S^1} M_f$ pulling the vertical tangent bundle back to a bundle isomorphic to $E_K$. To justify the identification, in the homotopy cylinder first deform the constant path of structures to the chosen path by traversing successive initial portions of it. The underlying configuration spaces are canonically identified topologically. At the ends all points are distinct, so the moving tangent frames glue the pulled-back bundles throughout the deformation. At the last stage choose the second distinguished vector to be the image of the first under $df$. Now the gluing is exactly the vertical differential. A constant change in this vector has no effect.
+
+The pullback of the universal divisor to $Q\times M_f$ has class
+\[
+ \xi=\xi_0+\sum_{i=1}^d x_i A_i,\qquad
+ \xi_0\in H^2(M_f;\Z),\quad A_i\in H^1(M_f;\Z),
+\]
+where here $x_i$ are the coordinate one-classes on $Q$. There is no pure $Q$ term, as a test point off the initial configuration circles and center gives a nowhere-zero section on that slice. Pairing a graph with the product of the $i$th parameter circle and a transverse loop $y$ on $S$ gives
+$A_i(y)=y\cdot[a_i]$, by the local difference coordinate $y(s)-a_i(t)$. Any two extensions differ by a time class, which contributes zero when paired with two others because the surface pairings vanish.
+
+Each factor $\xi$ or $e_v$ uses at least one degree from the three-manifold. Thus \eqref{grr} gives zero for $\ch_j$, $j\ge3$. In $\ch_2$ only the three mixed factors of $\xi^3/6$ survive, giving
+\begin{equation}\label{sigma}
+ \sigma_2=-\sum_{i<j<k}\langle A_i A_j A_k,[M_f]\rangle x_i x_j x_k .
+\end{equation}
+The minus sign comes from moving the three parameter classes to the front. Small circles contribute zero by the freedom to choose the extensions.
+
+To identify the coefficient, take a completion $V$ of the first system and the transported completion $fV$ of the second. Represent the three test classes by a map $P:V\to\T^3$. On the surface cylinder interpolate between $P|_S$ and $P|_S\circ f$, which are homotopic since $f_*$ fixes $L$ and preserves intersection. Closing by $f$ gives three extensions on $M_f$. Alternatively attach $V$ at the bottom and $-V$ via $f$ at the top. The two integrals over the handlebodies cancel, since both maps are copies of $P$ with opposite domain orientations. Thus the same degree computes the triple form of $(V,f^{-1}V)$, equivalently $(fV,V)$ after simultaneously changing the marking by $f$. This proves \eqref{sigma} gives the asserted form up to the common direction sign. Concatenate the normalization homotopies to get the formula on the original cores.
+
+For an arbitrary other linear alignment, pass again through the two normalizations. The resulting linear change on the normalized source has first $r$ rows $(I_r\ 0)$, since the independent basis maps injectively to $H$. Collapse the remaining small factors to their distinct centers. This is a framed comparison in which the angular tangent vector is carried in a trivialization of the disc tangent line along the radius, retaining its nonzero angular coefficient even at the center. Changing that coefficient to a constant in the \emph{end frame} changes the clutching by a line gauge. Its first Chern class has a time factor, so its higher characters vanish. The same argument works after precomposition by any linear map, omitting the constant change-of-basis matrix. The remaining maps and frames depend only on the first $r$ coordinates. They are unchanged by the residual linear reparametrization. This proves the assertion for every alignment.
+\end{proof}
+
+\section{Totally real and Lagrangian comparisons}\label{sec:lag}
+
+\subsection{The obstruction survives reparametrization}
+
+\begin{lemma}\label{reparam}
+For a diffeomorphism $h$ of $\T^m$, changing an end frame by $Dh$ as a complex matrix changes $\sigma_2$ by zero.
+\end{lemma}
+\begin{proof}
+Remove the constant linear part $h_*$ by composing with its inverse. A constant matrix has no complex clutching contribution. We may thus take a lift $\widetilde h(x)=x+b(x)$ with $b$ periodic. The family of zero-preserving fibre homeomorphisms
+\[
+ v\longmapsto\frac{\widetilde h(x+sv)-\widetilde h(x)}{s}\qquad(0<s<\infty)
+\]
+is periodic in $x$ and extends from $Dh_x$ at zero to the identity at infinity. Boundedness of $b$ gives convergence at infinity uniformly on compact sets of vectors. The lift and its inverse are uniformly Lipschitz, so this homotopy extends to the fibrewise one-point compactifications including both limiting parameters. If $B$ is the real bundle clutched by $Dh$, the sphere bundle $S(B\oplus\R)$ is therefore homeomorphic to $\T^{m+1}\times S^m$. Its rational Pontryagin classes vanish by Novikov's theorem \cite{Nov}. Restricting to the zero section gives $p_1(B)=0$, since the base is parallelizable. The complexification has $c_2=-p_1(B)$ and rational $c_1=0$, as required.
+\end{proof}
+
+Suppose the original tori are regularly homotopic through totally real immersions. We may first pass to the small-circle systems, since the reduction is Lagrangian for a form taming $J$, and Lagrangian planes for such a form are totally real. Along the regular homotopy the parameter tangent vectors supply a complex frame. Thus the second slant for the full $\T^g$ with derivative frames is zero. Replace the terminal diffeomorphism by its linear part through a homotopy of maps within the target torus, using its coordinate frame there. The derivative correction has zero second slant by Lemma~\ref{reparam}.
+
+Collapse the two meridians to their centers, using the radial end-frame comparison at the end of Proposition~\ref{relative}. Normalize both cores and collapse the other small factors there as well. All comparison steps have zero second slant. In the normalized variables the first $r$ rows of the remaining change of parameters are again $(I_r\ 0)$, now on $\T^g$. Compare the two resulting framed maps by the construction of \eqref{sigma} with the extra variables constant at disc centers. The slant is independent of the comparison cylinder by \eqref{mac}. On every triple of the first $r$ coordinates it gives, up to sign, the corresponding value of $D$. Thus $D=0$. This argument uses no isotopy assumption on the end diffeomorphism beyond its action on homology.
+
+\subsection{An isotropic isotopy of cores}
+
+\begin{proposition}\label{isocore}
+Suppose $D_{ab}=0$. For any K\"ahler form on $X$ equal to a sum of area forms near both filled tubes, there is a Lagrangian isotopy from $U_a$ to $U_b$.
+\end{proposition}
+\begin{proof}
+Use the homotopy of Proposition~\ref{relative}. All positive Chern character components except possibly $\ch_1$ vanish. The class $c_1(E_K)$ lies in $H^1(Q;\Z)$ times the time class. Change the last frame vector at one end by a phase $Q\to S^1$ realizing the opposite class. This adds the corresponding line clutching class with zero higher characters. The reduced complex $K$-class is now zero, since $K^0$ of a torus is torsion-free and the rational Chern character is an isomorphism after tensoring with $\mathbb Q$. These facts also follow from the suspension splitting of products and Bott periodicity \cite{At}. The rank $g$ is in the stable range on the $g$-dimensional base, by $U(n+1)/U(n)=S^{2n+1}$. The bundle is trivial. A global frame can be adjusted on the seam by pulling the correcting matrix back from $Q$. We therefore have a complex frame throughout the cylinder with the prescribed end frames up to the chosen phase.
+
+Smooth the homotopy and frame relative to the end collars. Apply Hermitian Gram--Schmidt. At the two cores the first $d$ columns undergo real Gram--Schmidt because the cores are isotropic. The last line is orthogonal there by the product condition. Restoring the end triangular real matrices with positive diagonal over collars gives a path of isotropic monomorphisms with the actual endpoint differentials. The isosymplectic immersion theorem \cite[Theorem 16.5.1]{EM}, with source two-form zero, gives a regular homotopy of isotropic immersions between the parametrized cores. Here the target has larger dimension, the formal monomorphisms pull the form back to zero, and the underlying maps all pull the cohomology class back to zero. Only injectivity on path components of the differential map is used.
+
+We may take the path smooth also in time. Here are details in case the immersion theorem is used only to give a continuous path in the smooth topology. At each isotropic immersion on the path the symplectic normal line is trivial. Indeed its first Chern class is that of the pulled-back tangent bundle, since the tangent and cotangent directions together form the complexification of the trivial tangent bundle of $Q$. The pullback class vanishes by homotopy to an end. The neighborhood argument below, without an injectivity requirement between different patches, gives a local symplectic immersion of a neighborhood of the zero section in $T^*Q\times\C$. A sufficiently close immersion lifts near the zero section by the local inverses at the respective source points. After a near-identity reparametrization it is a graph $(x,u(x),z(x))$. Write $\lambda_{\C}=(a\,db-b\,da)/2$ for $z=a+ib$. Isotropy says that $\alpha=\sum u_i\,dx_i+z^*\lambda_\C$ is closed. For $z_s=sz$ take
+\[
+ \sum_i u_{s,i}\,dx_i=s\alpha-s^2 z^*\lambda_\C .
+\]
+These are isotropic graphs all the way to the zero section. The near-identity reparametrization is joined to the identity by short geodesics. Subdivide the path into finitely many such neighborhoods, joining consecutive maps via their common local model and flattening the time parameter at the joins.
+
+We explain the general-position step in this category. For a smooth family $k_t$ of isotropic immersions, uniform local injectivity on the compact cylinder excludes all double points close to the diagonal in $Q\times Q$, also after sufficiently small $C^1$ changes. At a possible collision $(x,y,t)$ choose disjoint source patches about $x,y$ and a short time interval away from the ends. Take the first patch embedded throughout this interval. Postcompose on that patch alone by small Hamiltonian flows supported in a target ball missing the images of a collar of its boundary. Use a time cutoff and Hamiltonian fields spanning the tangent space near the collision. Extension by the original family is smooth and isotropic, while only the first evaluation varies. Finitely many such choices cover the compact collision set. Perform them in sequence with independent parameters, keeping the boundary collars clear by smallness. At zero parameters the two-point evaluation is transverse to the diagonal there. By compactness and parametric transversality an arbitrarily small perturbation gives transverse equal-time double points. Their expected dimension is $-1$, hence there are none. We have an isotropic embedding isotopy.
+
+\smallskip\noindent\emph{Recovering the boundary.}
+Use product symplectic charts at the ends, with the chosen parametrizations on $Q$ and area coordinates on the small discs. We may shrink to round subdiscs, since isotopies of circles inside the discs give Lagrangian products. The model neighborhood is
+\[
+ T^*Q\times\C,\qquad
+ \Omega=d\left(\sum u_i\,dx_i+\tfrac12|z|^2\,d\arg z\right).
+\]
+The symplectic normal plane bundle of the isotropic cylinder, meaning the quotient $(Tk_t)^\omega/Tk_t$ over $Q\times[0,1]$, is trivial from its initial trivialization. Relative to the terminal product chart its extended frame differs by a map to $\operatorname{Sp}(2,\R)$, which retracts onto $S^1$. Adjust it on a collar to a rotation $\psi:Q\to S^1$. Modify the terminal chart by precomposing with
+\begin{equation}\label{twist}
+ (x,u,z)\longmapsto
+ (x,u-\tfrac12 |z|^2\psi^*d\arg,\ \psi(x)z).
+\end{equation}
+This preserves the displayed primitive and matches the normal frame.
+
+For precision, the two charts now extend to a symplectic chart family on a common small neighborhood. Complete the specified tangent and quotient frames to symplectic isomorphisms along the cores, relative to the end charts. The freedom of lifting the quotient is affine in the tangent directions. After a choice of lift, dual partners in its symplectic complement can be made isotropic by the skew part of their pairing matrix, leaving a symmetric shear as the remaining freedom. Thus the completions extend relative to the collars. Use exponential charts to realize the first derivatives, interpolating with the prescribed end charts in exponential coordinates where the first derivatives agree. The pulled-back forms differ from $\Omega$ by closed forms vanishing as tensors along the zero section and vanishing on the end collars. Radial contraction in $(u,z)$ gives primitives vanishing to second order there along the zero section. Relative Moser correction of the linear interpolation fixes the first derivatives and the end charts, on a uniform neighborhood by compactness.
+
+The images of $u=0,\ |z|=\varepsilon$ give the desired path except for the terminal shift in \eqref{twist}. For fixed radius the shift is a closed one-form. Move its graph linearly back to zero. This last step is Lagrangian and need not have zero flux.
+\end{proof}
+
+Apply Lemma~\ref{working} to the union of the two filled tubes, then use Corollary~\ref{shrink} and the finite concatenation assertion. This proves the Lagrangian sufficiency in all deficient ranks and completes the totally real equivalence.
+
+\section{The smooth obstruction and its survival on the boundary}\label{sec:double}
+
+We keep the reduction to small tubes. In the smooth category the problem is to compare a pair of real normal vectors along the core isotopy. A priori the result could depend on the filling used to exhibit the boundary torus. We show that the only obstruction for these framings is a parity in dimension eight and that in its nonzero case no isotopy of the unfilled boundaries exists.
+
+\subsection{Forgetting the complex frame}
+
+\begin{lemma}\label{smoothframe}
+The cores admit an isotopy carrying the normal two-frames into one another up to a rotation in the disc planes whenever $g\ne4$, or when $g=4$ and $\ell^*D_{ab}$ is even. For $g=4$, if $\ell^*D_{ab}$ is odd, the terminal and transported frames differ by the nonzero element of $[\T^3,V_{5,2}]=\Z/2$.
+\end{lemma}
+\begin{proof}
+Here $V_{m,k}$ is the space of ordered orthonormal real $k$-frames in $\R^m$. Take the alignment in Proposition~\ref{relative} and perturb its homotopy rel ends to a core isotopy as in Section~\ref{sec:frames}. Trivialize its complex tangent pullback over the cylinder starting with the initial frame, after orthonormalization. The metric can be chosen of product type near both cores, for instance from Lemma~\ref{working}. Let $\Gamma:Q\to U(g)$ be the terminal frame in this trivialization. Its clutching gives $E_K$ up to the direction of the time coordinate. Rotate the terminal disc frame to remove the determinant as in Proposition~\ref{isocore}. This leaves the boundary set unchanged.
+
+By Proposition~\ref{relative}, the odd Chern character of $\Gamma$ now has only a possible degree-three term, given up to sign by $\ell^*D_{ab}$. More explicitly, under clutching the odd character is the slant of the even character. For each coordinate triple take the projection to $\T^3$, followed by a map of the prescribed integer degree to $S^3=SU(2)$ and the block inclusion into $U(g)$. The degree-three normalization is one up to sign, since the clutching of the identity of $SU(2)$ over $S^4$ is the quaternionic Hopf line with $c_2=\pm1$. Equivalently the clutching on $S^3\times S^1$ is pulled back via the smash product. These factors have no other character terms. Their product is homotopic to $\Gamma$, by torsion-freeness of $K^{-1}(Q)$, the rational Chern character and $d<2g$ in the unitary stable range.
+
+Project a unitary frame to the $d$ real tangent vectors followed by both real directions of its last complex line. This defines
+\[
+ p:U(g)\longrightarrow V_{2g,g+1}.
+\]
+The target is $(d-1)$-connected. For $d\ge4$ each three-dimensional factor projects nullhomotopically and so does their product, since $p(AB)=A p(B)$ allows one to remove factors starting at the right. For $d<3$ there are no such factors.
+
+For $d=3$ the group $\pi_3(V_{8,5})$ is $\Z/2$. Indeed forgetting the last vector gives fibre $S^3$ over the $3$-connected $V_{8,4}$. The boundary map on $\pi_4$ is the Euler number of the remaining oriented four-plane. It is always even since the complement is stably trivial, and it takes value two on the sphere obtained by fixing the first three vectors and varying the fourth in $\R^5$. Thus the inclusion of the fibre reduces degree modulo two. The same proof gives $\pi_3(V_{5,2})=\Z/2$. In dimension three the first obstruction identifies maps into either space with $H^3(Q;\Z/2)$. The projection of the Hopf clutching is nonzero. Otherwise the underlying rank-eight real bundle over $S^4$ would have five independent sections, contrary to $w_4=c_2\bmod 2$. The first obstruction is additive on the projected factors. For instance on $SU(2)\times V_{8,5}$ the action pulls the generating third class back to the sum of the two restrictions, by connectivity and K\"unneth. This computes the obstruction as the asserted parity.
+
+It remains to keep the actual tangent vectors of the moving core. Their orthonormalizations specify a lift problem over the cylinder for
+$V_{2g,g+1}\to V_{2g,d}$. The latter space is $g$-connected, and the cylinder has dimension $g$. Thus any extension of the full frames projects to a map homotopic rel ends to the actual tangent frames. Lift this homotopy rel ends. In the exceptional dimension, after trivializing the normal bundle along the cylinder from the initial product trivialization, the inclusion of $V_{5,2}$ induces the same $\pi_3$ by the homotopy sequence. This proves both assertions.
+\end{proof}
+
+A path of normal two-frames gives a path of small tube boundaries by the tubular neighborhood theorem. One may use any end charts with the given first derivatives. Interpolating in exponential coordinates after shrinking identifies those boundaries by isotopy. Thus Lemma~\ref{smoothframe} proves smooth sufficiency. Its odd case requires $r=3$, since otherwise $D=0$.
+
+\subsection{Closing the comparison}
+
+\begin{proposition}\label{odd}
+In genus four and rank three, odd $D_{ab}$ precludes a smooth isotopy of the unparametrized tori $U_a,U_b$.
+\end{proposition}
+\begin{proof}
+Use the core isotopy to put both tubes over the same core $k:Q=\T^3\to X$. We can take $k$ to be the initial product core. Its normal bundle has the product trivialization by the three transverse directions to the circles and the two directions of the disc. In a fixed small tubular chart the two boundaries are circles of equal radius in two-frames over $Q$ differing by the nonzero class of Lemma~\ref{smoothframe}. We may take the first frame constant. Since a map $Q\to S^4$ is nullhomotopic, make the first vector of the second frame constant as well. The frames are now $(e_1,e_2)$ and $(e_1,v(x))$, with $v:Q\to S^3\subset e_1^\perp$ of odd degree. These homotopies of frames realize isotopies of the corresponding boundaries.
+
+Assume a return isotopy of the second boundary to the first. Together with a comparison over the common core it gives an end reparametrization $h$ of $Q\times S^1$. Both inclusions agree on $H_1$ and their kernel is precisely the meridian $\Z m$, by rank three. The induced map of $h$ is therefore the identity modulo $\Z m$, with $m\mapsto\pm m$. We can arrange $h_*=\id$ by precomposing the return parametrization by
+\[
+ (x,t)\longmapsto (x,\pm t+\lambda(x))
+\]
+with the inverse action on homology, for a circle-valued $\lambda$ on $Q$. This replaces the terminal comparison frame by its right action by a map to $O(2)$. Such a change preserves the mod-two obstruction. A fixed reflection induces the identity on the order-two group, and the rotation action on $V_{5,2}\times S^1$ pulls the third class back from the first factor since $V_{5,2}$ is $2$-connected. Deform the new frame once more to the displayed normal form, adjoining the reverse frame path to the return isotopy. The induced homology action is still the identity.
+
+Take $-e_2$ to be a regular value of $v$. On the comparison cylinder use the following maps in the tubular chart for $0\le s\le1$,
+\begin{equation}\label{model}
+ (x,t)\longmapsto
+ \left(x,\varepsilon\cos t\,e_1+\varepsilon\sin t\,w(x,s)\right),
+ \qquad w(x,s)=(1-s)e_2+sv(x).
+\end{equation}
+Make the family constant on end collars by a reparametrization that is strictly increasing in the middle. Close it by the return isotopy, also constant on end collars, retaining time as a target coordinate. This gives
+\[
+ F=(G,\mathrm{time}): N^5\longrightarrow X\times S^1
+\]
+on the mapping torus of $h$ or its inverse. Since $h_*=\id$ on $H_1$, $h$ is homotopic to the identity. Thus $N$ is homotopy equivalent over the circle to $\T^4\times S^1$. Equivalently the four fibre one-classes extend, and together with the time map they give an isomorphism on fundamental groups of aspherical spaces.
+
+An off-diagonal coincidence of $F$ requires $w=0$, hence $s=1/2$ in the original parameter and $v(x)=-e_2$. At each such zero the distinct points have angles $t,-t$, with $t\ne0,\pi$. The derivative of $w$ in $(x,s)$ is invertible there. In local coordinates the sheets are transverse since their derivatives in the $w$ directions differ by $2\varepsilon\sin t$ times the identity, and the cosine coordinate has nonzero derivative. Rank drops occur only at the two excluded angles over the zeros.
+
+\smallskip\noindent\emph{A nonsingular test.}
+Extend the meridian map $e^{it}$ on the comparison cylinder to a smooth map $N\to S^1$. On the return part the prescribed end maps are homotopic because $h_*=\id$. Take a regular value $e^{i\alpha}$ with $0<\alpha<\pi$ and let $A^4$ be its inverse image. Then $F$ is immersive on a neighborhood of $A$, and $A$ meets exactly one preimage of each coincident pair at this angle, once for each zero of $w$. The pair of maps $F|_A,F$ is transverse at those distinct preimages, by the same derivative calculation with the other angle free.
+
+All intersection numbers in the rest of the proof have coefficients $\F_2$. The intersection number of $F_*[A]$ and $F_*[N]$ is
+\begin{equation}\label{self}
+ \#v^{-1}(-e_2)+
+ \left\langle w_4(F^*T(X\times S^1)-TN),[A]\right\rangle .
+\end{equation}
+Indeed the inverse image of the target diagonal in $A\times N$ consists of the transverse points just found and the graph of $A\hookrightarrow N$. Along this graph the intersection is clean with excess bundle $F^*T(X\times S^1)/dF(TN)$ of rank four. A small generic normal displacement counts its mod-two Euler class. Compactness excludes new intersections outside neighborhoods of these sets. In particular no self-intersection formula at a singular point is needed.
+
+The Wu formula gives $w(TN)=1$ since $N\simeq\T^5$. Let $u$ be the time one-class. On a fibre $G^*\theta=0$ by isotropy, so integrally $G^*\theta$ is a multiple of $u$ in the exterior algebra. Its square is zero and $H^4(N;\Z)$ is torsion-free. Equation~\eqref{mac} gives $G^*c_2(TX)=0$, and the second term of \eqref{self} vanishes.
+
+\smallskip\noindent\emph{The homological intersection.}
+The slice torus bounds, so by K\"unneth $\PD(F_*[N])$ is the product of the target time class with $b=\PD_X(G_*[N])\in H^3(X;\F_2)$. We claim $G^*b$ restricts to zero on a fibre. Among the four coordinate three-tori the ones involving the meridian bound in the filled tube. The other represents $k_*[Q]$. With $\xi_a$ the one-class on $X$ given by intersection with $a$ on $S$, we have
+\[
+ \PD_X(k_*[Q])=\eta\,\xi_{a_1}\xi_{a_2}\xi_{a_3}.
+\]
+Indeed the three incidence cycles are the pushforwards by addition of $a_i\times\Sym^3S$, as can be tested by moving one point. In their joint intersection with the point divisor at $p$ the four supports are disjoint and exhaust the degree. Thus all four points are distinct, their assignments are unique and the intersection is transverse. This proves the identity even though the individual incidence maps can have multiple preimages elsewhere.
+
+Each $G^*\xi_{a_i}$ is a multiple of $u$, since its restriction to the fibre vanishes by isotropy. Hence the displayed product pulls back to zero on $N$. Duality gives $\langle b,k_*[Q]\rangle=0$, as claimed. Now $u\,G^*b=0$, so the intersection number in \eqref{self} is zero. Its computed value is odd, a contradiction.
+\end{proof}
+
+Together with Corollary~\ref{shrink}, Propositions~\ref{homfull}, \ref{isocore} and~\ref{odd} and the genus-two comparison prove Theorem~\ref{main}.
+
+\section{Realizations and consequences}\label{sec:ex}
+
+\begin{proof}[Proof of Corollary~\ref{realize}]
+An integral basis of a primitive isotropic sublattice extends to a symplectic basis, by splitting off dual pairs successively. The surjectivity of the symplectic representation of the mapping class group therefore allows us to work with $r$ standard meridians $a_1,\ldots,a_r$. Add $g-r$ small circles for a reference system $\alpha$. For $r<3$ the parameter group is zero.
+
+For any ordered triple of distinct chosen handles, put a genus-three diagram of $\T^3$ on their subsurface with one boundary component. Such a diagram comes from the product handle decomposition of three circles with one zero-handle, three one-handles, three two-handles and one three-handle, removing a disc away from the curves. Identify the first cut system with the three standard meridians. The second has the same span, since $H_1(\T^3)$ has rank three and both meridian sublattices are primitive. Slide on the second side to match the ordered homology basis. A diffeomorphism $f$ supported on that subsurface takes the first three curves to the second. This follows by matching the cut surfaces rel the extra boundary. Choose auxiliary small circles outside the support whenever present.
+
+Complete both systems with the same unused standard meridians. The resulting splitting gives $\T^3\#^{\,g-3}(S^1\times S^2)$, with the convention that no summand is added for $g=3$. The three selected test classes give a basis on the first summand and the others vanish there. Thus $D_{\alpha,f\alpha}$ is the corresponding elementary alternating form up to sign. Each such $f$ fixes $L$ pointwise. Lemma~\ref{well} gives
+\[
+ D_{\alpha,ff'\alpha}=D_{\alpha,f\alpha}+D_{\alpha,f'\alpha}
+\]
+for any two such maps. These maps can all be based on the same standard system. Indeed a regular neighborhood of the chosen handles joined by bands misses the other meridians and finitely many small discs. Taking inverses and products realizes every integral form. Changing the reference system translates the parameter by Lemma~\ref{well}. Additivity also identifies the relative form of any two systems with the difference of their parameters. The classification and parity assertions now follow from Theorem~\ref{main}. We give the promised nonseparating representatives next.
+\end{proof}
+
+\begin{example}[Four circles without a parallel pair]\label{four}
+Start with the two homologically aligned cut systems of the genus-three diagram of $\T^3$. Add a handle in a common unused disc. On each side the complement cut along the three meridians is a genus-one surface with six boundary components. Choose one bank of each meridian consistently with the three orientations, and join these three boundary collars by two bands along a tree. Each connecting arc joins different boundary components and leaves the remaining surface connected. The union is a four-holed sphere. Its fourth boundary $c$ can be oriented so that
+\[
+ [c]=a_1+a_2+a_3 .
+\]
+The resulting four classes on the two sides agree term by term, any three form an integral basis of their span, and no class is zero or equal up to sign to another. Consequently all four circles are nonseparating and pairwise nonparallel. Delete $c$ on each side and complete with the common meridian of the added handle. These completions need only avoid the three retained circles. The glued manifold is $\T^3\#(S^1\times S^2)$, so the relative form evaluates to $\pm1$ on the ordered basis. The tori are homotopic and are not smoothly isotopic. In particular the two possible parities are both attained without a nullhomologous factor.
+\end{example}
+
+\begin{corollary}\label{infinite}
+In $\Sym^4 S_4$, where $S_4$ denotes a closed genus-four surface, one fixed K\"ahler form admits infinitely many pairwise non-Lagrangian-isotopic tori in a single smooth isotopy class.
+\end{corollary}
+\begin{proof}
+Use the even powers of the genus-three map above with $r=3$. To avoid any uniformity issue for the area forms, fix a K\"ahler form $\omega$ in $\eta$. Choose for each torus a K\"ahler form in $\eta$ making it Lagrangian, by the smoothing in Lemma~\ref{working} at $\lambda=0$. Transport each torus to $\omega$ by Moser along the straight segment. The resulting tori need no longer be products. They remain in their common smooth class.
+
+At every time along each Moser path the transported torus is Lagrangian for the current K\"ahler form. Thus it is totally real for the same complex structure $J$ throughout the transport. A Lagrangian isotopy in $\omega$ between two transported tori would give a totally real regular homotopy between the originals. This contradicts Theorem~\ref{main}, since the even integers are distinct.
+\end{proof}
+
+\subsection{A consequence for Heegaard diagrams}
+In genus two, independent isotopy of the two tori in the closed target loses information about the glued three-manifold. For example, Yu \cite[Corollary 1.2]{Yu} constructs a Torelli element for a genus-two splitting of $S^3$ whose positive powers give integral homology spheres of correction term $-2n$ for $n\ge1$, with the gluing convention there. The correction terms are Yu's computation. In the corresponding diagrams one system is fixed and the other moves by powers of a Torelli element, or its inverse depending on the marking. Theorem~\ref{main} puts the moving torus in one smooth class, and in one Lagrangian class for any finite part of the sequence using a common sufficiently small positive parameter. No simultaneous isotopy of the ordered pair is asserted.
+
+The first unresolved full-rank question can thus be posed already for three handles. If two complete cut systems on $S_3$ have the same lattice and their glued manifold has zero triple form, must their tori be smoothly isotopic in $\Sym^3 S_3$? The homotopy proof of Section~\ref{sec:full} supplies no control on double points of a homotopy through maps of this dimension. The normal-disc construction used in deficient rank depends on a planar complementary component with an edge leading to a different component, which does not exist for a cut system.
+
+\section*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used to develop mathematical arguments, explore examples and possible counterexamples, search and compare the literature, check proofs, and draft and revise this manuscript. Separate AI-assisted reviews examined the main arguments. Independent verification by a human mathematician remains pending.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{At} M.~F. Atiyah, \emph{$K$-theory}, W. A. Benjamin, 1967.
+
+\bibitem{K3} R.~\.I. Baykur, R.~C. Kirby and D. Ruberman (eds.),
+\emph{K3 --- A new problem list in low-dimensional topology}, preliminary version, 2026, \href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf\#page=127}{Problem 2.48}, p.~127, contributed by R. Lipshitz and T. Perutz.
+
+\bibitem{BR} M. B\"okstedt and N.~M. Rom\~ao, On the curvature of vortex moduli spaces, \emph{Math. Z.} \textbf{277} (2014), 549--573. \arx{1010.1488}.
+
+\bibitem{Clark} C. Clarkson, Three-manifold mutations detected by Heegaard Floer homology, \emph{Algebr. Geom. Topol.} \textbf{17} (2017), 1--16.
+
+\bibitem{DGI} G. Dimitroglou Rizell, E. Goodman and A. Ivrii, Lagrangian isotopy of tori in $S^2\times S^2$ and $\C P^2$, \emph{Geom. Funct. Anal.} \textbf{26} (2016), 1297--1358. Theorem numbering from \arx{1602.08821v2}.
+
+\bibitem{DT} A. Dold and R. Thom, Quasifaserungen und unendliche symmetrische Produkte, \emph{Ann. of Math.} (2) \textbf{67} (1958), 239--281.
+
+\bibitem{EM} Y. Eliashberg and N. Mishachev, \emph{Introduction to the $h$-principle}, Graduate Studies in Mathematics \textbf{48}, American Mathematical Society, 2002.
+
+\bibitem{HM} K. Habiro and G. Massuyeau, From mapping class groups to monoids of homology cobordisms: a survey, in \emph{Handbook of Teichm\"uller theory}, vol.~III, European Mathematical Society, 2012. \href{https://massuyea.perso.math.cnrs.fr/papers/survey.pdf}{Author version}.
+
+\bibitem{KS} S. Kallel and P. Salvatore, Symmetric products of two dimensional complexes, \emph{Contemp. Math.} \textbf{407} (2006), 147--161. Numbering from \arx{math/0510176}.
+
+\bibitem{Kay} M. Kayali, Triple-cup product forms of 3-manifolds and Heegaard diagrams, \emph{Canad. J. Math.}, \href{https://doi.org/10.4153/S0008414X26102661}{published online 6 November 2026}. Numbering from \arx{2604.13999v2}.
+
+\bibitem{Lek} Y. Lekili, Heegaard--Floer homology of broken fibrations over the circle, \emph{Adv. Math.} \textbf{244} (2013), 268--302. Numbering from the \href{https://lekili.duckdns.org/research/HF+QFH.pdf}{author version}.
+
+\bibitem{Lev} J. Levine, The Lagrangian filtration of the mapping class group and finite-type invariants of homology spheres, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{141} (2006), 303--315. \arx{math/0408310}.
+
+\bibitem{Mac} I.~G. Macdonald, Symmetric products of an algebraic curve, \emph{Topology} \textbf{1} (1962), 319--343.
+
+\bibitem{Mass} G. Massuyeau, Splitting formulas for the LMO invariant of rational homology three-spheres, \emph{Algebr. Geom. Topol.} \textbf{14} (2014), 3553--3588.
+
+\bibitem{Nov} S.~P. Novikov, Topological invariance of rational Pontrjagin classes, \emph{Dokl. Akad. Nauk SSSR} \textbf{163} (1965), 298--300. \href{https://homepage.mi-ras.ru/~snovikov/19.pdf}{English translation}.
+
+\bibitem{OS} P. Ozsv\'ath and Z. Szab\'o, Holomorphic disks and topological invariants for closed three-manifolds, \emph{Ann. of Math.} (2) \textbf{159} (2004), 1027--1158.
+
+\bibitem{PI} T. Perutz, Lagrangian matching invariants for fibred four-manifolds I, \emph{Geom. Topol.} \textbf{11} (2007), 759--828.
+
+\bibitem{PII} T. Perutz, Lagrangian matching invariants for fibred four-manifolds II, \emph{Geom. Topol.} \textbf{12} (2008), 1461--1542.
+
+\bibitem{PH} T. Perutz, Hamiltonian handleslides for Heegaard Floer homology, in \emph{Proceedings of the 14th G\"okova Geometry--Topology Conference}, 2008. Numbering from \arx{0801.0564v2}.
+
+\bibitem{Ran} Z. Ran, A note on Hilbert schemes of nodal curves, \emph{J. Algebra} \textbf{292} (2005), 429--446. \arx{math/0410037}.
+
+\bibitem{Sm} G. Smirnov, Symplectic mapping class groups of blowups of tori, \arx{2208.07916v2}, 2023.
+
+\bibitem{Vera} A. Vera, Johnson--Levine homomorphisms and the tree reduction of the LMO functor, \arx{1712.00073}.
+
+\bibitem{Yu} H. Yu, Correction terms of Torelli surgeries in genus two, \arx{2612.08111}, 2026.
+\end{thebibliography}
+\end{document}

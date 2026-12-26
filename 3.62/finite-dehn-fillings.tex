@@ -1,0 +1,349 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=5.86in,textheight=8.82in,centering,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,59,91}
+\usepackage[colorlinks,allcolors=navy,pdfauthor={},pdftitle={A finite set of Dehn fillings determines ungraded Heegaard Floer homology}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HF}{\mathit{HF}}
+\newcommand{\red}{\HF_{\mathrm{red}}}
+\newcommand{\hatF}{\widehat{\HF}}
+\newcommand{\spc}{\operatorname{Spin}^c}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\CF}{\mathit{CF}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title[A finite set of Dehn fillings]{A finite set of Dehn fillings determines ungraded Heegaard Floer homology}
+
+\newcommand{\La}{\Lambda}
+\newcommand{\la}{\lambda}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eul}{\mathfrak e}
+\begin{abstract}
+For any rational homology solid torus, a finite set of Dehn fillings determines the ungraded minus Heegaard Floer modules of all its rational homology sphere fillings. We give an explicit set using one ordinary filling and a generic local system at the rational longitude. The multiplicities of all finite cyclic summands are integral linear on a common finite fan. In particular the $U$-torsion exponents are uniformly bounded, and we give an exact finite formula for their maximum. Two ordinary hat ranks suffice to test whether the longitude filling contains a nonseparating sphere. We obtain the fan by proving that every truncated Floer rank extends to an integral sum of absolute values of linear forms and controlling the changes of slope simultaneously at all truncation orders.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix a compact connected oriented three-manifold $M$ with torus boundary and the rational homology of a solid torus. The surgery problem asks how the Floer groups of $M(v)$ vary as the slope $v$ ranges over the primitive lattice vectors in $H_1(\partial M;\Z)$, taken up to sign. We study the ungraded $\F[U]$-module $\HF^-$, summed over all $\spc$ structures, with $\F=\Z/2$.
+
+Write $\la$ for a primitive rational longitude, and choose $\mu$ so that $\mu,\la$ form a basis. Write $v=p\mu+q\la$. For $p\ne0$, the filling is a rational homology sphere and
+\[
+ h(v)=|H_1(M(v);\Z)|=h|p|,\qquad h=h(\mu).
+\]
+Indeed the relation imposed on the free quotient of $H_1(M;\Z)$ is multiplied by $p$ relative to the one for $\mu$. In the decomposition
+\begin{equation}\label{decomp}
+ \HF^-(M(v))\cong \F[U]^{h|p|}
+ \oplus\bigoplus_{j\ge1}\big(\F[U]/U^j\big)^{m_j(v)}
+\end{equation}
+the torsion is isomorphic up to grading to $\red(M(v))$ by the infinity exact sequence \cite{OS}. Its size and largest exponent are
+\[
+ B(v)=\sum_j j m_j(v),\qquad
+ \eul(v)=\max\big(\{0\}\cup\{j:m_j(v)>0\}\big).
+\]
+
+\begin{theorem}\label{fan}
+There is a finite rational fan in $H_1(\partial M;\R)$, containing the longitude line as a union of rays, such that every $m_j$ agrees on the primitive nonlongitudinal vectors in each cone with an integral linear function. There is a common finite bound on $\eul(v)$. In particular the ordinary ungraded modules of finitely many nonlongitudinal fillings determine all the modules in \eqref{decomp}.
+\end{theorem}
+
+For instance, if $x,y$ lie in the same closed cone and $v=ax+by$ for nonnegative integers $a,b$, with $x,y,v$ primitive and nonlongitudinal, then
+\[
+ \HF^-(M(v))\cong\HF^-(M(x))^{\oplus a}\oplus\HF^-(M(y))^{\oplus b}.
+\]
+The fan is invariant under negation. By a fan we mean a finite collection of closed pointed sectors with common boundary rays and their faces covering the plane. Additional subdivisions are harmless.
+
+We give an explicit form of the finite set. In Section~\ref{long} we associate a finite list of positive integers $\ell_i$ to $M(\la)$ by twisting along the filling core with coefficients in $\F(t)$. Equivalently these are the finite block lengths of its generically twisted completed minus homology. This list does not use the ordinary rank at the longitude. Put
+\begin{equation}\label{data}
+ S=\sum_i\ell_i,\quad T=\max(\{0\}\cup\{\ell_i\}),\quad
+ B=B(\mu),\quad D=2B+Th.
+\end{equation}
+
+\begin{theorem}\label{list}
+If $S>0$, set
+\[
+ \mathcal P=\{p\mu+q\la:1\le p\le2S,\ |q|\le D,\ \gcd(p,q)=1\}.
+\]
+The modules on $\mathcal P$ and the list $(\ell_i)$ determine \eqref{decomp} for all $p\ne0$. Moreover
+\begin{equation}\label{max}
+ \max_{v\ne\pm\la}\eul(v)
+   =\max\left(T,\max_{v\in\mathcal P}\eul(v)\right)
+   \le S(4B+Th).
+\end{equation}
+If $S=0$, every module in \eqref{decomp} is the direct sum of $|p|$ copies of the module for $\mu$.
+\end{theorem}
+
+Here and below a maximum over slopes refers to primitive vectors. If the maximum on $\mathcal P$ is below $T$, the slope $\mu+(D+1)\la$ attains $T$. There is also a procedure using only ordinary fillings, with a stopping test that is guaranteed to terminate (Section~\ref{applications}).
+
+\subsection{Truncated ranks}
+For $c\ge1$ define
+\[
+ K_c(v)=\sum_j \min(c,j)m_j(v),\qquad
+ J_c(v)=ch|p|+2K_c(v).
+\]
+Then $K_c$ is the dimension of the kernel of $U^c$ on the reduced group. By the exact sequence of multiplication by $U^c$,
+$J_c(v)=\dim_{\F} H(\CF^-(M(v))/U^c)$.
+In particular $J_1$ is the hat rank. Our main structural input is the following statement.
+
+\begin{theorem}\label{norm}
+For every $c\ge1$ the function $J_c$ has a unique continuous positively homogeneous extension to the boundary plane. This extension is a seminorm of the form
+\begin{equation}\label{weights}
+ J_c(v)=\sum_{i} w_{ic}\,|\det(v,v_{ic})|
+\end{equation}
+with finitely many pairwise distinct unoriented primitive directions $v_{ic}$ and positive integer weights $w_{ic}$. Its value at $\la$ is $2\sum_i\min(c,\ell_i)$. All the seminorms have the same kernel.
+\end{theorem}
+
+The proof starts with the integer surgery exact triangle with cyclic coefficients. It controls the values at consecutive rational slopes on one side of the longitude. The difficulty in passing through the longitude is that ordinary homology there may have a different rank from the limiting value. We use all finite cyclic systems at once, by specialising a single Laurent polynomial complex. Its torsion controls the error in replacing the cyclic ranks by a linear function. This gives both the limiting slope and a sign constraint on the intercepts of the two tails. The integrality forced by the filling lattice then turns convexity into \eqref{weights}. A uniform bound on the generically twisted ranks lets us bound both coordinates of every possible change of slope simultaneously for all $c$.
+
+\subsection{Comparison with earlier work}
+The immersed curves of Hanselman, Rasmussen and Watson \cite{HRW} describe the hat invariant under torus gluing. In particular the constant hat ranks along $\mu+k\la$ characterise Heegaard Floer homology solid tori \cite[Proposition 1.2]{ALL}. Alishahi, Lidman and Lipshitz \cite[Theorem 1.1 and Proposition 1.2]{ALL} identify this condition with the presence of a nonseparating sphere in the longitude filling. We obtain a two-slope test and the repetition of the entire ungraded module in this case.
+
+For knots in $S^3$, Gainullin \cite[Theorem 3]{Gain} bounds reduced torsion exponents for all rational surgeries in terms of knot genera and notes an analogous bound for knots in rational homology L-spaces \cite[p.~1943]{Gain}. Our bound uses different input and is not intended to sharpen the genus estimate there. The uniform fan and the maximum formula concern all rational homology solid tori, without an L-space hypothesis on an ambient filling. The integer surgery input is due to Manolescu and Ozsv\'ath \cite[Section 11.3]{MO}, and is also the integral case of the rational triangles of Nahm \cite[Theorem 1.1(1)]{Nahm}. The new issue here is to extract simultaneous information about every slope and every finite block from these triangles. The results do not identify the absolute gradings or label the summands by structures.
+
+\section{Cyclic coefficients and convexity}\label{triangles}
+Let $R=\F[[U]]$. For a finitely generated $R$-module $A$ use the notation
+\[
+ \Phi_c(A)=\dim_{\F} A/U^c A+\dim_{\F} A[U^c].
+\]
+On the homology of a free complex this gives the dimension of homology after truncating the complex, by the multiplication sequence. In particular completion makes no difference to $J_c$ in \eqref{decomp}.
+
+\begin{lemma}\label{phi}
+If $A\to B'\to C\to A$ is cyclically exact over $R$, the three values of $\Phi_c$ satisfy the triangle inequalities. Furthermore
+\[
+ \Phi_c(B')=\Phi_c(A)+\Phi_c(C)\quad\text{for every }c\ge1
+\]
+if and only if $C\to A$ vanishes and $0\to A\to B'\to C\to0$ splits over $R$.
+\end{lemma}
+\begin{proof}
+For a short exact sequence $0\to X\to B'\to Y\to0$, the snake lemma for $U^c$ gives
+\[
+ \Phi_c(B')=\Phi_c(X)+\Phi_c(Y)-2r_{B'},\qquad
+ r_{B'}=\rk\big(Y[U^c]\to X/U^c X\big).
+\]
+For the cyclic sequence denote the images in order by $X,Y,Z$. Use $r_A,r_C$ for the analogous ranks. Then
+\begin{equation}\label{slack}
+ \tfrac12\big(\Phi_c(A)+\Phi_c(C)-\Phi_c(B')\big)
+ =\Phi_c(Z)+r_{B'}-r_A-r_C\ge0 ,
+\end{equation}
+since $r_A\le\dim Z/U^cZ$ and $r_C\le\dim Z[U^c]$. Rotate for the other inequalities.
+
+Suppose there is equality for every $c$. Dividing by $c$ and passing to the limit gives additivity of free ranks, so $Z$ has rank zero. Every lift in $A$ of a torsion element of $X$ is now torsion. For sufficiently large $c$ this makes $r_A=0$. By \eqref{slack} equality forces $\dim Z/U^cZ=0$, whence $Z=0$. The remaining connecting maps $C[U^c]\to A/U^cA$ all vanish. For a cyclic factor $R/U^j$ in $C$, its generator thus lifts to an element killed by $U^j$ in $B'$ by adjusting a lift by an element of $A$. Lifting free generators as well gives a section. The converse follows by additivity.
+\end{proof}
+
+\subsection{The surgery input}
+Suppose $x,v$ are an integral basis and $y=nv-x$, $n>0$. In $M(v)$ take the filling core as a knot, with meridian $v$. The other two slopes are integral framings differing by $n$, represented by $-x$ and $y$ after choosing the compatible sign and interchanging $x,y$ if necessary. The completed minus groups of $M(x),M(y)$ and the group of $M(v)$ with coefficients $\F[\Z/n]$ twisted along the core occur in a cyclic exact sequence of $R$-modules. We use \cite[Section 11.3, Proposition 11.5]{MO}. For a homologically essential core the extension of the proof is indicated there. The triangle also follows directly from \cite[Theorem 1.1(1)]{Nahm} with surgery parameter $n/1$ and the cyclic local system of \cite[Section 3.4, (3.6)]{Nahm}. In that formulation the knot is the distinguished component of a framed link in an integral homology sphere. This imposes no restriction here. Present the ambient three-manifold by surgery in $S^3$, isotope the knot off the dual link and include it with the prescribed framing. The other components present the ambient manifold and changing the distinguished framing by $n$ gives the two required surgeries.
+
+More precisely take the diagram of \cite[pp.~2933--2936]{MO} with a single pair $w,z$ on the knot and no free basepoints. The local system uses the evaluation of $H^1(M(v);\Z)$ on the core and reduction modulo $n$. With the $w$ convention, a disc $\phi$ carries weight
+\begin{equation}\label{disk}
+ U^{n_w(\phi)} t^{n_w(\phi)-n_z(\phi)},\qquad t^n=1 .
+\end{equation}
+Reversing the sign of the exponent of $t$ gives the same dimensions. The truncated cone version is \cite[Proposition 11.6]{MO}, with the quotient by $U^c$. Lemma~\ref{phi} permits us to work directly on the homology triangle. In particular no exactness of ordinary tensor reduction of the sequence is assumed.
+
+When $v$ is nonlongitudinal, $H^1(M(v);\Z)=0$. Equivalently the exponent of $t$ is a difference of integer potentials on generators. The difference on discs with common ends is a sum of a periodic contribution, zero since $H_2(M(v);\Z)=0$, and a whole-surface contribution, also zero. Rescaling the generators by powers of $t$ therefore trivialises the coefficient system. The third value of $\Phi_c$ is $nJ_c(v)$, even if the core has nonzero finite order. In particular for nonlongitudinal $x,v,y$ we have
+\begin{equation}\label{convex}
+ nJ_c(v)\le J_c(x)+J_c(y).
+\end{equation}
+
+\begin{lemma}\label{convexlemma}
+For $p>0$ the function
+\[
+ f_c(q/p)=J_c(p\mu+q\la)/p
+\]
+on reduced fractions extends uniquely to a finite continuous convex function on $\R$.
+\end{lemma}
+\begin{proof}
+Include any three rational points of interest in a finite increasing list of reduced fractions between integral endpoints, with adjacent determinant one. For example take all fractions up to a sufficiently large denominator in the interval, using the Farey subdivision between consecutive integers. For any consecutive triple of vectors $x,v,y$ one has $x+y=nv$ for a positive integer $n$, since both adjacent determinants are one and the first coordinates are positive. Inequality \eqref{convex} says precisely that the value at the middle slope is at most the affine interpolation between its neighbours, with weights proportional to the outer first coordinates. Thus the polygonal line is convex and the original triple satisfies convexity. On each compact interval, slopes of secants are bounded using two fixed rational subintervals outside it, one on either side. This gives the continuous extension.
+\end{proof}
+
+\section{The longitude and the limiting slopes}\label{long}
+
+Let $Y_0=M(\la)$ and let $K$ denote its filling core. Then $b_1(Y_0)=1$ and $[K]$ projects nontrivially to the free quotient, as the image of a dual slope $\mu$. Let $\La=\F[t,t^{-1}]$ and $E=\F(t)$.
+
+\subsection{A single Laurent complex}
+Fix $c$. Retain the integer exponent in \eqref{disk} and reduce modulo $U^c$ to obtain a finite free $\La$-complex $D_c$. We recall the finiteness and coefficient details. Use a pointed admissible diagram with a second point specifying the core, as in \cite[Section 4]{OSd} and \cite[Section 8]{OS}. Winding can be arranged so every nonzero periodic domain of basepoint multiplicity zero has both signs. Here the group of such domains has rank one, so it suffices to arrange both signs on a generator. For fixed ends and fixed $n_w<c$ there are only finitely many nonnegative domains. Otherwise the difference direction, after normalisation along an unbounded sequence, would give a nonzero nonnegative periodic direction. Hence the matrices at each fixed power of $U$ have Laurent polynomial entries. This construction also gives a single completed differential over $\La[[U]]$ for all orders.
+
+The exponent is the evaluation on $K$ of the additive assignment for twisted coefficients up to a difference of generator potentials. Indeed on periodic domains both are the intersection with the core, and both vanish on the whole surface. Thus the cyclic specialisations are the systems of \cite[Sections 11.2--11.3]{MO}, independent of auxiliary choices of framing. The chain identity can also be checked after reduction modulo $t^n-1$ for every $n$, since no nonzero Laurent polynomial vanishes in all those quotients.
+
+Write $R_c=\dim_E H(D_c\otimes_\La E)$, and let $P_i$ be the torsion invariant factors of $H(D_c)$ over $\La$, normalised with nonzero constant terms. Let $T_c(n)$ be the dimension over $\F$ after cyclic specialisation on chains and taking homology. The exact sequence of multiplication by $t^n-1$ gives
+\begin{equation}\label{cyc}
+ T_c(n)=nR_c+2\sum_i\deg\gcd(P_i,t^n-1)=nR_c+O_c(1).
+\end{equation}
+In particular $T_c(n)\ge nR_c$. This needs no separability of $t^n-1$. The limit $T_c(n)/n$ shows that $R_c$ is independent of diagram choices.
+
+\begin{lemma}\label{tails}
+The two limiting slopes of $f_c$ are $-R_c,R_c$, and
+\[
+ f_c(N)+f_c(-N)\ge T_c(2N)\ge2N R_c\qquad(N\in\Z_{>0}).
+\]
+\end{lemma}
+\begin{proof}
+Use $v=\la$ in the surgery triangle. With outer slopes $\mu$ and $N\la-\mu$, or $-\mu$ and $N\la+\mu$, Lemma~\ref{phi} gives
+$|f_c(\pm N)-T_c(N)|\le f_c(0)$.
+Equation \eqref{cyc} and convexity imply the slope assertions. Using $\mu+N\la$ and $-\mu+N\la$ instead gives the displayed bound.
+\end{proof}
+
+\subsection{A bound independent of the truncation}
+\begin{proposition}\label{generic}
+Over $E[[U]]$, the completed twisted complex has torsion homology with a finite list of block lengths $\ell_i$. In particular
+\begin{equation}\label{lengths}
+ R_c=2\sum_i\min(c,\ell_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We show that $R_c$ is bounded independently of $c$. Only finitely many structures occur among the generators in a fixed diagram.
+
+For a nontorsion structure, specialise the Laurent matrices of $D_c$ at $t=1$. This can only increase the homology dimension relative to the generic value, by the minor criterion for rank. This specialisation is made before passage to the field $E$. The resulting complex is the ordinary minus truncation or, after shifting indices, the kernel of $U^c$ on the ordinary plus complex. Since multiplication on plus chains is surjective, the dimension is at most twice that of $\HF^+$ in the structure, finite by \cite[Theorem 5.2]{OS}. The two-sign condition makes this same diagram weakly admissible for the plus calculation in every structure, as in \cite[Remark 4.11 and Lemma 5.4]{OSd}.
+
+For a torsion structure, fully twisted $\HF^\infty$ has trivial group ring action by \cite[Theorem 10.12]{OS}. The integral computation passes to $\F$ since that homology is free abelian. A generator of $H^1(Y_0;\Z)$ maps to $t^d$ with $d\ne0$, by evaluation on $K$. This coefficient change to $E$ is flat, factoring as localisation followed by a field extension. Since $t^d-1$ is invertible in $E$, the resulting infinity homology vanishes. In this structure the endpoints and Maslov index fix $n_w$, by the relative grading formula. The minus differential is consequently polynomial over $E[U]$, and its finite free complex becomes acyclic upon inverting $U$. Its homology is a finite sum of $U$-primary blocks, giving a uniform bound on all truncated dimensions.
+
+Finally take the coefficientwise completed complex over $E[[U]]$. Its reduction modulo $U^c$ gives exactly $D_c\otimes_\La E$. A free summand in homology would force $R_c\ge c$, contradicting boundedness. The structure theorem and the multiplication sequence give \eqref{lengths}, which in turn determines the list independently of choices.
+\end{proof}
+
+\section{Integral linearity and a common finite set}
+
+\begin{proof}[Proof of Theorem~\ref{norm}]
+Set $g_c(x)=(f_c(x)-ch)/2$. Then $p g_c(q/p)$ is integral for every $p>0$ and integer $q$, including unreduced pairs by scaling. At any differentiability point take the secants on successive grids of mesh $1/n$ across this point. Their slopes are integers, so the derivative is integral. Since the derivative where defined is nondecreasing and bounded by Lemma~\ref{tails}, only finitely many values occur. A convex function is locally absolutely continuous, so $g_c$ is piecewise affine with finitely many pieces. The intercept of an affine piece is also integral. For every sufficiently large $n$ the interior of that piece contains a grid point of mesh $1/n$, forcing $n$ times the intercept to be integral for every such $n$.
+
+In particular the slopes of $f_c$ are even and the intercepts are congruent to $ch$ modulo two. At a reduced breakpoint $a_i/b_i$ with $b_i>0$, write $\delta_i$ for the increase of slope of $f_c$. The two affine pieces agree there, so $2b_i$ divides $\delta_i$. Write the two unbounded pieces of $f_c$ as $R_c x+B_+$ on the right and $-R_c x+B_-$ on the left. By Lemma~\ref{tails}, $B_++B_-\ge0$. We obtain
+\begin{equation}\label{abs}
+ J_c(p\mu+q\la)=\frac{B_++B_-}{2}|p|+
+ \sum_i\frac{\delta_i}{2b_i}|b_iq-a_i p|.
+\end{equation}
+Indeed on $p=1$ the right hand side has the required slope changes and tail slopes, since $\sum\delta_i=2R_c$. Its average tail intercept is the required one, fixing the additive constant. Homogeneity and symmetry give the identity on all nonlongitudinal rational vectors. The right hand side defines a seminorm, taking value $R_c$ at $\la$, and density gives uniqueness. Finally $J_1\le J_c\le cJ_1$ holds on the filling vectors by \eqref{decomp}, so continuity gives common kernel. The tower bound $J_c\ge ch|p|$ forces this kernel to lie on the longitude line.
+\end{proof}
+
+\begin{remark}
+The longitudinal weight in \eqref{abs} also controls the Laurent torsion in \eqref{cyc}. All nonzero roots of the $P_i$ over a finite field have finite multiplicative order. Multiplying a common multiple of these orders by sufficiently high powers of two accommodates all root multiplicities. Thus for arbitrarily large $N$ all $P_i$ divide $t^{2N}-1$. Lemma~\ref{tails} and \eqref{cyc} give
+\[
+ \sum_i\deg P_i\le (B_++B_-)/2.
+\]
+\end{remark}
+
+\subsection{Controlling both coordinates}
+Retain the notation \eqref{data} and put $S_c=R_c/2$. In particular $S_c=S$ for $c\ge T$. If $S=0$, each convex function $g_c$ has zero slope at both ends and is constant. Hence $K_c(v)=|p|K_c(\mu)$, proving the assertion about the whole module by taking differences. Assume $S>0$ below.
+
+\begin{lemma}\label{range}
+For every $c\ge1$ and real $x$,
+\begin{equation}\label{bounds}
+ S_c|x|-Th-B\ \le\ g_c(x)\ \le\ B+S_c|x| .
+\end{equation}
+Every breakpoint of $g_c$ is $q/p$ for a vector in $\mathcal P$.
+\end{lemma}
+\begin{proof}
+The upper bound follows from $g_c(0)\le B$ and the slope bound. For positive integers $n$, the longitude triangle gives
+\[
+ 2ch+2g_c(\pm n)+2g_c(0)\ge T_c(n)\ge 2n S_c .
+\]
+Consequently both tail intercepts of $g_c$ are at least $-ch-B$. Each tail line is a global lower support by convexity, proving the lower bound when $c\le T$. For $c>T$ use $g_c\ge g_T$ and $S_c=S_T$. The order of the functions follows first at rational points from the kernel interpretation and then by continuity.
+
+At a breakpoint $x=q/p\ge0$ let the adjacent slopes of $g_c$ be $m_-<m_+$. Integrality of both intercepts gives $p\mid(m_+-m_-)$. Thus $p\le2S$. The left affine support has intercept at most $g_c(0)\le B$, so
+\[
+ q=px\le(m_+-m_-)x\le(S_c-m_-)x\le2B+Th
+\]
+by \eqref{bounds}. Apply the same argument to the reflected function for a negative breakpoint.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{fan} and~\ref{list}]
+Set $g_0=0$. All the $g_c$ are affine between consecutive points of the list, and on the two outer rays their slopes are fixed by the generic length data. Their values on the list and these slopes therefore suffice to recover them. Put $c_*=\max(T,\max_{\mathcal P}\eul)$. The functions $g_{c_*}$ and $g_{c_*+1}$ have equal values at all listed points and equal tail slopes. They coincide everywhere. Any block of length greater than $c_*$ would give a strictly positive difference at its slope. Conversely if all filling exponents were less than $T$, then $g_T=g_{T-1}$, impossible because the limiting slopes differ. In fact on the right of the last listed point the nonnegative difference $g_T-g_{T-1}$ has strictly positive slope. This proves the maximum formula and the asserted witness. For a listed point
+\[
+ \eul(v)\le B(v)\le pB+S|q|\le S(4B+Th)
+\]
+by \eqref{bounds} and stabilisation. The same upper bound holds for $T$.
+
+Take the cones between successive listed directions and the longitude in the half-plane $p\ge0$, and include the negatives. If $S=0$, subdivide the two half-planes using $\pm\mu$. On each cone $K_c(p\mu+q\la)$ is the homogeneous linear extension of $p g_c(q/p)$ for positive $p$, or its reflection. Each such form has integral coefficients. With $K_0=0$, one has
+\[
+ m_j=2K_j-K_{j-1}-K_{j+1}
+\]
+by \eqref{decomp}. Together with $h|p|$ this proves the simultaneous assertion. On the longitude ray these linear extensions have tower rank zero and the multiplicities of the generic lengths. Ordinary nonlongitudinal values on two independent rays of each cone determine all its linear functions. The next section explains how to find a sufficient set without the generic lengths as input.
+\end{proof}
+
+\section{Consequences and finite tests}\label{applications}
+
+\subsection{Only ordinary fillings as input}
+At one order $c$, choose a lattice basis $x,y$ of nonlongitudinal vectors, for instance $\mu,\mu+\la$. Every active direction $ax+by$ in \eqref{weights} satisfies
+\[
+ |a|\le J_c(y),\qquad |b|\le J_c(x)
+\]
+because its integer weight is positive. Enumerate all primitive directions in this rectangle and add the longitude and auxiliary rays if needed. On each intervening sector take two linearly independent interior rational rays and compute $J_c$ on their primitive representatives. This determines the entire function, including its longitudinal limit. Repeat with the next order. Stop when the recovered functions $K_c,K_{c+1}$ coincide, comparing on the common subdivision. The test is sufficient because a single longer block would violate equality. Termination follows from Theorem~\ref{list}. This is a finite reduction to closed Floer computations given a method to perform those computations.
+
+\subsection{Recovering the generic lengths from ordinary fillings}\label{probes}
+A more economical preliminary step finds the list in Theorem~\ref{list} without a twisted Floer computation. Put $S_0=0$. The seminorm inequality gives
+\[
+ \big|J_c(\mu+N\la)-2N S_c\big|\le J_c(\mu).
+\]
+If $N>J_c(\mu)$, then $S_c$ is the unique nearest integer to $J_c(\mu+N\la)/(2N)$. The first $c$ for which $S_c=S_{c-1}$ gives $T=c-1$, since $S_c-S_{c-1}$ counts the generic lengths at least $c$. The second differences recover their multiplicities.
+
+More concretely, start with the whole module at $\mu$. For $m=1,2,4,\ldots$ take $N=J_m(\mu)+1$. One more ordinary module at $\mu+N\la$ gives all $S_c$ for $1\le c\le m$ by the preceding rounding rule, since $J_c(\mu)\le J_m(\mu)$. Stop at the first batch containing consecutive equal values, including the comparison with $S_0$. This uses $O(\log(T+2))$ additional fillings to identify the generic data. The count concerns these preliminary evaluations only. It excludes the subsequent list $\mathcal P$ and the cost of computing individual Floer groups.
+
+\subsection{A two-slope test}
+\begin{corollary}\label{three}
+Set $L=J_1(\mu)$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $J_1(\mu+(L+1)\la)=L$.
+ \item The list of generic lengths is empty.
+ \item Every nonlongitudinal filling has the module of $\mu$ repeated $|p|$ times.
+ \item $M(\la)$ contains a nonseparating two-sphere.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If (i) holds the rounding rule gives $S_1=0$, proving (ii). Theorem~\ref{list} gives (iii), which implies (i). By \cite[Theorem 1.1 and Proposition 1.2]{ALL}, (iv) is equivalent to constancy at all $\mu+k\la$, which follows from (iii) and implies (i).
+\end{proof}
+
+\begin{example}\label{trefoil}
+The step $L$ in place of $L+1$ fails for every positive odd $L$ in a suitable basis. Take the exterior of the right-handed trefoil with standard meridian $\mu_0$ and preferred longitude $\la$. For $n\ge1$,
+\[
+ J_1(\mu_0+n\la)=2n-1,\qquad J_1(\mu_0-n\la)=2n+1.
+\]
+We recall the signed calculation to make the choice of longitude explicit. In the hat rational surgery cone for $p/n$, $p=\pm1$, of \cite[Theorem 7.3]{Rat}, every input and output homology has rank one for the trefoil. Its unit staircase gives a nonzero vertical map at Alexander indices at least one and a nonzero horizontal map at indices at most minus one, with neither at zero. Thus input $s\in\Z$, of index $\fl{ps/n}$, hits output $s$ in the first case and $s+1$ in the second. For $p=1$ the missed outputs are $1,\ldots,n-1$, and for $p=-1$ they are $-n+1,\ldots,1$. In either case the nonzero images are distinct and there are $n$ zero inputs. Adding kernel and cokernel proves both formulas.
+
+Choose $\mu=\mu_0-k\la$, $k\ge0$. The meridional filling is $S^3$, so the case $k=0$ is included. Then $L=2k+1$ and $J_1(\mu+L\la)=2k+1$, yet the hat ranks are not constant. In particular the longitude filling has no nonseparating sphere by \cite{ALL}.
+\end{example}
+
+\subsection{When does a surgery triangle split?}
+Let $x,y$ be a lattice basis with $p(x)p(y)>0$, and $z=x+y$. The ordinary surgery triangle exists with the three slopes since $|\det(x,y)|=1$. Its cyclic order is determined by the oriented surgery convention. Write $B'$ for the completed minus module at $z$, $A$ for the preceding term and $C$ for the following term.
+
+\begin{corollary}
+The map $C\to A$ is zero and the resulting short exact sequence splits over $\F[[U]]$ if and only if no $J_c$ has a change of linear form strictly inside the cone spanned by $x,y$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{phi} the splitting condition is exactly $J_c(z)=J_c(x)+J_c(y)$ for all $c$. By \eqref{weights} this occurs precisely when no positive-weight determinant takes opposite strict signs on $x$ and $y$. Equivalently there is no active ray in the open sector. The test only needs the finitely many orders up to the common exponent bound, together with order one, since the tower rank is additive on the given half-plane.
+\end{proof}
+
+\subsection{Families of degree-one maps}
+Suppose a relative degree-one map between rational homology solid tori restricts to a homeomorphism on the boundary. It identifies the longitude lines by naturality of the rational homology kernel. It extends over each pair of corresponding Dehn fillings by a solid torus homeomorphism. The hat and reduced rank comparisons in \cite[Problem 3.62, (6)]{K3} and their kernel refinements for this family can be tested on finitely many data. Indeed refine the two fans simultaneously and take the larger exponent bound. At each needed order the difference is linear on each cone, so its nonnegativity is equivalent to nonnegativity at the boundary rays. On a longitude ray compare the limits, a necessary condition by continuity from the interior. The same test works for normalised ranks since the two first homology orders have constant ratio off the longitude. For the unnormalised $J_c$ beyond the common exponent bound, the remaining difference is affine in $c$ with nonnegative slope, since a degree-one map of the closed fillings is surjective on first homology by duality. This reduction is specific to a given pair of manifolds. It does not assert that all such comparisons hold.
+
+\section*{Use of artificial intelligence}
+OpenAI ChatGPT and Codex were used extensively in this work. Their contributions included developing mathematical arguments, testing examples and proposed proofs, searching and comparing literature, drafting the text and reviewing the manuscript. These checks were AI-assisted. No claim of independent human verification is made here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ALL} A.~Alishahi, T.~Lidman and R.~Lipshitz, \emph{Detecting Heegaard Floer homology solid tori}, \ax{2505.01217}.
+\bibitem{Gain} F.~Gainullin, \emph{The mapping cone formula in Heegaard Floer homology and Dehn surgery on knots in $S^3$}, Algebr. Geom. Topol. \textbf{17} (2017), 1917--1951, \ax{1411.1275}.
+\bibitem{HRW} J.~Hanselman, J.~Rasmussen and L.~Watson, \emph{Bordered Floer homology for manifolds with torus boundary via immersed curves}, \ax{1604.03466v3}.
+\bibitem{K3} T.~Lidman and Y.~Ni, Problem 3.62, in \emph{K3 problem list}, pp.~175--176, \href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{editors' electronic version}.
+\bibitem{MO} C.~Manolescu and P.~Ozsv\'ath, \emph{Heegaard Floer homology and integer surgeries on links}, Geom. Topol. \textbf{29} (2025), 2783--3062, \ax{1011.1317}.
+\bibitem{Nahm} G.~Nahm, \emph{Rational surgery exact triangles in Heegaard Floer homology}, \ax{2601.06654v1}.
+\bibitem{OSd} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Holomorphic disks and topological invariants for closed three-manifolds}, Ann. of Math. \textbf{159} (2004), 1027--1158, \ax{math/0101206}.
+\bibitem{OS} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Holomorphic disks and three-manifold invariants: properties and applications}, Ann. of Math. \textbf{159} (2004), 1159--1245, \ax{math/0105202}.
+\bibitem{Rat} P.~Ozsv\'ath and Z.~Szab\'o, \emph{Knot Floer homology and rational surgeries}, Algebr. Geom. Topol. \textbf{11} (2011), 1--68, \ax{math/0504404}.
+\end{thebibliography}
+\end{document}
+

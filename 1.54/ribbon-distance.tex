@@ -1,0 +1,1000 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.98in,centering]{geometry}
+\usepackage[hidelinks,pdftitle={Ribbon distance and Seifert forms},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dr}{d_{\mathrm r}}
+\newcommand{\up}[1]{{\uparrow\!#1}}
+\newcommand{\Hhat}{\widehat{\mathrm{HFK}}}
+\newcommand{\Hminus}{\mathrm{HFK}^{-}}
+\newcommand{\Tr}{\mathsf T}
+\newcommand{\ci}{\mathbin{\#}}
+\newcommand{\mir}[1]{(-#1)}
+\newcommand{\cSum}{\mathop{\#}\limits}
+\newcommand{\tens}{\otimes}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title{Ribbon distance and Seifert forms}
+\date{}
+\subjclass[2020]{57K10, 57K18}
+\keywords{Ribbon concordance, ribbon distance, knot Floer homology, Seifert form}
+\begin{abstract}
+Every nonempty upper set in a smooth knot concordance class, with
+Sarkar's ribbon distance, is isometric to the countable universal
+homogeneous integer ultrametric space. Above any knot we realize
+arbitrarily weighted countable direct sums of copies of the nonnegative
+integers, with their coordinate order and largest differing weight.
+We also realize every finite integer ultrametric as an antichain of
+knots with identical integral Seifert matrices on minimal genus surfaces
+and isomorphic ungraded minus knot Floer modules. Each distance bounds
+both the number of minima and the number of maxima of every smooth Morse concordance
+between the corresponding knots. Both bounds are sharp for two points.
+The proof uses multiplicative Laurent polynomials recording the
+Alexander gradings of long torsion summands, together with integral
+homology cobordism of branched covers at distance one.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Consider oriented knots in the three-sphere up to isotopy.
+Write $X\le Y$ if there is a smooth concordance from $X$ to $Y$ in
+$S^3\times[0,1]$ on which height is Morse with no local maxima.
+Such a concordance is called \emph{ribbon}. This relation is a partial
+order by Agol's theorem~\cite{Ag}. A natural way to measure the size
+of a comparison is to count the saddles. Sarkar's ribbon
+distance~\cite[Section~3]{Sa} allows a finite path of comparisons,
+each traversed in either direction, and minimizes the largest number
+of saddles in any one step. We denote it by $\dr$. Concatenation of
+paths gives the strong triangle inequality
+\[
+ \dr(X,Z)\le \max\{\dr(X,Y),\dr(Y,Z)\}.
+\]
+A step of cost zero is an isotopy. Two knots are at finite distance
+precisely when they are smoothly concordant. Indeed, one can put a
+concordance in Morse order and arrange the merging saddles before the
+splitting saddles. Cutting after the merges gives a ribbon concordance
+from each end to the same knot
+\cite[proof of Proposition~4.1 and Section~6]{JMZ}.
+
+Problem~1.54 of the Kirby problem list~\cite{K3} asks about the order
+type of the smooth concordance class $[A]$ of a knot $A$, its dependence
+on the class and its minimal elements. We study the metric that comes
+with this order and the suborders on which one can prescribe the metric.
+We obtain a single isometry type, even upon passing to an arbitrary
+nonempty upper set. The isometries need not preserve the order.
+The isomorphism problem for the ordered classes and the questions
+about minimal elements remain separate.
+
+\subsection{Realization with a fixed Seifert form}
+Our main construction concerns the extent to which the geometry can
+vary while algebraic data stay fixed. Let $\up A=\{X:A\le X\}$.
+For a Morse concordance $C$ denote the numbers of minima, saddles and
+maxima by $m(C),s(C),M(C)$, respectively. Thus $s(C)=m(C)+M(C)$.
+We write $-K$ for the reverse mirror, $O$ for the unknot, $g$ for
+Seifert genus, and use knot Floer homology over $\FF_2$.
+
+\begin{theorem}\label{thm:finite}
+Let $(E,\delta)$ be a nonempty finite integer-valued ultrametric space
+and let $A$ be any knot. There are ribbon knots $R_x$, $x\in E$,
+such that $X_x=A\ci R_x$ have the following properties.
+\begin{enumerate}
+\item The knots $X_x$ form an antichain in $\up A$. For every $x,y$,
+\[
+ \dr(X_x,X_y)=\delta(x,y),
+\]
+with an optimal path in $\up A$.
+\item The knots $X_x$ admit minimal genus Seifert surfaces with the
+same integral Seifert matrix in suitable integral bases. Their
+$\Hminus$ are isomorphic as ungraded $\FF_2[U]$-modules and their
+$\Hhat$ are isomorphic as Alexander-graded vector spaces. If $A$ is
+fibered then so are all the $X_x$.
+\item For every smooth Morse concordance $C$ from $X_x$ to $X_y$,
+\[
+ m(C)\ge\delta(x,y),\qquad M(C)\ge\delta(x,y),\qquad
+ s(C)\ge 2\delta(x,y).
+\]
+For a two-point space one concordance realizes all three equalities.
+\end{enumerate}
+For each $p\ge1$, let $b_p$ be the largest number of closed
+$(p-1)$-balls in a closed $p$-ball of $E$. One can take
+\begin{equation}\label{eq:genus}
+ g(X_x)=g(A)+8(b_1-1)+\sum_{p\ge2}2p(b_p-1).
+\end{equation}
+In particular the increase in genus is at most
+$\max\{8,2\operatorname{diam}E\}(|E|-1)$.
+\end{theorem}
+
+The matrix in this statement can depend on $E$ and $A$. It determines,
+in particular, the integral Alexander module. We make no identification
+of Maslov gradings in the statement about $\Hhat$. Taking $A=O$ gives
+fibered ribbon knots. Already the case of a pair illustrates the role
+of gradings in the proof.
+
+\begin{corollary}\label{cor:pair}
+Let $D=T(2,3)\ci\mir{T(2,3)}$ be the square knot. For $p\ge2$ let
+$P_p^\pm$ be its $(p,\pm1)$-cables with winding number $p$. For every
+$A$ the pair $A\ci P_p^+, A\ci P_p^-$ realizes
+Theorem~\ref{thm:finite} at distance $p$, with genus $g(A)+2p$.
+\end{corollary}
+
+Hom, Kang and Park~\cite[Theorem~1.1]{HKP} compute the fusion number
+of the $(p,1)$-cable of a knot of fusion number one. In particular the
+two cables above each have fusion number $p$. The ultrametric
+inequality then gives only an upper bound on their mutual distance.
+Hom and Park~\cite[Theorem~1.2]{HP} show that two distinct cables
+of a fixed knot with winding numbers greater than one cannot
+be ribbon comparable. This already accounts for incomparability
+of $P_p^+$ and $P_p^-$, which are distinguished below by their
+graded modules. Here we compute the distance, bound both kinds of
+extrema, and obtain the same bounds after adding an arbitrary
+common knot. The cables are reverse mirrors. Their torsion lengths in
+$\Hminus$ agree with multiplicities, and one has to distinguish the
+positions of the torsion summands in the Alexander grading. We do so
+using Petkova's calculation of cables of thin knots~\cite{Pe}.
+At distance one we use a different pair, constructed from two
+fibered two-bridge knots of Fintushel and Stern~\cite{FS}.
+Here the obstruction to a comparison survives arbitrary common
+connected summands by a theorem of Miller Eismeier~\cite{ME}.
+
+\subsection{Order and distance}
+For an at most countable index set $I$ and positive integer weights
+$\mathbf p=(p_i)_{i\in I}$ put
+\[
+ \mathcal L_I=\NN_0^{(I)},\qquad
+ d_{\mathbf p}(a,b)=\max\bigl(\{p_i:a_i\ne b_i\}\cup\{0\}\bigr).
+\]
+Here the sequences have finite support and the order is coordinatewise.
+Weights may repeat and may be unbounded.
+
+\begin{theorem}\label{thm:weights}
+For every $A,I,\mathbf p$ as above there is an embedding
+$F\colon\mathcal L_I\to\up A$, with $F(0)=A$, satisfying
+\[
+ F(a)\le F(b)\ \Longleftrightarrow\ a\le b,\qquad
+ \dr(F(a),F(b))=d_{\mathbf p}(a,b).
+\]
+Optimal paths can be taken in the image. The image is the range of
+an order-preserving retraction of $[A]$ and also of a nonexpanding
+retraction of $[A]$.
+If $a<b$, every Morse concordance from $F(a)$ to $F(b)$ has at least
+$d_{\mathbf p}(a,b)$ minima. For $b=a+e_i$ there is a ribbon
+concordance with exactly $p_i$ minima.
+\end{theorem}
+
+We give two different retractions. One uses divisibility of Alexander
+polynomials and the other uses the multiplicities of torsion summands.
+In particular, the embedding retains order information when two
+different coordinates have the same cost. With all weights equal,
+each pair of distinct knots in the image has the same distance, even
+for comparable knots separated by arbitrarily long chains.
+
+\begin{theorem}\label{thm:space}
+Every nonempty upper set in any $[A]$, with the restriction of $\dr$,
+is isometric to
+\begin{equation}\label{eq:space}
+ \mathcal U=\NN_0^{(\NN_{>0})},\qquad
+ d(a,b)=\max\bigl(\{p:a_p\ne b_p\}\cup\{0\}\bigr).
+\end{equation}
+The isometry may send any prescribed point to zero.
+The intrinsic distance on every such upper set, defined using only
+paths in the set, has the same isometry type.
+\end{theorem}
+
+The space in~\eqref{eq:space} is the usual countable ultrametric
+Urysohn space for positive integer distances, as in
+Nguyen Van Th\'e~\cite{NV}. The knot-theoretic content is infinite
+branching in every ball at every scale.
+Theorem~\ref{thm:space} includes the whole concordance class.
+We do not assert that the intrinsic and restricted metrics coincide
+on each pair of points.
+
+\subsection{The method}
+Juh\'asz, Miller and Zemke~\cite[Theorem~1.12 and Section~6]{JMZ}
+bound ribbon distance using the images of powers of a variable acting
+on knot Floer homology. In particular they compute the distance from
+the unknot to a torus knot summed with its reverse mirror.
+We need to retain a discrepancy between two modules after taking
+a connected sum with an arbitrary knot. The maximum torsion length
+loses this discrepancy as soon as the common summand has sufficiently
+long torsion. Instead we count both ends of every surviving arrow in
+a free model for the complex. The two ends account for the tensor and
+$\operatorname{Tor}$ contributions to homology. This gives a
+multiplicative family of polynomials from which the graded images
+can be recovered. A one-sided splitting supplied by a concordance
+becomes an isomorphism when the ungraded modules agree. This yields
+the two separate bounds on extrema.
+
+We develop the polynomials in Section~\ref{sec:floer}.
+Sections~\ref{sec:cable} and~\ref{sec:one} treat distances at least
+two and distance one, respectively. Section~\ref{sec:encode} assembles
+the finite spaces. We prove the weighted embedding and the metric
+classification in Sections~\ref{sec:weighted} and~\ref{sec:space}.
+
+\section{Torsion summands and critical points}\label{sec:floer}
+
+Write $R=\FF_2[U]$ with $\deg U=-1$ in the Alexander grading, and let
+$H(K)=\Hminus(K)$ be the one-variable knot Floer homology. Thus we use
+the associated Alexander-graded complex of the minus theory, forgetting
+the Maslov grading. We take the absolute Alexander grading for knots
+in $S^3$. Put
+\[
+ H_d(K)=U^d H(K)\subset H(K)\qquad(d\ge0)
+\]
+with the inherited grading.
+
+\begin{lemma}\label{lem:split}
+A Morse concordance $C$ from $X$ to $Y$ induces splittings of graded
+$R$-modules as follows.
+\begin{enumerate}
+\item If $M(C)\le d$, then $H_d(X)$ is a summand of $H_d(Y)$.
+\item If $m(C)\le d$, then $H_d(Y)$ is a summand of $H_d(X)$.
+\end{enumerate}
+If $\dr(X,Y)\le d$, then $H_d(X)\cong H_d(Y)$ as graded modules.
+\end{lemma}
+
+\begin{proof}
+Decorate the annulus by two parallel spanning arcs. Denote the maps of
+this concordance and its time reverse by $F$ and $G$. The two regions
+are disks, each a neighborhood of a spanning arc. In particular the
+decoration meets the hypothesis of
+\cite[Proposition~4.1]{JMZ} in either direction. The maps have
+Alexander degree zero by Zemke's grading formula
+\cite[Theorem~1.4(3)]{Ze}. Indeed the two Euler characteristics are
+equal, each end has one pair of basepoints, and the capped surface
+is nullhomologous in the product. In the notation of~\cite{JMZ} the
+surviving variable is $v$, of Alexander degree $+1$. Interchanging
+the two basepoints and the two regions, reversing the orientations
+of the annulus and both boundary knots in the process, gives the
+version with the degree $-1$ variable used here. Equivalently, apply
+the proposition to the orientation-reversed annulus, naming its
+$z$-basepoint our $w$-basepoint. Both regions satisfy the required
+condition.
+
+Since $s(C)=m(C)+M(C)$, the two identities on homology read
+\begin{equation}\label{eq:jmz}
+ U^{M(C)}GF=U^{M(C)}\mathrm{id}_{H(X)},\qquad
+ U^{m(C)}FG=U^{m(C)}\mathrm{id}_{H(Y)}.
+\end{equation}
+Restricting to the actual images of $U^d$ gives the claimed splittings.
+For a ribbon step with at most $d$ saddles both compositions restrict
+to the identity. Compose these isomorphisms along a path.
+\end{proof}
+
+For a graded module $B$, write $B\langle e\rangle$ for the shift which
+places an element of degree zero in degree $e$. There is a decomposition
+\begin{equation}\label{eq:smith}
+ H(K)\cong R\langle f\rangle\ \oplus\
+ \bigoplus_{n\ge1,\,e\in\ZZ}
+ \bigl(R/(U^n)\langle e\rangle\bigr)^{b_{n,e}} .
+\end{equation}
+The free rank is one by localization. All torsion is $U$-primary by
+homogeneity, and the sum has finite support. For clarity, a graded
+free complex computing $H(K)$ can be written as a free cycle and
+pairs
+\[
+ \partial x=U^n y,\qquad \partial y=0,\qquad
+ \deg y=e,\qquad \deg x=e-n,
+\]
+up to contractible pairs with $n=0$. Indeed the boundaries and cycles
+are graded free submodules of a finite graded free module over $R$.
+One can obtain a graded free basis of each by lifting a homogeneous
+basis modulo $U$, using that degrees are bounded above and that
+multiplication by $U$ is injective. Split off homogeneous preimages
+of a basis of boundaries. For the inclusion of boundaries in cycles,
+successively pivot on a nonzero entry of lowest exponent. Every
+nonzero entry is a monomial, so the clearing operations are homogeneous.
+Lifting the resulting boundary basis gives the asserted pairs.
+The multiplicities in~\eqref{eq:smith} are intrinsic. For example,
+the image of $\ker U^n$ in $H(K)/UH(K)$ counts the generators of
+length at most $n$ in each degree.
+
+Define Laurent polynomials with integer coefficients and positive
+integers by
+\begin{equation}\label{eq:L}
+ L_d(K;z)=z^f+\sum_{n>d,\,e} b_{n,e}(z^e+z^{e-n}),\qquad
+ N_d(K)=L_d(K;1).
+\end{equation}
+The polynomial $L_0$ records the Alexander-graded ranks of $\Hhat$,
+as is seen by setting $U=0$ in the free complex. All $L_d$ are
+nonzero. The polynomial $L_d$ is determined by $H_d$. A length
+$n>d$ summand survives with length $n-d$ and generator degree $e-d$,
+and the free generator has degree $f-d$. Conversely, the sequence
+$(L_j)_{j\ge d}$ determines $H_d$. Indeed $L_j=z^f$ for large $j$ and
+\[
+ L_{n-1}-L_n=(1+z^{-n})\sum_e b_{n,e} z^e .
+\]
+The same argument at $z=1$ recovers the ungraded module from
+$(N_j)_{j\ge d}$.
+
+\begin{proposition}\label{prop:product}
+For knots $K,J$ and $d\ge0$,
+\[
+ L_d(K\ci J;z)=L_d(K;z)L_d(J;z),\qquad
+ L_d(-K;z)=L_d(K;z^{-1}).
+\]
+Consequently
+\[
+ H_d(K\ci J)\cong H_d(K'\ci J)
+ \quad\Longleftrightarrow\quad H_d(K)\cong H_d(K')
+\]
+both for graded isomorphisms and for ungraded isomorphisms.
+\end{proposition}
+
+\begin{proof}
+The connected sum formula of Ozsv\'ath and Szab\'o
+\cite[Theorem~7.1]{OS}, on taking the associated graded complexes,
+gives a tensor product over $R$. A free cycle shifts the degrees in
+the other factor by its degree. Consider two pairs
+$\partial x=U^n y$ and $\partial x'=U^\ell y'$ with $n\le\ell$
+and terminal degrees $e$ and $e'$. Replacing $y\tens x'$ by
+\[
+ y\tens x'+U^{\ell-n}x\tens y'
+\]
+gives two pairs of length $n$ with terminal degrees $e+e'$ and
+$e+e'-\ell$. If $n\le d$ they both disappear from the count.
+Otherwise their contribution is
+\[
+ z^{e+e'}(1+z^{-n})(1+z^{-\ell}).
+\]
+This proves multiplicativity. Reversing the Heegaard surface with
+the two basepoint labels fixed gives the mirror and dualizes the
+free complex~\cite[Proposition~3.7]{OS}. Disk counts are transposed,
+with the same basepoint multiplicities, and the Alexander grading
+changes sign. Reversing the knot orientation as well preserves the
+filtered chain homotopy type~\cite[Proposition~3.9]{OS}, using the
+oppositely oriented Seifert surface in $S^3$ with no grading shift. Hence the dual pair has terminal degree $n-e$ and
+initial degree $-e$, giving the second identity.
+
+An isomorphism at $d$ gives isomorphisms at $j\ge d$ by taking
+images of $U^{j-d}$. Cancel $L_j(J;z)$ in the integral domain
+$\ZZ[z,z^{-1}]$ for every such $j$ and use the recovery formula.
+Conversely multiply at all these indices. For ungraded isomorphisms
+use the positive integers $N_j$ in the same argument.
+\end{proof}
+
+\begin{corollary}\label{cor:threshold}
+If $L_d(X;z)\ne L_d(Y;z)$ then $\dr(X,Y)>d$. If also
+$H_d(X)\cong H_d(Y)$ as ungraded modules, every Morse concordance
+from $X$ to $Y$ has more than $d$ minima and more than $d$ maxima.
+These conclusions persist upon adding any common connected summand.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:split} gives the distance bound. If one of the two
+numbers of extrema were at most $d$, one graded module would split
+off the other. Both modules have free rank one, and their torsion
+submodules have the same finite dimension over $\FF_2$. Hence the
+complement would be zero. The resulting graded isomorphism contradicts
+the discrepancy of $L_d$. Now apply Proposition~\ref{prop:product}.
+\end{proof}
+
+We use the following elementary convention throughout. A ribbon
+concordance from $O$ to $B$ with $p$ saddles can be performed locally
+on any knot $J$, giving a ribbon concordance from $J$ to $J\ci B$
+with the same counts. In a movie of births and bands one follows
+a short arc of the initial component disjoint from the band feet,
+tying $J$ into that arc throughout. Such an arc can be followed by
+isotopy between successive moves. Likewise a ribbon disk presented
+by $p+1$ disks and $p$ bands gives the required concordance on
+deleting the first minimum. We use the standard disk for $K\ci\mir K$
+with $b-1$ bands from a $b$-bridge presentation of $K$
+\cite[Section~1.6]{JMZ}.
+
+\section{A pair of cables at distance \texorpdfstring{$p\ge2$}{at least two}}\label{sec:cable}
+
+Fix $p\ge2$. On the boundary of the tubular neighborhood of a knot
+write $\lambda$ for the preferred longitude and $\mu$ for the positive
+meridian. Use the slopes $p\lambda\pm\mu$ on the square knot $D$ to
+form $P_p^\pm$ as in Corollary~\ref{cor:pair}.
+
+\begin{lemma}\label{lem:cables}
+The knots $P_p^\pm$ are fibered ribbon knots of genus $2p$, each
+admitting a ribbon concordance from $O$ with $p$ saddles. They have
+the same Seifert matrix on minimal genus surfaces, the same $L_0$,
+and the same $N_d$ for all $d$.
+\end{lemma}
+
+\begin{proof}
+There is a one-band ribbon concordance from $O$ to $D$ since the
+trefoil is two-bridge. Trivialize its normal disk bundle using the
+zero framings at the ends. A framing extending the lower zero framing
+induces the upper zero framing since linking with a parallel copy is
+preserved by the pair of disjoint concordances. In this neighborhood
+use the annulus parametrized by
+\[
+ (\theta,t)\longmapsto(p\theta,t,\epsilon e^{\pm i\theta})
+ \quad\text{in } S^1\times[0,1]\times D^2,
+\]
+where the first two coordinates parametrize the original annulus.
+For $\epsilon>0$ this is an embedding. As $\epsilon$ tends to zero
+the height functions converge in $C^2$ to the pullback under a
+$p$-sheeted cover. Each critical point therefore gives $p$ critical
+points of the same index, and there are no others. The lower cable
+is an unknot.
+
+Take $p$ parallel copies of a fiber of $D$ and join them near the
+boundary by the $p-1$ bands of the braid
+$\sigma_1^{\pm1}\cdots\sigma_{p-1}^{\pm1}$. This is the usual genus $2p$
+surface for the $(p,\pm1)$-cable. To see the fibration directly in coordinates
+$(\theta,z)\in S^1\times D^2$, take the argument of
+$z^p-h(|z|)\epsilon^p e^{\pm i\theta}$, where the smooth cutoff
+$h$ is one for $|z|\le1/2$ and zero for $|z|\ge3/4$.
+For small $\epsilon$ this is a submersion off the cable, by the
+$z$-derivative away from $z=0$ and the $\theta$-derivative there.
+It equals $p\arg z$ on the outer collar and glues to $p$ times the
+fibration of the companion. The genus of the surface just constructed
+is minimal also by the Alexander polynomial. The cable formula gives
+$\Delta_D(t^p)$ of breadth $4p$. The bands join distinct components successively, so the union
+of the bases on the parallel copies gives an integral basis. With
+$V_{ij}=\operatorname{lk}(x_i^+,x_j)$ on the original fiber, number
+the copies in the positive normal direction. The resulting matrix
+has blocks
+\begin{equation}\label{eq:matrix}
+ W_{rs}=\begin{cases}
+ V&r\ge s,\\ V^{\Tr}&r<s .
+ \end{cases}
+\end{equation}
+In fact cycles on distinct copies link according to their relative
+normal order, independent of the bands.
+
+Since $-D$ is isotopic to $D$, the two cables are reverse mirrors.
+Thus $N_d$ agrees by Proposition~\ref{prop:product}. The same
+proposition and the symmetry of Alexander-graded ranks of
+$\Hhat$ under $a\mapsto-a$~\cite{OS} give equality of $L_0$.
+\end{proof}
+
+
+\begin{proposition}\label{prop:endpoints}
+Set $E_p(z)=(1+z)(z^p+z^{-p})$. Then
+\begin{align*}
+ L_{p-1}(P_p^+;z)&=1+(1+z^{-p})E_p(z),\\
+ L_{p-1}(P_p^-;z)&=1+(1+z^{-p})z^{p-1} E_p(z).
+\end{align*}
+For both signs $L_d=1$ for $d\ge p$.
+\end{proposition}
+
+\begin{proof}
+The last assertion follows from Lemmas~\ref{lem:split}
+and~\ref{lem:cables}. In particular the free generator has degree
+zero and there are no summands of length greater than $p$.
+
+The square knot is alternating and has $\tau(D)=0$. Its thin
+complex consists of the trivial staircase and two squares at
+levels $t=-1,1$. Indeed the alternating knot calculation~\cite{OSA}
+gives the rank polynomial $(z^{-1}+1+z)^2$. In the thin model
+of~\cite{Pe} the staircase contributes $1$ and a square contributes
+a translate of $z^{-1}+2+z$, so the generating polynomial of square
+levels is
+\[
+ \frac{(z^{-1}+1+z)^2-1}{z^{-1}+2+z}=z^{-1}+z.
+\]
+For the positive cable we specialize the calculation in
+\cite[Section~5, pp.~396--397 and 403]{Pe} to $n=\tau=0$.
+The absolute Alexander correction is zero. The summands associated
+to the squares and to the staircase are independent. The staircase
+gives just the free generator, as for the $(p,1)$-cable of $O$.
+
+Here are the reductions on one square. In Petkova's notation put
+\[
+ A_j=ax_j,\qquad E_k^j=b_k y_j,\qquad G_k^j=b_{2p-k-1}y_j
+ \quad(1\le j\le4,\ 1\le k\le p-1).
+\]
+The nonzero differentials are
+\begin{align*}
+ \partial A_1&=G_1^4+U E_1^2+U^p A_2,&
+ \partial A_2&=G_1^2,&
+ \partial A_4&=U^p A_3,\\
+ \partial E_k^j&=U^{p-k}G_k^j \quad (2\le j\le4),&
+ \partial E_{p-1}^1&=U G_{p-1}^1,\\
+ \partial E_i^1&=U^{p-i}G_i^1+U E_{i+1}^2,&
+ \partial G_i^1&=G_{i+1}^2,
+\end{align*}
+where $1\le i\le p-2$ in the last line. The two relevant
+Alexander degrees are
+\[
+ \deg A_3=-pt,\qquad \deg E_1^2=1-pt .
+\]
+Make homogeneous triangular basis changes, replacing $E_1^2,G_1^4,
+E_1^4$ in that order by
+\[
+ \alpha=E_1^2+U^{p-1}A_2,\qquad
+ \beta=G_1^4+U\alpha,\qquad
+ \gamma=E_1^4+U^{p-1}A_1 .
+\]
+Then $\partial A_1=\beta$ and
+$\partial\gamma=U^{p-1}(G_1^4+\beta)=U^p\alpha$.
+Replace $E_{i+1}^2$ by the cycle
+$E_{i+1}^2+U^{p-i-1}G_i^1$ for $1\le i\le p-2$.
+Now $\partial E_i^1$ equals $U$ times this cycle. This last range
+is empty when $p=2$.
+
+After the unit pairs starting at $A_1,A_2,G_i^1$ are removed,
+the pairs starting at $A_4,\gamma$ have length $p$. Those starting
+at $E_k^1$ have length one, and those starting at $E_k^3$ or at
+$E_k^4$ with $k\ge2$ in the latter family have length $p-k$.
+These account for all $3p-2$ remaining pairs. The two length $p$
+summands have generator degrees $-pt$ and $1-pt$. Summing over the
+two levels gives $E_p(z)$. Dualization sends a length $p$ generator
+degree $e$ to $p-e$, so the polynomial for the other sign is
+$z^pE_p(z^{-1})=z^{p-1}E_p(z)$. Formula~\eqref{eq:L} finishes
+the calculation.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor:pair}]
+The two polynomials at $p-1$ differ since $p\ge2$.
+Apply Corollary~\ref{cor:threshold} and Lemma~\ref{lem:cables}.
+The two steps through $A$ have cost $p$ and concatenate, after
+smoothing the product collars, to a concordance with $p$ minima,
+$p$ maxima and $2p$ saddles. A ribbon comparison in either
+direction is excluded by the bounds on extrema. Boundary connected
+sum with a minimal genus surface for $A$ preserves the equality of
+forms by additivity of genus. Proposition~\ref{prop:product}
+preserves the equalities of modules and hat ranks.
+\end{proof}
+
+\begin{example}
+For $p=2$ the terminal degrees of the four length two pairs are
+$-2,-1,2,3$ on the positive side and $-1,0,3,4$ on the negative
+side. Each knot has genus four. The two knots have the same
+number of torsion summands of every length, even though their
+images under multiplication by $U$ differ as graded modules.
+\end{example}
+
+\section{Distance one and integral forms}\label{sec:one}
+
+The discrepancy used in Corollary~\ref{cor:threshold} at $d=0$
+would contradict equality of Alexander-graded hat ranks.
+To distinguish the two choices at distance one we use the
+double branched cover. Let
+\[
+ K_0=K(105/64),\qquad K_1=K(105/76),\qquad Q_i=K_i\ci\mir{K_i}
+\]
+in the notation for two-bridge knots in
+\cite[Section~3]{FS}. We write $aK$ for the connected sum of $a$
+copies of $K$, with $0K=O$.
+
+\begin{lemma}\label{lem:two}
+The $Q_i$ are fibered ribbon knots of genus eight admitting
+one-band ribbon concordances from $O$. They have the same
+$L_d$ for all $d$ and integrally congruent Seifert matrices on
+minimal genus surfaces.
+\end{lemma}
+
+\begin{proof}
+Fintushel and Stern~\cite[Proposition~3.1 and the preceding
+matrices]{FS} give fibered knots $K_i$ of genus four and Seifert
+matrices $V_i$ of size eight with diagonals
+\[
+ (1,1,-1,-1,-1,-1,1,1),\qquad (1,1,1,-1,-1,1,1,1)
+\]
+respectively. In each even-numbered row, counting from one, the
+entries immediately adjacent to the diagonal are one. All other
+off-diagonal entries vanish. The common Alexander polynomial is,
+up to a unit,
+\[
+ P(t)=1-5t+13t^2-21t^3+25t^4-21t^5+13t^6-5t^7+t^8 .
+\]
+Both $K_i$ are alternating, so their Alexander-graded hat ranks
+are the absolute values of the coefficients of the symmetrized
+polynomial~\cite[Theorem~1.3]{OSA}. This gives equality of
+$L_0(Q_i;z)$ by Proposition~\ref{prop:product}. The two-bridge
+presentations give the one-band concordances and hence $L_d(Q_i;z)=1$
+for $d\ge1$. In particular $N_0(Q_i)=105^2$, and all their torsion
+summands have length one.
+
+We give the integral change of basis since equality of the
+characteristic polynomials alone does not imply integral similarity.
+For either matrix $V=V_i$ set $T=V^{-1}V^{\Tr}$. Both $V$ and
+$V-V^{\Tr}$ are unimodular. Over $\Lambda=\ZZ[t,t^{-1}]$ the
+subdiagonal entries of $tV-V^{\Tr}$ alternate between $t$ and $-1$.
+Reading the columns successively shows that the cokernel is generated
+by the first basis vector $e_1$. Left multiplication by $V^{-1}$
+identifies this presentation with $tI-T$, whose cokernel is
+$\ZZ^8$ with $t$ acting by $T$. Thus $w=V^{-1}e_1$ generates this
+lattice under the Laurent powers of $T$. The characteristic
+polynomial is $P(t)$, with constant and leading coefficients one.
+By Cayley--Hamilton the vectors $w,Tw,\ldots,T^7w$ generate over
+$\ZZ$ and hence form an integral basis. In these bases the two
+matrices $T$ are the same companion matrix.
+
+Now $B=(I-T)^{-1}$ is integral. The identity $T^{\Tr}VT=V$ gives
+$B^{\Tr}V=V(I-T^{-1})^{-1}=V(I-B)$. The matrix
+\[
+ C=\begin{pmatrix} I&BV^{-1}\\ I&(B-I)V^{-1}\end{pmatrix}
+\]
+is unimodular by subtraction of the two block rows. Multiplication
+gives
+\begin{equation}\label{eq:hyper}
+ C^{\Tr}(V\oplus(-V))C=
+ \begin{pmatrix}0&I\\ T^{-1}&0\end{pmatrix}.
+\end{equation}
+Indeed the lower right block vanishes by $B^{\Tr}V+VB-V=0$.
+A further change of basis $\operatorname{diag}(S,S^{-\Tr})$
+replaces $T^{-1}$ by $S^{-1}T^{-1}S$. Taking $S$ to be the
+cyclic basis above gives a common matrix for the two reverse
+mirror sums. If the initial convention for the Seifert matrix
+is transposed, transpose both congruences. The connected sum
+surfaces have minimal genus by genus additivity.
+\end{proof}
+
+\begin{lemma}\label{lem:lens}
+For every knot $J$ and $0\le i,j\le a$, the comparison
+\[
+ J\ci iQ_0\ci(a-i)Q_1\ \le\ J\ci jQ_0\ci(a-j)Q_1
+\]
+implies $i=j$.
+\end{lemma}
+
+\begin{proof}
+Take the double cover of the product branched over a ribbon
+concordance realizing the comparison. Denote the resulting
+cobordism by $W$ and its bottom and top by $Y_0,Y_1$.
+At each critical point of the branch surface the normal linear
+term of height lifts to the quadratic form $u^2-v^2$ in normal
+coordinates. Thus the index increases by one. There are equally
+many relative one- and two-handles from below, and only two-
+and three-handles from above.
+
+It follows that $H_1(Y_1)\to H_1(W)$ is onto, with integral
+coefficients. In particular $H_1(W)$ is finite. The relative
+chain complex from below consists of a square matrix in degrees
+two and one. Its cokernel is finite by the exact sequence of
+$(W,Y_0)$, so its kernel over $\ZZ$ vanishes. Hence
+$H_1(Y_0)\to H_1(W)$ is injective. Both end groups have order
+$|\Delta_J(-1)|\,105^{2a}$. The injection and surjection must
+both be isomorphisms. The square matrix is therefore unimodular
+and duality makes $W$ an integral homology cobordism.
+
+Each $Y_i$ is the connected sum of the double branched cover of
+$J$ and a sum of lens spaces. Each $Q_0$ contributes the two
+orientations of $L(105,64)$ and each $Q_1$ those of $L(105,76)$.
+The common-summand assertion of Miller Eismeier
+\cite[Theorem~1]{ME} implies that the remaining lens space sums
+are orientation-preservingly diffeomorphic. There is no coprimality
+condition on $|\Delta_J(-1)|$. Since $64^2\equiv76^2\equiv1$
+modulo $105$, the two denominator sets under sign and inversion
+are $\{64,41\}$ and $\{76,29\}$. The lens spaces are distinct even
+without orientations by the classification of lens spaces.
+Uniqueness of prime decomposition gives $2i=2j$.
+\end{proof}
+
+\section{Encoding a finite ultrametric}\label{sec:encode}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For each positive integer $p$ partition $E$ into closed $p$-balls.
+Inside each such ball label its closed $(p-1)$-balls by distinct
+integers from $0$ through $b_p-1$. The same labels may be reused
+in different $p$-balls. Let $i_p(x)$ be the label of the child
+containing $x$. Put $a_p=b_p-1$. All but finitely many $a_p$ vanish.
+Use the ordered pairs
+\[
+ (B_p^0,B_p^1)=
+ \begin{cases}
+ (Q_0,Q_1)& p=1,\\
+ (P_p^+,P_p^-)& p\ge2 .
+ \end{cases}
+\]
+Define
+\[
+ R_x=\cSum_{p\ge1}\bigl(i_p(x)B_p^0\ci(a_p-i_p(x))B_p^1\bigr),
+ \qquad X_x=A\ci R_x .
+\]
+The ribbon concordances of Lemmas~\ref{lem:cables} and~\ref{lem:two}
+show that $O\le R_x$ and $A\le X_x$.
+
+The total number of summands at each level is constant. Taking
+boundary connected sums of the surfaces in the two lemmas gives
+a common integral Seifert matrix, with minimal genus as
+in~\eqref{eq:genus}. The genus bound follows by considering the
+finite tree of nested balls from the diameter down to zero.
+The sum of the numbers of children minus one over all internal
+vertices is $|E|-1$. The sum of the maxima at each level of these
+nonnegative excesses is at most this total. Fiberedness is preserved
+under connected sum. The equalities of $L_0$ and of each $N_d$
+follow by Proposition~\ref{prop:product}, giving precisely the
+asserted Floer isomorphisms.
+
+Fix distinct $x,y$ and put $p=\delta(x,y)$. At all levels higher
+than $p$ the labels agree. At level $p$ they differ. We can remove
+the summands that change, one at a time, and then insert the new
+ones. This path stays above $A$ and has cost at most $p$.
+
+If $p\ge2$, compare $L_{p-1}$ for the two knots. All factors from
+lower levels equal one. The higher factors and the contribution of
+$A$ cancel. The quotient of the polynomials is therefore
+\[
+ \left(\frac{L_{p-1}(P_p^+;z)}{L_{p-1}(P_p^-;z)}\right)^{i_p(x)-i_p(y)}.
+\]
+It differs from one, since the base is different from one and positive
+at $z=2$ by Proposition~\ref{prop:endpoints}.
+Corollary~\ref{cor:threshold} gives the lower bounds on distance
+and on both numbers of extrema, excluding either ribbon comparison.
+
+For $p=1$ all higher terms combine with $A$ into the common knot $J$
+of Lemma~\ref{lem:lens}. The knots are incomparable and hence distinct.
+A concordance with no maxima would give a comparison and one with
+no minima would give the reverse comparison. This proves all the
+lower bounds in this case too.
+
+For two points at distance $p$, exactly one $a_j$ is positive,
+namely $a_p=1$. The two steps through $A$ concatenate to a
+concordance attaining all three bounds. The empty connected sum
+handles the one-point case.
+\end{proof}
+
+\begin{example}
+Take two pairs at distances two and three, with all cross-distances
+seven. Then $b_2=b_3=b_7=2$ and every other $b_p$ equals one. The
+choice of sign for the cable at level seven distinguishes the two
+pairs. At level two only the first pair needs different signs, and
+at level three only the second. Four knots of genus $g(A)+24$
+suffice.
+\end{example}
+
+\section{Weighted suborders}\label{sec:weighted}
+
+We now allow the algebraic invariants to vary in order to recover
+the coordinates of a point from a knot in two different ways.
+
+\begin{lemma}\label{lem:torus}
+For $p,k\ge1$ put $n=p+1$, $q=kn+1$, $T=T(n,q)$ and
+$B_{p,k}=T\ci\mir T$. There is a ribbon concordance from $O$ to
+$B_{p,k}$ with $p$ saddles. For all $d\ge0$,
+\begin{equation}\label{eq:torus}
+ N_d(T)=1+2k\max\{p-d,0\},\qquad N_d(B_{p,k})=N_d(T)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The $n$-bridge presentation gives the concordance. To count the
+torsion summands, recall the staircase description of the complex of
+a positive torus knot, an $L$-space knot
+\cite[proof of Lemma~5.1]{JMZ}. The single-variable torsion lengths
+are given by every other gap between consecutive exponents with
+nonzero coefficients in the Alexander polynomial. The two alternate
+lists have the same multiset here.
+
+Indeed, for the numerical semigroup $S=\langle n,kn+1\rangle$
+the torus knot formula gives
+\[
+ \Delta_T(t)\doteq (1-t)\sum_{s\in S}t^s
+ =\frac{(1-t)(1-t^{nq})}{(1-t^n)(1-t^q)} ,
+\]
+where $\doteq$ denotes equality up to a unit. For $0\le j<n$ the
+smallest element of $S$ congruent to $j$ modulo $n$ is $jq$.
+In the row $rn,\ldots,rn+n-1$ the occupied positions are precisely
+the $rn+j$ with $r\ge kj$. Before the first full row $r=k(n-1)$
+the lengths of the initial occupied runs are $1,\ldots,p$ each
+repeated $k$ times, while the unoccupied runs have lengths
+$p,\ldots,1$ each repeated $k$ times. Multiplication by $1-t$
+records the transitions, including the first full row. This gives
+$k$ torsion summands of each length $1,\ldots,p$. Apply
+Proposition~\ref{prop:product} at $z=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weights}]
+Enumerate $I$ in a finite or infinite sequence. Set $n_i=p_i+1$.
+Inductively choose $k_i$ to be any positive multiple of
+\begin{equation}\label{eq:tags}
+ \prod_{j<i}\left(n_j q_j\prod_{u=1}^{p_j}(1+2k_j u)\right)
+ \quad\text{and put}\quad q_i=k_i n_i+1.
+\end{equation}
+An empty product is one. Write $T_i=T(n_i,q_i)$ and $B_i=B_{p_i,k_i}$.
+Define
+\[
+ F(a)= A\ci\left(\cSum_{i\in I}a_i B_i\right).
+\]
+Lemma~\ref{lem:torus} makes $F$ order-preserving, and changing one
+copy at a time gives a path in the image of cost at most
+$d_{\mathbf p}(a,b)$.
+
+\smallskip
+\noindent\emph{Recovering the order.}
+The cyclotomic factors of $\Delta_{T_i}$ are precisely the $\Phi_e$
+with $e\mid n_i q_i$, $e\nmid n_i$ and $e\nmid q_i$, all simple.
+Each such $e$ has a prime divisor of $q_i$. By~\eqref{eq:tags},
+$q_i$ is coprime to $n_j q_j$ for every $j<i$, so the polynomials
+are pairwise coprime. Let $v_i(X)$ be the multiplicity of
+$\Phi_{n_iq_i}$ in $\Delta_X$. Set
+\[
+ r_i(X)=\max\left\{0,\left\lfloor
+ \frac{v_i(X)-v_i(A)}{2}\right\rfloor\right\}.
+\]
+Only finitely many coordinates are nonzero. Alexander polynomial
+divisibility for ribbon concordance~\cite[Theorem~1.1]{FP} makes
+$r$ order-preserving. Each $B_i$ contributes exactly two copies of
+its distinguished factor. Thus $rF=\mathrm{id}$, which proves order
+reflection and makes $Fr$ an order-preserving retraction.
+
+\smallskip
+\noindent\emph{Recovering the metric.}
+Choose a prime $\ell_i$ dividing $1+2k_i$. For every $j\ne i$
+and every $d\ge0$ we have $\ell_i\nmid N_d(B_j)$. Indeed if $j<i$
+all the factors $1+2k_j u$, $1\le u\le p_j$, divide $k_i$, and
+if $j>i$ then $\ell_i$ divides $k_j$. This also proves that the
+primes $\ell_i$ are distinct. With $\nu_\ell$ denoting valuation
+at $\ell$, set $D_i=p_i-1$ and
+\[
+ h_i(X)=\max\left\{0,\left\lfloor
+ \frac{\nu_{\ell_i}N_{D_i}(X)-\nu_{\ell_i}N_{D_i}(A)}
+      {2\nu_{\ell_i}(1+2k_i)}
+ \right\rfloor\right\}.
+\]
+For each $X$ only finitely many $N_d(X)$ differ from one, and
+these have only finitely many prime divisors in total. Hence
+$h(X)$ has finite support. Formula~\eqref{eq:torus} and
+multiplicativity show $hF=\mathrm{id}$. If $\dr(X,Y)<p_i$ then
+$N_{D_i}(X)=N_{D_i}(Y)$ by Lemma~\ref{lem:split}, giving
+$h_i(X)=h_i(Y)$. Thus $h$ is nonexpanding and
+\[
+ d_{\mathbf p}(a,b)=d_{\mathbf p}(hF(a),hF(b))
+ \le \dr(F(a),F(b))\le d_{\mathbf p}(a,b).
+\]
+Consequently $Fh$ is the required nonexpanding retraction.
+
+\smallskip
+\noindent\emph{Minima.}
+Suppose $a<b$ and put $p=d_{\mathbf p}(a,b)$. By~\eqref{eq:torus},
+$N_{p-1}(F(b))>N_{p-1}(F(a))$, since some coordinate of weight
+$p$ has increased. If a concordance had fewer than $p$ minima,
+Lemma~\ref{lem:split} would exhibit $H_{p-1}(F(b))$ as a summand
+of $H_{p-1}(F(a))$. This contradicts the strict inequality, since
+$N_d(X)=2\dim_{\FF_2}(H_d(X)/UH_d(X))-1$. For an adjacent pair
+Lemma~\ref{lem:torus} realizes equality.
+\end{proof}
+
+\section{The isometry type of an upper set}\label{sec:space}
+
+\begin{proof}[Proof of Theorem~\ref{thm:space}]
+Let $S$ be a nonempty upper set in $[A]$. Write $\rho$ for either
+the restriction of $\dr$ to $S$ or the distance obtained by requiring
+every vertex of a path to belong to $S$. The latter is finite.
+For any $X,Y\in S$ a concordance between them gives a common upper
+bound by cutting after the merging saddles, as in the introduction.
+This upper bound belongs to $S$. In both cases $\rho$ is an integer
+ultrametric.
+
+Fix $X\in S$ and $p\ge1$. The knots
+\[
+ X\ci aB_{p,1}\qquad(a\in\NN_0)
+\]
+belong to $S$, and every two distinct terms are at distance $p$.
+Indeed successive additions have cost $p$ and all intermediate
+knots are above $X$. The lower bound holds even for unrestricted
+paths since the values of $N_{p-1}$ are $9^a N_{p-1}(X)$.
+Thus the closed $p$-ball about $X$ contains infinitely many
+closed $(p-1)$-balls. There are only countably many since there are
+only countably many finite knot diagrams.
+
+Fix a basepoint $o\in S$. Label the closed $(p-1)$-balls inside
+each closed $p$-ball bijectively by $\NN_0$, giving label zero
+to the child containing $o$ whenever applicable. Assign to $X$
+at coordinate $p$ the label of its child inside its $p$-ball.
+For $p>\rho(o,X)$ this label is zero. Two distinct points agree
+in all coordinates above their distance and differ at the
+coordinate of their distance. This proves isometry onto the image.
+To realize any finite-support sequence begin in the closed ball
+about $o$ of radius at least the largest index in its support.
+Descend according to the labels until the radius is zero. Starting
+at any larger radius gives the same point because of the choice
+of zero labels. This proves surjectivity.
+
+For completeness, the same labeling with injections in place of
+bijections embeds any countable integer ultrametric space into
+$\mathcal U$. Homogeneity follows by extending a finite partial
+isometry inside a ball containing its domain and image. At each
+level it specifies a finite partial matching between the children
+of corresponding balls. Extend each matching to a bijection and
+proceed down to radius zero. Outside the initial ball take the
+identity, since an exterior point has constant distance to all
+points in the ball.
+\end{proof}
+
+\newpage
+\begin{corollary}
+Every countable integer ultrametric space embeds isometrically as
+an antichain above any $A$. Every countable poset with finite principal
+lower sets embeds as an induced suborder above $A$ with all distinct
+points at any one prescribed positive integer distance.
+\end{corollary}
+
+\begin{proof}
+Embed the given ultrametric space in~\eqref{eq:space} and add one
+weight-one coordinate for each point, equal to one at this point
+and zero elsewhere. This preserves distances and makes distinct
+points incomparable. Apply Theorem~\ref{thm:weights}. For the
+second assertion use the characteristic functions of the principal
+lower sets as vectors, with all weights equal to the prescribed
+distance.
+\end{proof}
+
+\section*{Use of artificial intelligence}
+ChatGPT and Codex participated in developing the mathematical
+arguments, searching and comparing the literature, checking proofs,
+performing finite algebraic checks, and drafting and revising this
+manuscript. The proofs given here do not depend on those computations.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ag}
+I.~Agol, Ribbon concordance of knots is a partial ordering,
+\emph{Commun. Amer. Math. Soc.} \textbf{2} (2022), 374--379.
+
+\bibitem{K3}
+R.~I.~Baykur, R.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Math. Surveys Monogr. \textbf{295}, American Mathematical Society,
+Providence, RI, 2026.
+
+\bibitem{FS}
+R.~Fintushel and R.~J.~Stern, Nondiffeomorphic symplectic
+$4$-manifolds with the same Seiberg--Witten invariants,
+in \emph{Proceedings of the Kirbyfest}, Geom. Topol. Monogr.
+\textbf{2} (1999), 103--111.
+
+\bibitem{FP}
+S.~Friedl and M.~Powell, Homotopy ribbon concordance and
+Alexander polynomials, \emph{Arch. Math. (Basel)}
+\textbf{115} (2020), 717--725.
+
+\bibitem{HKP}
+J.~Hom, S.~Kang and J.~Park, Ribbon knots, cabling, and handle
+decompositions, \emph{Math. Res. Lett.} \textbf{28} (2021), 1441--1457.
+
+\bibitem{HP}
+J.~Hom and J.~Park, Ribbon concordance and cabling,
+\arxiv{2608.06625v1} (2026).
+
+\bibitem{JMZ}
+A.~Juh\'asz, M.~Miller and I.~Zemke, Knot cobordisms, bridge index,
+and torsion in Floer homology, \emph{J. Topol.} \textbf{13} (2020),
+1701--1724. Numbering in \arxiv{1904.02735v3}.
+
+\bibitem{ME}
+M.~Miller Eismeier, Fourier transforms and integer homology
+cobordism, \emph{Algebr. Geom. Topol.} \textbf{24} (2024), 4085--4101.
+
+\bibitem{NV}
+L.~Nguyen Van Th\'e, Ramsey degrees of finite ultrametric spaces,
+ultrametric Urysohn spaces and dynamics of their isometry groups,
+\emph{European J. Combin.} \textbf{30} (2009), 934--945.
+
+\bibitem{OS}
+P.~Ozsv\'ath and Z.~Szab\'o, Holomorphic disks and knot invariants,
+\emph{Adv. Math.} \textbf{186} (2004), 58--116.
+Numbering in \arxiv{math/0209056v4}.
+
+\bibitem{OSA}
+P.~Ozsv\'ath and Z.~Szab\'o, Heegaard Floer homology and alternating
+knots, \emph{Geom. Topol.} \textbf{7} (2003), 225--254.
+
+\bibitem{Pe}
+I.~Petkova, Cables of thin knots and bordered Heegaard Floer homology,
+\emph{Quantum Topol.} \textbf{4} (2013), 377--409.
+
+\bibitem{Sa}
+S.~Sarkar, Ribbon distance and Khovanov homology,
+\emph{Algebr. Geom. Topol.} \textbf{20} (2020), 1041--1058.
+
+\bibitem{Ze}
+I.~Zemke, Link cobordisms and absolute gradings on link Floer
+homology, \emph{Quantum Topol.} \textbf{10} (2019), 207--323.
+Numbering in \arxiv{1701.03454v3}.
+
+\end{thebibliography}
+\end{document}

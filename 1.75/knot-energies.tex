@@ -1,0 +1,329 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.9in,centering]{geometry}
+\usepackage[unicode,colorlinks,allcolors=black]{hyperref}
+\hypersetup{pdftitle={Conformal balancing and knot energies with great-circle critical set},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HHf}{H_{\flat}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sech}{\operatorname{sech}}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\title[Conformal balancing and knot energies]{Conformal balancing and knot energies with great-circle critical set}
+\date{}
+\subjclass[2020]{Primary 53A04, 57K10. Secondary 53A30, 58E10}
+\keywords{Knot energy, great circle, conformal transformation, geodesic curvature, unknot}
+\begin{abstract}
+On the round three-sphere we construct smooth self-repulsive knot energies whose only critical curves are the great circles. The energies can be taken uniformly arbitrarily close to the M\"obius energy and with the same variations of every order at every great circle. The construction uses a sharp convexity inequality for the integral of the \(p\)th power of geodesic curvature along conformal transformations. The inequality holds precisely for \(p\ge2\). On each nonround M\"obius orbit this curvature integral determines a unique minimizing representative up to isometry. We describe the resulting deformation of the space of nonround knots and explain why neither gradient direction of our energy gives a retraction of the unknot space onto the great circles.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A round circle in the unit sphere \(S^3\subset\R^4\) is a plane section of positive radius. It is great if its plane contains the origin. We work with smooth embedded circles and identify parametrizations that differ by a diffeomorphism of \(S^1\), including orientation reversal. A curve is critical if the first variation vanishes along every smooth family of embeddings through it.
+
+Problem 1.75(a) of the K3 list \cite[pp.~70--71]{K3} asks for a knot energy on the unknot space of \(S^3\) whose critical points are all great circles. Part (b) asks for a gradient flow giving a deformation retraction onto those circles. The two requirements put different constraints on an energy. In particular, the usual M\"obius energy \(\M\) takes the same minimum value on every round circle, and so cannot distinguish the great circles within this family. Freedman, He and Wang \cite[p.~41]{FHW} asked about additional critical unknots for \(\M\) itself. That question remains distinct from the choice of an energy in part (a).
+
+We use the self-repulsion condition of \cite[Definition~1.1]{SSM} in its spherical form. A knot energy is finite on smooth embeddings, bounded below, and tends to infinity along sequences of constant-speed loops of fixed length converging uniformly to a loop with a self-intersection. In fact our blow-up statement allows lengths in a compact subinterval of \((0,\infty)\). There is no ambient symmetry requirement in this condition. Smoothness here includes smooth dependence on arbitrary smooth finite-dimensional families of embeddings.
+
+\begin{theorem}\label{energy}
+Fix a unit vector \(e\in\R^4\) and \(\epsilon>0\). There is a smooth knot energy \(\E\) on all knots in \(S^3\), invariant under the orthogonal transformations fixing \(e\), with the following properties.
+\begin{enumerate}
+\item Its critical curves are precisely the great circles.
+\item \(\sup_x|\E(x)-\M(x)|\le\epsilon\). At every great circle the two energies have identical variations of every order.
+\item Along the flow of the spherical gradient of height in direction \(e\), the derivative of \(\E\) is positive at every curve other than a great circle.
+\end{enumerate}
+\end{theorem}
+
+In particular this answers part (a) for the self-repulsion convention above. The fixed direction breaks rotational symmetry. Section~\ref{limits} shows why some symmetry breaking is necessary for the conclusion on \emph{all} knot types and why this particular answer to (a) cannot serve in (b).
+
+\subsection*{Curvature along conformal transformations}
+Write \(s\) for arclength and \(k=x_{ss}+x\) for the geodesic curvature vector. For \(p>0\) put
+\[
+ H_p(x)=\int_x |k|^p\,ds .
+\]
+For \(e\) as above, let \(B_{te}\) be the time-\(t\) map of the vector field \(X_e(y)=e-\ip{e}{y}y\) on \(S^3\). We call these maps boosts. The construction rests on a pointwise inequality for the transformed integrand.
+
+\begin{theorem}\label{convex}
+For every \(p\ge2\), every embedded curve \(x\) and every unit vector \(e\),
+\begin{equation}\label{ineq}
+ \frac{d^2}{dt^2}H_p(B_{te}x)\ \ge\ (p-1)H_p(B_{te}x).
+\end{equation}
+The constant \(p-1\) is optimal even on round circles. For every \(0<p<2\) there are round circles at which \eqref{ineq} fails.
+\end{theorem}
+
+The derivative of \(H_4\) in a boost direction gives a polynomial curvature integral. Adding a bounded increasing function of this integral to \(\M\) suffices to obtain the critical set. To preserve all variations we replace \(H_4\) by
+\[
+ \HHf(x)=\int_x |k|^4\exp(-1/|k|^2)\,ds ,
+\]
+using the smooth extension by zero at \(k=0\). This integral satisfies the same estimate with constant three.
+
+\subsection*{Balancing}
+Call a curve \(H\)-balanced if \(\frac{d}{dt}|_{t=0}H(B_{te}x)=0\) in every direction \(e\). Write \(\mathcal N\) for the space of nonround embeddings with its smooth topology and \(\B_H\) for its balanced subspace. The word nonround excludes all round circles, including the small ones.
+
+\begin{theorem}\label{balance}
+Let \(H=H_p\) with \(p\ge2\) or \(H=\HHf\). For each \(x\in\mathcal N\) there is a unique \(b(x)\in\R^4\) for which \(y=B_{b(x)}x\) is balanced. This curve minimizes \(H\) among all M\"obius images of \(x\), uniquely up to isometry. For every \(e\) and \(t\),
+\[
+ H(B_{te}y)\ \ge\ H(y)\cosh(\sqrt{c}\,t),
+ \qquad c=p-1\ \text{or}\ c=3,
+\]
+respectively. The map \(x\mapsto(b(x),y)\) is an \(O(4)\)-equivariant homeomorphism
+\(\mathcal N\to\R^4\times\B_H\). Consequently \(\B_H\) is an equivariant strong deformation retract of \(\mathcal N\). These statements descend to unparametrized curves.
+\end{theorem}
+
+Balancing by conformal transformations is familiar from the conformal barycenter of measures on a sphere, as discussed by Cantarella and Schumacher \cite[\S1]{CS}. In our case the integrand depends on the transformed curvature. Both the normal component of the conformal field and the change in length enter the convexity calculation. This leads to a normalization using two derivatives of the curve. The same strict convexity, used in just one fixed direction, yields Theorem~\ref{energy}.
+
+\section{A sharp curvature inequality}\label{curvature}
+
+Put \(z=\ip{x}{e}\), \(T=x_s\) and \(N=e-zx-z_sT\). Thus \(N\) is the component of \(e\) normal to the curve within the sphere. For fixed \(t\), set
+\[
+ D=\cosh t+z\sinh t,\qquad v=Dk+(\sinh t)N .
+\]
+The formula
+\begin{equation}\label{boost}
+ B_{te}x=\frac{x-ze+(z\cosh t+\sinh t)e}{D}
+\end{equation}
+follows by differentiation and the initial condition at zero. In particular, \(D\ge e^{-|t|}\).
+
+\begin{lemma}\label{transform}
+The arclength element and geodesic curvature norm on \(B_{te}x\), pulled back to \(x\), are \(ds/D\) and \(|v|\), respectively.
+\end{lemma}
+\begin{proof}
+For \(x,y\in S^3\) the squared chord transforms by
+\begin{equation}\label{chord}
+ |B_{te}x-B_{te}y|^2=\frac{|x-y|^2}{D(x)D(y)} .
+\end{equation}
+Indeed, use the inner product in \eqref{boost} and \( |x-y|^2=2(1-\ip{x}{y})\).
+Thus the pullback of the round metric \(g\) is \(\bar g=D^{-2}g\). To compute the curvature in this metric, let \(f=-\log D\). The Koszul formula gives
+\[
+ \bar\nabla_U V=\nabla_U V+U(f)V+V(f)U-g(U,V)\nabla f .
+\]
+The new unit tangent is \(DT\). Its acceleration is
+\(\bar\nabla_{DT}(DT)=D^2(k-(\nabla f)^\perp)\),
+where the projection removes the \(T\)-component. Since
+\((\nabla f)^\perp=-(\sinh t)N/D\), taking the \(\bar g\)-norm proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{convex}]
+Consider
+\[
+ G_p(v,D)=|v|^p/D,\qquad D>0.
+\]
+For \(p\ge2\) this function is \(C^2\), even at \(v=0\), and convex jointly in its variables. Indeed, \(r^2/D=\sup_{\lambda\in\R}(2\lambda r-\lambda^2D)\) is convex and nondecreasing in \(r\ge0\). Substitute \(r=|v|^{p/2}\), a nonnegative convex function. Along the path \(W(t)=(v,D)\) one has \(W''=W\). Homogeneity of degree \(p-1\) gives
+\begin{equation}\label{chain}
+ (G_p\circ W)''=d^2 G_p(W)[W',W']+dG_p(W)[W]\ge(p-1)G_p(W).
+\end{equation}
+Integrate against the original \(ds\) and use Lemma~\ref{transform}. The integrand and its first two derivatives are continuous on compact time intervals.
+
+For sharpness take a small round circle in the equatorial two-sphere \(e^\perp\cap S^3\), of constant geodesic curvature norm \(a>0\). Then \(D=\cosh t\), \(N=e\) and \(k\perp e\). Writing \(L\) for the original length, we have
+\[
+ L^{-1}H_p(B_{te}x)=\frac{(a^2\cosh^2t+\sinh^2t)^{p/2}}{\cosh t}.
+\]
+At zero the ratio of its second derivative to its value is \(p-1+p/a^2\). Circles of Euclidean radius \(r\) have \(a^2=r^{-2}-1\), so \(a\) can be arbitrarily large.
+For the threshold take instead a great circle in that two-sphere. Now
+\(H_p(B_{te}x)=2\pi\sinh^p t/\cosh t\) for \(t>0\). With \(u=\tanh^2t\), the ratio is
+\[
+ p(p-1)/u-p-1+2u .
+\]
+For \(0<p<2\), taking \(u=p/2\) gives \(2p-3<p-1\). This disproves the stated estimate in this range without requiring any assertion about differentiability at zero curvature.
+\end{proof}
+
+\begin{lemma}\label{flat}
+For all \(x,e,t\) one has \(\frac{d^2}{dt^2}\HHf(B_{te}x)\ge3\HHf(B_{te}x)\).
+\end{lemma}
+\begin{proof}
+The function \(r(a)=a^2\exp(-1/(2a^2))\), extended by zero at zero, is increasing and convex on the nonnegative half-line. Its second derivative for \(a>0\) is
+\(\exp(-1/(2a^2))(2+a^{-2}+a^{-4})\).
+Thus \(G(v,D)=r(|v|)^2/D\) is convex by the same argument. For \(v\ne0\) its radial derivative \(dG(W)[W]\) is
+\((3+2/|v|^2)G(W)\). At \(v=0\) the derivative vanishes. Use \eqref{chain} with this radial derivative.
+\end{proof}
+
+\section{A canonical representative of a nonround orbit}
+
+We use the standard light cone model of the M\"obius group. A point of \(S^3\) represents the ray through \((x,1)\) for the quadratic form \(|x|^2-w^2\) on \(\R^4\times\R\). The group preserving this form and the future cone acts on these rays. In particular \eqref{boost} comes from a Lorentz boost in the plane of \((e,0)\) and \(o=(0,1)\). We use the same notation for these transformations and their boundary maps.
+
+Every group element has a unique expression \(R B_b\) with \(R\in O(4)\), \(b\in\R^4\) and \(B_0=1\). Indeed \(B_b^{-1}o=(-\sinh|b|\, b/|b|,\cosh|b|)\) parametrizes the future unit hyperboloid bijectively, with its value at zero taken by continuity. Match this vector to \(g^{-1}o\) and observe that \(g B_b^{-1}\) fixes \(o\). Also round circles are preserved, since in the ray model each arises by intersecting the cone with a three-dimensional linear subspace of signature \((2,1)\).
+
+\begin{lemma}\label{proper}
+For a nonround embedding \(x\), \(H_p(B_{te}x)\) tends to infinity as \(t\to+\infty\), uniformly in \(e\), for every \(p\ge2\). The same holds for \(\HHf\). The divergence is locally uniform in \(x\) in the \(C^2\) topology.
+\end{lemma}
+\begin{proof}
+The leading term in \(2e^{-t}v\) is
+\[
+ A_e=(1+z)k+N=(1+z)x_{ss}-z_s x_s+x+e .
+\]
+It cannot vanish identically. Otherwise \(x+e\) would solve a homogeneous linear second-order equation with scalar coefficients wherever \(x\ne-e\). This parameter set is connected because \(x\) is embedded. By uniqueness, \(x+e\) lies in the span of its initial position and velocity on the set, hence everywhere by continuity. The curve would lie in an affine plane and, being an embedded circle, would be its whole circular section.
+
+By compactness, \(\min_{|e|=1}\int |A_e|^p\,ds>0\). This lower bound persists with a smaller constant on a \(C^2\) neighborhood of \(x\), using the arclength operators for the varying curves. Since \(2e^{-t}v=A_e+e^{-2t}((1-z)k-N)\), the convergence is uniform there. Now \(D\le e^t\), so \(H_p(B_{te}x)\ge C e^{(p-1)t}\) for some \(C>0\) and all sufficiently large \(t\). Finally, \(a^4\exp(-1/a^2)\ge e^{-1}(a^4-1)\) for \(a\ge0\), and the transformed length is at most \(e^t\) times the original length. Apply the estimate for \(p=4\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{balance}]
+By Lemma~\ref{proper}, \(b\mapsto H(B_bx)\) has a minimum. The decomposition \(g=R B_b\) and isometry invariance give a minimum over the full orbit, so its image \(y\) is balanced. Conversely, for balanced \(y\), set \(h(t)=H(B_{te}y)\). Then \(h'(0)=0\), \(h(0)>0\), and \(h''\ge c h\) by Theorem~\ref{convex} or Lemma~\ref{flat}. The strict positivity at zero holds because \(k\equiv0\) implies \(x_{ss}=-x\), whose unit-speed embedded periodic solutions are great circles. For \(t\ge0\),
+\[
+ h(t)-h(0)\cosh(\sqrt c\,t)
+ =\int_0^t\frac{\sinh(\sqrt c\,(t-u))}{\sqrt c}\,(h''(u)-c h(u))\,du\ge0 .
+\]
+Changing \(e\) to \(-e\) treats \(t<0\). This proves the claimed estimate and strict minimality under any nonzero boost.
+
+If \(B_bx\) and \(B_dx\) are both balanced, both minimize on the orbit. Factor \(B_d B_b^{-1}=R B_a\). Strict minimality forces \(a=0\), and uniqueness of decomposition gives \(b=d\). Local uniformity in Lemma~\ref{proper} bounds \(b(x_j)\) whenever \(x_j\to x\) in \(\mathcal N\). Every limit point minimizes at \(x\), hence equals \(b(x)\). This proves continuity.
+
+The inverse to the displayed map in Theorem~\ref{balance} is \((b,y)\mapsto B_{-b}y\). Equivariance follows from \(R B_bR^{-1}=B_{Rb}\). Contracting the first factor linearly to zero gives the strong deformation retraction \(x\mapsto B_{s b(x)}x\), \(0\le s\le1\). All the assignments commute with reparametrization.
+\end{proof}
+
+\begin{remark}\label{noextension}
+The parameter \(b\) has no continuous extension to a great circle, even for unparametrized curves. Let \(a(s)\) run at unit speed around that circle and take a unit normal \(n\) to its plane. The embeddings
+\[
+ x_\delta(s)=\cos(\delta\sin 3s)\,a(s)+\sin(\delta\sin 3s)\,n
+\]
+are nonround for small \(\delta\ne0\). Indeed, they contain three noncollinear points of the original circle and also leave its plane. Antipodal symmetry gives \(H(B_b x_\delta)=H(B_{-b} x_\delta)\), so uniqueness forces \(b(x_\delta)=0\). Take a nonzero \(d\) in the plane of the circle. Then \(B_d\) preserves that circle as a set, whereas \(b(B_d x_\delta)=-d\). The two sequences therefore have different limiting parameters.
+\end{remark}
+
+\section{An energy with prescribed critical set}
+
+\subsection{The invariant term}
+We recall the chord form of the M\"obius energy. In this formula \(|a-b|\) is measured in \(\R^4\) and \(d_x\) is shorter arclength along the embedded curve \(x\).
+\begin{equation}\label{mob}
+ \M(x)=\iint_{x\times x}
+ \left(\frac{1}{|a-b|^2}-\frac{1}{d_x(a,b)^2}\right)\,ds_a\,ds_b.
+\end{equation}
+For clarity we give the details needed on the sphere, including the moving cutoff in the conformal invariance argument. Compare \cite[Theorem~2.1]{FHW} and \cite[\S2]{KK}.
+
+\begin{lemma}\label{base}
+The functional \(\M\) is smooth, self-repulsive and invariant under boosts. It has minimum value \(4\), attained on all round circles.
+\end{lemma}
+\begin{proof}
+In a smooth family choose a constant-speed parametrization \(q(u)\) with \(u\in\R/\mathbb Z\) by inverting normalized arclength with a fixed initial parameter. This change of variables depends smoothly on the family. With \(L\) the length, the density in \((u,h)\), \(|h|\le1/2\), is
+\[
+ h^{-2}(A^{-1}-1),\qquad
+ A=L^{-2}\left|\int_0^1q'(u+\theta h)\,d\theta\right|^2 .
+\]
+Here \(A=1\) and \(A_h=0\) at \(h=0\) by constant speed. The second-order Taylor formula with integral remainder gives a smooth extension across zero, also in family parameters. Away from zero \(A>0\) by injectivity. Integration on this fixed compact domain proves smooth dependence. The same formulas give continuity in the smooth topology.
+
+For self-repulsion take two distinct parameters \(u,v\) of the limiting self-intersection. Suppose the speeds on the unit parameter circle lie in \([l,L_*]\), \(l>0\). Choose \(\delta>0\) so that the arcs \([u,u+\delta]\), \([v,v+\delta]\) are a positive parameter distance apart. For the \(j\)th curve let \(d_j=|q_j(u)-q_j(v)|\to0\). On these arcs the intrinsic subtraction is uniformly bounded, whereas the integral of the chord term is at least
+\[
+ l^2\int_0^\delta\int_0^\delta
+ \frac{da\,db}{(d_j+L_*(a+b))^2},
+\]
+which diverges logarithmically. Elsewhere the regularized integrand is nonnegative.
+
+For invariance retain only pairs with original shorter arclength at least \(\eta\). By \eqref{chord} the chord term including both length elements does not change. The original integral of the intrinsic term is \(2L/\eta-4\). Write \(\lambda=1/D\), let \(\widehat L\) denote the new length, and put
+\[
+ A_\pm(s)=\int_0^\eta\lambda(s\pm v)\,dv
+ =\eta\lambda(s)\pm\tfrac12\eta^2\lambda'(s)+O(\eta^3).
+\]
+The transformed integral of the intrinsic term on the same pairs is
+\[
+ \int_0^L\lambda(s)
+ \left(\frac1{A_+(s)}+\frac1{A_-(s)}-\frac4{\widehat L}\right)ds
+ =\frac{2L}{\eta}-4+O(\eta).
+\]
+Indeed the two omitted arcs have new lengths \(A_\pm<\widehat L/2\) for small \(\eta\), and the constant terms in the reciprocal expansions cancel uniformly. Passing to the limit proves invariance.
+
+Finally, for a unit-speed curve of period \(L\), Parseval's identity and
+\(|\sin(nu)|\le|n|\sin u\) for \(0\le u\le\pi/2\) give
+\[
+ \frac1L\int_0^L|x(s+h)-x(s)|^2\,ds
+ \le \frac{L^2}{\pi^2}\sin^2(\pi h/L),\qquad 0<h\le L/2 .
+\]
+Indeed the squared multiplier in mode \(n\) is \(4\sin^2(\pi n h/L)\), and the mean square speed is one. Applying Jensen's inequality to the reciprocal and integrating over both displacement signs yields
+\[
+ \M(x)\ge2L\int_0^{L/2}
+ \left(\frac{\pi^2}{L^2\sin^2(\pi h/L)}-\frac1{h^2}\right)dh=4 .
+\]
+A primitive inside the last integral is \(1/h-(\pi/L)\cot(\pi h/L)\). Every round circle realizes the stated chord bound for every starting point and every displacement, giving equality.
+\end{proof}
+
+\subsection{The directional derivative}
+For \(H=\HHf\), let
+\begin{equation}\label{definition}
+ J_e(x)=\left.\frac{d}{dt}\right|_{t=0}H(B_{te}x),\qquad
+ \E(x)=\M(x)+\frac{2\epsilon}{\pi}\arctan J_e(x).
+\end{equation}
+Set \(K=|k|^2\), \(u=\ip{k}{e}\) and \(F(K)=K^2 e^{-1/K}\), smoothly extended by zero. Differentiating Lemma~\ref{transform} at \(t=0\) gives the explicit formula
+\begin{equation}\label{local}
+ J_e(x)=\int_x\big(2F'(K)u+(2K F'(K)-F(K))z\big)\,ds .
+\end{equation}
+The derivative of \(|v|^2\) there is \(2(Kz+u)\). In particular, \(J_e\) is insensitive to orientation reversal, and is smooth in every smooth family. Replacing \(F(K)\) by \(K^2\) would give the polynomial integrand \(4Ku+3K^2z\).
+
+\begin{proof}[Proof of Theorem~\ref{energy}]
+The bounded perturbation in \eqref{definition} preserves the lower bound up to \(\epsilon\) and preserves self-repulsion. Both terms are invariant under orthogonal maps fixing \(e\). The one-parameter group law for the boosts and Lemmas~\ref{flat} and~\ref{base} imply
+\[
+ \left.\frac{d}{dt}\right|_{t=0}\E(B_{te}x)
+ =\frac{2\epsilon}{\pi}\,
+ \frac{\left.\frac{d^2}{dt^2}\right|_{t=0}\HHf(B_{te}x)}{1+J_e(x)^2}
+ \ \ge\ \frac{6\epsilon\,\HHf(x)}{\pi(1+J_e(x)^2)} .
+\]
+This is strictly positive unless \(k\equiv0\). At a great circle, \(K=0\) identically. All derivatives of \(F\) and \(F'\) at zero vanish. In a smooth family through this circle, every derivative of the density in \eqref{local} therefore vanishes at the base parameter, including mixed derivatives of all orders. This proves equality of the full jets of the two energies. Lemma~\ref{base} gives criticality for \(\M\) at every great circle, hence also for \(\E\).
+\end{proof}
+
+\begin{remark}
+Arbitrary smallness in Theorem~\ref{energy} refers to the uniform difference of the values. The jets agree on the great circles only. Flattening the outer scalar function of \(J_e\) at zero would introduce additional critical points. For example a small round circle contained in \(e^\perp\) has \(J_e=0\) and is critical for \(\M\).
+\end{remark}
+
+\section{Two restrictions}\label{limits}
+
+\subsection{Gradient trajectories}
+Let \(G\) be a great circle in \(e^\perp\), and put \(G_t=B_{te}G\). By \eqref{boost} these are round unknots at heights \(\tanh t\) and of radii \(\sech t\). The derivative in Theorem~\ref{energy} is positive along this path for every \(t\ne0\), so for \(t>0\)
+\[
+ \E(G_{-t})<4=\E(G)<\E(G_t).
+\]
+Thus there are unknots arbitrarily close to \(G\) on both sides of the great-circle value. For any positive-definite gradient metric for which the gradient and trajectories exist, the energy along a negative gradient trajectory is nonincreasing. A trajectory from \(G_{-t}\) therefore cannot have a great circle as a continuous endpoint, even after reparametrizing time. The trajectory from \(G_t\) gives the corresponding obstruction for the positive gradient. This leaves part (b) for a different functional open.
+
+\subsection{Rotational symmetry}
+Kim and Kusner \cite[\S3, Theorem~1]{KK} obtained critical torus knots for the M\"obius energy. Their symmetric criticality argument gives the following restriction.
+
+\begin{proposition}\label{torus}
+Let a reparametrization-invariant energy on all knots in \(S^3\) have a continuous linear first variation and be invariant under the standard two-torus acting on \(S^3\subset\mathbb C^2\). Assume self-repulsion for lengths in compact subintervals of \((0,\infty)\). For all relatively prime \(m,n>1\) the energy admits a critical \((m,n)\)-torus knot.
+\end{proposition}
+
+\begin{proof}
+Consider the constant-speed embeddings
+\[
+ x_\theta(u)=(\cos\theta\,e^{imu},\sin\theta\,e^{inu}),
+ \qquad 0<\theta<\pi/2,\quad u\in\R/2\pi\mathbb Z .
+\]
+The lengths lie between \(2\pi\min(m,n)\) and \(2\pi\max(m,n)\). At either endpoint the limiting loop multiply covers a circle. The energy therefore has an interior minimum along this family.
+
+Let \(R_t\) act by the phases \((mt,nt)\). At \(x_\theta\) the first variation on a field \(V(u)\) equals that on \(R_tV(u-t)\), hence that on its average over \(t\). The average has the form \(R_u W\), where \(W\) is tangent to \(S^3\) at \(x_\theta(0)\). This three-dimensional tangent space is spanned by the two independent phase directions and \(\partial_\theta x_\theta(0)\). The corresponding fields have zero first variation by torus invariance and minimality in \(\theta\), respectively. Thus every first variation vanishes.
+\end{proof}
+
+Under these hypotheses the three-dimensional rotation group in Theorem~\ref{energy} has maximal dimension among symmetries of an energy critical only on great circles. A Lie subgroup of \(SO(4)\) of dimension greater than three contains a conjugate of the standard two-torus. To see this, identify \(\mathfrak{so}(4)\) with the sum of two copies of \(\mathfrak{so}(3)\) by left and right multiplication of the quaternions by imaginary quaternions. The kernel of each projection of the given Lie algebra is nonzero. A nonzero element in each kernel supplies commuting independent infinitesimal rotations. Commuting real skew matrices admit a simultaneous orthogonal decomposition into rotation planes and a common fixed space. Independence here requires two rotation planes and gives their full two-dimensional rotation algebra. Exponentiating gives the assertion. Proposition~\ref{torus} then forces nongreat critical curves. The proposition concerns an energy on all knot types and gives no such obstruction on the unknot component alone.
+
+\subsection*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used to derive and test the new curvature and balancing results, check the literature, and rewrite and typeset the manuscript from an earlier draft.
+
+\begin{thebibliography}{9}
+\bibitem{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A new problem list in low-dimensional topology},
+Math. Surveys Monogr. \textbf{295}, Amer. Math. Soc. (2026).
+\bibitem{CS}
+J.~Cantarella and H.~Schumacher,
+Computing the conformal barycenter,
+SIAM J. Appl. Algebra Geom. \textbf{6} (2022), 503--530.
+\bibitem{FHW}
+M.~H.~Freedman, Z.-X.~He and Z.~Wang,
+M\"obius energy of knots and unknots,
+Ann. of Math. (2) \textbf{139} (1994), 1--50.
+\bibitem{KK}
+D.~Kim and R.~Kusner,
+Torus knots extremizing the M\"obius energy,
+Experiment. Math. \textbf{2} (1993), 1--9.
+\bibitem{SSM}
+P.~Strzelecki, M.~Szuma\'nska and H.~von der Mosel,
+On some knot energies involving Menger curvature,
+Topology Appl. \textbf{160} (2013), 1507--1529.
+\end{thebibliography}
+\end{document}

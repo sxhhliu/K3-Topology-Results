@@ -1,0 +1,221 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=1.10in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A local obstruction to hyperbolizing abelian covers of surface bundles},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\pr}{\operatorname{pr}}
+\title[Hyperbolizing abelian covers of surface bundles]{A local obstruction to hyperbolizing abelian covers of surface bundles}
+\date{}
+\begin{document}
+\begin{abstract}
+We give an obstruction to the existence of a complete hyperbolic metric on a cover of a closed three-manifold split along incompressible tori. It detects a nonfibered character on a hyperbolic block when its neighbor is nonfibered or has a single cusp. Applied to the double of the magic manifold, it classifies all free abelian covers. For an explicit family of reducible closed-surface monodromies we determine every exceptional lift on every extendible free abelian surface cover. Two exceptional mapping tori have no rank-two abelian subgroup, and the integral distance between their parameters can grow arbitrarily on one fixed compact bundle.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $f$ be an orientation-preserving homeomorphism of a closed surface. A lift of $f$ to an infinite cover has a mapping torus covering the compact bundle $M_f$. Even if the compact bundle contains essential tori, their inverse images may consist entirely of annuli. This removes an obstruction visible in the compact bundle and leaves an existence question about a metric on the open cover itself. It is a special case of the first question of Problem~2.44 in the K3 list \cite[p.~123]{K3}. Throughout, \emph{hyperbolizable} means homeomorphic to a complete hyperbolic three-manifold, with no restriction on volume or ends.
+
+A \emph{hyperbolic block} is a compact core obtained by truncating the cusps of an orientable complete finite-volume hyperbolic three-manifold. A nonzero integral character is called fibered if its primitive normalization comes from a fibration over the circle. All decompositions below use two-sided incompressible tori. A covering space corresponding to a subgroup $L\le\pi_1M$ is denoted by $M_L$.
+
+\begin{theorem}[Local obstruction]\label{local}
+Let $P,R$ be distinct adjacent hyperbolic blocks in a torus decomposition of a closed orientable irreducible three-manifold $M$. Keep one common torus $I$ and cut collars of the remaining seams, giving an embedded $Y=P\cup_I R$. Let $q:\pi_1M\to\Z^r$ have rank-one image on $\pi_1Y$ and write $q|_{\pi_1Y}=v\chi$ with $\chi$ primitive. Suppose that $\chi$ is nonzero on every boundary torus of each block, and $\chi|_P$ is nonfibered. If $\chi|_R$ is nonfibered or $\partial R=I$, then $M_{\ker q}$ is not hyperbolizable.
+\end{theorem}
+
+One application concerns the double $D(P)$ of the magic manifold. For any nontrivial free abelian quotient, its cover is hyperbolizable precisely when some scalar projection gives a fibered class on $P$ (Theorem~\ref{double}). A second application produces a fixed closed bundle with a reducible monodromy for which the spacing of the exceptional lifts varies with the choice of surface cover.
+
+\begin{theorem}\label{spectrum}
+For each $h\ge1$ and $m\ge3$ there is a closed bundle with fiber $F$ of genus $5+h$ and reducible monodromy $f$ as follows. Consider any epimorphism $\eta:\pi_1F\to\Z^r$, $r\ge1$, extending over the bundle group. The lifts of $f$ form a torsor for $\Z^r$. In the coordinates of Section~\ref{application} there is a vector $v$ such that the following list gives all lifts with nonhyperbolizable mapping torus.
+\begin{enumerate}
+\item If $v=0$, the list consists of the origin.
+\item If $v=d v_0$ with $d>0$ and $v_0$ primitive, the list is
+\[
+             0,\quad d v_0,\quad md v_0,\qquad
+               (d/2)v_0\quad\text{if $d$ is even}.
+\]
+At $0,dv_0$ the mapping-torus group contains no $\Z^2$.
+\end{enumerate}
+The subgroup $\Z v$ is the image under $\eta$ of the intersection of the fiber group with $\pi_1P$ for a distinguished block $P$. In each rank $r\le2h+1$ every index $d$ and the zero subgroup occur. The maximum possible rank is $2h+2$, where $d=1$.
+\end{theorem}
+
+The hyperbolizable covers in both applications are products of a surface and a line. The negative direction must allow hyperbolic structures unrelated to the standard metrics on the pieces. Cremaschi \cite{Cr1,Cr2} constructed locally hyperbolic three-manifolds with no global hyperbolic structure, using periodic topology and, in particular, an area argument near a shared curve. His more general criterion \cite{CrB} uses a bounded-genus incompressible exhaustion and the absence of a doubly peripheral annulus in a maximal bordification. Our criterion takes its input directly from the compact blocks and the covering character. The short surface loops in our proof draw on the collar argument in \cite[proof of Proposition~6]{Cr1}. The issue here is that paths in the complement of a chosen submanifold can connect its positive and negative directions across other tori. We control these connections by the finite relative height of nonfibered surface groups and a forest constructed from the boundary planes. Relative height and surface splittings also enter DeBlois--Friedl--Vidussi's rank-gradient characterization of fibering \cite{DFV}. That characterization measures finite levels of cyclic towers. Our conclusions concern the topology of the infinite cover. The end-periodic setting of Field--Kim--Leininger--Loving \cite{FKLL} supplies an independent positive criterion.
+
+\section{Two trees associated to adjacent blocks}\label{trees}
+
+Work under the hypotheses of Theorem~\ref{local}. Write $H=\ker\chi\le\pi_1Y$, and set $X=M_H$. If the cover in the theorem had a complete hyperbolic metric, so would $X$, since $H\le\ker q$. Fix a lift $\widetilde Y$ in $\widetilde M$. Incompressibility identifies this lift with the universal cover of $Y$, and cutting along its boundary tori gives a tree of spaces. Every complementary branch attaches to $\widetilde Y$ on precisely one boundary plane. This follows by collapsing to the Bass--Serre tree for $M$ cut along the boundary tori of $Y$ (product collars separate any paired faces). Since $H$ preserves $\widetilde Y$, the cyclic cover $Y_\chi=\widetilde Y/H$ embeds as a closed subset of $X$. Every point of its inverse image in the universal cover of $X$ lies in the chosen $\widetilde Y$.
+
+\subsection{A dual surface}
+In each of $P,R$ represent the Poincar\'e dual of the restriction of $\chi$ by a cooriented, norm-minimizing surface. We record the boundary choices. Compress and discard null-homologous redundant components. A finite-volume hyperbolic block has incompressible torus boundary and no essential annulus or torus. Thus we can take all components incompressible and of negative Euler characteristic. Inessential boundary circles can be capped and the resulting surfaces moved off the boundary. On any torus the essential circles are parallel. If adjacent circles have opposite orientations, join them by the intervening boundary annulus and push the annulus into the interior. This preserves the relative class, does not increase negative Euler characteristic, and removes two boundary circles. Minimizing the number of circles among norm minimizers, then compressing if necessary, gives coherently oriented boundary on each torus. A fibered multiple may instead be represented by parallel fibers. On a torus $T$ the number of boundary circles is now $[\Z:\chi(\pi_1T)]$, by algebraic intersection on $T$, and their primitive slope generates the torus kernel.
+
+Match all circles on $I$ by an isotopy in a collar, with compatible coorientations. The resulting surface system $S$ is dual to $\chi$ on $Y$: restriction in degree one to the two vertex groups is injective since the gluing graph is a segment. Let $D$ be the Bass--Serre tree of the inner splitting $Y=P\cup_I R$. Each lifted component of $S$ meets a block lift in at most one surface piece. Indeed, decompose a component along its seam circles. The graph-of-groups map to the block splitting is injective on vertex groups. In a lifted surface piece, two distinct lifted boundary circles have noncommuting stabilizers in its surface group, since boundary subgroups of a compact hyperbolic surface are maximal cyclic and malnormal. Their images cannot both stabilize the same torus plane, whose group is abelian. Thus the induced map of the surface splitting tree into $D$ has no folds and is injective. The normal form theorem gives injectivity of the surface group in $\pi_1Y$ and the asserted single-piece intersection.
+
+Let $T$ be the tree dual to all lifts of $S$ in $\widetilde Y$. One can obtain it by collapsing each component cut open along the lifts to a vertex and using collars of the lifts as edges. Connected two-sided simply connected lifts separate; equivalently, the graph of incompressible pieces gives this Bass--Serre tree. Use unit edge lengths and denote the collapse map by $\lambda$. Coorientation gives a height $b:T\to\R$, linear on edges with increment one, such that $b\lambda(gx)=b\lambda(x)+\chi(g)$. Downstairs $b\lambda:Y_\chi\to\R$ is proper: translates of a compact set cover the cyclic cover, and a bounded interval meets only finitely many translates of that set. The dual tree inside any one block embeds isometrically in $T$, since distinct local edges represent different global surface lifts. Each torus plane $E$ (inner or outer) maps onto a line $L_E\subset T$ of strictly increasing height, by coherence of its boundary lines and the nonzero period on its torus. Its primitive kernel slope fixes that entire line pointwise.
+
+\begin{lemma}\label{height}
+There is a constant $a$ bounding the number of common edges of $L_E,L_{E'}$ for all distinct outer planes $E,E'$. Any nonabelian subgroup of the stabilizer of a lift of $P$ fixes at most $a$ edges of $T$.
+\end{lemma}
+\begin{proof}
+In a nonfibered block $V$ with its own finite-volume metric, each surface-piece group is finitely generated, of infinite index and killed by $\chi$. By tameness and the covering theorem \cite{Canary}, it is geometrically finite or commensurable with a virtual fiber. In the latter case $\chi$ kills a finite-index subgroup of a fiber group of a finite cover, hence the whole fiber group. The nonzero restriction of $\chi$ to that finite cover factors through time, so its kernel there is finitely generated. The original block kernel is then finitely generated, contrary to Stallings' fibering theorem. The piece group is therefore geometrically finite, hence relatively quasiconvex for the cusp peripheral structure \cite{Hru}.
+
+Hruska--Wise's finite relative height theorem \cite[Theorem~1.4]{HW} bounds the number of distinct cosets of any one piece group whose stabilizers have nonparabolic infinite intersection. A nonabelian subgroup of this torsion-free lattice is neither finite nor parabolic. The edges in each local orbit are indexed by such cosets. Sum the height bounds for the finitely many surface pieces, taking the maximum over nonfibered blocks in $Y$. This bounds all local edges fixed by any nonabelian subgroup $J$ of the block group. If $J$ fixes a global layer edge, the corresponding connected surface projects to a subtree of $D$ meeting the block vertex: otherwise $J$ fixes the first edge toward that subtree, impossible for an abelian seam stabilizer. The global edge thus restricts to a local edge in this block. This proves the second assertion.
+
+For two different peripheral planes of the same nonfibered block lift, their kernel slopes do not commute: the planes have distinct cusp points for the block lattice, whose distinct maximal parabolic stabilizers intersect trivially. Both slopes fix every common edge of the two associated lines. The height bound applies. If the outer planes lie in different blocks, use the first inner plane on the unique path in $D$ from the block of $E$ toward the block of $E'$. A layer meeting both outer planes also crosses this inner plane. It suffices to compare that plane with $E$ in its own block. Under either hypothesis on $R$, every block containing an outer plane is nonfibered. This is the only place where a fibered neighbor with additional outer tori would cause difficulty.
+\end{proof}
+
+\section{Separating the two directions outside a compact set}
+
+Choose an integer $t>a+2$. In $T$ shrink each connected component of $\{b\ge t\}$ and each connected component of $\{b\le-t\}$ to a vertex. The quotient $T_t$ is a tree since each component is convex. Form an abstract bipartite graph $\mathcal B$ with these components as vertices. For each outer plane $E$ put one edge between the vertices containing the opposite tails of $L_E$. Map this edge to its central segment in $T_t$, of length $2t$. If there are no outer planes, the graph consists of isolated vertices.
+
+\begin{lemma}\label{forest}
+The graph $\mathcal B$ is a forest. If two of its vertices are joined by a reduced path of $k$ edges, the distance of their images in $T_t$ is at least $k(2t-2a)$. Any subgroup of $H$ preserving a component of $\mathcal B$ and fixing a point of $T_t$ fixes a vertex of that component.
+\end{lemma}
+\begin{proof}
+At a common endpoint of two distinct abstract edges their image segments have initial overlap at most $a$. Each interior open edge of a segment retains its original label in $T$: the monotonicity of $b$ excludes other collapsed vertices along the segment. Apply Lemma~\ref{height}. Along a reduced path cancel the maximal reverse overlaps at every turn. Each segment retains a nonempty middle, since the deletions at its two ends total at most $2a$. Hence there is no subsequent cancellation, and the image endpoints have the stated separation. A reduced circuit is impossible. Finally an orbit in the preserved component maps to a bounded orbit in $T_t$ and is itself bounded by the estimate. A bounded orbit on a simplicial tree has a fixed point; the two colors are preserved by $H$, so a vertex is fixed.
+\end{proof}
+
+Let $K$ be the compact subset $\{|b\lambda|\le t\}$ of $Y_\chi\subset X$, and $\widetilde K$ its full inverse image. The components of $\widetilde M\setminus\widetilde K$ have $H$-equivariant labels by components of $\mathcal B$. On $\widetilde Y$ label a point by the forest component of its high or low vertex. In an exterior branch use the component containing the edge of its attaching plane $E$. On $E$ outside the band the two labels agree: $\lambda(E)=L_E$ has precisely the two specified tails. Product collars now make this labeling locally constant. This construction allows paths to move around the band through the exterior.
+
+There is also an $H$-equivariant continuous map $r:\widetilde M\to\widetilde Y$, the identity on $\widetilde Y$, sending each exterior branch into its attaching plane. For a branch stabilized by $A$, take a lifted CW structure respecting the plane. Extend the identity on the plane over one representative of each orbit of cells, in increasing dimension, and translate by $A$. The cells have trivial stabilizer and the plane is contractible, so every extension exists. Translate to the other branches. Consequently $b\lambda r$ descends to a continuous function on $X$, bounded on compact subsets.
+
+\section{A marked peripheral element}\label{geometry}
+
+Assume that $X$ has the metric pulled back from a complete hyperbolic structure on the cover in Theorem~\ref{local}. We identify the universal cover with $\HH^3$, with its \emph{marked} $H$-action. Fix a lift $V$ of $P$ and an inner plane in its boundary. Let $c$ generate the kernel on this plane's stabilizer. Choose a lifted surface piece $A_0$ in $V$ with a boundary line on that plane stabilized by $c$. Take $D_0>0$ divisible by the image indices of all peripheral groups of $P$, and take $\gamma$ in the inner torus group of height $D_0$. For $n\in\Z$ write $A_n=\gamma^n A_0$. Its surface group fixes the corresponding global layer edge at height $nD_0+O(1)$, and contains $c$ since $\gamma$ commutes with $c$. For each other based peripheral generator $c_j$ of $A_0$ choose $\gamma_j$ in its peripheral torus group with $\chi(\gamma_j)=D_0$. Then $\gamma^n c_j\gamma^{-n}$ is conjugate to $c_j$ by $\gamma^n\gamma_j^{-n}\in H$. Thus in the assumed metric all boundary conjugacy types and all loxodromic boundary lengths are fixed with $n$. The translations by $\gamma$ in this construction are topological.
+
+\begin{lemma}\label{loops}
+For every $n$ a connected finite graph of uniformly bounded length maps to $X$ carrying a nonabelian subgroup $J_n$ of the group of $A_n$, with $c\in J_n$. Its marked connected lift invariant under $J_n$ meets the axis of $c$ if $c$ is loxodromic. If $c$ is parabolic, given any $\epsilon>0$ the graphs can be chosen with this lift meeting $\{z:d(z,cz)<\epsilon\}$ for every $n$.
+\end{lemma}
+\begin{proof}
+Realize the marked surface representation by a pleated surface with cusps at parabolic boundary classes and geodesic boundary at the loxodromic ones. Here is the construction, including the peripheral behavior needed for uniformity. Triangulate the interior of the compact surface by ideal triangles. Assign to every lifted end a fixed ideal point of its stabilizer, equivariantly. The three points of each lifted triangle are distinct, since distinct peripheral lifts generate a nonelementary subgroup under the faithful discrete representation. Straighten triangles in $\HH^3$ and glue the domain triangles by the identifications of their common target edges. This is the enhanced-representation construction in \cite[proof of Lemma~34]{BL}; folds impose no local curvature singularity on the intrinsic surface.
+
+In the intrinsic development put one vertex at infinity. The successive edges through it are vertical lines with strictly monotone horizontal coordinates $x_j$. After one period of $p$ triangles, $x_{j+p}=a x_j+b$ with $a>0$. The real scale $a$ is the modulus of the peripheral multiplier at the chosen endpoint, up to inversion: in the target upper half-space each successive triangle lies in a vertical plane and unfolding along their common vertical axis preserves the height of every point. A full period changes heights by the scale of the target similarity. When $a=1$, strict monotonicity gives $b\ne0$, and the upper heights of the opposite semicircles are bounded in one period. The end is a complete cusp. When $a\ne1$, the contracting iterates accumulate at the vertical axis $x=b/(1-a)$; their opposite semicircles have radii tending to zero. At each compact interval of positive heights their completion adds that axis. Modulo the period it gives a geodesic boundary of length $|\log a|$. Finitely many ideal triangles have no other missing ends: away from their ideal vertices truncated triangles are compact, and the preceding fan describes each completion. The distance-nonincreasing bending map extends to the completion. Its restriction to the new boundary realizes the translation length and therefore maps to the peripheral geodesic. Intrinsic area is the fixed value $2\pi|\chi(A_0/\operatorname{Stab} A_0)|$.
+
+Cut all intrinsic cusps at a common sufficiently small fixed horocycle length $\delta<\epsilon$ (use standard disjoint cusp collars, or double across geodesic boundary and use the surface thin-part theorem). Start from the chosen $c$ boundary, geodesic or truncated, and expand its collar inward. A collar of width $w$ before first contact has area $\ell(c)\sinh w$ in the geodesic case and $\delta(e^w-1)$ in the cusp case. Fixed area bounds $w$ independently of $n$. At contact with a different boundary, traverse that boundary and return along the contact arc. Its length is bounded by the fixed peripheral lengths and $\delta$. At a self-contact the two normal arcs and a subarc along the original boundary give a loop outside its peripheral group: in the universal cover the contact is between distinct translates of the collar, since normals on a single side are disjoint. Adding the original boundary loop in either case gives a bounded connected graph carrying a nonabelian group by peripheral malnormality in the surface. Choose its base lift on the boundary stabilized by the actual $c$. It maps to the axis in the loxodromic case. On the lifted horocycle the path from any point to its $c$-translate has length at most $\delta$ in the target. This proves the marked assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+The graphs of Lemma~\ref{loops} escape every compact subset of $X$ in both directions $n\to\pm\infty$. Otherwise infinitely many meet a compact set, so their images lie in its closed neighborhood of a fixed radius, compact by completeness. Apply $\lambda r$ to their connected marked lifts. The closures of the images are $J_n$-invariant subtrees of $T$ with heights bounded uniformly, by the function on $X$. Project the fixed midpoint of the layer edge at height $nD_0+O(1)$ to this subtree. The segment to the projection is fixed pointwise by $J_n$. Its length grows without bound, since height is 1-Lipschitz, contradicting Lemma~\ref{height}. In particular $c$ cannot be loxodromic, as all the graphs would meet its compact projected axis.
+
+For parabolic $c$, take $0<\epsilon<2\min_K\operatorname{inj}_X$. The displacement sublevel $U=\{z:d(z,cz)<\epsilon\}$ is a single horoball. In coordinates with $c$ unit horizontal translation it is the region above height $1/(2\sinh(\epsilon/2))$. It avoids $\widetilde K$ by the choice of $\epsilon$. Its connectedness gives it one fixed forest-component label. By escape, for large $|n|$ the marked graph lifts miss $\widetilde K$ and meet $U$, so every $J_n$ preserves the same forest component. Each $J_n$ fixes a point in $T_t$ (the image of its layer midpoint) and hence fixes a vertex of that component by Lemma~\ref{forest}.
+
+The element $c$ cannot stabilize any edge of $\mathcal B$. It stabilizes the inner plane. If it also stabilizes an outer plane, take the last inner edge on the path from its fixed inner edge to the block incident to the outer plane (the original edge if the block is already incident). It fixes that last edge, so lies in the stabilizers of two distinct peripheral planes in that block, contrary to cusp malnormality. Hence all these $J_n$, containing $c$, fix the same forest vertex: distinct fixed vertices of $c$ would force a fixed edge. The vertex is a closed high or low subtree of $T$. Take $n$ tending to infinity with the opposite sign. Projection of the fixed layer midpoint to that subtree gives a pointwise fixed segment of unbounded length, again contradicting Lemma~\ref{height}. This excludes any complete hyperbolic structure as asserted.
+\end{proof}
+
+\section{Recognizing the hyperbolizable covers}
+
+\begin{lemma}\label{cusp}
+An infinite regular cover of a closed orientable manifold with nonabelian fundamental group \emph{upstairs} cannot admit a complete hyperbolic three-manifold structure if its group contains $\Z^2$.
+\end{lemma}
+\begin{proof}
+In a complete hyperbolic structure an abelian subgroup of rank two is parabolic and is contained in a rank-two cusp group. A sufficiently small thin-part component gives a standard embedded end $U=T^2\times[0,\infty)$ with compact frontier. Equip the cover also with an auxiliary metric lifted from the closed base. This metric is proper, and the deck translates of a point are a net. Fix a connected compact set containing two loops representing noncommuting elements. There are points in $U$ at arbitrarily large auxiliary distance from its frontier, by properness. A translate of the compact set meets a bounded neighborhood of each of these points, so lies entirely inside $U$ once the distance exceeds the net radius plus the diameter of the set. Its two loops would commute. Here the deck transformations need preserve only the auxiliary metric.
+\end{proof}
+
+For the positive direction we will repeatedly use the following observation. Suppose $\ell q$ is a primitive scalar class whose restriction to each block is a nonzero multiple of a fibered class, and is nonzero on every seam. In the Bass--Serre tree its kernel has finitely many orbits of vertices and edges: the number above any one vertex or edge of the base graph is the index of the corresponding stabilizer image in $\Z$. Vertex stabilizers in the kernel are finitely generated fiber groups. A finite graph of finitely generated vertex groups has finitely generated fundamental group. Stallings' theorem \cite{Stall} now gives a fibration of $M$ representing $\ell q$. In our applications its closed fiber has negative Euler characteristic (a fiber group contains a nonabelian surface-piece subgroup). The cyclic cover of this fibration is $F'\times\R$. Each further connected cover is a product of a cover of $F'$ with $\R$, hence inherits a complete metric from the closed-surface Fuchsian model. This argument imposes no condition on the values of $\ell q$ on stable letters apart from the stated primitivity.
+
+Let $P$ now denote the exterior of the three-component chain link called the magic manifold. Use Kin's integral coordinates $(x,y,z)$ on $H^1(P;\Z)$, identified with relative homology by duality. With consistent peripheral bases, the character values on the three tori are
+\begin{equation}\label{per}
+ (x,y+z),\qquad (y,x+z),\qquad (z,x+y).
+\end{equation}
+These are the meridian values and the longitude values determined by the linking numbers in the oriented chain-link diagram (changing the sign of a longitude changes that basis throughout). The Thurston norm is
+\begin{equation}\label{norm}
+ \max\{|x+y-z|,\ |x-y+z|,\ |-x+y+z|\}.
+\end{equation}
+Indeed the eight vertices in Kin's description map to the eight vertices of the cube under these three linear forms, and all six open faces are fibered \cite[Section~2.4 and Lemma~2.6]{Kin}. Consequently a nonzero rational direction is fibered exactly when the maximum in \eqref{norm} is unique.
+
+\begin{theorem}\label{double}
+In the identity double $D(P)$, let $q$ be any epimorphism to a nonzero free abelian group of finite rank. Let $L$ be the real span of the restrictions of its coordinate characters to one copy of $P$. The cover $D(P)_{\ker q}$ is hyperbolizable if and only if $L$ contains a rational fibered direction.
+\end{theorem}
+\begin{proof}
+The two copies give identical restrictions since corresponding meridians are identified and form a homology basis. A rational fibered direction in $L$ is realized up to scale by an integral scalar projection of $q$, giving a fibered class on both sides, nonzero on all tori. Apply the positive criterion above, dividing by the divisibility of the scalar functional first. If $L=0$ all tori are killed; apply Lemma~\ref{cusp}, since the kernel contains the nonabelian commutator subgroup of a hyperbolic block group. If $\dim L=1$ and its direction is nonfibered, use that same lemma if a torus is killed and otherwise Theorem~\ref{local}. Finally every plane through the origin in the cube coordinates meets an open cone with a unique largest coordinate in absolute value. Otherwise it lies in the union of the finitely many equality planes, hence equals one of them; in such a plane the remaining free coordinate can be uniquely largest. A rational plane then contains a rational point of that open cone.
+\end{proof}
+
+For $(1,1,2)$ the three signed norm coordinates are $(0,2,2)$ while the three peripheral restrictions are $(1,3),(1,3),(2,2)$. Thus the obstruction applies although every lifted torus is an annulus. In this double all rank-two abelian subgroups are conjugate into seam-torus groups: an action of $\Z^2$ on the block tree without a fixed vertex preserves a translation axis, and a nontrivial element in the kernel of translation on that axis fixes two adjacent distinct seam planes in a hyperbolic block. In the vertex-fixing case use the classification of abelian subgroups of a finite-volume lattice. In particular this exceptional kernel contains no $\Z^2$.
+
+\section{A fixed bundle and its exceptional lifts}\label{application}
+
+Take three blocks, $P$ as above, the figure-eight knot exterior $R$, and $B_h=\Sigma_{h,2}\times S^1$ for $h\ge1$. Write $e$ for the once-punctured torus fibration of $R$, with meridian--longitude values $(1,0)$. This is the standard fibered hyperbolic knot exterior \cite{Thurston}. Use column vectors for peripheral loops. Glue the first torus of $P$ to $\partial R$ by the matrix $\left(\begin{smallmatrix}2&-1\\-1&0\end{smallmatrix}\right)$. In the second and third torus of $P$ use
+\[
+ A=\begin{pmatrix}-2&3\\-1&2\end{pmatrix},\qquad
+ D=\binom{3}{1},\qquad S=\binom{2-3m}{1-m},\qquad m\ge3 .
+\]
+Glue the ends of $B_h$ to these tori by sending the oriented boundary loop and product circle to the columns $(D,S)$ on the first end, and $(-AD,AS)$ on the other. Both matrices have determinant one. Choose the orientation on $B_h$ making its attachments orientation reversing. The first gluing has determinant minus one. We obtain a closed orientable irreducible $M_{h,m}$; all seams are incompressible by the normal form theorem and irreducibility follows by the usual innermost-circle argument for gluing irreducible manifolds along incompressible boundary. All blocks have the indicated hyperbolic or Seifert interiors.
+
+On $P$ set $\beta=(2,-1,0)$ and $\tau=(-4,1,1)$. They extend to $e,-2e$ on $R$. On the second and third seams their rows are respectively
+\[
+ \beta_2=(-1,2)=\beta_3 A,\quad \beta_3=(0,1),\qquad
+ \tau_2=(1,-3)=\tau_3 A,\quad \tau_3=(1,-3).
+\]
+Hence both extend over $B_h$: on the first oriented boundary loop and the product circle $s$ their values are $(-1,m)$ and $(0,-1)$. The second oriented boundary class is the negative of the first. Extend both by zero on the $2h$ handle generators and on one stable letter for the unique cycle of the dual graph. The values on this letter may be chosen freely by the graph-of-groups presentation.
+
+The class $\tau$ is primitive on $P$ and has norm coordinates $(-4,-4,6)$. It fibers on all three pieces: on $\Sigma_{h,2}\times S^1$ any integral class nonzero on the product circle has a nonsingular representative $n\,dt+\omega$ for a closed form $\omega$ on the base surface, with nonsingular restriction to boundary tori. Apply the positive criterion to $\tau$. Its connected closed fiber satisfies $-\chi(F)=6+2+2h$. Indeed the norm on $P$ gives six, two copies of the fiber of $R$ give two, and the product piece is traversed once along $s$. Equivalently the fiber group splits with these surface groups and cyclic edge groups, so its Euler characteristic is their sum (counting vertex orbits with multiplicities). This gives genus $5+h$. The seams give essential invariant multicurves, up to permutation, as is also immediate by gluing the block fibrations on their boundary fibers. In more detail, on collars one may isotope each boundary bundle projection to the same affine torus submersion for the common class. An integral change of the period along the one graph generator is realized by rotating the target across a collar, keeping the tangential submersion. The seam circles are essential by torus incompressibility. Thus the closed monodromy is reducible.
+
+\begin{proposition}\label{crit}
+For a nontrivial free abelian quotient $q$ of $\pi_1 M_{h,m}$, let $L$ be the coordinate restriction space on $P$. The cover $M_{\ker q}$ is hyperbolizable exactly when $L$ contains a fibered direction and $q(s)\ne0$. More explicitly, dimension zero always fails and dimension two always succeeds. In dimension one write its direction as $a\beta+b\tau$. Precisely the slopes $b/a=0,1/2,1,m$ fail.
+\end{proposition}
+\begin{proof}
+The first gluing to $R$ imposes $x+2(y+z)=0$. All integral solutions are $a\beta+b\tau$ with $b=z,\ a=z-y$. The other two gluings impose no additional relation, by the extension just constructed. If the two conditions hold, rational scalar functionals taking the restriction inside an open fiber cone exist; choose one also nonzero on $q(s)$, using openness and the fact that $q(s)\ne0$. After rescaling take a primitive integral functional. Its restriction to $R$ is a nonzero multiple of $e$ because its restriction to the common torus is nonzero. Its restriction to $B_h$ fibers by the product-circle criterion. The positive criterion gives the claimed metric.
+
+If $q(s)=0$, then the kernel contains the nontrivial central element $s$ of the product block together with the nonabelian commutator subgroup of $\pi_1\Sigma_{h,2}$, commuting with it. Centralizers of nonidentity elements in a discrete torsion-free subgroup of $\mathrm{PSL}_2(\mathbb C)$ are abelian. This case therefore excludes even a discrete faithful representation. If $L$ is zero, $s$ belongs to a killed seam. For one-dimensional nonfibered $L$, a killed torus gives Lemma~\ref{cusp}. Otherwise $q$ has rank one on the selected $P\cup R$: the entire image of $R$ is already determined by its boundary meridian. Theorem~\ref{local} with the one-cusped neighbor applies.
+
+To compute the directions, the three signed coordinates are $(a-4b,3a-4b,-3a+6b)$. For $a\ne0$ normalize $a=1$. Pairwise absolute-value ties can occur at $0,2/5,1/2,3/5,1$. Substitution shows that at $2/5,3/5$ the remaining coordinate is strictly larger. At $a=0$ the last coordinate is uniquely largest. The extra vanishing $s$ condition is $ma-b=0$. A plane of restrictions admits choices avoiding the four lines and gives $q(s)\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spectrum}]
+In addition to $\beta,\tau$, take the $2h$ handle duals of $B_h$ and the graph-circle dual, all zero on $P,R$ and $s$. These are an integral basis of the remaining character coordinates by the gluing presentation and the integral coefficients in the preceding proof. In particular the first Betti number is $2h+3$. Write $\Pi=\ker\tau$ for the fiber group. Its image in the torsion-free abelianization is exactly the kernel of the primitive time character, since every integral homology class has a based loop representative. Thus the reductions of these basis characters modulo $\Z\tau$ form the dual integral basis on this image.
+
+Given $\eta:\Pi\twoheadrightarrow\Z^r$ as in the theorem, choose the extension with zero $\tau$ coefficient in each row. All extensions are uniquely
+\[
+                  q_k=v\beta+\Omega+k\tau,\qquad k\in\Z^r,
+\]
+where $\Omega$ has only graph and handle coordinates. Indeed the difference of two extensions factors through the time quotient. To see that these index all lifts, quotient the original bundle group by $\ker\eta$: since an extension exists, the time element acts trivially on $\Pi/\ker\eta$, giving $\Z^r\times\Z$ after choosing a splitting. The suspension subgroup of a lift maps to the cyclic graph of its deck displacement over time. All time-one graphs occur, and they are exactly the kernels corresponding to the displayed extensions (with a choice of sign for displacement). The actual surface is of infinite type: its nontrivial infinite-index normal group in a closed surface group cannot be finitely generated, by the full limit circle argument or by the classification of regular surface covers.
+
+On $\pi_1P\cap\Pi$, the class $\beta$ takes value one on a word with meridian exponents $(0,-1,1)$. Thus the image there is precisely $\Z v$. The block restriction of $q_k$ is $v\beta+k\tau$ and its value on $s$ is $mv-k$. If $v=0$, exactly $k=0$ is excluded. If $v\ne0$, every $k$ independent of $v$ gives the plane of restrictions. Otherwise $v=dv_0,\ k=t v_0$ for $t\in\Z$, and Proposition~\ref{crit} says exactly $t/d\in\{0,1/2,1,m\}$ is exceptional. For $t=0,d$ every seam has nonzero image, as follows from \eqref{per}, and $s$ also has nonzero image. Every rank-two abelian subgroup of the compact bundle group either fixes a block or preserves a translation axis in its block tree. The latter must meet a hyperbolic vertex, where the translation kernel fixes distinct peripheral planes, an impossibility. In a hyperbolic vertex a rank-two abelian subgroup is peripheral, and at a product vertex it contains a nonzero power of $s$ because its projection to a free group is cyclic. Neither possibility gives $\Z^2$ in $\ker q_k$ at these two parameters. At $t=d/2$ the whole first seam is killed. At $t=md$ the centralizer argument applies.
+
+For $r\le2h+1$, assign distinct handle or graph duals to the $r$ rows and add $d\beta$ to the first one. The corresponding loops of time zero still give unit vectors, proving surjectivity for all $d\ge0$. Changes of basis in the target realize every primitive direction. At rank $2h+2$ the matrix on the free abelian image of $\Pi$ must be unimodular, forcing its column $v$ to be primitive. Taking the integral basis above realizes equality. Larger ranks are impossible. This proves all assertions.
+\end{proof}
+
+For example, keep $h=1$, $m=3$ and $r=2$. Choosing $v=(5,0)$ gives the three exceptions $(0,0),(5,0),(15,0)$. Choosing $v=(6,0)$ on the same closed bundle gives four, at first coordinates $0,3,6,18$. The two exceptions with no rank-two subgroup are separated by an arbitrarily large integral distance along their primitive line as $d$ varies. These are statements about the indicated topological covers. The open-face and edge calculations alone do not determine whether their abstract groups might be realized by a different hyperbolic three-manifold.
+
+\section{Two independent divisibility conditions}
+
+More than one Seifert fiber can influence the same line of lifts. We describe a fixed genus-thirteen example to distinguish the effects of the different product circles. Form two copies of $W=P\cup R$, attaching the first torus of $P$ to $R$ by the matrix with rows $(1,3),(0,-1)$. Give the copies opposite orientations. Between their second tori insert a copy of $\Sigma_{1,2}\times S^1$ and do the same between their third tori. On the second torus use the basis $(D,S)=(-\lambda,\mu)$, and on the third use $(D,S)=(\mu,\lambda)$, in meridian--longitude notation. Each product block sends its two boundary bases to $(D,S),(-D,S)$ at its two ends. The opposite orientations on the copies of $W$ allow these attachments to be orientation reversing simultaneously.
+
+The class $u=(1,3,0)$ on both copies of $P$ extends by $e$ on each $R$. Its values on the two product circles are $3,4$. Choose its handle and graph coordinates zero. Its norm on each $P$ is four; summing the fiber Euler characteristics over vertices gives $-\chi(F)=4+4+1+1+2\cdot3+2\cdot4=24$. As before $u$ is a primitive fibration. The two product gluings force the peripheral characters to agree on the second and third tori of the two copies of $P$. Thus $y,z$ agree, and the first attachment forces $3x=y+z$. Conversely all such triples extend, independently of the four handle coordinates and the single graph period. Their integral basis on $P$ is $w=(0,1,-1),u$. Use zero handle and graph coordinates for $w$. The rank of the integral character group modulo $u$ is six.
+
+\begin{proposition}
+In the marking supplied by this basis the following are all the exceptional lifts on any extendible free abelian fiber cover of this genus-thirteen bundle. If the image of $\pi_1P\cap\pi_1F$ under the quotient is zero, only the origin is exceptional. Otherwise write this image as $\Z d v_0$, choosing the sign of $v_0$ by the coefficient of $w$ and taking $d>0$. The exceptions are $t v_0$ for
+\[
+            t\in\{0,-d\}\ \cup\
+                   \bigl(\{-d/2,-d/3,-d/4\}\cap\Z\bigr).
+\]
+In every rank $1\le r\le5$ the zero image and every positive index occur. In rank six the index is one.
+\end{proposition}
+\begin{proof}
+Write the block restriction as $vw+ku$, as in the preceding section. The loop $\mu_2\mu_1^{-3}$ has time zero and $w$-value one, so the indicated subgroup is $\Z v$. Independent $v,k$ give a plane of restrictions. In that plane a scalar character may be chosen avoiding all the finitely many lines considered below, hence giving a fibration on all blocks. For $v=0,\ k\ne0$ a nonzero time coordinate suffices. At $v=k=0$ both product circles vanish. For $v=d v_0,\ k=t v_0$ the signed norm coordinates on either $P$ are $(2d+4t,-2d-2t,2t)$. A largest absolute value is repeated exactly at $t=0,-d/2,-d$: setting $j=t+d/2$ gives the three absolute values $4|j|,|d+2j|,|d-2j|$, and the latter two have maximum $d+2|j|$. The first torus has character $(t,3t)$; the product circles have values $d+3t$ and $d+4t$. At $t=0$ use Lemma~\ref{cusp}; at $-d/3,-d/4$ use the nonabelian centralizers. At $-d,-d/2$ every torus has nonzero character by \eqref{per}, so the local obstruction with neighbor $R$ applies, and the block-tree argument excludes $\Z^2$. All remaining points yield a common fibered character. The four handle directions and the graph direction give five independent unit coordinates on the page. Adding $dw$ in one coordinate realizes arbitrary positive $d$ in ranks up to five. Without this summand they give zero image. Including $w$ as the sixth independent coordinate realizes maximal rank, where unimodularity forces the stated index.
+\end{proof}
+
+\section*{Use of artificial intelligence}
+ChatGPT and Codex were used to develop and challenge the mathematical arguments, search the literature, verify integral calculations, and draft and revise the manuscript. Further AI-assisted reviews examined the tree actions, cusp argument and examples. A human verification of the complete manuscript has not been recorded.
+
+\begin{thebibliography}{99}
+\bibitem{BL} F.~Bonahon and X.~Liu, Representations of the quantum Teichm\"uller space and invariants of surface diffeomorphisms, Geom. Topol. 11 (2007), 889--937.
+\bibitem{Canary} R.~D.~Canary, A covering theorem for hyperbolic 3-manifolds and its applications, Topology 35 (1996), 751--778; see also \emph{Marden's tameness conjecture: history and applications}, Corollary~8.1, \href{https://websites.umich.edu/~canary/tamenessrevise.pdf}{author's survey}.
+\bibitem{Cr1} T.~Cremaschi, A locally hyperbolic 3-manifold that is not hyperbolic, \href{https://arxiv.org/abs/1711.11568}{arXiv:1711.11568}.
+\bibitem{Cr2} T.~Cremaschi, A locally hyperbolic 3-manifold that is not homotopy equivalent to any hyperbolic 3-manifold, \href{https://arxiv.org/abs/1812.03840}{arXiv:1812.03840}.
+\bibitem{CrB} T.~Cremaschi, Hyperbolization of infinite-type 3-manifolds, \href{https://arxiv.org/abs/1904.11359}{arXiv:1904.11359}.
+\bibitem{DFV} J.~DeBlois, S.~Friedl and S.~Vidussi, Rank gradients of infinite cyclic covers of 3-manifolds, Michigan Math. J. 63 (2014), 65--81.
+\bibitem{FKLL} E.~Field, H.~Kim, C.~J.~Leininger and M.~Loving, End-periodic homeomorphisms and volumes of mapping tori, J. Topol. 16 (2023). \href{https://doi.org/10.1112/topo.12277}{doi:10.1112/topo.12277}.
+\bibitem{Hru} G.~C.~Hruska, Relative hyperbolicity and relative quasiconvexity for countable groups, Algebr. Geom. Topol. 10 (2010), 1807--1856.
+\bibitem{HW} G.~C.~Hruska and D.~T.~Wise, Packing subgroups in relatively hyperbolic groups, Geom. Topol. 13 (2009), 1945--1988.
+\bibitem{Kin} E.~Kin, Dynamics of the monodromies of the fibrations on the magic 3-manifold, New York J. Math. 21 (2015), 547--599.
+\bibitem{K3} \emph{K3: A New Problem List in Low-Dimensional Topology}, Problem~2.44, p.~123, \href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{public problem list}.
+\bibitem{Stall} J.~Stallings, On fibering certain 3-manifolds, in \emph{Topology of 3-manifolds and related topics}, Prentice-Hall (1962), 95--100.
+\bibitem{Thurston} W.~P.~Thurston, \emph{The geometry and topology of three-manifolds}, Princeton lecture notes, especially Chapter~4.
+\end{thebibliography}
+\end{document}

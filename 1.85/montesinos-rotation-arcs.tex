@@ -1,0 +1,687 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.02in,centering]{geometry}
+\usepackage{microtype,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Rotation arcs on canonical components of Montesinos knots},pdfauthor={},pdfsubject={Character curves of knot exteriors}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\II}{\mathcal I}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\PSL}{\mathrm{PSL}_2}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\PGL}{\mathrm{PGL}_2}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em}
+\allowdisplaybreaks[2]
+\title[Rotation arcs and Montesinos knots]{Rotation arcs on canonical components of Montesinos knots}
+\date{}
+\begin{document}
+\begin{abstract}
+We study the complex character curve through the complete holonomy of a Montesinos knot with three rational tangles and hyperbolic base triangle. We prove that this curve is defined over the rationals and contains an arc of rotation characters when the three denominators are odd with greatest common divisor one. The result allows arbitrary numerators, including when every pair of denominators has a common factor. The main step is to prove that odd inertia fixes the curve whenever the prime divides at most two orders of the triangle. We also give a criterion at two. For odd three-strand pretzels with twists of one sign we remove the coprimality hypothesis by joining the triangle character to a smooth rational point at infinity in a trace model. This identifies an arc ending at a reducible character and gives explicit models of canonical curves of unbounded genus.
+\end{abstract}
+\maketitle
+
+\section{The component through the complete character}
+
+A hyperbolic knot determines a complex curve $Y$ in the $\PSL(\C)$ character variety of its exterior, the irreducible component through a chosen complete holonomy character. Lidman asks whether $Y$ always contains an arc of $\SO$ characters \cite[Problem 1.85]{K3}. The corresponding question for a canonical $\SL(\C)$ component and $\SU$ appears in Chinburg, Reid and Stover \cite[Conjecture 1.9]{CRS}. The specification of the component is important. An arc on an arithmetic conjugate already has consequences for ribbon concordance, while moving that arc back by an arbitrary field automorphism need not preserve either compactness or continuity.
+
+Throughout, $K$ is a Montesinos knot in $S^3$ with three rational tangles in reduced form, with denominators
+\[
+ (d_1,d_2,d_3)=(l,m,n),\qquad d_i\ge2,\qquad 1/l+1/m+1/n<1 .
+\]
+We work with hyperbolic exteriors. The cone deformation recalled below also gives hyperbolicity in this setting. We allow any integral twist and any numerators giving a knot, except where a pretzel diagram is specified. Put $N=\operatorname{lcm}(2l,2m,2n)$ and
+\[
+ F=\Q(\cos(\pi/l),\cos(\pi/m),\cos(\pi/n))\subset\Q(\zeta_N).
+\]
+All components are geometric components. A field of definition refers to the embedded curve, with no assertion of rational parametrizability.
+
+\begin{theorem}\label{main}
+The curve $Y$ is defined over $F$. Each odd prime dividing at most two of $l,m,n$ has inertia in $\Gal(\Q(\zeta_N)/\Q)$ fixing $Y$.
+In each of the following cases $Y$ is defined over $\Q$ and contains a real analytic arc of $\SO$ characters.
+\begin{enumerate}
+\item All three orders are odd and $\gcd(l,m,n)=1$.
+\item One order is $2$, or one is a power of $2$ greater than $2$ and the other two are distinct.
+\item The three orders are pairwise coprime.
+\item The orders are $(d,d,n)$ with $d$ odd, $\gcd(d,n)=1$ and $n$ not a power of $2$ greater than $2$.
+\end{enumerate}
+In each of \textup{(i)}--\textup{(iv)}, every component through a complete lift contains an $\SU$ arc.
+\end{theorem}
+
+For example, $(15,21,35)$ is covered by (i). More generally, one compact embedding in the stabilizer suffices. This gives arcs for $(d,d,Rd)$ with $d\ge3$ odd and $R>2d$ prime, without bounding the common divisor. We give the precise test in Section~\ref{applications}.
+
+\begin{theorem}\label{pretz}
+Suppose $K=P(l,m,n)$ with all three twists odd and at least three, or its mirror. Then $Y$ is defined over $\Q$ and the two complete lifts belong to a single geometrically irreducible $\SL$ component defined over $\Q$. There is an arc on $Y$ of irreducible rotation characters limiting to an abelian character of meridian trace squared
+\[
+ 4T_0/(1+T_0),\qquad T_0=lm+mn+nl .
+\]
+For $P(2k+1,2k+1,2k+1)$ the projective genera of the $\PSL$ and $\SL$ curves are respectively $0$ and $k$. For $P(3,3,2h+1)$, $h\ge2$, the $\PSL$ curve has genus $h$.
+\end{theorem}
+
+\begin{theorem}\label{all}
+For every $K$ in the stated Montesinos class, some arithmetic conjugate of $Y$ contains a real analytic arc of rotation characters. Off a countable set the representations on that arc are faithful and dense in $\SO$. The same conclusion holds on the arcs on $Y$ in Theorems~\ref{main} and \ref{pretz}. A descending ribbon concordance chain meeting this class infinitely often stabilizes.
+\end{theorem}
+
+\subsection*{Context and method}
+Dix \cite[Theorem 3.3.3, Corollary 3.3.4 and Question 5.0.4]{Dix} uses Euclidean cone structures of angle at most $\pi$ to obtain compact arcs, in particular for hyperbolic two-bridge knots, and asks about the Montesinos degeneration. Our double branched covers surject on the level of fundamental groups onto infinite triangle groups and hence are never lens spaces. In our examples the order-two orbifold is Seifert fibred over a hyperbolic triangle with mirrors. The degeneration at angle $\pi$ gives a noncompact reflection representation. The Euclidean cone mechanism does not apply here. In Section~\ref{multiple} we also exhibit an infinite family with two distinct norm curves carrying compact arcs, so a uniqueness hypothesis on norm curves would lose examples.
+
+We use Porti's regeneration \cite{Porti} to put a specific triangle point on $Y$. Agol observed that the $(2,3,7)$ triangle quotient of a pretzel group admits a compact Galois conjugate \cite{MO}. The classification of Calegari and Chen \cite{CC} supplies a conjugate of the triangle group with compact closure. The issue is to keep the character on the same geometric component. For the field-of-definition question for canonical curves see Long and Reid \cite{LR}. Paoluzzi and Porti study nonstandard Montesinos components with four or more tangles \cite{PP} and ramification phenomena in prime characteristic \cite{PPr}. Here we specialize the representation scheme at a prime to control the stabilizer of a specified geometric curve. At a good reduction, a tangent space estimate suffices. When two orders ramify together, the first equations may reduce to powers in both variables. We determine the ratio of their coefficients by differentiating at \emph{all} nearby characteristic-zero triangle points. A change of weights then separates horizontal primes. At a dihedral reduction the calculation takes place on the plane invariant under the sign twist. This is where tracking the two lifts separately could give a false separation.
+
+For pretzels we use a different argument. Chen \cite{Chen} gives the trace equations, and Khan and Tran \cite{KT} construct a real split family and compute its limiting squared meridian trace. Our use of the equations is to determine which complex component carries the family. We locate two real paths through the same smooth point at infinity and recover characters on a compact side of the reducible limit. This also permits direct calculations with the coordinate rings. The general case of Problem 1.85 remains open here, even for arbitrary numerators of orders $(5,5,8)$ or $(5,5,5)$.
+
+\section{A marked triangle character}\label{reflection}
+Write $M$ for the exterior, $\Gamma=\pi_1M$, and $\mu,\lambda$ for a meridian and preferred longitude. We take reduced character varieties in characteristic zero. For deformation calculations we retain the representation scheme, including its nilpotents.
+
+\subsection{The marking}
+The orbifold of angle $\pi$ has group $G=\Gamma/\la\!\la\mu^2\ra\!\ra$ with an exact sequence
+\begin{equation}\label{orb}
+ 1\longrightarrow\la f\ra\simeq\Z\longrightarrow G\longrightarrow
+ W=\la s_1,s_2,s_3\mid s_i^2=(s_i s_{i+1})^{d_i}=1\ra
+ \longrightarrow 1 .
+\end{equation}
+Indices are cyclic. This is the Seifert description over a hyperbolic triangle with mirrored edges. Pulling back to the plane and then unwinding the circle fibres gives a contractible orbifold cover. The even subgroup above $W^+$ centralizes the fibre and is the group of the double branched cover. The odd coset inverts the fibre. In particular there is at most one even order, since two even orders would give $W^+$ a quotient of order two and the double branched cover of a knot has finite first homology of odd order.
+
+We recall the based convention of \cite[Section 4.1, Remarks 4.1 and 4.3]{Porti}. There are positive meridians $m_i,m'_i$ over the $i$th edge, both mapping to $s_i$, and a common fibre word $f$ in $\Gamma$ with
+\begin{equation}\label{mark}
+ m_i(m'_i)^{\pm1}=f.
+\end{equation}
+One takes base paths from the interior of the base polygon on a section, and the two meridians on each edge go around the two local singular strands with paths differing only near the interval fibre. Their product with the indicated orientation goes once around a regular fibre. The paths can be chosen so that the four end meridians at a vertex belong to the same two-generator free tangle group. When there is an even order the two strands project with opposite orientations along each edge, giving the minus sign in \eqref{mark}. We use $\mu=m_1$ and renumber vertices by the pair of incident edges.
+
+In the local quotient by meridian squares the group is infinite dihedral. Its translations form an infinite cyclic group generated by $a_i$, which we orient so $f=a_i^{d_i}$. Indeed the quotient by the regular fibre is the dihedral vertex group of order $2d_i$. The word $M_i=m_i m_{i+1}$ maps to $a_i^{b_i}$ with $(b_i,d_i)=1$, since its image modulo the fibre has order $d_i$. Hence for trace-zero meridians in $\SL$ we have
+\begin{equation}\label{tangle}
+ M_i^{d_i}=\pm f^{b_i}.
+\end{equation}
+Here and below we use the same letters for words and matrices when unambiguous. The identity holds over local rings because each meridian square is $-I$. It is an identity on the trace-zero locus only.
+
+\subsection{The reflection point}
+Represent $W$ by the hyperbolic reflections extended to orientation-preserving isometries of hyperbolic three-space. Choose traceless determinant-one representatives $S_i$ with
+\[
+ R_i=S_iS_{i+1},\quad x_i=\tfrac12\tr R_i=\cos(\pi/d_i),\quad
+ (x_1,x_2,x_3)=(x,y,z).
+\]
+Indeed in the real traceless model with form $\tr(UV)/2$ one can take $S_i$ to be $\sqrt{-1}$ times the outward unit normals. Then $R_i^{d_i}=-I$. On the complex traceless space use $\la U,V\ra=-\tr(UV)/2$. The Gram matrix has diagonal $1$ and off-diagonal entries $-x,-y,-z$. Write
+\begin{equation}\label{gram}
+ D=1-x^2-y^2-z^2-2xyz,\qquad Q=\tr(S_1S_2S_3),\qquad Q^2=4D .
+\end{equation}
+The last identity follows by evaluating the alternating triple form on a quaternion basis. The standard triangle has $D<0$.
+
+We also use angles $k_i\pi/d_i$ with $k_i$ prime to $2d_i$, independently for the three indices, taking their cosines for $x_i$. If $D\ne0$ the Gram matrix gives such a triple over $\overline{\Q}$. The two orientations differ by changing all signs and conjugating, since the adjoint group is the special orthogonal group of the form. Thus the projective character is determined. If $D>0$, the matrix is positive definite and we can take real pure unit quaternions. The character is then compact.
+
+\begin{lemma}\label{smooth}
+At each of these points with $D\ne0$, the $\PSL$ character of $\Gamma$ is smooth of dimension one. On choosing a local $\SL$ lift, $t=\tr\mu$ is a parameter.
+\end{lemma}
+\begin{proof}
+The triple spans the traceless space, so the representation is irreducible. The traceless parts of the three $R_i$ are cross products, hence a basis up to rescaling the dual frame. In particular the even group has no adjoint invariants. A nonidentity projective centralizer element would give an invariant point or pair of points. Two odd-order products would have to fix the pair pointwise, contradicting independence of their axes. The obstruction to lifting vanishes since $H^2(M,\Z/2)=0$, and the two lifts differ by the meridian sign. That sign acts freely at the character by triviality of the projective centralizer. The finite quotient of \cite[Proposition 4.2]{HP} is consequently locally unramified here.
+
+A tangent vector fixing $t$ gives a projective deformation through $G$ by Cayley--Hamilton. The first variation of $f$ is fixed by the even subgroup, so the deformation factors through $W$. Since the $R_i$ have distinct eigenvalues, their powers fix their traces to first order. The entire Gram matrix is fixed, leaving just infinitesimal conjugation.
+
+For the lower bound, present the knot as the closure of a braid on $r$ strings. The Artin action fixes the ordered product and permutes the conjugacy classes of the generators. Near the tuple consider noncentral matrices of equal trace with zero common Lie centralizer. This space is smooth of dimension $2r+1$. The map recording common trace and ordered product is a submersion. At fixed trace the annihilator of the right-translated product differential is
+\[
+ \bigcap_j\Ad(A_1\cdots A_{j-1})\,\mathfrak z(A_j)
+ =\bigcap_j\mathfrak z(A_j)=0
+\]
+by induction, where $\mathfrak z$ denotes the Lie centralizer. In the fibre product over this map the diagonal has codimension $2r-3$ and is regularly embedded. Pulling it back by the braid graph gives the representation scheme locally, since the meridians of a knot are conjugate. The dimension is at least four. Quotienting by the three-dimensional conjugation orbit gives the required lower bound. Locally one may diagonalize a regular semisimple matrix and normalize a nonzero off-diagonal entry of another. The same dimension argument applies to irreducible dihedral lifts in characteristic zero.
+\end{proof}
+
+\begin{proposition}\label{canonical}
+The standard reflection point belongs to $Y$, and $Y$ is defined over $F$.
+\end{proposition}
+\begin{proof}
+Porti \cite[Theorem 1.1, Propositions 2.1 and 4.25]{Porti} regenerates hyperbolic cone structures from the reflection holonomy. Our polygon has three sides, no interior cone points and horizontal singular locus. The triangle with the prescribed angles is unique up to isometry and hence minimizes perimeter, as required by the regeneration theorem. In particular we have marked holonomies with angle approaching $\pi$ from below and limiting to the stated character. This identification uses the holonomy in the regeneration construction.
+
+For each such cone structure Kojima's angle-decreasing deformation \cite[Main Theorem and Section 7.5]{Kojima} leads to a complete structure. The identification at small angle $2\pi/b$ can be made with the given marking by applying rigidity to the two realizations of the same marked orbifold group $\Gamma/\la\!\la\mu^b\ra\!\ra$, allowing complex conjugation. The positive-angle characters are smooth by Hodgson and Kerckhoff \cite[Theorem 4.7]{HK}, as is the complete end by cusped deformation theory \cite[remark following Theorem 4.8]{HK}. At positive angle triangularizability would force the diagonal ratio on the longitude to be one, whereas the longitude translates along a core of positive length. Preservation of a pair is excluded since meridians of angle strictly between zero and $\pi$ cannot exchange the two points. Thus the path remains on one component. Its reflection limit lies on $Y$ or $\overline Y$, and is real as a projective character. Lemma~\ref{smooth} gives uniqueness there, hence $Y=\overline Y$ and the asserted incidence.
+
+Every automorphism fixing $F$ fixes the point by its Gram description and so fixes the unique component. Descent follows, for instance by taking row-reduced bases of the bounded-degree parts of its ideal.
+\end{proof}
+
+At angle $\pi$ the group in \eqref{orb} surjects onto a group which is not virtually abelian, excluding a closed Euclidean orbifold. For each smaller positive angle the deformation gives a hyperbolic structure. A Euclidean structure of that angle is excluded by Porti and Weiss \cite[Corollary 2.3 and Lemma 8.4]{PW}, since the almost-product case would give a Seifert fibred exterior.
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+For these triangles the trace and invariant trace fields of $W^+$ agree with $F$. This is the case of at most one even order in \cite[Section 1]{CC}. Equivalently the group is generated by its squares, and traces of two standard rotations and their product generate the indicated field. By \cite[Definition 1.1.4, Conjecture A and Theorem B]{CC} the triangles for which the canonical quaternion algebra splits at every real place form a list of eleven, each with at least two even orders. At a ramified real place we obtain a conjugate of $W^+$ with compact closure. Extend the embedding to the algebraic matrix entries. Faithfulness on the triangle group persists. The closure is $\SO$, since an infinite proper closed subgroup preserves an axis and is virtually abelian. The full reflection group normalizes this closure, hence fixes its unique common fixed point in hyperbolic three-space. After conjugation the entire image is therefore contained in $\SO$.
+
+On the resulting conjugate of $Y$ use Lemma~\ref{smooth} at the compact point. A lift lies in $\SU$. The involution $A\mapsto(\overline A^t)^{-1}$ induces complex conjugation of traces, so small real $t$ give real characters. In a local irreducible section the invariant Hermitian forms constitute a real line by equivalence with the conjugate dual and Schur's lemma. Normalizing continuously preserves positive definiteness nearby. This gives actual compact representations, with an analytic choice by analytic normalization of the form. The projected arc is locally embedded. If the conjugate component is $Y$, both complete lifts have components carrying such arcs, since the two sheets are exchanged by the sign and the finite quotient maps each such component onto $Y$.
+
+For a nonidentity word the condition of mapping to the identity is closed on irreducible characters, by taking the quotient of the closed invariant locus in the representation space. It is proper on the curve, which contains an arithmetic conjugate of a faithful representation. This argument avoids identifying the identity by trace alone. Each word excludes finitely many points, and the group is countable. Faithful compact images are dense by the same closed subgroup argument.
+
+For the last assertion take the subsequence in this class. Ribbon concordances compose. For a successive concordance the upper group surjects onto the exterior group of the concordance, and restriction from the latter onto the lower $\SO$ representation space is surjective \cite{Agol,Dix}. Hence the representations of the concordance form a closed algebraic subset of the upper representation space mapping onto the lower one. Pull these subsets successively back to the first space. Each strict restriction gives a strict decrease, so Noetherianity implies that eventually every upper representation extends. A faithful one makes the upper group surjection an isomorphism. The isomorphism criterion in \cite[proof of Theorem 1.2]{Agol}, also \cite[Lemma 3.1.2 and Proposition 3.1.3]{Dix}, gives equality of adjacent knots. Antisymmetry fills in the omitted terms.
+\end{proof}
+
+\section{Specialization and the peripheral differential}\label{spec}
+We work first at an odd prime $p$ dividing $l$ with $p\nmid n$. The order $m$ may also be divisible by $p$. If one of two divisible orders is a pure $p$-power, put it first. A star denotes the characteristic-zero centre and a bar denotes reduction. Enlarge a finite Galois number field to contain the matrices, all components under consideration and the auxiliary algebraic numbers used below. Write $\OO$ for the completed valuation ring at a chosen place and $k$ for its residue field. We freely make further finite extensions. Inertia surjects onto inertia in a Galois subextension. Since our final cyclotomic extension is abelian, we may choose a different place for each prime.
+
+\subsection{A criterion for a fixed component}
+Take an integral lift of the triangle representation. We use the $\SL$ representation scheme of $\Gamma$ near its reduction, occasionally imposing further closed conditions satisfied by the horizontal component and its inertia conjugates. The closure of the four-dimensional component through the lift has local dimension at least five there. A chain realizing dimension four through the generic-fibre point gains a strict specialization to the closed point.
+
+\begin{lemma}\label{test}
+If the relative tangent dimension at the reduction is at most four, inertia fixes the component. If it is five, it suffices that in five formal coordinates over $\OO$ some relation have square-free nonconstant lowest weighted part after reduction, for positive integral weights.
+\end{lemma}
+\begin{proof}
+In the first case the local embedding dimension is at most five, so the ring is regular. In the second case the completed ring is a quotient of $\OO[[Z_1,\ldots,Z_5]]$ by completeness and Nakayama's lemma. Choose coordinates from functions defined over the integers translated by the values at the lift. Inertia acts on coefficients and translates the variables by constants in the maximal ideal of $\OO$. In particular it acts trivially after reduction.
+
+Over the local prime of the horizontal component take a minimal prime in the completion of maximal dimension. It contracts to the given prime by flatness and going down. Its quotient has dimension at least five since completion preserves dimension. Its preimage in the six-dimensional regular source has height one, as it contains the nonzero relation. It is generated by an irreducible element. If inertia moves the component, this element and its transform are distinct prime factors of the relation. Their reductions are equal nonunits, and neither can vanish identically. The square of their common initial form then divides the indicated initial form, a contradiction.
+\end{proof}
+
+The proof also works with formal changes of coordinates after reduction, since the two factors reduce identically. We will use a finite map in place of a quotient in one application, verifying separately that the relevant primes have distinct contractions.
+
+At odd $p$ every $1-x_i$ at the centre is a unit. Indeed the reduction of a primitive $2d_i$th root has order twice the prime-to-$p$ part of $d_i$. When $p\nmid d_i$, also $1+x_i$ is a unit. An integral realization of \eqref{gram} is obtained by first realizing the unimodular pair $S_1,S_3$, then solving for the projection of $S_2$ to their plane and adjoining a square root for its normal component. Unimodular forms here are diagonalized by splitting off vectors of unit length up to a unit factor. All generator matrices are integral, being signed words in these matrices. We can remove conjugation formally by fixing the first vector and the direction of the component of the third perpendicular to it, with square root chosen at the residue point. Off $t=0$ first subtract $tI/2$ and divide by $\sqrt{1-t^2/4}$. The two-vector frame and its cross product give a unique change of oriented orthogonal frames, realized by $\PGL$ conjugation since $2$ is invertible. The full completed ring is the slice ring with three formal conjugation parameters adjoined. For these parameters one may equally take three matrix entries independent along the orbit, translated by their centre values. This construction works also at an irreducible dihedral lift.
+
+\subsection{An even peripheral word}
+For the following calculation we assume both $t=0$ and factorization of the projective representation through $W$. It works over truncated rings, and for the time being we choose signs of the traceless representatives so that $R_i^{d_i}=-I$. Put the even vertex last if present, relabelling temporarily, and set
+\[
+ E=\prod_i(1-x_i),\qquad J_i=\frac{I-R_i}{\sqrt{2-2x_i}},
+ \qquad T=J_1J_2J_3 .
+\]
+We have $J_i S_{i+1}=S_iJ_i$, $J_i^2=-R_i$, $\det J_i=1$, and $T$ commutes with $S_1$. For odd $d_i$, $J_i=\pm R_i^{(d_i+1)/2}$ by comparison of commuting square roots. If $d_3$ is even, $H=R_3^{d_3/2}$ interchanges the two eigenlines of $S_1$ and commutes with $J_3$, so
+\[
+ T^2=[T,H]=[J_1J_2,H],\qquad [U,V]=UVU^{-1}V^{-1}.
+\]
+Consequently $T^2$ projects to a fixed even word $w$ centralizing $s_1$ in $W$, also when all orders are odd. The abstract commutation can be checked in the faithful standard representation.
+
+In fact $w^2$ is the projection of a longitude power. Lift $w$ to $\widetilde w\in G$, so $\widetilde w\mu\widetilde w^{-1}=f^j\mu$. Then $f^{-j}\widetilde w^2$ centralizes $\mu$. The centralizer $C_G(\mu)$ is the peripheral image. To see this, over each point on the mirror line in the unwound cover, $\mu$ reverses the real fibre and has exactly one fixed point. The points form a line with point stabilizer of order two. Its setwise stabilizer is $C_G(\mu)$. In an invariant tube minus the axis a basepoint can be joined to any of its translates under the stabilizer. These paths project to peripheral loops, and the reverse inclusion follows from commutativity. Thus $w^2$ is the projection of $\mu^a\lambda^b$ with even meridian exponent, by parity. In particular on corresponding eigenlines of $T$ and $\lambda$, with eigenvalues $\nu,L$, we have
+\begin{equation}\label{per}
+ \nu^4=\pm L^b,\qquad 4\,\dd\log\nu=b\,\dd\log L .
+\end{equation}
+No invertibility of $b$ is assumed. The letters for the peripheral exponents here are independent of the local $b_i$.
+
+Expanding the product using $S_i^2=-I$ and cyclicity gives, with compatible roots,
+\begin{align}
+ h=\tr T&=\frac{\sqrt2(1-x-y-z)}{\sqrt E},&
+ h^2-4&=-2D/E,\label{ht}\\
+ \tr(S_1T)&=-2Q/\sqrt{8E},&
+ \partial_x h&=-\frac{1-x+y+z}{\sqrt{2E}(1-x)}.\label{hd}
+\end{align}
+For example, the numerator trace for $h$ is $4(1-x-y-z)$, since $R_1R_2R_3=-I$ and each pair contributes the negative of the remaining trace. After permutation $Q$ can change sign. Returning to the original labels write
+\[
+ A=1-x+y+z,\qquad B=1-y+x+z .
+\]
+For $D$ a unit, $\dd h=(\nu-\nu^{-1})\dd\log\nu$ detects the logarithmic differential. If $A$ vanishes at the residue point, $\partial_x^2 h$ there is a unit. At $D=0$, use instead $\tr(S_1T)=\sqrt{-1}(\nu-\nu^{-1})$ with $\nu=\pm1$ at the point. Thus a variation of $Q$ is detected even there.
+
+\begin{lemma}\label{cup}
+For two tangent vectors at the same representation over a field or a truncated local ring with $2$ invertible, with meridian eigenvalue difference a unit, the determinant of their boundary coordinates $(\dd t,\dd\log L)$ vanishes.
+\end{lemma}
+\begin{proof}
+Pair the two adjoint cocycles by cup product and the invariant trace form. The pairing evaluates to zero on the boundary fundamental class, which dies in $M$. Each deformation can be independently diagonalized on the torus in a lifting of the given eigenbasis. If $M_0$ is the corresponding meridian eigenvalue, the evaluation is twice the determinant in coordinates $(\dd\log M_0,\dd\log L)$. Use $\dd t=(M_0-M_0^{-1})\dd\log M_0$.
+\end{proof}
+
+\subsection{The sign of the lift}\label{sign}
+We must use actual meridians when comparing two ramified vertices. With $X_i=\rho(m_i)$ and $U=\rho(f)^{-1}$, equation \eqref{mark} gives $\tr((U-I)X_i)=0$. Near the standard point the three $X_i$ are independent. Solve $\tr(L_0X_i)=-1$ by an invertible minor, setting the unused coordinate equal to zero. The common orthogonal complement for the trace pairing is generated by $K_0=I+tL_0$, so
+\begin{equation}\label{sat}
+ U=I+uK_0,\qquad u(\tr K_0+u\det K_0)=0 .
+\end{equation}
+The fibre is nontrivial in $G$, hence in $\Gamma$, so $u$ is not identically zero on a component through a complete lift. At the reflection point in characteristic zero we get $\rho(f)=-I$. Write $\rho(f)=-I+tS+O(t^2)$. We have $\la S,X_i(0)\ra=1$ for all $i$.
+
+By \cite[Proposition 4.6 and Lemma 4.13]{Porti} the first nonzero fibre variation along regeneration is a pure translation normal to the plane through the incenter. This is the direction of $S$ by Lemma~\ref{smooth} and the nonzero pairings. In the real Lorentz model let $J^2=-I$ represent the incenter and $V_i$ the outward unit normals. The numbers $\tr(JV_i)/2$ all equal $-\sinh r$ for the inradius $r$. The normal translation is generated by $\sqrt{-1}J$, as one sees by conjugating $J$ to the standard infinitesimal rotation. Thus $S$ pairs equally and nontrivially with the three $\sqrt{-1}V_i$. The true lifts have a common sign relative to these matrices. After one overall twist we may take $X_i(0)=S_i$. In particular \eqref{tangle} takes the form
+\begin{equation}\label{true}
+ -M_i^{d_i}=(-f)^{b_i}\qquad (t=0)
+\end{equation}
+in the local representation calculations at odd primes. This sign argument concerns the standard point. In the one-vertex calculation below, auxiliary traceless representatives of reflections can instead be independently signed at $t=0$.
+
+\section{Odd inertia and the two-variable relation}\label{odd}
+Keep the conventions of Section~\ref{spec}. For $d_i=p^e d$ with $p\nmid d$ write
+\[
+ P_i(v)=U_{d_i-1}(v),\qquad
+ U_{j-1}(\cos\theta)=\frac{\sin(j\theta)}{\sin\theta}.
+\]
+By Cayley--Hamilton $R_i^{d_i}=P_i(x_i)R_i-U_{d_i-2}(x_i)I$. Reduction gives
+\begin{equation}\label{cheb}
+ P_i(v)=(v^2-1)^{(p^e-1)/2}U_{d-1}(v)^{p^e}\quad\text{in }k[v],
+\end{equation}
+by the formula in the variable $v=(u+u^{-1})/2$. At a ramified order the local multiplicity at the reduced point is
+\begin{equation}\label{mult}
+ a_i=(p^e-1)/2\quad(d=1),\qquad a_i=p^e\quad(d>1).
+\end{equation}
+In the first case $\bar x_i=-1$, and otherwise the reduction is distinct from $\pm1$ and the prime-to-$p$ polynomial has a simple root. At an unramified order the multiplicity is one.
+
+\subsection{Relative deformations and the one-order case}
+Call a deformation relative if $t=0$. If $D$ is a unit, the projection of $f$ stays trivial in every relative Artin deformation. Indeed at each small extension its increment is an invariant of the even subgroup, and the cross products still span. Thus the projective deformation factors through $W$. The three products are nonscalar, so their power relations are precisely $P_i(x_i)=0$, the scalar signs being fixed by reduction. The third coordinate is fixed at $z_*$. These equations give the full relative slice. To see existence, lift the Gram matrix one order at a time, correcting a symmetric error $H$ by the linear change $\frac12\operatorname{Gram}^{-1}H$. The oriented frame gives uniqueness up to conjugation near the chosen lift. For the inverse construction write each generator of $\Gamma$ as a word in the mirrors after projection, and choose central signs matching its residue lift. Each relator is then a central sign reducing to $I$, hence is $I$. This construction works with independent choices of auxiliary signs for the mirrors.
+
+Suppose first that $p\nmid m$. Modulo conjugation the relative tangent has at most the direction $\dd x$. When $a_1=1$ there is no relative tangent. When $\bar A\ne0$, any nonzero relative direction has nonzero longitude differential by \eqref{per}--\eqref{hd}, ruling out any vector with $\dd t\ne0$ by Lemma~\ref{cup}. In either case Lemma~\ref{test} applies.
+
+Suppose $\bar A=0$ and $a_1\ge3$. Over $k[u]/u^3$ there is a relative deformation $x=\bar x+u$ with $y,z$ fixed by \eqref{cheb}. Let $v$ be its tangent. We need only address the case of a five-dimensional tangent space to the full special fibre, so take a vector $w$ with $\dd t(w)=1$. In the five coordinates of Lemma~\ref{test}, every reduced relation starts in degree at least two and its quadratic part $q$ satisfies $q(v)=0$. If every polarization $q(v+w)-q(v)-q(w)$ were zero, substitution of $\epsilon v+\eta w$ would solve all the relations over $k[\epsilon,\eta]/(\epsilon^2,\eta^2)$. This gives an $\eta$-tangent over the point $u=\epsilon$ with $\dd t$ a unit. Substitution of $u=\epsilon+\eta$ into the relative deformation gives a second such tangent with $\dd t=0$ and $\dd\log L$ a nonzero multiple of $\epsilon$ by the second derivative in \eqref{hd} and \eqref{per}. This contradicts Lemma~\ref{cup}. Some quadratic part therefore restricts to a product of two distinct linear forms on the indicated plane. Lemma~\ref{test} applies again. In particular this proof works for an independently signed triangle with a single divisible order having nontrivial prime-to-$p$ part, provided $D$ is a unit.
+
+The remaining multiplicity two means $l=p=5$. We use a change of place, also useful later.
+\begin{lemma}\label{crt}
+Let $y,z$ in characteristic $p$ be the reduced half traces of primitive roots of orders $2d,2n$, with $d,n>1$ prime to $p$ and at most one even. If $2+y+z=0$ under all simultaneous cyclotomic conjugations, then $p=5$ and $\{d,n\}=\{2,3\}$.
+\end{lemma}
+\begin{proof}
+If both are odd, take an odd exponent congruent to $2$ modulo both orders $d,n$. This replaces the half traces by $1-2y^2,1-2z^2$. Hence $y^2+z^2=2$, $yz=1$, and $y=z=-1$, impossible. If $d$ is even choose exponent $1+d$ modulo $2d$ and $1$ modulo $2n$. These congruences are compatible since $\gcd(d,n)$ is odd. The exponent is a unit and changes only the sign of $y$. Thus $y=0$, $d=2$, $z=-2$. Changing the odd-order coordinate as before gives $1-2z^2=z$, forcing $p=5$, $z=1/2$, $n=3$. All unit exponents lift to the full cyclotomic modulus.
+\end{proof}
+The exceptional triple $(5,2,3)$ is excluded by the angle sum. At a new place where $D$ vanishes, the next argument applies.
+
+\subsection{The dihedral tangent}\label{dih}
+Suppose $\bar D=0$. Two pure powers are impossible since then $\bar D=-(1+\bar z)^2$. Thus $\bar y,\bar z\ne\pm1$ by our ordering. The integral construction in Section~\ref{spec} puts the residual triple in a common nondegenerate plane. The even products belong to one torus and $R_1$ may be scalar. For a relative tangent the differential of $M_1^l$ vanishes. At a scalar this follows from $p\mid l$, and at distinct eigenvalues the off-diagonal divided difference vanishes because the powers agree, while the diagonal derivatives vanish too. By \eqref{true} and $p\nmid b_1$, the fibre differential is zero. Thus the projection factors through $W$, and $\dd z=0$.
+
+Fix $S_1,S_3$. The variation of $S_2$ is detected by $\dd y,\dd Q$, since it is orthogonal to $S_2$, the second and third vectors span the plane, and $Q$ measures its normal component. When $p\nmid m$, $\dd y=0$. The tangent with $\dd Q=1$ and all pair traces fixed exists by varying just the normal component. The nonscalar powers are preserved by their characteristic polynomials, and the scalar power by divisibility of $l$. The word lifting argument above applies. Equations \eqref{per} and \eqref{hd} detect the longitude, so $\dd t=0$ on every tangent. This finishes the single divisible order by Lemma~\ref{test}, including all dihedral reductions.
+
+\subsection{Two divisible orders}
+Henceforth $p\mid l,m$ and $p\nmid n$. Put
+\[
+ X=x-x_*,\quad Y'=y-y_*,\quad
+ \mathcal R=\OO[[X,Y']],\qquad \II=(P_1(x),P_2(y)).
+\]
+Here $Y'$ is a variable, unrelated to the name of the canonical curve. Use $a=a_1,b=a_2$ from \eqref{mult}. By Weierstrass preparation the quotient $\mathcal R/\II$ is finite free, with reduced generic fibre the product of the two sets of nearby roots. We enlarge the field to split these polynomials. All evaluations of series at such roots, including their finite jets, are legitimate by valuation-adic convergence since the increments lie in the maximal ideal. Equivalently, on substituting a nilpotent perturbation, only finitely many derivative series enter. We take $x_i=\tr M_i/2$ and $Q=\tr(X_1X_2X_3)$ in absolute deformations and use \eqref{gram} only on the relative locus.
+
+\begin{proposition}\label{relation}
+Except in cases where Lemma~\ref{test} already proves invariance by regularity, there is a relation
+\begin{equation}\label{rel}
+ h=\alpha P_1(x)+\beta P_2(y),\qquad
+ (\alpha,\beta)\equiv \text{a unit times }
+ \left(\frac{b_2 B}{1-y},-\frac{b_1 A}{1-x}\right)\pmod{\II},
+ \qquad z=z_* ,
+\end{equation}
+in the plane $\mathcal R$. For $\bar D\ne0$ the plane maps onto the slice ring. For $\bar D=0$ it maps onto its sign invariants. In both cases a square-free weighted initial form of the reduced relation suffices to fix the projective component.
+\end{proposition}
+
+\begin{proof}
+First we calculate at a nearby pair of characteristic-zero roots with $D\ne0$, putting $z=z_*$. The relative point is realized by the Gram construction, and is smooth with parameter $t$ by the tangent and dimension argument of Lemma~\ref{smooth} for the $\SL$ lift. The products are nonscalar, even when the roots are imprimitive. Write $N_i=R_i-x_iI$ and $q=\la N_1,S_3\ra=-Q/2$. Then $q^2=D$. At this point $f=-I$ since its sign is fixed by reduction. We claim
+\begin{equation}\label{jets}
+ u_1=\frac{\dd P_1}{\dd t}=\frac{b_1 A}{(1-x)q},\qquad
+ u_2=\frac{\dd P_2}{\dd t}=\frac{b_2 B}{(1-y)q}.
+\end{equation}
+
+To justify taking derivatives, in the $i$th free tangle group replace the two meridian matrices $Z$ by $(Z-tI/2)/\sqrt{1-t^2/4}$. These new matrices satisfy \eqref{true} for the local words. The first-order error for any even word lies in the plane of the two original traceless meridians at the point. Indeed a single scalar substitution leaves an odd word, which lies in this plane by the quadratic and anticommutation identities. The plane is also spanned by $S_i,S_{i+1}$, since these arise from odd words and have nonscalar product of half trace different from $\pm1$. Right multiplication by a base even word preserves the plane. Thus right logarithmic derivatives of original and modified words have the same projection to the normal $N_i$, of norm squared $1-x_i^2$.
+
+The normal part for $M_i^{d_i}$ is $-u_i N_i$ by Cayley--Hamilton and $M_i^{d_i}=-I$. For $f^{b_i}$ it is the projection of $-b_i S$ with $f=-I+tS+\cdots$. The trace identities from \eqref{mark} again give $\la S,S_j\ra=1$. In particular
+\[
+ S=\frac{S_1+S_2}{1-x}+\frac{A}{(1-x)q}N_1 ,
+\]
+which proves \eqref{jets} and its cyclic counterpart. Only this characteristic-zero calculation divides by $1-x_i^2$.
+
+\smallskip
+\noindent\emph{The case $\bar D\ne0$.}
+The relative slice is exactly $\mathcal R/\II$ as shown above. If $a=b=1$ we are done by regularity. If just $a=1$, then $\bar x=-1$ and $\bar B=\bar z-\bar y\ne0$ since $\bar D=-(\bar y-\bar z)^2$. The longitude detects the remaining relative direction and excludes $\dd t\ne0$. The same holds with the variables exchanged. Assume $a,b>1$. Since $A+B=2(1+z)$ is a unit, at least one of the two relative directions is detected. Thus $\dd t=0$ on all tangents and $X,Y'$ generate the completed slice ring over $\OO$. Write it as $\mathcal R/\JJ$ and lift $t$ to a series $H$. Then $(\JJ,H)=\II$.
+
+Write $H=cP_1+dP_2$. At each root $1=cu_1+du_2$ by differentiation, with $u_1,u_2$ integral by \eqref{jets}. Thus $H$ has nonzero image in $\II/\mm\II$ for the maximal ideal $\mm$ of $\mathcal R$. Choose $h\in\JJ$ completing it to a basis there. If $h=\alpha P_1+\beta P_2$ then $\alpha u_1+\beta u_2=0$ at every root. Since $\mathcal R/\II$ is finite free with reduced generic fibre, this equality after cancelling the common denominator $q$ holds modulo $\II$. One of $A,B$ is a unit and the coefficient pair is primitive, proving \eqref{rel}.
+
+\smallskip
+\noindent\emph{The case $\bar D=0$.}
+By Section~\ref{dih} the slice is a quotient of $\mathcal S=\OO[[Y',Q]]$ by an ideal $\JJ$. Here $Q_*$ is in the maximal ideal and need not be zero. The sign twist fixes the residual conjugacy class since negation on the plane is a half-turn. On returning to the normalized slice it acts by $Q\mapsto-Q$ and fixes $Y'$. Take even lifts of $x,z$ and an odd lift $t=QT_1$, where $T_1$ is even. We show that
+\begin{equation}\label{plane}
+ \mathcal S^+=\OO[[Y',Q^2]]=\OO[[X,Y']]=\mathcal R .
+\end{equation}
+Over $k[Q]/Q^3$ keep $y,z$ fixed and put $x-\bar x=Q^2/(4D_x)$, with the derivative evaluated at the residue point. It is a unit since $(x+yz)^2=(1-y^2)(1-z^2)$ there. With $S_1,S_3$ fixed the pairings and the triple trace determine $S_2$ linearly, and \eqref{gram} ensures unit length. For a ramified product nonscalar after reduction, diagonalize it and take the $p$-power to kill the variation. If the first product is scalar after reduction then $(-I+O(Q))^{p^e}=-I$ in this ring. The third product is fixed. This is a genuine relative deformation. Hence the $Q^2$ coefficient of every even lift of $x$ is a unit and the formal inverse theorem gives \eqref{plane}.
+
+All nearby root pairs with $z=z_*$ lift to relative triangle points, by the same linear determination of $S_2$ with $Q^2=4D$. In characteristic zero the roots are nonendpoints. The scalar power signs agree by reduction. It follows that $\JJ^+=\JJ\cap\mathcal R\subset\II$. We next show $T_1\in\II$. This follows at roots with $Q\ne0$ from $t=0$. At a root with $Q=0$ the three products are semisimple noncentral and the even subgroup acts through a torus. In a relative tangent, the fibre variation belongs to the torus Lie algebra because the even subgroup fixes it. Restrict the projective cocycle on $G$ to the even subgroup and project to that Lie algebra along the off-diagonal summand. This is an additive homomorphism from the group of the double branched cover, hence zero since the cover is a rational homology sphere. Thus the fibre variation vanishes. The three power relations give $\dd x=\dd y=\dd z=0$, leaving $\dd Q$ alone. This tangent exists and detects the longitude as in Section~\ref{dih}. Therefore $\dd t=0$. The braid dimension bound gives a smooth one-dimensional lift slice with parameter $Q$ at this root. In particular $T_1$ vanishes there too, proving membership in $\II$.
+
+To obtain a primitive relation use \eqref{true} modulo $(\JJ,t)$ in the form
+\[
+ (-M_1^l)^{b_2}=(-M_2^m)^{b_1}.
+\]
+Pair the traceless part of the difference with $M_2-yI$. By Cayley--Hamilton we obtain $h_0=\alpha_0 P_1+\beta_0 P_2$ in $(\JJ,t)$ with even coefficients, where $\beta_0$ reduces up to sign to $b_1(1-y^2)\ne0$. Indeed taking an integer power at the identity multiplies its traceless variation by that integer, also for negative exponents. Choose even coefficient lifts by averaging. Taking the even part gives $h_0=j^++Q^2T_1 r_1$ for $j^+\in\JJ^+$ and $r_1\in\mathcal R$. Since the last term belongs to $\mm\II$, we get $h=j^+=\alpha P_1+\beta P_2$ with $\beta$ a unit.
+
+Here $A$ is a unit. Otherwise substituting $x=1+y+z$ into $(1-x-y-z)^2=2(1-x)(1-y)(1-z)$ at $D=0$ gives $(1+y)(1+z)=0$ after cancelling $y+z\ne0$. At characteristic-zero roots with $Q\ne0$ use \eqref{jets} to determine $\alpha/\beta$. At a root with $Q=0$, $t$ is odd in the local parameter $Q$ with zero linear term. Hence the family is relative modulo $Q^3$. Let $F_2=[Q^2]\rho(f)$ and $x_{i,2}=[Q^2]x_i$. Extracting the traceless second coefficients of \eqref{true} gives
+\[
+ P_i'(x_i)x_{i,2}N_i=b_i F_2 .
+\]
+If $F_2=0$ all three second coefficients vanish, contradicting \eqref{gram}. The normals are collinear with $\la N_1,N_2\ra=xy+z$. Thus
+\[
+ \frac{P_2'(y)x_{2,2}}{P_1'(x)x_{1,2}}
+ =\frac{b_2}{b_1}\frac{xy+z}{1-y^2},\qquad
+ (xy+z)A-(1+y)(1-x)B=-D .
+\]
+The coefficient of $Q^2$ in $h=0$ gives the same ratio $\alpha/\beta=-b_2 B(1-x)/(b_1 A(1-y))$. This calculation allows $x_{3,2}$ to vary. Evaluation at all roots now proves \eqref{rel}.
+
+Finally the completed representation ring is finite over the image of $\mathcal R[[g_1,g_2,g_3]]$ with the conjugation coordinates restored, since $Q$ satisfies a monic quadratic. A maximal-dimensional completed prime over the horizontal component contracts to a height-one prime of this regular source by dimension and the nonzero relation. If inertia moves the projective curve these contractions are distinct. Indeed any regular function on the $\PSL$ character variety pulls back to a conjugation-invariant and sign-invariant function on representations. After clearing constant denominators it has an even lift on the slice. Equal contractions would give the same vanishing ideal on the two projective curves by contraction to the original local ring and passage to the generic fibre. Inertia acts trivially on the reduced source coordinates, which are translated traces and matrix entries. The factor argument of Lemma~\ref{test} now applies. This avoids assuming an unramified sign quotient at a dihedral character.
+\end{proof}
+
+\section{Separating the initial forms}\label{weights}
+We finish the odd inertia assertion of Theorem~\ref{main}. In this section only, denote $Y'$ by $V$, and work after reduction. We suppress bars on residue values, distinguishing the variables $X,V$ from the values at the origin. By \eqref{cheb}, \eqref{rel} is a linear combination of $X^a,V^b$ with the indicated coefficients multiplied by known units. Weights below are in the order of the displayed variables. All constants denoted by $C$ are nonzero, and may change between formulas.
+
+\subsection{A pure power or a vanishing coefficient}
+If both orders are pure powers, $x=y=-1$ and $A=B=1+z\ne0$. Weights $(b,a)$ give a binomial $X^a+CV^b$ up to scaling. It is square-free since $p\nmid a$. The same argument works with just the first order pure when both coefficients are units.
+
+Suppose just the first is pure and $D\ne0$. Then $B=z-y\ne0$. We can change place to make $A$ nonzero unless the exceptional situation of Lemma~\ref{crt} holds for the prime-to-$p$ part of $m$ and the order $n$. The inequality $y\ne z$ persists under a simultaneous change of place, since equality means equality or inversion of the two residual roots. In the exceptional case $p=5$, $a\equiv2\bmod5$ and $b\ge5$. With $A=0$ the relation after multiplication by a unit has the form
+\begin{equation}\label{van}
+ X^a+V^b\big(C(V-X)+O((X,V)^2)\big).
+\end{equation}
+Indeed $A$ has linear part $V-X$ and the ambiguity in \eqref{rel} belongs to $(X^a,V^b)$. If $a<b+1$, weights $(b+1,a)$ give $X^a+CV^{b+1}$. If $a>b+1$, weights $(b,a-1)$ give $X(X^{a-1}-CV^b)$. Equality is impossible. Both forms are square-free by differentiation. The very same alternatives apply when neither order is pure and $A=0$, since then $p\mid a,b$ and $p\nmid (b+1)(a-1)$. Interchange the orders if $B=0$ and neither is pure. The sum $A+B=2(1+z)$ is nonzero.
+
+If just the first order is pure and $D=0$, we have $y=z$ and $A=2(1+y)\ne0$. The relation is
+\[
+ V^b+X^a\big(C(X-V)+O((X^a,V^b))+O((X,V)^2)\big).
+\]
+For $a>b-1$, use weights $(b,a+1)$ to get $V^b+CX^{a+1}$. For $a<b-1$, use $(b-1,a)$ to get $V(V^{b-1}-CX^a)$. Even for $a=1$ the possible error $X^{2a}$ has strictly higher weight in this last computation. Since $a+1$ is prime to $p$, equality is impossible and the forms are square-free.
+
+\subsection{Two nonpure orders with unit coefficients}
+Arrange $a\le b$. Both are powers of $p$. Write the reduced relation as $X^a-R(X,V)V^b$. In the formulas for series use $x=x_0+X$, $y=y_0+V$, with $x_0,y_0$ the residual half traces. Up to a unit which is a $p$th power, \eqref{cheb} and \eqref{rel} give
+\begin{equation}\label{ratio}
+ R\equiv \frac{A(1-y)}{B(1-x)}
+       \sqrt{\frac{x^2-1}{y^2-1}}\pmod{(X^a,V^b)} .
+\end{equation}
+Indeed the denominator contribution $(x^2-1)^{(a-1)/2}$ leaves the indicated square root in the numerator after extracting an $a$th power, and similarly for $y$. We may extend the residue field. In degrees less than $p$ the omitted unit contributes only a constant. The two logarithmic derivatives of the displayed expression are
+\[
+ -1/A-1/B+1/(1-x^2),\qquad 1/A+1/B-1/(1-y^2).
+\]
+
+If $a<b$, restrict the second derivative expression to $X=0$. Its numerator after clearing $AB(1-y^2)$ is
+\[
+ 1-z^2+x_0^2-2x_0y-(1+2z)y^2 .
+\]
+This polynomial is nonzero, since otherwise $x_0=0$ and $z^2=1$. Hence the first nonconstant term of $R(0,V)$ has degree $j<p$. For $p\ge5$ this follows from the order bound two on the derivative. For $p=3$ a derivative with first term of degree two is impossible in characteristic three, and along $X=0$ the ambiguity in \eqref{ratio} starts in degree $b\ge9$. Write $U=X-\lambda V^{b/a}$ with $\lambda^a=R(0,0)$. Since $b/a\ge p>j$, the weights $(b+j,a)$ on $(U,V)$ give $U^a+CV^{b+j}$, square-free since $p\nmid j$.
+
+Suppose $a=b$ and put $U=X-\lambda V$, again with $\lambda^a=R(0,0)$. If the gradient of $R$ is nonzero, a nonzero $V$ coefficient in its linear part in these variables gives $U^a+CV^{a+1}$ with weights $(a+1,a)$. If only the $U$ coefficient is nonzero, weights $(a,a-1)$ give $U^a+CUV^a$ since $2(a-1)>a$. Both pass the test.
+
+A zero gradient forces $x_0^2=y_0^2$. The case $x_0=-y_0$ would identify a primitive residual root with the negative of another or its inverse. Negation changes the even order $2d$ to an odd order when $d$ is odd, and at most one prime-to-$p$ part is even. Thus $x_0=y_0\ne0$. The derivative equation gives $z=1-2x_0^2$. Expansion of \eqref{ratio} now gives
+\[
+ R/R(0,0)=1+\frac{x_0(X^2-V^2)}{(1-x_0^2)^2}+O((X,V)^3).
+\]
+For $\lambda^2\ne1$ use weights $(a+2,a)$ to obtain $U^a+CV^{a+2}$. For $\lambda=\pm1$ use weights $(a+1,a-1)$ to obtain
+\[
+ U^a+CUV^{a+1}
+ \quad\text{with a possible additional term } C'V^6\text{ if }a=3.
+\]
+Indeed a cubic in $V$ in the coefficient of $V^a$ has the required weight exactly at $a=3$. The derivative in $U$ is $CV^{a+1}$, relatively prime to the initial form. This finishes all cases of Proposition~\ref{relation} and proves the odd inertia assertion.
+
+\section{The prime two and descent}\label{applications}
+\begin{proposition}\label{two}
+Let $l>2$ be even. Write $A_2=2x$, $B_2=2y$, $C_2=2z$ at the standard triangle point. If at some place over two
+\begin{equation}\label{twotest}
+ Q(A_2+B_2+C_2)\ne0\pmod{\mm},
+\end{equation}
+then inertia at two fixes $Y$.
+\end{proposition}
+\begin{proof}
+Integral matrices can be taken as
+\[
+ S_1=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ S_3=\begin{pmatrix}0&r+C_2\\r&0\end{pmatrix},\quad
+ S_2=\begin{pmatrix}u&v\\w&-u\end{pmatrix}.
+\]
+Take $r(r+C_2)=-1$, $v-w=A_2$, $rv+(r+C_2)w=B_2$, $u^2=-1-vw$. Here $2r+C_2$ is a unit since the third order is odd. In characteristic two, writing the entries of a traceless $S_i$ as $(u_i,v_i,w_i,u_i)$ in row order, expansion gives
+\[
+ Q=\det[(u_i,v_i,w_i)]_{i=1}^3,\qquad
+ B_2S_1+C_2S_2+A_2S_3=QI,\qquad
+ Q^2=A_2^2+B_2^2+C_2^2+A_2B_2C_2 .
+\]
+Independence allows the construction in \eqref{sat} over the local ring. Impose the additional closed equation $\tr K_0+u'\det K_0=0$, using $u'$ for the coefficient of $K_0$ in $U-I$. The component and its inertia conjugates satisfy this equation, since $f$ is nontrivial at a complete representation. Only on these components do we cancel the factor $u'$ in \eqref{sat}.
+
+In the residue field $\tr L_0=(A_2+B_2+C_2)/Q=c\ne0$. A tangent with $t=\epsilon$ would therefore give $U=I+\epsilon c I$. At the even vertex the two arcs of the local tangle give the two reflection classes in the infinite dihedral group. Reduction to the dihedral group of order $2l$ keeps them distinct since $l$ is even. Thus $m_1,m'_1$, both mapping to $s_1$, belong to the same arc and are conjugate by a word $g$ of the local free group. Its projection centralizes $s_1$ in this dihedral group. Multiplying on the right by $m_1$ if needed, its projection is $1$ or $(s_1s_2)^{l/2}$. The latter reduces to the identity. Indeed for nontrivial odd part of $l$ the product reduces to a semisimple matrix of that odd order. For a pure power of two its square is the identity in the residue field and $4\mid l$.
+
+Consequently $\rho(g)=I+\epsilon V$ with $\tr V=0$. From $m'_1=f^{-1}m_1$ we obtain $VS_1-S_1V=cS_1$, impossible since the commutator of two traceless matrices in characteristic two is scalar and $S_1$ is nonscalar. Hence $\dd t=0$ and the extra equation gives $U=I$. The tangent representation factors through $W$. The odd products have fixed traces $B_2,C_2$ by separability. Differentiating the identity for $Q^2$ gives $B_2C_2\,\dd A_2=0$, so $\dd A_2=0$ too.
+
+Use $\PGL$ conjugation to fix the ordered eigenbasis of $S_2S_3$ and normalize the antidiagonal involution $S_2$ by diagonal conjugation. This fixes $S_3$. If $\dd Q=0$, the variation of $S_1$ pairs trivially under trace with the basis $I,S_2,S_3,S_2S_3$ and therefore vanishes. The two diagonal and two antidiagonal elements are independent in their respective planes by distinctness of the product eigenvalues. Thus the tangent dimension is at most $3+1$, allowing the full $\PGL$ orbit in characteristic two. Apply Lemma~\ref{test}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Cyclotomic inertia at $p$ changes just the full $p$-primary part of the exponent and the inertia subgroups generate the group. All odd inertia fixes $Y$ in the four cases, since no odd prime divides all three orders. If all orders are odd or the even order is two, $F$ is unramified at two. For a higher pure power of two, $A_2=0$ in the residue field and $B_2,C_2$ come from primitive roots of distinct odd orders in case (ii), hence are distinct. Thus $Q=B_2+C_2\ne0$.
+
+In case (iii) with $l>2$ even, the three residual eigenvalues $u,v,w$ have orders the odd part of $l$, $m$, $n$. If $Q=0$ the two possible values of $A_2$ are $vw+(vw)^{-1}$ and $v/w+w/v$, as seen from the quadratic in Proposition~\ref{two}. Thus $u=v^{\pm1}w^{\pm1}$, impossible by the orders. At least one of $m,n$ is at least five. Its primitive root can be varied independently by the Chinese remainder theorem, giving at least two distinct traces. Choose a place with $A_2+B_2+C_2\ne0$.
+
+For (iv) it remains to treat even $n$ of odd part $s>1$. Put this order first. Then $B_2=C_2$, $A_2\ne0$, and $Q=0$ would force $s\mid d$ by the same root calculation. The criterion applies. Thus every indicated component descends to $\Q$, and the compact arcs follow from the proof of Theorem~\ref{all}.
+\end{proof}
+
+\begin{corollary}\label{oneembed}
+Let $g=\gcd(l,m,n)$. For a unit $k$ modulo $N$ write $D(k)$ for \eqref{gram} evaluated at $\cos(k\pi/d_i)$. Suppose $k$ equals $1$ modulo the full primary part of $N$ at two and at each prime dividing $g$. If $D(k)>0$, then $Y$ contains a rotation arc. The condition at two may be dropped when Proposition~\ref{two} applies or $F$ is unramified there.
+\end{corollary}
+\begin{proof}
+The automorphism is a product of inertia elements fixing $Y$. The positive Gram matrix and the local argument of Theorem~\ref{all} give the arc.
+\end{proof}
+
+For example, take $(d,d,L)$ all odd and let $L=Rs$ with $R$ a full prime-power factor of $L$ coprime to $d$. Suppose $R>3d/2$. At least one of $j=s-1,3s-1$ is coprime to $R$, since their difference is $2s$. Take such a $j$. Then $0<j/L<2/d$. The congruences $k=L-j\bmod 2L$ and $k=1\bmod 2d$ are compatible since $L-j=1\bmod 2s$. Only the prime of $R$ changes. For $x=\cos(\pi/d)$ and $z=-\cos(j\pi/L)$,
+\[
+ D(k)=(1+z)(1-z-2x^2)>0 .
+\]
+This includes the family $L=Rd$ in the introduction. For $(d,d,2^a)$, $d$ odd and $a\ge2$, fixing the $2$-part allows $|x|$ as small as $\sin(\pi/(2d))$ by choosing the odd one of $(d\pm1)/2$ modulo $2d$. This is minimal, so the same factorization gives a compact point by this test exactly when $2^a<d$. For larger $2^a$ the test fails and \eqref{twotest} also fails. Neither failure excludes other compact points on $Y$.
+
+\section{Odd pretzels and a rational point at infinity}\label{pretproof}
+Now take $K=P(n_1,n_2,n_3)$ with $n_i=2k_i+1\ge3$ and hyperbolic base triangle. The two paths below are on an auxiliary trace curve. Meromorphic reconstruction is enough to identify its component, even if some intermediate characters escape to infinity.
+
+\subsection{Equations on the complete component}
+Use the meridian generators $X_i$ of Chen \cite[equations (13)--(18)]{Chen}, with cyclic successor and predecessor denoted by $i+,i-$. This is a new marking. Set
+\[
+ Y_i=X_{i+}X_{i-}^{-1},\quad s_i=\tr Y_i,\quad t=\tr X_i,\quad
+ \tau=t^3+t-\tr(X_1X_2X_3).
+\]
+Let $\sigma_j$ be the elementary symmetric functions of the $s_i$. Write $\omega_0=0,\omega_1=1,\omega_{j+1}(s)=s\omega_j(s)-\omega_{j-1}(s)$ and put
+\[
+ \gamma_i=\omega_{k_i+1}(s_i),\quad \beta_i=\omega_{k_i}(s_i),\quad
+ G_i=\gamma_i+\beta_i,\qquad H_i=\gamma_i-\beta_i .
+\]
+The Fricke identity in these coordinates is
+\begin{equation}\label{fricke}
+ \tau^2-t(\sigma_1+2)\tau+t^2(\sigma_2+4)
+ =\delta,\qquad \delta=4+s_1s_2s_3-\sum_i s_i^2 .
+\end{equation}
+For clarity we derive the necessary trace equations used here, compare \cite[Proposition 3.10]{Chen}. The Wirtinger relations equate the three matrices
+\begin{align*}
+ A_i&=Y_i^{k_i}X_{i+}Y_i^{-k_i}X_{i-}\\
+ &=(\gamma_iX_{i+}-\beta_i X_{i-})(\gamma_iX_{i-}-\beta_i X_{i+})
+\end{align*}
+by Cayley--Hamilton. Write $V_i=X_i-tI/2$, use the form $\tr(UV)/2$ and take half the commutator for the cross product. The traceless part of $A_i$ is
+\[
+ \tfrac t2 H_i^2(V_{i+}+V_{i-})+H_iG_i(V_{i+}\times V_{i-}).
+\]
+The common matrix $A$ satisfies $\tr(AX_j^{-1})=t$ by taking the expression ending in $X_j$. Pairing its traceless part with $V_i-V_{i+}$ gives zero. The pairings of the sum and the cross product in the display are respectively $(2+2s_i-\sigma_1)/2$ and $(t(1+\sigma_1/2)-\tau)/2$, by expanding traces. This gives
+\[
+ H_i\left\{G_i\tau-t[(2+s_i)\gamma_i+(\sigma_1-s_i)\beta_i]\right\}=0 .
+\]
+At a complete character $H_i\ne0$ since its roots are traces of noncentral finite-order elements and the knot group is torsion free. Hence on each component through a complete lift
+\begin{equation}\label{chen}
+ G_i\tau=t[(2+s_i)\gamma_i+(\sigma_1-s_i)\beta_i] .
+\end{equation}
+No sufficiency assertion for these equations is required.
+
+\begin{lemma}\label{chamber}
+At the standard triangle point on either complete lift component,
+\[
+ t=0,\qquad \tau\ne0,\qquad s_i^0=-2\cos(\pi/n_i).
+\]
+The three mirrors of the $X_i$ bound one chamber in the reflection plane.
+\end{lemma}
+\begin{proof}
+The lift exists on the component by finiteness of the sign quotient and Proposition~\ref{canonical}. At this point the $X_i$ project to reflections generating $W$. Their traceless vectors span the whole space. Indeed their span is invariant under each of the half-turns, and a proper invariant subspace or its orthogonal complement would give an invariant line for the adjoint action, impossible for a nonelementary Fuchsian group. Thus $\tau\ne0$ by the triple form. Equation \eqref{chen} gives $G_i=0$. Since
+\[
+ G_i(2\cos\theta)=\frac{\sin(n_i\theta/2)}{\sin(\theta/2)},
+\]
+the roots are $2\cos(2j\pi/n_i)$, $1\le j\le k_i$. The mirrors therefore meet in pairs, with product orders dividing $n_i$. They are distinct and nonconcurrent. Their compact triangle has each interior angle at least $\pi/n_i$ at the corresponding vertex, so its area is at most the area of a chamber. Mirror lines are unions of chamber walls, so the triangle contains at least one whole chamber. Equality forces all three angles. Among the roots of $G_i$ only the stated negative sign has the required absolute value, since $n_i$ is odd.
+\end{proof}
+
+Put $p_i=2-s_i$, $P=\sum_i p_i$, and
+\[
+ w=2\tau/t-\sigma_1-2,\qquad
+ u_i(p)=G_i(2-p)/H_i(2-p).
+\]
+Equation \eqref{chen} becomes
+\begin{equation}\label{model}
+ P-2p_i=w u_i(p_i).
+\end{equation}
+At the triangle use the reciprocal coordinate $r=1/w=t/(2\tau-(\sigma_1+2)t)$. This is a local parameter by Lemmas~\ref{smooth} and \ref{chamber}. The numbers $p_i^0=2+2\cos(\pi/n_i)\in[3,4)$ are simple zeros of $u_i$. Thus $u_i(p_i)=r(P-2p_i)$ has invertible Jacobian in the three $p_i$ at $r=0$. The resulting unique curve germ is the image of the complete component.
+
+The image determines $Y$ birationally over the ground field. Indeed, on a dense open set
+\begin{equation}\label{inverse}
+ q=\tau/t=(w+\sigma_1+2)/2,\qquad
+ t^2=\frac{\delta}{q^2-(\sigma_1+2)q+\sigma_2+4}.
+\end{equation}
+The denominator is not identically zero since $\delta=\tau^2\ne0$ at the triangle. Single, double and triple traces generate the three-generator character ring, by the two-by-two trace identities reducing repeated letters and reversing a triple \cite{Horowitz}. Here this gives $s_i,t,\tau$, and the sign quotient is generated by $s_i,t^2,t\tau,\tau^2$. Formula \eqref{inverse} recovers all of these, and $w$ is sign invariant. In particular equality of two twist numbers forces equality of their corresponding $s_i$ on $Y$, by the uniqueness of the germ.
+
+\subsection{From the triangle to infinity}
+With $c_{ij}=2\cos((2j-1)\pi/n_i)$ the partial fractions are
+\begin{equation}\label{partial}
+ u_i(p)=1-\sum_{j=1}^{k_i}\frac{2(2+c_{ij})/n_i}{p-(2-c_{ij})}.
+\end{equation}
+Indeed $H_i(2\cos\theta)=\cos(n_i\theta/2)/\cos(\theta/2)$ gives the simple poles and the residues follow by differentiation. Every pole lies to the left of $p_i^0$. Hence $u_i$ increases from zero to one on $[p_i^0,\infty)$.
+
+For each $P\ge P^0=\sum_i p_i^0$ and $r\ge0$ solve
+\[
+ u_i(p_i)+2rp_i=rP .
+\]
+There is exactly one root in $[p_i^0,P/2)$ since $P/2>p_i^0$, and
+\[
+ \partial_r p_i=(P-2p_i)/(u_i'+2r)>0 .
+\]
+Their sum increases from $P^0$ to $3P/2$ as $r$ runs from zero to infinity. There is a unique $r$ making this sum $P$. The derivative of the sum after eliminating the $p_i$ is positive, so the four equations have invertible Jacobian in $(p_1,p_2,p_3,r)$. This path lies in the smooth locus of one component, the one selected by the triangle.
+
+As $P\to\infty$, $rP=\sum_i u_i(p_i)\le3$. A largest $p_j\ge P/3$ gives $rP\ge3u_j(p_j)\to3$. Thus $u_i(p_i)\to1$, $p_i/P\to1/3$, $w/P\to1/3$. Clear denominators in \eqref{model} and homogenize with coordinates $[p_1:p_2:p_3:w:e]$. The top terms are
+\[
+ (-p_i)^{k_i}(P-2p_i-w).
+\]
+At the limit $[1:1:1:1:0]$, in the chart $w=1$, their Jacobian in the three $p_i$ is the all-ones matrix minus twice the identity, up to nonzero row factors. Thus the limit is a smooth rational point on exactly one geometric component. The equations and this point are rational, so the component is defined over $\Q$. By \eqref{inverse} so is $Y$.
+
+The homogenizing coordinate in this chart, the original $1/w$, is a parameter there. Hence $p_i=w+O(1)$, the numerator in \eqref{inverse} is $-w^3+O(w^2)$ and the denominator is $w^2+O(w)$. Thus $t^2$ has a simple pole. Adjoining $t$ gives a geometrically irreducible quadratic extension and recovers all the lift traces. Every component through a complete lift dominates $Y$, so the two lifts lie on this same component, also defined over $\Q$.
+
+\subsection{From infinity to the reducible character}
+Set $w=-2c$, $x_i=s_i-2$ and $v_i(x)=u_i(-x)$. Write $x_i=q_j+q_k$ for $\{i,j,k\}=\{1,2,3\}$. The system \eqref{model} becomes
+\begin{equation}\label{contraction}
+ q_i=c\,v_i(q_j+q_k).
+\end{equation}
+For $x\ge0$, \eqref{partial} gives $1\le v_i(x)\le n_i$ and $|xv_i'(x)|<v_i(x)$ term by term. For $c>0$ the map on the right preserves the box $c\le q_i\le cn_i$. In logarithmic coordinates its absolute Jacobian row sums are $|x_iv_i'(x_i)|/v_i(x_i)<1$, uniformly on the compact box. It is a strict contraction in the sup norm. Thus the solution in the positive box is unique, with nonsingular implicit Jacobian. As $c\to\infty$, $q_i/c\to1$, so we approach the very same smooth point at infinity. This entire path belongs to the component just found. As $c\to0$, the solution tends to zero and the implicit Jacobian becomes the identity. The path continues to small negative $c$.
+
+Abbreviate $v_i=v_i(x_i)$ and set $T=\sum_{i<j}v_iv_j$, $R=\prod_i(v_j+v_k)$, with $j,k$ complementary to $i$. Substituting $x_i=c(v_j+v_k)$ yields
+\[
+ \delta=4c^2T+c^3R,\qquad q^2-(\sigma_1+2)q+\sigma_2+4=c^2(1+T),
+ \qquad t^2=\frac{4T+cR}{1+T}.
+\]
+At zero $v_i=n_i$, giving the claimed endpoint. For small negative $c$ take real $t$ and unit quaternions of real part $t/2$ with vector Gram matrix $G$ given by diagonal $d=1-t^2/4$ and off-diagonal $G_{ij}=d+x_k/2$. For $Z=\sum_i z_i$ we have
+\begin{equation}\label{positive}
+ z^tGz=\left(d+\frac c4\sum_i v_i\right)Z^2-c\sum_i v_i(z_i-Z/2)^2 .
+\end{equation}
+Since $d(0)>0$, this is positive definite. The two orientations realize the two distinct Fricke roots in \eqref{fricke}. Choose the one with $\tau=tq$. On the open set of birational recovery these triples have the same free-group characters as knot representations, so by irreducibility they are conjugate to them and satisfy the knot relations. Closedness gives all remaining values, or one can shorten the interval. At zero the three vectors coincide and the representation is abelian. As $s_i'(0)=n_j+n_k\ne0$ the arc is locally embedded. The mirror case follows by the induced exterior isomorphism. This proves the arc and descent assertions of Theorem~\ref{pretz}.
+
+The real family on the side $s_i>2$ and its limit should be compared with Khan and Tran \cite[Propositions 2.4 and 2.11 and the discussion before Lemma 2.5]{KT}. A compact side at a simple unit-circle Alexander root is known more generally by Heusener and Porti \cite[Proposition 10.3]{HPred}. Here the genus-one pretzel surface and determinant $T_0$ give $\Delta(z)=1+(1+T_0)(z+z^{-1}-2)/4$ in symmetric normalization. Indeed the two disks and three odd bands give an orientable genus-one surface, and the Seifert filling relations of the branched cover give determinant $n_1n_2+n_2n_3+n_3n_1$ by expansion. Since $T_0\equiv3\bmod4$, this fixes the sign at $-1$. The two simple roots correspond to precisely the endpoint above. The passage through the rational point at infinity identifies its nonabelian curve with the one containing the chosen holonomy.
+
+\section{Two models of canonical curves}\label{models}
+We complete the proof of Theorem~\ref{pretz}. The rings below have their reduced structure and the genera refer to smooth projective models.
+
+\subsection{Three equal twists}
+For $P(n,n,n)$, $n=2k+1\ge5$, the three $s_i$ agree on $Y$. Drop the subscripts and set
+\[
+ F_0=\gamma^2+\gamma\beta+\beta^2,\qquad N_0=(2+s)\gamma+2s\beta .
+\]
+Equations \eqref{chen} and \eqref{fricke} give
+\[
+ G\tau=N_0t,\qquad t^2 F_0=(s+1)G^2 .
+\]
+Indeed $\delta=(s-2)^2(s+1)$, and multiplying the left side of \eqref{fricke} by $G^2$ gives $t^2(s-2)^2F_0$. The cancelled factor is nonzero at the triangle.
+
+Consecutive recurrence polynomials are coprime, $G(2)=2k+1$ and $N_0=(2+s)G+(s-2)\beta$. Thus $G,N_0$ are coprime. Choose $aG+bN_0=1$ and put $h=at+b\tau$, so $t=Gh$ and $\tau=N_0h$. We have $F_0(-1)=1$ by the period-three recurrence, and $F_0=\beta^2\ne0$ at a zero of $G$. Therefore $F_0$ is coprime to $(s+1)G^2$ and its inverse belongs to the ring generated by $s,t^2$. The canonical affine rings for the lift and projective characters respectively are
+\begin{equation}\label{affine}
+ \Q[s,1/F_0,h]/(h^2-(s+1)/F_0),\qquad \Q[s,1/F_0].
+\end{equation}
+In fact the first presentation surjects by the trace generators and has geometrically integral source of dimension one, since $(s+1)/F_0$ has a simple zero at $-1$. Hence it is exact. The second follows by the involution $h\mapsto-h$ and exactness of taking invariants in characteristic zero.
+
+To check the branch divisor, factor $F_0=(\gamma-\zeta\beta)(\gamma-\zeta^{-1}\beta)$ for a primitive cube root $\zeta$. These factors are coprime and do not vanish at $\pm2$. The recurrence gives
+\begin{align}
+ (s^2-4)\gamma'&=ks\gamma-2(k+1)\beta,\nonumber\\
+ (s^2-4)\beta'&=2k\gamma-(k+1)s\beta .\label{diff}
+\end{align}
+A multiple root forces $(2k+1)s=2(k+1)\zeta^{-1}+2k\zeta$ or its conjugate. Thus $s+1=\pm\sqrt{-3}/(2k+1)$ has nonintegral norm, impossible since $F_0$ is monic over $\Z$. The model $y^2=(s+1)F_0$ has square-free right side of degree $2k+1$, giving genus $k$. The projective character curve has genus zero.
+
+In the coordinate $s$ of \eqref{affine} the compact projective locus is exactly $[-1,2]$. Indeed compact characters lift to unitary ones, forcing real $h$ and $s\le2$, while $F_0$ is strictly positive on the real line. Conversely the quaternion Gram matrix from Section~\ref{pretproof} has two eigenvalues $(2-s)/2$ and a third
+\[
+ 1+s-3t^2/4=(s+1)H^2/(4F_0).
+\]
+It is positive definite in the interior away from finitely many points. Both orientations are available there, and compactness supplies the exceptional points and endpoints.
+
+The description of the equal-parameter locus following equations (56)--(58) in the preprint \cite{Chen} uses the term ``two components''. On the open diagonal locus considered here the two choices of lift are sheets of a single irreducible curve by \eqref{affine}. In fact $2N_0-(3s+2)G=(2-s)H$, so the nonvanishing conditions $t w\ne0$ retain a dense open subset of this curve.
+
+\subsection{Two twists equal to three}
+For $P(3,3,2h+1)$, $h\ge2$, put $a=s_1=s_2$, $b=s_3$, $g=\omega_{h+1}(b)$ and $B=\omega_h(b)$. The diagonal specialization matters here. Subtracting the first two instances of \cite[equation (53)]{Chen} for $k_1=k_2=1$ and $\lambda=\tau/t$ gives, in the notation of \cite[Example 4.3]{Chen},
+\[
+ (s_1-s_2)(\tau/t-1-s_1-s_2)=0 .
+\]
+The first factor vanishes on our curve. The formula $s_3=s_1s_2+1$ from the other choice would already fail at the triangle. Directly from \eqref{chen},
+\[
+ \frac{\tau}{t}=\frac{a^2+3a+b}{a+1}=\frac{(2+b)g+2aB}{g+B}.
+\]
+The denominators are nonzero generically by the path to infinity. Consequently
+\begin{equation}\label{hyp}
+ (g-B)a^2+((1-b)g+B)a+bB-2g=0 .
+\end{equation}
+The coefficients have no common zero since $g=B$ forces $g\ne0$ and the middle coefficient would then force $b=2$, where $g-B=1$. These coordinates recover the projective function field by \eqref{inverse}. The discriminant is
+\[
+ \Delta=J^2+4bD_0^2,\qquad J=(3-b)g-B,\qquad D_0=g-B .
+\]
+It is monic of degree $2h+2$. We prove it is square-free. This proves geometric irreducibility of \eqref{hyp} and gives a hyperelliptic curve of genus $h$.
+
+We have $\Delta(0)\in\{1,9\}$ and $\Delta(2)=9$. At a root $D_0\ne0$, since $D_0=J=0$ would imply $b=2$. Also $g\ne0$, since otherwise $b=-1/4$ would be an algebraic integer. Suppose there is a multiple root. Write $b=-v^2$ with sign chosen so $J=2vD_0$. Then $v$ is a nonzero algebraic integer. The other factor is nonzero, so this equality holds to first order. Hence $r=B/g$ agrees through first order with
+\[
+ (v^2-2v+3)/(1-2v).
+\]
+The denominator is nonzero. By \eqref{diff}, $(4-b^2)r_b=(2h+1)br-2h-(2h+2)r^2$. Substituting in
+\[
+ (4-b^2)r_v+2v\big((2h+1)br-2h-(2h+2)r^2\big)=0
+\]
+gives $2(v^2+2)L(v)/(2v-1)^2=0$, where
+\[
+ L(v)=(4h+3)v^4-(12h+8)v^3+(16h+8)v^2-(10h+7)v+4 .
+\]
+The first factor would give $b=2$, so $L(v)=0$. The quadratic $L''$ has discriminant $-192h(5h+4)$, making $L$ strictly convex on the real line. Its values at $0,1/4,1,3/2$ are respectively
+\[
+ 4,\quad (675-428h)/256,\quad -2h,\quad (12h-5)/16 .
+\]
+There are exactly two real roots, one in $(0,1/4)$ and one in $(1,3/2)$, and one nonreal conjugate pair. The sum of all four is $3-1/(4h+3)$. The sum of any nonempty subset of the real roots lies in $(0,1/4)$ or $(1,7/4)$, and its complementary sum lies respectively in $(2,3)$ or $(1,2)$. Thus no nonempty conjugation-stable subset has integral sum, contradicting the minimal polynomial of $v$. This proves the genus claim.
+
+\section{Two norm curves on one exterior}\label{multiple}
+Call a curve a norm curve if the trace squared of each nonzero peripheral class is nonconstant on it.
+\begin{proposition}\label{double}
+Let $d,l$ be positive odd integers with $d\ge5$. Suppose a prime $p\mid l$ satisfies, with $r=p^{v_p(l)}$ and $s=l/r$,
+\[
+ p\nmid d,\qquad s\nmid d,\qquad 1/r+1/l<1/d .
+\]
+Then $P(d,d,l)$ has two distinct $\PSL$ norm curves containing rotation arcs, one of them canonical. This holds for $P(5,5,3p)$ for every prime $p\ge7$.
+\end{proposition}
+\begin{proof}
+Put $x=\cos(\pi/l)$, $a=\cos(\pi/d)$ and $b=-\cos(2\pi/d)=\cos((d-2)\pi/d)$. Use the standard triple $(x,a,a)$ and the mixed triple $(x,a,b)$. We have
+\[
+ D_{\rm std}=(1+x)(b-x),\qquad
+ D_{\rm mix}=(a-x)(x-\cos(3\pi/d)).
+\]
+Both are negative since $l>d$. The mixed triple gives a smooth point by Lemma~\ref{smooth}. Lemma~\ref{chamber} identifies the three generator mirrors with the sides of one chamber, a simultaneous $W$-translate of the original chamber up to ordering. This is an identification in the abstract group by faithfulness of the standard representation. It therefore holds for evaluating the same words in the mixed representation. The two $d$-vertex squared traces there are $4a^2\ne4b^2$, whereas they agree throughout $Y$ by Section~\ref{pretproof}. The mixed curve is distinct.
+
+At $p$ the squares of the residual eigenvalues have orders $s,d,d$. Either vanishing Gram determinant would imply $u=-v^{\pm1}w^{\pm1}$ for the corresponding eigenvalues, by solving $(x+yz)^2=(1-y^2)(1-z^2)$. This contradicts $s\nmid d$. The one-order argument of Section~\ref{odd} applies to both triples since $s>1$. The mixed curve is defined over $F$ by uniqueness at its point just as in Proposition~\ref{canonical}.
+
+For an integer $j$ choose $k_0=1\pm2sj$ prime to $p$, possible since the two choices sum to two. Take $k=k_0\bmod 2l$ and $k=1\bmod 2d$, compatible since $\gcd(2l,2d)\mid2s$. This implements $p$-inertia, replacing $x$ by $x'=\cos(k_0\pi/l)$. For the standard triple take $j=(r-1)/2$. Then $1-2/d<|k_0|/l<1$, giving $-1<x'<b$. For the mixed triple choose an integer nearest $r/d$. Then $\big||k_0|/l-2/d\big|\le1/r+1/l<1/d$, giving $\cos(3\pi/d)<x'<a$. Each determinant is now positive, giving the arcs.
+
+At both original points \eqref{ht} gives $(\tr T)^2>4$. Thus \eqref{per} shows that the longitude eigenvalue has modulus different from one. Meridian eigenvalues are $\pm\sqrt{-1}$, so every slope with nonzero longitude coefficient has trace squared outside $[0,4]$ there and inside that interval at the compact point. Nonzero meridian powers have nonconstant squared traces by the local parameter $t$. Finally the determinant $d^2+2dl$ distinguishes the knots for fixed $d$ and increasing $l$.
+\end{proof}
+
+The second arc in Proposition~\ref{double} carries no assertion of faithfulness. The proof of generic faithfulness in Theorem~\ref{all} uses a faithful character on the same irreducible curve.
+
+\section*{Use of artificial intelligence}
+OpenAI ChatGPT and Codex were used extensively in developing the mathematical arguments, testing possible counterexamples, checking identities by symbolic and finite computations, searching and comparing the literature, and drafting and revising the text. Separate AI-assisted checks addressed the geometric marking, local rings and pretzel calculations. These checks do not constitute independent human verification or peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Agol} I Agol, \emph{Ribbon concordance of knots is a partial order}, \arx{2201.03626v1}.
+\bibitem{MO} I Agol, comment on \emph{$\SU$ representations of alternating knot groups}, \href{https://mathoverflow.net/questions/18465/su2-representations-of-alternating-knot-groups}{MathOverflow 18465} (26 March 2010).
+\bibitem{K3} R \.Inan\c{c} Baykur, R C Kirby, D Ruberman (editors), \emph{K3 -- A new problem list in low-dimensional topology}, Math. Surveys Monogr. 295, American Mathematical Society, \href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf}{authors' preliminary version}, Problem 1.85, 76--77.
+\bibitem{CC} F Calegari, Q Chen, \emph{Fields of definition for triangle groups as Fuchsian groups}, \arx{2501.01780v1}.
+\bibitem{Chen} H Chen, \emph{Character varieties of odd classical pretzel knots}, \arx{1706.06385v4}.
+\bibitem{CRS} T Chinburg, A W Reid, M Stover, \emph{Azumaya algebras and canonical components}, \arx{1706.00952v3}.
+\bibitem{Dix} J P Dix, \emph{Ribbon concordances and representation varieties}, PhD thesis, University of California, Berkeley (2024), \href{https://escholarship.org/uc/item/27j2v475}{eScholarship}.
+\bibitem{HP} M Heusener, J Porti, \emph{The variety of characters in $\PSL(\C)$}, \arx{math/0302075v2}.
+\bibitem{HPred} M Heusener, J Porti, \emph{Deformations of reducible representations of 3-manifold groups into $\PSL(\C)$}, Algebr. Geom. Topol. 5 (2005) 965--997, \arx{math/0411365}.
+\bibitem{HK} C D Hodgson, S P Kerckhoff, \emph{Rigidity of hyperbolic cone-manifolds and hyperbolic Dehn surgery}, \href{https://doi.org/10.4310/jdg/1214460606}{J. Differential Geom. 48 (1998) 1--59}.
+\bibitem{Horowitz} R D Horowitz, \emph{Characters of free groups represented in the two-dimensional special linear group}, \href{https://doi.org/10.1002/cpa.3160250602}{Comm. Pure Appl. Math. 25 (1972) 635--649}.
+\bibitem{KT} A Khan, A T Tran, \emph{Classical pretzel knots and left orderability}, \arx{2011.08668v1}.
+\bibitem{Kojima} S Kojima, \emph{Deformations of hyperbolic 3-cone-manifolds}, J. Differential Geom. 49 (1998) 469--516, \arx{math/9809034}.
+\bibitem{LR} D D Long, A W Reid, \emph{Fields of definition of canonical curves}, \href{https://web.ma.utexas.edu/users/areid/curves_defn3P.pdf}{authors' version} (2010).
+\bibitem{PP} L Paoluzzi, J Porti, \emph{Non-standard components of the character variety for a family of Montesinos knots}, \arx{1111.0933}.
+\bibitem{PPr} L Paoluzzi, J Porti, \emph{Examples of character varieties in characteristic $p$ and ramification}, \arx{1905.07196}.
+\bibitem{Porti} J Porti, \emph{Regenerating hyperbolic cone 3-manifolds from dimension 2}, \href{https://doi.org/10.5802/aif.2820}{Ann. Inst. Fourier (Grenoble) 63 (2013) 1971--2015}, \arx{1003.2494v2}.
+\bibitem{PW} J Porti, H Weiss, \emph{Deforming Euclidean cone 3-manifolds}, \arx{math/0510432v2}.
+\end{thebibliography}
+\end{document}

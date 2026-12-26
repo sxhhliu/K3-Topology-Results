@@ -1,0 +1,1064 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{tikz}
+\usepackage{etoolbox,needspace}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\hypersetup{pdftitle={Simple elevations of closed curves: typical degree and prescribed winding},pdfauthor={},pdfsubject={Surface topology and closed geodesics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\AtBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\title[Simple elevations of closed curves]{Simple elevations of closed curves: typical degree and prescribed winding}
+\date{}
+\begin{document}
+\begin{abstract}
+How many sheets are needed to lift a typical closed geodesic on a
+negatively curved surface to a simple curve? For primitive oriented
+geodesics chosen uniformly up to length $T$ on a fixed closed surface,
+the least degree is of order $T/\log T$, both with high probability and
+in mean. The same order holds if one allows the lift to wind around the
+geodesic, and after prescribing integral homology in a central range.
+The upper bound packs disjoint long segments into common convex pieces
+before completing a cover. In contrast, with exponentially high probability
+every simple elevation in a regular cover of degree $d$ has winding $k$
+with $d/k\ge cT$. Nevertheless every primitive curve has a simple
+nonseparating elevation of each prescribed winding $k\ge2$ in some
+finite regular cover.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $c$ be a primitive closed geodesic on a closed oriented negatively
+curved surface $S$ of genus $g\ge2$. Scott's theorem \cite{Scott,ScottCorrection} gives a
+finite cover in which $c$ closes up after one passage and has no
+self-intersections. There are two degrees associated to a more general
+lift: the number of sheets over $S$ and the number of turns the lift makes
+around $c$ before closing up. Aougab and Patel ask for estimates on the
+extremal and average behavior of the first degree \cite[Problem~2.11]{KThree}.
+We determine its typical order for geometric length sampling. Keeping
+both degrees in view also distinguishes arbitrary covers from regular covers.
+
+All covers below are connected and unbranched. A \emph{primitive} curve
+is an oriented, nontrivial free homotopy class which is not a proper
+power. An \emph{elevation} in a finite cover is the map of a component
+of the pullback cover of the parameter circle into the covering surface.
+Its \emph{winding} is the degree of this component over the circle.
+An elevation is simple if its free homotopy class has an embedded
+representative, or equivalently if its geodesic representative is
+embedded as a parametrized circle. Write $d_1(c)$ for the least degree
+of a finite cover with a simple elevation of winding one, and
+$d_{\rm el}(c)$ for the least degree when all positive windings are allowed.
+
+Fix a smooth metric $\rho$ of strictly negative curvature on $S$.
+Write $\sigma$ for the topological entropy of its geodesic flow. Let
+$\mathcal P_\rho(T)$ be the finite set of oriented primitive closed
+geodesics of length at most $T$, counted up to time translation. We
+give each geodesic equal weight. We use the same convention for length
+windows $[T,T+\Delta)$ of fixed width $\Delta>0$.
+
+\begin{theorem}[Typical degree]\label{thm:typical}
+Let $0<\alpha<\sigma/(2g-2)$ and $A>0$. For a uniform geodesic $c$
+in the length ball, or in a fixed-width length window, there is a
+constant $C$ such that
+\[
+  \mathbb P\left\{\alpha T/\log T\le d_{\rm el}(c)
+       \le d_1(c)\le C T/\log T\right\}=1-O(T^{-A}).
+\]
+For either degree $d$ and each fixed real $p>0$ one has
+$\mathbb E[d(c)^p]\asymp (T/\log T)^p$.
+Both statements continue to hold when conditioning on $[c]=v$
+in integral homology, uniformly for $\|v\|\le B_0\sqrt{T\log T}$
+with any fixed $B_0$. Constants can depend on the metric, window width,
+norm and the fixed parameters.
+\end{theorem}
+
+Patel obtained a linear upper bound in geodesic length for a standard
+hyperbolic metric \cite{geoPatel}; comparison of metrics on a compact
+surface gives the corresponding order for every fixed metric. Gaster's
+examples \cite{Gaster} exhibit linear growth of the worst-case degree
+on a closed hyperbolic surface. For combinatorial sampling, Aougab and
+Gaster \cite[Theorems~1.3 and~1.4]{AG} obtained a lower bound of order
+$n/\log n$ in several models, including conjugacy classes in a word ball
+on a closed surface. Their bounds for a simple random walk on a punctured
+surface with a minimal generating set lie between $n/\log n$ and $n$
+with high probability. Our length ball uses closed geodesics of a fixed
+Riemannian metric. A comparison of lengths alone does not identify the
+uniform measures on the two balls.
+
+The upper estimate in Theorem~\ref{thm:typical} comes from sharing pieces
+of a cover. A segment of length about $\log T/\sigma$ carries a long
+central part and two shorter ends. After a deck translation, several
+central parts can follow the same pair of fundamental domains. The order
+of their ends determines which segments can be placed together without
+crossing. Each ordered chain of endpoint pairs uses one convex piece.
+A large obstruction to such a decomposition forces many prescribed
+segments to have their endpoint pairs on a single monotone grid path.
+Counting closed geodesics subject to those constraints bounds the
+obstruction without assuming independence of successive segments.
+The resulting surface can have infinite degree. What is small is the
+rank and boundary length of its compact core, the two quantities
+entering Patel's finite completion. Figure~\ref{fig:orders} illustrates the
+ordering constraint inside one piece.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.83,line cap=round,font=\small]
+\foreach \offset in {0,6.3}{
+  \begin{scope}[xshift=\offset cm]
+  \draw[gray] (0,0) circle (1.45);
+  \foreach \ang in {145,180,215,-35,0,35}{
+     \draw[blue!55!black,line width=2pt] (\ang-4:1.45) arc (\ang-4:\ang+4:1.45);
+  }
+  \end{scope}}
+\foreach \a/\b in {145/35,180/0,215/-35}{\draw ( \a:1.45) -- (\b:1.45);}
+\begin{scope}[xshift=6.3cm]
+\foreach \a/\b in {145/-35,180/0,215/35}{\draw (\a:1.45) -- (\b:1.45);}
+\end{scope}
+\node at (0,-1.87) {Opposite boundary orders};
+\node at (6.3,-1.87) {Alternating endpoints};
+\end{tikzpicture}
+\caption{Each matched pair of ideal endpoints specifies a geodesic.
+Small arcs stand for mutually disjoint gate shadows. On the left,
+three segments can share a convex piece. On the right, each pair of
+geodesics intersects. Only the circular order is depicted.}
+\label{fig:orders}
+\end{figure}
+
+The lower estimate counts covers and then counts the curves one cover
+can carry, an approach used for random curves in \cite[Section~5]{AG}.
+A simple elevation of winding $k$ has length $k\ell(c)$, but one period
+gives an embedded \emph{arc} of length $\ell(c)$. Its normal coordinates,
+together with the positions of its two free ends, determine the original
+oriented class. This removes $k$ from the length budget. The constant
+$\sigma/(2g-2)$ is the threshold obtained from this count. The existence
+of a leading constant for the degree is left open.
+
+\begin{theorem}[Cost of regularity]\label{thm:regular-cost-intro}
+In each model of Theorem~\ref{thm:typical}, including the indicated
+homology fibers, there are $\eta,\epsilon>0$ such that with probability
+$1-O(e^{-\epsilon T})$ the following holds simultaneously for all finite
+regular covers. If a simple elevation of $c$ has winding $k$ in a
+regular cover of degree $d$, then $d/k>\eta T$.
+\end{theorem}
+
+In a regular cover, the cyclic subgroup translating a simple elevation
+gives an intermediate cover of degree $d/k$ in which the original curve
+is simple. Its faithful permutation group has cyclic point stabilizer.
+There are far fewer such covers than arbitrary covers of comparable degree,
+which accounts for the stronger lower bound.
+
+Theorem~\ref{thm:regular} supplies the complementary existence statement:
+for each primitive class on $S$ and each $m\ge2$, some finite regular
+cover has all its elevations simple, nonseparating and of winding
+exactly $m$. Scott's theorem followed by passage to the normal core
+allows the winding to change. Boggi and Zalesskii obtain nonseparating
+simple elevations in normal covers of prime-power degree. The ability
+to prescribe order in a finite quotient of a surface group is also known.
+The extra requirement is to keep the order fixed while separating the
+branches at every crossing. The proof uses a separating curve to compare
+the cyclic lengths of a relator and its crossing obstructions after
+mapping to a free group. A one-relator quotient with torsion then
+preserves the obstructions while imposing the exact order. The primary
+results used here are given alongside the proof of Theorem~\ref{thm:regular}.
+
+Problem~2.11 also asks for estimates in terms of self-intersection
+number. The length results leave open the optimal extremal degree as a
+function of that number. Even for the geometric sampling considered
+here, the typical order of the least \emph{regular} degree and the
+optimal degree at prescribed winding remain undetermined.
+
+\section{Sharing sheets along a closed geodesic}\label{sec:geometric-upper}
+
+Let \(S\) carry a fixed smooth negatively curved metric \(\rho\), let
+\(X\) be its universal cover and put \(\Gamma=\pi_1 S\).
+Write \(\sigma\) for the topological entropy of the geodesic flow.
+We work with a fixed compact fundamental tile, with a distinguished point
+\(o\) and diameter at most \(D\). At tile boundaries we select one tile;
+no estimate depends on this choice. Margulis's orbital and periodic-orbit
+counts \cite{geoMargulis} give, for \(s\ge0\) and any fixed \(\Delta>0\),
+with \(P_\rho(T,\Delta)\) denoting the number of oriented primitive
+closed geodesics of length in \([T,T+\Delta)\),
+\begin{align}
+ \#\{u\in\Gamma:d(o,uo)\le s\}&\le C e^{\sigma s},
+ \label{eq:geo-orbit}\\
+ P_\rho(T,\Delta)
+ &\asymp_\Delta e^{\sigma T}/T\qquad (T\to\infty).
+ \label{eq:geo-period}
+\end{align}
+The second estimate follows by differencing the asymptotic for the length
+ball. Constants below may depend on the fixed metric and tile.
+
+\begin{theorem}\label{thm:upper}
+Fix \(0<\Delta<{\rm inj}(S,\rho)/4\). For every \(A>0\), a uniformly
+chosen oriented primitive closed geodesic \(\gamma\) of length in
+\([T,T+\Delta)\) satisfies
+\[
+ \Pr\{d_1(\gamma)> C_A T/\log T\}=O(T^{-A}),
+\]
+where the constants may depend on \(\rho,\Delta,A\).
+\end{theorem}
+
+We first construct an ordinary cover of a given curve. Cut the curve into
+arcs of a common length and group arcs which traverse roughly the same
+part of \(X\). Inside each group, circular order at infinity determines
+which arcs can occupy one copy of a convex region. The complexity of a
+compact core in the resulting cover is controlled by the number of such
+regions and by the number of cuts. Both terms matter: placing every arc
+in its own region would recover a linear bound.
+
+\subsection{Gates and endpoint order}
+Fix positive \(h,k\), both sufficiently large, and set \(b=k+2h\).
+Lift one unit-speed block of length \(b\) to \(X\), and denote its
+endpoints, in order, by \(P,R\). Mark the points \(x,y\) at times
+\(h,h+k\). Translate the lift so that the tile of \(x\) is the distinguished
+tile, and write \(z=uo\) for the distinguished point of the tile of \(y\).
+The \emph{type} of the block is \(u\). Thus \(d(x,o),d(y,z)\le D\) and
+\(|d(o,z)-k|\le2D\). There are at most \(Ce^{\sigma k}\) types.
+
+At each endpoint use the complete geodesic through that point
+perpendicular to the block as a \emph{gate}. Its outward half-plane is
+the half-plane away from the block interior. Its closed ideal boundary
+arc is the \emph{shadow}. The negative and positive endpoints of the
+complete geodesic extending the block belong to the shadows at \(P\) and
+\(R\), respectively. At each of the two tile centers we read the ideal
+circle in the coordinates given by radial projection onto the metric
+circle of radius \(h\). Write \(\lambda(h)\) for the length of this
+circle at \(o\), hence also at \(z\).
+
+\begin{lemma}\label{lem:geo-gates}
+There are constants \(C\) and \(Q\in\mathbb N\) with the following
+properties for every block.
+\begin{enumerate}
+\item \(\lambda(h)\le C e^{\sigma h}\). In the metric circle at \(o\),
+the entire left shadow lies within intrinsic distance \(C\) of the
+radial projection of \(P\); the corresponding assertion holds at \(z\)
+for \(R\).
+\item For each type, divide each circle into the same number \(M\) of
+half-open intervals, of lengths between \(1\) and \(2\), with \(Q\mid M\).
+One may choose origins for their linear orders so that the following rule
+works. Label a block by the two intervals containing the projections of
+\(P,R\). Take a collection in which each of the two labels has a fixed
+residue modulo \(Q\). If the left labels strictly increase around the
+positive orientation and the right labels strictly increase around the
+negative orientation, then all its shadows are pairwise disjoint and the
+complete geodesics extending its blocks are pairwise disjoint.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose \(a,B_0>0\) such that \(-B_0^2\le K_\rho\le-a^2\).
+The volume of \(B(o,s)\) is \(O(e^{\sigma s})\) by
+\eqref{eq:geo-orbit}, since every tile meeting it has center in
+\(B(o,s+D)\). In polar coordinates the metric is
+\(dr^2+J(r,\theta)^2d\theta^2\), where
+\(J(0,\theta)=0,\ J_r(0,\theta)=1\), and \(J_{rr}=-K_\rho J\).
+Thus \(J\) increases with \(r\), and
+\(\lambda(h)\le\operatorname{area} B(o,h+1)\).
+
+Let \(\xi\) lie in the left shadow. The angle at \(P\) from \(Px\)
+to \(P\xi\) is at least \(\pi/2\), including when \(\xi\) is an ideal
+endpoint of the gate. Hinge comparison with curvature \(-a^2\) gives
+\(\cosh(a d(x,w))\ge\cosh(a h)\cosh(a d(P,w))\) for
+\(w\in[P,\xi)\). In the Gromov product
+\((v|w)_p=(d(p,v)+d(p,w)-d(v,w))/2\), it follows that
+\((x|w)_P\le(\log4)/(2a)\). Thin triangles in a
+\({\rm CAT}(-a^2)\) plane give
+\(d(P,[x,w])\le(x|w)_P+O_a(1)\). Passing to the limit, the ray
+\(x\xi\) passes within a fixed distance of \(P\). Asymptotic unit-speed
+rays from \(x,o\) have synchronous distance at most \(D\), by convexity
+of distance. Since \(d(o,P)=h+O(D)\), the point at time \(h\) on \(o\xi\)
+and the radial projection of \(P\) are at bounded extrinsic distance.
+
+If two points on this circle are at distance at most \(C_0\) in \(X\),
+their chord stays in the annulus \(h-C_0\le r\le h+C_0\).
+Radial projection of that annulus onto the circle has derivative of norm
+at most \(\sup J(h,\theta)/J(r,\theta)=O_{B_0,C_0}(1)\) for large \(h\):
+use the comparison inequality \(J_r/J\le B_0\coth(B_0r)\).
+Projecting the chord proves the claimed intrinsic bound. In particular
+every point of one shadow projects into a single bounded-length arc,
+since \(\lambda(h)\ge 2\pi h\). This argument applies at either end.
+
+We give the order argument explicitly since the two label systems use
+different centers. The Gromov product extends to mixed finite and ideal
+points by limits along rays. Let \(\xi_-\) be the backward endpoint
+of the line through \(P,R\). Changing \(o,z\) to \(x,y\) gives
+\((\xi_-|z)_o\le 2D\). For any \(\xi\) in the left shadow, its ray
+and that to \(\xi_-\) pass within bounded distance of one another at
+time \(h\), so \((\xi|\xi_-)_o\ge h-O(1)\). The four-point
+inequality now implies \((\xi|z)_o=O(1)\), uniformly for all left
+shadows of the type. Symmetrically a point \(\eta\) of any right shadow
+has \((\eta|o)_z=O(1)\), hence
+\((\eta|z)_o=d(o,z)-O(1)\). Thus, as seen from \(o\), all right
+shadows occupy a short angle interval about the direction to \(z\),
+and all left shadows avoid a fixed larger interval about that direction.
+Indeed hinge comparison with \(-a^2\) bounds the product above for
+each fixed positive lower bound on angle. Conversely, by comparison
+with \(-B_0^2\), two rays at sufficiently small angle are within
+distance one at any prescribed fixed time, giving the required product
+lower bound there. Take the time smaller than \(d(o,z)\). The same
+statements hold from \(z\) with left and right exchanged. In particular
+the two families lie in disjoint ideal intervals.
+
+Take the direction toward the opposite center as the origin at each
+end. These choices cut the left and right labels in the gaps just found.
+Choose \(Q>2C+10\) for the intrinsic shadow bound, and let
+\(M=Q\lfloor\lambda(h)/Q\rfloor\); divide into equal lengths.
+Intervals of distinct labels of one color have disjoint closed
+\(C\)-neighborhoods, also across the cyclic seam. Within a chain the
+actual ideal endpoints therefore have exactly the relative orders of
+their labels. Orientation on the ideal circle is independent of the
+observer, and the two disjoint families are read with opposite
+orientations. No two pairs of endpoints alternate. Geodesics with
+these endpoints do not intersect in a Hadamard plane, proving the lemma.
+\end{proof}
+
+\subsection{A finite cover from a family of chains}
+Cut an oriented closed geodesic cyclically into \(m\) regular blocks of
+length \(b\) and one further block of positive length \(b_*\).
+Partition the regular blocks into \(N\) chains satisfying
+Lemma~\ref{lem:geo-gates}(2), with constant type and color pair on each
+chain. Repeated occurrences of the same label pair are distinct elements.
+
+\begin{proposition}\label{prop:geo-completion}
+The resulting partition gives
+\[
+ d_1(\gamma)\le C\bigl(1+m+N(k+h+e^{\sigma h})+b_*\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Use one copy of \(X\) per chain. Intersect all of the inward closed
+half-planes bounded by its gates. The pairwise disjoint closed ideal
+shadows imply that the outward half-planes are disjoint with disjoint
+closures in the ideal compactification. Every gate is an entire
+boundary line of the resulting convex region. The other blocks' two
+ideal endpoints are on its inward side, so their lines stay on that
+side. Each assigned block lies in the region, with precisely its ends
+on the boundary. The leftover block has a region of its own between its
+two perpendiculars.
+
+In the cyclic order of the original curve glue the output gate of
+each block to the input gate of its successor. At the common parameter
+value the two normalized lifts differ by a deck transformation taking
+one lifted tangent to the other. Use the restriction of this
+transformation to the whole gate. The inward sides map to opposite
+sides at the seam. This gives a connected surface \(Y\) locally
+isometric to \(S\). It is complete: inside each region distinct gates
+are a positive distance apart. This follows, for example, by properness
+and disjointness of their closed ideal endpoints. Take the minimum over
+the finitely many pairs in this construction. A geodesic crossing
+successive distinct gates spends at least that much length between them.
+Within a single region a geodesic cannot cross the same boundary line
+twice. A geodesic tangent to a seam follows the complete seam. Thus
+all geodesics extend for all time, and \(Y\to S\) is a covering.
+Each seam is traversed exactly once by the specified closed walk.
+Interiors of arcs in the same region are disjoint by the order rule.
+Consequently this walk is an embedded once-around lift of \(\gamma\).
+
+On each gate retain the closed interval of length two centered at its
+crossing point. Within a region take the convex hull of the endpoints
+of all its intervals. This compact polygon meets each gate in precisely
+the retained interval, since all other endpoints lie strictly on its
+inward side. The polygons glue along the intervals to form a connected
+embedded compact subsurface \(M_0\subset Y\), with polygonal boundary.
+The incidence graphs of \(M_0\) and \(Y\) agree. Their vertex and edge
+spaces are contractible; using small collars at the seams and van
+Kampen, inclusion identifies their fundamental groups with the free
+group of that graph. With \(m+1\) edges the rank \(r\) is at most \(m+2\).
+It is positive since the closed lift is essential, and the covering has
+infinite degree since a finite-index subgroup is a closed surface group.
+
+Consider a regular region containing \(s\) blocks. Each endpoint of a
+left gate interval is a distance at most \(D+1\) from its radial
+projection to the circle \(S_o(h)\), because its radial coordinate is
+\(h+O(D+1)\). Walk once around that circle, making a return trip to each
+interval endpoint at its projected position. Do the same for \(S_z(h)\),
+joining the two walks by a path and its inverse of total length
+\(O(k+h+1)\). This gives a tour of all polygon vertices of length
+\(O(k+h+e^{\sigma h}+s)\). The perimeter of a convex polygon in a
+Hadamard plane is at most the length of such a tour. To see this, delete
+all but one visit to each extreme vertex and replace intervening paths
+by chords. A shortest tour of the extreme vertices visits them in cyclic
+order: every other order has crossing chords which can be uncrossed to
+give a shorter tour by strict triangle inequality. Collinear points may
+be omitted. The leftover quadrilateral costs \(O(1+b_*)\) by joining
+its corresponding gate endpoints along paths of length at most \(b_*+2\).
+Gluing can only reduce the total boundary length. We have obtained
+\[
+ \ell_\rho(\partial M_0)
+ \le C\{1+b_*+m+N(k+h+e^{\sigma h})\}.
+ \tag{*}
+\]
+
+We spell out how to pass to a finite cover while retaining this cost.
+Choose a marking of Patel's right-angled pentagon metric on \(S\)
+smooth with respect to \(\rho\); the two marked metrics are bilipschitz
+on the compact base. Use the same topological covering \(Y\) with
+the new hyperbolic metric. Its subgroup \(U<\pi_1 S\) is finitely
+generated, with no parabolic elements, and hence is convex cocompact.
+For \(r\ge2\) the geodesic boundaries of the hyperbolic convex core
+represent the peripheral classes of the compact core \(M_0\). Indeed a
+finitely generated covering surface of a closed hyperbolic surface has
+only funnel ends; an embedded compact subsurface inducing a fundamental
+group isomorphism has the same peripheral circles (its complementary
+components are annular ends). Straightening the boundary therefore
+bounds the sum of their hyperbolic lengths by \(C\ell_\rho(\partial M_0)\).
+For \(r=1\) the convex core is a closed geodesic, and either boundary of
+the compact annulus bounds its length in the same way. Our embedded
+lift straightens in \(Y\) to a simple geodesic in the closed convex core,
+including the possibility that it is peripheral.
+
+We use the construction in the proof of \cite[Theorem~7.1, Case~1]{geoPatel}.
+The convex core lies in the \emph{interior} of a convex union of
+pentagons in \(Y\). The number of pentagons is bounded by a constant
+times \(r+\ell(\partial{\rm core})\), or by a constant times core
+length for an annulus. The one-sided convexification there includes
+all pentagons meeting a boundary curve. In the universal cover the
+convex union preserved by \(U\) is a fundamental region for the
+reflections in its sides. With \(U\) adjoined to these reflections, a
+group element identifying two of its interior points must belong to
+\(U\): \(U\) preserves the region and the interiors of distinct
+reflection translates are disjoint. Intersecting this larger group with
+the surface group gives a subgroup of index at most the pentagon count
+by the same fundamental-domain argument. Thus the entire convex core
+embeds in that finite surface cover. This simultaneous embedding,
+including boundary geodesics, is the part of Patel's proof needed
+here. Our simple lift survives and retains its original conjugacy
+class over \(S\). The rank estimate and (*) finish the proof.
+\end{proof}
+
+\subsection{Counting the chains}
+We prove Theorem~\ref{thm:upper} first in a fixed window of sufficiently
+small width \(\Delta\). Fix \(\varepsilon>0\) with
+\(\varepsilon+2\Delta<{\rm inj}(S,\rho)\). For any interval of time
+of length \(t\), unrestricted unit-speed geodesic segments admit a
+cover by \(C_\varepsilon e^{\sigma t}\) sets of synchronous position
+diameter at most \(\varepsilon\). Translate the initial tile to the
+distinguished one. Record the final tile using \eqref{eq:geo-orbit},
+then record small-diameter sets for the two endpoints within their
+tiles. Distance between corresponding points of geodesics is convex
+in \(X\), so equality of these records guarantees the desired closeness
+at all times. A regular block of a specified type and specified pair
+of labels admits such a cover by only \(C_\varepsilon\) sets. Indeed
+each endpoint is within distance \(D\) of a specified arc of length
+at most two on its circle. Each of the two bounded sets in \(X\) can
+be covered by a uniformly bounded number of \(\varepsilon\)-diameter
+sets, by cocompactness.
+
+Set \(x_T=\log T\) and choose
+\[
+ h=\sigma^{-1}\log x_T,\qquad
+ k=\sigma^{-1}(\log T-3\log x_T),\qquad b=k+2h.
+\]
+Choose one starting point on each oriented unbased geodesic in
+\([T,T+\Delta)\). Take \(m=\lfloor T/b\rfloor-1\) regular blocks and
+one leftover block of length \(b_*\in[b,2b+\Delta)\).
+Within each type and color pair use the strict product order on the
+two labels, the left coordinate increasing in positive circular order
+and the right in negative circular order. An antichain is supported on
+a monotone lattice path across the \(M\)-by-\(M\) grid in the other
+diagonal direction. Indeed in successive occupied columns the maximum
+height of the later column cannot exceed the minimum of the earlier
+one. Connect all occupied cells in that order and extend to opposite
+corners. This counts repeated occurrences at a cell with full
+multiplicity. There are at most \(4^M\) such paths, each meeting fewer
+than \(2M\) cells.
+
+Fix one type and one path, and prescribe \(j\) of the \(m\) block
+positions to lie in cells on this path. The complement of these
+positions in the interval \([0,T]\) consists of at most \(j+1\)
+free time intervals, with total duration \(T-jb\). Using the
+position covers just constructed on the free intervals and on the
+selected blocks gives at most
+\[
+ C^{j+1}(CM)^j e^{\sigma(T-jb)}
+ \label{eq:geo-names}\tag{**}
+\]
+joint records. The fixed factors from unrestricted pieces occur once
+per \emph{free interval}, independently of how many other regular
+blocks it contains. If two closed geodesics have a common record, their
+positions in \(S\) are within \(\varepsilon\) on \([0,T]\).
+Reparametrize each full period linearly to \([0,T]\); this moves each
+point by at most \(\Delta\). Joining corresponding points by the unique
+short geodesic gives a free homotopy of oriented loops. Uniqueness of
+the geodesic representative in negative curvature shows that the two
+sampled classes are the same. Thus (**) counts classes directly; it
+does not require independence of different positions.
+
+There are \(\binom mj\) choices of positions. By
+\eqref{eq:geo-period} the probability of at least \(j\) occurrences
+for our type and path is at most
+\[
+ CT\left(\frac{CmM e^{-\sigma b}}{j}\right)^j.
+\]
+Here \(M\le Cx_T\), \(m e^{-\sigma b}=O(1)\), and
+\(e^{\sigma k}=T/x_T^3\). Put \(j=\lceil Kx_T\rceil\). The
+union over at most \(Ce^{\sigma k}4^M\) choices still has probability
+\(O(T^{-A})\) if \(K\) is sufficiently large in terms of \(A\) and
+the fixed data. On the complement, every antichain in each type and
+color group has fewer than \(j\) members. Dilworth's theorem
+\cite{geoDilworth} partitions these groups into a total of at most
+\[
+ N\le C Q^2 j e^{\sigma k}=O(T/x_T^2)
+\]
+chains. Substitution in Proposition~\ref{prop:geo-completion}, with
+\(k+h+e^{\sigma h}=O(x_T)\) and \(m=O(T/x_T)\), gives the upper bound.
+\section{How many curves can small covers carry?}\label{sec:count}
+Fix a closed oriented surface $S$ of genus $g\ge2$, with a smooth metric
+$\rho$ of strictly negative curvature. In this section all lengths on
+covers are measured in the lifted metric. The following estimate counts
+base curves even when a simple elevation goes around its projection many
+times. This distinction affects the dimension and the length budget of
+the count.
+
+\begin{proposition}\label{prop:small}
+Let $N(T,D)$ count oriented primitive free homotopy classes of length at
+most $T$ with $d_{\rm el}\le D$. For each $\alpha>0$,
+\[
+ \limsup_{T\to\infty}\frac1T\log\!\left(1+
+ N(T,\lfloor\alpha T/\log T\rfloor)\right)\le(2g-2)\alpha .
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a finite triangulation by sufficiently small convex geodesic
+triangles. It can be chosen with vertices off all closed geodesics:
+perturb the vertices of a fine triangulation within the open set of
+nondegenerate embedded realizations and straighten the short edges.
+There are only countably many closed geodesics. No such geodesic can
+contain part of an edge, by uniqueness of geodesic extension. Write
+$F$ for the number of triangles. Every unit segment in the universal
+cover crosses at most $M$ edges, for a constant $M$ depending only on the
+triangulation. Indeed, translate its initial point into a fixed compact
+fundamental domain; only finitely many edges meet the unit neighborhood
+of that domain, and each edge is crossed at most once. The same bound
+counts crossings with multiplicity in every intermediate cover.
+
+Consider one connected cover of degree $j$. Suppose that a base
+geodesic of length $\le T$ has a simple elevation of winding $k$ there.
+When $k=1$, a lifted triangle contains a disjoint union of normal arcs,
+each connecting two distinct sides. The three counts of arc types in
+each of $Fj$ triangles determine the unoriented curve. Indeed, on each
+side the arcs to the other two sides occur in two consecutive groups,
+and disjointness prescribes the order of the endpoints in each group.
+Along a glued edge match the endpoints in edge order. Orientation costs
+at most a factor two. The sum of the counts is at most
+$B=M\lceil T\rceil+1$ for $T\ge1$.
+
+When $k>1$, start at a crossing with the interior of an edge $e$
+of the base and retain just the first base period of the lifted circle.
+It is an embedded arc with endpoints on two \emph{distinct} lifts of
+$e$. Otherwise the endpoints, projecting to the same point of $e$,
+would coincide before the first return. Its normal-arc counts have sum
+at most $B$. In addition mark the side and the rank along that side
+of each of the two free endpoints, in their order along the arc.
+There are at most $(3Fj)^2(2B)^2$ choices. After marking these endpoints
+the others again match uniquely in edge order. These data recover the
+arc up to homotopy with ends sliding on their respective lifted edges.
+In projection one closes it by the subinterval of $e$ joining the ends.
+This operation is invariant up to free homotopy under both endpoint
+slides, and for the original arc the closing interval was constant.
+It recovers the desired oriented base class. In particular the bound
+on $B$ has no factor $k$. In either case the number contributed by the
+cover is at most
+\begin{equation}\label{eq:normal}
+ \bigl(2+(3Fj)^2(2B)^2\bigr)\binom{B+3Fj}{3Fj}.
+\end{equation}
+
+For completeness, the count of covers here is an \emph{unmarked} one.
+The centralizer of a transitive permutation group of degree $j$ has
+order at most $j$, since a commuting permutation is determined by the
+image of one letter. The character formula for the number of surface
+group homomorphisms \cite{MY} bounds the number of conjugacy classes of
+transitive permutation representations by
+\[
+ \frac{j}{j!}(j!)^{2g-1}
+     \sum_{\lambda\vdash j}(\dim V_\lambda)^{2-2g}
+ \ \le\ j\, 2^j (j!)^{2g-2}.
+\]
+Here the irreducible representations of the symmetric group are indexed
+by partitions of $j$. Sum this bound times \eqref{eq:normal} for
+$j\le D$. All factors can be bounded by their values at $D$.
+For $D=\lfloor\alpha T/\log T\rfloor$, the binomial coefficient has
+logarithm $O(D\log(1+T/D))=o(T)$, whereas
+$\log(D!)=(\alpha+o(1))T$ by Stirling's formula. This proves the claim.
+\end{proof}
+
+\section{A degree obstruction in regular covers}\label{sec:regularcost}
+For a connected regular cover with deck group $Q$, write $z$ for the
+image of the based curve in $Q$. The order of $z$ is the winding $k$ of
+each elevation. The index $r=[Q:\langle z\rangle]$ is the number of
+components of the pullback of the cover to the parametrizing circle.
+This index admits a typical lower bound uniform in the choice of cover.
+
+\begin{proposition}\label{prop:regularcost}
+There are $\eta,\epsilon>0$ depending on $(S,\rho)$ such that the number
+of primitive oriented classes of length at most $T$ admitting a simple
+elevation in a regular cover with $[Q:\langle z\rangle]\le\eta T$ is
+$O(\exp((\sigma-\epsilon)T))$, where $\sigma$ is the topological entropy.
+\end{proposition}
+\begin{proof}
+Let $C$ be the embedded geodesic elevation in $Z\to S$ and choose
+the base lift so $H=\langle z\rangle$ translates $C$ by whole base
+periods. Then $C/H$ embeds in $Z/H$: two points of $C$ become equal
+there exactly when they are in the same $H$-orbit. The image goes
+around the base curve once. The intermediate cover has degree $r$,
+and its faithful monodromy group $P$ acts on $Q/H$ with cyclic
+point stabilizer. For $r>1$, Lucchini's theorem gives
+$|P|\le r(r-1)$ \cite{Lucchini}; for $r=1$ the monodromy is trivial.
+
+Put $R=\lfloor\eta T\rfloor$. To list all possible intermediate covers
+of degree at most $R$, it suffices to list groups on at most $2g$
+generators and of order $u\le R^2$, a homomorphism from the surface
+group onto each group, and a cyclic subgroup as stabilizer. The latter
+two choices number at most $u^{2g+1}$. The number of group isomorphism
+types of order $u$ on at most $2g$ generators is at most
+$\exp(O_g(\log^2(u+2)))$ by Lubotzky \cite{Lub}. Thus the entire list
+has size $\exp(O_g(\log^2(R+2)))$.
+In each intermediate cover only a \emph{simple closed} curve of length
+$\le T$ needs to be counted. As in Proposition~\ref{prop:small} there
+are at most $2\binom{B+3FR}{3FR}$ possibilities. The upper exponential
+rate of this number per unit $T$ is at most
+\[
+ 3F\eta\,\log\!\left(e\left[1+M/(3F\eta)\right]\right).
+\]
+It tends to zero with $\eta$. Choose $\eta$ so that it is strictly less
+than $\sigma$ and absorb the subexponential factors. This argument counts
+all eligible intermediate covers regardless of the order of $Q$.
+\end{proof}
+
+\section{Length balls, windows and homology}\label{sec:sampling}
+We complete the proof of Theorem~\ref{thm:typical}. The prime geodesic
+theorem gives $\asymp e^{\sigma T}/T$ primitive oriented geodesics in a
+fixed window $[T,T+\Delta)$ as well as in the length ball.
+The lower bound in the theorem follows from Proposition~\ref{prop:small}:
+even the numerator counted in the larger ball of radius $T+\Delta$ has
+upper exponential rate $(2g-2)\alpha<\sigma$ (one may first increase
+$\alpha$ slightly). Proposition~\ref{prop:regularcost} similarly gives
+an exponentially small exceptional proportion for the regular-cover
+assertion. For the ordinary upper bound use Theorem~\ref{thm:upper}
+on windows. If it is applied first on windows of sufficiently small fixed
+width, any other fixed width is covered by a bounded number of such
+windows, whose counts are comparable. To pass to the ball, cover
+$[T/2,T]$ by windows, using the uniform bound at their left endpoints;
+the part below $T/2+O(1)$ has exponentially small mass.
+
+Here is the cost of prescribing the integral homology. Choose a norm
+on $H_1(S;\mathbb R)$, let $v$ be integral, and denote the number of
+primitive oriented classes in the length ball of radius $t$ representing
+$v$ by $P(t,v)$. Lalley's local asymptotic \cite[Theorem~1]{geoLalley}
+takes the form
+\[
+ P(t,v)\sim t^{-1-g} a(v/t)\exp(t\,s(v/t))
+\]
+uniformly with $v/t$ in a compact neighborhood of zero sufficiently
+small for that theorem. The function $a$ is positive and continuous,
+$s$ is smooth there, $s(0)=\sigma$, and $Ds(0)=0$ by reversal of
+orientation. Therefore, uniformly for $|v|\le B_0\sqrt{T\log T}$,
+the count in the ball is at least $T^{-C_{B_0}}e^{\sigma T}$.
+For the same $v$ and $t\in[T,T+\Delta]$ the derivative of $t\,s(v/t)$
+is $s(v/t)-Ds(v/t)(v/t)=\sigma+o(1)$ uniformly. The ratio of the
+two cumulative counts at the ends of the window tends to
+$e^{\sigma\Delta}>1$. Endpoint conventions may equivalently be fixed
+by enclosing or inscribing slightly shifted windows of fixed width.
+Consequently the conditioning costs only a polynomial factor in
+both models. Using a larger tail exponent in Theorem~\ref{thm:upper}
+gives the stated conditional bounds, uniformly in $v$.
+
+Finally $d_1(c)\le C_\rho(1+\ell_\rho(c))$ for every $c$:
+compare the fixed metric on the compact surface with Patel's standard
+metric and use \cite[Theorem~1.1]{geoPatel}. For $p>0$, take the exceptional
+probability in the typical upper bound smaller than $T^{-p-1}$ and
+apply this deterministic bound there. On the good event both degrees
+have $p$th power comparable to $(T/\log T)^p$. This proves the moment
+assertion. In particular the uniform regular-cover bound and the
+ordinary upper bound give a factor of order at least $\log T$ between
+the least regular degree allowing an arbitrary winding and the least
+ordinary degree allowing a single passage, with probability tending
+to one.
+\section{Prescribing the degree of a regular elevation}
+\label{sec:regular}
+
+Let \(c\) be an oriented essential closed geodesic on a closed orientable
+hyperbolic surface \(S\). In the connected regular cover associated to a
+finite quotient \(q\) of \(\pi_1 S\), a lift starting at any point over
+\(c(0)\) first closes after \({\rm ord}(q(c))\) circuits. We call this number
+the winding number. Simplicity always refers to the parametrized circle at
+its first return. Different elevations may meet one another.
+
+\begin{theorem}\label{thm:regular}
+If \(S\) has genus at least two and \(c\) is a nontrivial free homotopy
+class which is not a proper power, then for each integer \(m\geq2\)
+there exists a connected finite regular cover of \(S\) in which every
+elevation of \(c\) has winding number exactly \(m\) and is represented by
+a nonseparating simple closed geodesic.
+\end{theorem}
+
+Hempel proved that a single relator lifts simply in the cover defined by
+its normal closure \cite{regHempel}. Applied to \(c^m\), this gives an
+embedded lift in a possibly infinite regular cover. Boggi and Zalesskii
+constructed finite regular \(p\)-covers with simple nonseparating
+elevations for each fixed prime \(p\) \cite[Theorem~3.3]{regBZ}; the
+winding number in that theorem depends on the cover. Surface groups are
+also potent: every nonidentity element attains any prescribed order in a
+finite quotient \cite[\S4, (H12)]{regADL}. The issue here is to meet the
+order requirement while separating the two visits at each self-intersection.
+
+\subsection{A criterion in finite quotients}
+
+Choose a hyperbolic metric and parametrize \(c\) by one primitive period.
+For each unordered pair of distinct parameters with the same image \(p\),
+cut the parametrized circle there into two based loops \(u_p,v_p\), ordered
+so that \(c_p=u_pv_p\) goes once around \(c\). The index \(p\) records
+the parameter pair, so several indices may have the same image. These
+pairs are finite in number: distinct branches are transverse by uniqueness
+of geodesics and primitivity, and the parametrization is locally embedded.
+Both cut loops are nontrivial, since an interval of a lifted geodesic of
+positive length has distinct ends. When comparing elements at different
+basepoints, transport each triple along one path; all resulting \(c_p\)
+are conjugate.
+
+\begin{lemma}\label{lem:reg-fiber}
+Suppose \(q:\pi_1 S\twoheadrightarrow P\) is a finite quotient with
+\({\rm ord}(q(c))=m\). The elevation of \(c\) in the kernel cover is
+simple if and only if \(q(u_p)\notin\langle q(c_p)\rangle\) at every
+parameter pair \(p\).
+\end{lemma}
+\begin{proof}
+Identify the fiber over the first visit with \(P\), starting at its
+identity and reading loops by right multiplication. The two visits over
+all \(m\) circuits occupy respectively \(H=\langle q(c_p)\rangle\) and
+\(Hq(u_p)\). Each list has \(m\) distinct entries. The lists meet precisely
+if \(q(u_p)\in H\). This tests every possible repeated point, including
+points with more than two local branches. Deck transformations identify
+the same test for all initial lifts.
+\end{proof}
+
+\subsection{Simultaneous control by a fold}
+
+For the moment \(S\) has genus two. Write \(i(z,\delta)\) for the geometric
+intersection number, counted with multiplicity, of a closed class \(z\)
+with a simple curve \(\delta\).
+Choose a separating simple closed geodesic \(\delta\) which meets
+\(c\) and each of the free homotopy classes of \(u_p,v_p\) essentially.
+For existence take a pseudo-Anosov iterate of any essential separating
+curve. After rescaling, its measured laminations converge to the
+attracting measured lamination, which fills the closed surface and has
+no closed leaf. Its intersection with every one of the finitely many
+nontrivial classes in question is positive. Indeed each closed geodesic
+crosses its support transversely: none is a leaf or lies in a complementary
+ideal polygon. Continuity of intersection with each counting current now
+gives a single iterate with all the required positive intersections
+\cite{regFLP,regBonahon}.
+
+Write \(I=i(c,\delta)\). Count the intersections with the two actual
+subloops before tightening them. Their counts sum to \(I\): the geodesic
+representatives are in minimal position, and a small isotopy of \(\delta\)
+off all multiple points preserves the total number of transverse branches.
+Rounding the corners of the two subloops in disks disjoint from the
+displaced curve gives
+\begin{equation}\label{eq:reg-cut}
+  i(u_p,\delta)>0,\qquad i(v_p,\delta)>0,\qquad
+  i(u_p,\delta)+i(v_p,\delta)\le I .
+\end{equation}
+
+\begin{lemma}\label{lem:reg-fold}
+There are homomorphisms \(\phi_n:\pi_1 S\to F\) to a fixed rank-two
+free group, and a cyclically reduced word \(D\in F\), such that
+for every fixed \(z\in\pi_1 S\),
+\[
+ \|\phi_n(z)\|=n|D|\,i(z,\delta)+O_z(1).
+\]
+Here \(\|\cdot\|\) denotes cyclically reduced word length in a fixed
+free basis and \(n\) tends to positive infinity.
+\end{lemma}
+\begin{proof}
+Split \(S\) along \(\delta\) and identify its two one-holed tori along
+their boundary by a reflection between the two sides. This gives the
+fold \(r:F_L*_{\langle D\rangle} F_R\to F_L=F\), restricting to an
+isomorphism on each vertex group. Choose a basis in which the boundary
+word \(D\) is a cyclically reduced commutator of the two basis elements,
+up to inversion. In particular it is not a proper power. Precompose
+\(r\) with the twist fixing \(F_L\) and conjugating \(F_R\) by \(D^n\).
+This is the twist-fold family used in
+\cite[\S2]{regBGSS}.
+
+The translation length of \(z\) on the Bass--Serre tree equals
+\(i(z,\delta)\): in the universal cover a geodesic axis crosses each
+lift of \(\delta\) at most once and the sequence of crossed edges thus
+has no backtracking. An axis coinciding with a lift fixes that edge in
+the tree. When \(i(z,\delta)=0\), \(z\) is conjugate into a vertex
+group and its image has constant cyclic length. In the other case put
+\(t=i(z,\delta)\); the cyclically reduced amalgam normal form has \(t\)
+alternating vertex syllables, all outside the edge subgroup. Its folded
+word is a cyclic product with \(t\) powers \(D^{\pm n}\), alternating
+in sign and separated by fixed elements \(h_i\in F\setminus\langle D\rangle\).
+
+Here is the cancellation estimate needed for cyclic length.
+In the free Cayley tree, the axes of \(h_i\) and \(D\) share no ray:
+if they did, powers of the two elements translating the same integral
+distance in the same direction would agree on a vertex far along that
+ray. Freeness of the action would identify those powers. The stabilizer
+of the axis of a root-free element \(D\) is precisely \(\langle D\rangle\),
+as translation along the axis embeds this stabilizer in \(\mathbb Z\)
+and the action has no edge inversions. Thus a shared ray would give
+\(h_i\in\langle D\rangle\). Since the axis of the cyclically reduced word
+\(D\) passes through the identity, the distance from \(D^{\pm j}\) to
+the axis of \(h_i\) is at least \(j|D|-O_i(1)\). The displacement
+formula for a tree is
+\(d(x,h_i x)=2d(x,{\rm Ax}(h_i))+\|h_i\|\).
+Consequently free reduction of \(D^{\pm j}h_iD^{\mp j}\) loses only
+\(O_i(1)\) letters. Changing one exponent in absolute value by one
+preserves this bound.
+
+Cut each long power at the nearest whole copy of \(D\) to its midpoint.
+Each interval between consecutive cuts contains one \(h_i\) and has
+bounded cancellation by the estimate just proved. For large \(n\)
+its first and last letters therefore survive. On joining the reduced
+intervals, every seam is internal to a power of a cyclically reduced
+word, including the last seam back to the first. The resulting word
+is cyclically reduced and has length \(tn|D|+O_z(1)\).
+\end{proof}
+
+\subsection{A short word test for the crossing loops}
+
+Apply Lemma~\ref{lem:reg-fold} to the finite list in
+\eqref{eq:reg-cut}. We can fix one \(n\), independently of \(m\), for
+which \(C=\|\phi_n(c)\|>0\) and, with
+\(A_p=\phi_n(u_p)\), \(B_p=\phi_n(v_p)\),
+\begin{equation}\label{eq:reg-short}
+ 0<\|A_p\|,\|B_p\|<C,\qquad
+ \min\{\|A_p\|,\|B_p\|\}<\tfrac23 C .
+\end{equation}
+Indeed, the two limiting ratios are positive, have sum at most one,
+and hence have minimum at most \(1/2\).
+
+Set \(U=\phi_n(c)\), and write it up to conjugacy as \(v^e\), where
+\(v\) is cyclically reduced and root-free and \(e\ge1\). For the
+desired integer \(m\) form the ordinary one-relator group
+\[
+   P_m=F/\langle\!\langle v^{em}\rangle\!\rangle .
+\]
+By Newman's spelling theorem \cite[Theorem~2.1.1]{regNewman}, any
+nonempty freely reduced word representing the identity in this
+presentation has length strictly greater than
+\((em-1)|v|\ge(m-1)C\).
+The relator gives \(v\) order dividing \(em\). A smaller order would be
+at most \(em/2\), contradicting the spelling bound applied to that power
+of \(v\). Thus \(U\), and each \(U_p=A_pB_p\), has order exactly \(m\).
+
+If \(m=2\), both \(A_p\) and \(B_p\) survive in \(P_m\), by
+\eqref{eq:reg-short} and the spelling bound applied to their cyclically
+reduced representatives. Consequently \(A_p\) equals neither the identity
+nor \(U_p\), so \(A_p\notin\langle U_p\rangle\). If \(m\ge3\) and
+\(A_p\in\langle U_p\rangle\), then \(B_p=A_p^{-1}U_p\) also belongs
+to this subgroup. Select \(Z\) of smaller free cyclic length from
+\(A_p,B_p\). Its \(m\)-th power is trivial in \(P_m\), but has a
+nonempty cyclically reduced representative in \(F\) of length
+\[
+  m\|Z\|<\tfrac{2m}{3}C\le(m-1)C .
+\]
+This again contradicts the spelling theorem.
+
+By Wise's theorem on one-relator groups with torsion
+\cite[Theorem~16.5]{regWise}, \(P_m\) is residually finite. Take a
+finite quotient of \(P_m\) retaining all the nonidentity elements
+\[
+ U^j\quad(1\le j<m),\qquad
+ A_pU_p^{-j}\quad(0\le j<m,\ p\text{ any parameter pair}).
+\]
+This can be done simultaneously by taking the product of finitely many
+separating quotients. Restrict the resulting map to the image of
+\(\pi_1 S\). Its kernel cover has first return \(m\) and simple
+elevations by Lemma~\ref{lem:reg-fiber}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:regular}]
+In any genus \(g\ge2\), realize \(S\) as a connected \((g-1)\)-sheeted
+cover of the genus-two surface, by taking the kernel of an epimorphism
+onto \(\mathbb Z/(g-1)\). Use the pulled-back hyperbolic metric. In the
+larger group write \(c=d^b\), with \(b\ge1\) and \(d\) root-free.
+The genus-two result at winding \(bm\) gives a normal finite-index
+subgroup \(N\) in which \(d^{bm}\) lifts simply. Intersect \(N\) with
+\(\pi_1 S\). The image of \(c=d^b\) in the restricted quotient has
+order \(m\). The corresponding elevation of \(c^m\) projects with degree
+one to the simple elevation of \(d^{bm}\): the two geodesics have the same
+axis and the same period transformation. It is therefore embedded.
+All its deck translates are embedded as well.
+
+It remains to make these circles nonseparating while keeping their periods.
+In a regular cover \(Y\to S\) all the elevations are deck translates, so
+it suffices to consider the case when one of them, \(a\), separates.
+Take the characteristic mod-two homology cover of \(Y\). Its composite
+with \(Y\to S\) is regular over \(S\), and \(a\) still lifts in one
+circuit because its mod-two class vanishes. Cutting \(Y\) along \(a\)
+gives two positive-genus surfaces, each with one boundary component.
+Their mod-two homology images \(V_1,V_2\) are nonzero and
+\(H_1(Y;\mathbb F_2)=V_1\oplus V_2\). In the homology cover, the graph
+dual to the full preimage of \(a\) has vertex sets indexed by
+\((V_1\oplus V_2)/V_i\), and edges indexed by \(V_1\oplus V_2\);
+the edge \(v\) joins the two cosets containing \(v\). This is a
+complete bipartite graph with at least two vertices on each side.
+Deleting a single edge leaves it connected, so each lift of \(a\) is
+nonseparating. The resulting free homotopy classes remain simple for
+any negatively curved metric on \(S\).
+\end{proof}
+
+\subsection{Sharpness at winding one}
+
+\begin{proposition}\label{prop:reg-sharp}
+Both winding spectra \(\mathbb Z_{\ge1}\) and \(\mathbb Z_{\ge2}\)
+occur on every closed orientable surface of genus at least two, even
+when simple elevations are required to be nonseparating.
+\end{proposition}
+\begin{proof}
+A nonseparating simple curve gives the first spectrum. For the second,
+take standard generators \(a,b\) of an embedded one-holed torus
+and put
+\[
+ B=b^{-1}ab,\qquad w=B^{-1}aB a^{-2}.
+\]
+The class \([w]=-[a]\) in \(H_1(S;\mathbb Z)\) is indivisible, so
+\(w\) is not a proper power. The defining word is Baumslag's
+finite-quotient example \cite{regBaumslag}. Indeed, in any finite
+quotient killing \(w\), let \(r\) be the common order of the images
+of \(a\) and \(B\). Conjugation by \(B\) takes \(a\) to \(a^2\);
+thus \(r\) is odd and \(2^r\equiv1\bmod r\).
+If \(r>1\) and \(p\) is its least prime factor, the order of \(2\)
+modulo \(p\) divides both \(r\) and \(p-1\), hence equals one. This
+is impossible. Thus the kernel contains \(K=\langle a,B\rangle\).
+
+The elements \(a,B\) freely generate \(K\), for they occur as distinct
+basis elements in the kernel of the map \(\langle a,b\rangle\to\mathbb Z\)
+given by \(b\mapsto1,\ a\mapsto0\). In the cover \(S_K\) they have
+distinct simple geodesic representatives: both are degree-one lifts of
+the same simple geodesic on \(S\), and their classes in the abelianization
+of \(K\) are independent. These representatives are disjoint. The compact
+convex core of \(S_K\) has free fundamental group of rank two. It cannot
+be a one-holed torus, since disjoint simple curves there cannot be
+independent in homology. It is therefore a pair of pants and \(a,B\)
+represent two distinct cuffs. Among its oriented simple closed geodesics,
+only \(a^{-1}\) has homology \(-[a]\). The displayed word for \(w\) is
+cyclically reduced of length five in the basis \(a,B\), so is not
+conjugate to \(a^{-1}\). Thus \(w\) is nonsimple in \(S_K\). In any
+finite regular cover in which \(w\) closes once, the cover \(S_K\)
+lies above it. A simple closed representative there would lift to a
+simple closed representative in \(S_K\), a contradiction. Apply
+Theorem~\ref{thm:regular} for all \(m\ge2\).
+\end{proof}
+
+For a parametrized proper power \(c_0^b\), \(b\ge2\), one can also
+prescribe every winding number \(m\ge1\): apply
+Theorem~\ref{thm:regular} to the root \(c_0\) at winding \(bm\).
+The first closed elevation of \(c_0^b\) then follows that same embedded
+circle once.
+\section*{AI assistance}
+OpenAI's ChatGPT and Codex participated in developing the mathematical
+arguments, searching and comparing sources, testing proposed proofs
+against possible counterexamples, and writing and revising the English
+text. Separate AI-assisted proof checks were carried out on the geometric
+construction, counting estimates, and regular-cover argument. Independent
+human verification of this manuscript has not been documented.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{regADL}
+Y.~Antol\'in, W.~Dicks and P.~A.~Linnell,
+Non-orientable surface-plus-one-relation groups,
+\emph{J. Algebra} \textbf{326} (2011), 4--33.
+
+\bibitem{AG} T.~Aougab and J.~Gaster, Combinatorially random curves on
+surfaces, \emph{Trans. Amer. Math. Soc.},
+\href{https://doi.org/10.1090/tran/9130}{doi:10.1090/tran/9130};
+\href{https://arxiv.org/abs/2209.11309}{arXiv:2209.11309v2}.
+
+\bibitem{regBaumslag}
+G.~Baumslag, A non-cyclic one-relator group all of whose finite quotients are cyclic,
+\emph{J. Austral. Math. Soc.} \textbf{10} (1969), 497--498.
+
+\bibitem{KThree} R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Mathematical Surveys and Monographs 295, American Mathematical Society,
+2026. Problem~2.11 (T.~Aougab and P.~Patel).
+
+\bibitem{regBZ}
+M.~Boggi and P.~Zalesskii, Characterizing closed curves on Riemann surfaces
+via homology groups of coverings,
+\emph{Int. Math. Res. Not. IMRN} (2017), no.~3, 944--965;
+revised version \href{https://arxiv.org/abs/1111.2373v5}{arXiv:1111.2373v5} (2024).
+
+\bibitem{regBonahon}
+F.~Bonahon, The geometry of Teichm\"uller space via geodesic currents,
+\emph{Invent. Math.} \textbf{92} (1988), 139--162.
+
+\bibitem{regBGSS}
+E.~Breuillard, T.~Gelander, J.~Souto and P.~Storm,
+Dense embeddings of surface groups,
+\emph{Geom. Topol.} \textbf{10} (2006), 1373--1389.
+
+\bibitem{geoDilworth}
+R. P. Dilworth,
+A decomposition theorem for partially ordered sets,
+\emph{Ann. of Math.} (2) \textbf{51} (1950), 161--166.
+
+\bibitem{regFLP}
+A.~Fathi, F.~Laudenbach and V.~Po\'enaru (eds.),
+\emph{Travaux de Thurston sur les surfaces},
+Ast\'erisque \textbf{66--67}, Soci\'et\'e Math\'ematique de France, Paris, 1979.
+
+\bibitem{Gaster} J.~Gaster, Lifting curves simply,
+\emph{Int. Math. Res. Not. IMRN} (2016), no.~18, 5559--5568,
+\href{https://doi.org/10.1093/imrn/rnv316}{doi:10.1093/imrn/rnv316}.
+
+\bibitem{regHempel}
+J.~Hempel, One-relator surface groups,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{108} (1990), 467--474.
+
+\bibitem{geoLalley}
+S. P. Lalley,
+Closed geodesics in homology classes on surfaces of variable negative curvature,
+\emph{Duke Math. J.} \textbf{58} (1989), 795--821.
+
+\bibitem{Lub} A.~Lubotzky, Enumerating boundedly generated finite groups,
+\emph{J. Algebra} \textbf{238} (2001), 194--199.
+
+\bibitem{Lucchini} A.~Lucchini, On the order of transitive permutation
+groups with cyclic point-stabilizer,
+\emph{Rend. Lincei Mat. Appl.} (9) \textbf{9} (1998), 241--243.
+
+\bibitem{geoMargulis}
+G. A. Margulis,
+\emph{On Some Aspects of the Theory of Anosov Systems},
+Springer Monographs in Mathematics, Springer, Berlin, 2004.
+
+\bibitem{MY} M.~Mulase and J.~T.~Yu, A generating function of the
+number of homomorphisms from a surface group into a finite group,
+\href{https://arxiv.org/abs/math/0209008}{arXiv:math/0209008}.
+
+\bibitem{regNewman}
+B.~B.~Newman, \emph{Some aspects of one-relator groups},
+Ph.D. thesis, University of Queensland, 1968,
+\href{https://researchonline.jcu.edu.au/58078/}{ResearchOnline@JCU, 58078}.
+
+\bibitem{geoPatel}
+P. Patel,
+On a theorem of Peter Scott,
+\emph{Proc. Amer. Math. Soc.} \textbf{142} (2014), 2891--2906.
+
+\bibitem{Scott} P.~Scott, Subgroups of surface groups are almost
+geometric, \emph{J. London Math. Soc.} (2) \textbf{17} (1978), 555--565.
+
+\bibitem{ScottCorrection} P.~Scott, Correction to: Subgroups of
+surface groups are almost geometric, \emph{J. London Math. Soc.} (2)
+\textbf{32} (1985), 217--220.
+
+\bibitem{regWise}
+D.~T.~Wise, \emph{From riches to raags: 3-manifolds, right-angled Artin
+groups, and cubical geometry}, CBMS Regional Conference Series in Mathematics
+\textbf{117}, American Mathematical Society, Providence, RI, 2012.
+\end{thebibliography}
+\end{document}

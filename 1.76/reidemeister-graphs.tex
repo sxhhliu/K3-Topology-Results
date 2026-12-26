@@ -1,0 +1,720 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{18,62,93}
+\definecolor{rust}{RGB}{152,60,23}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Isometric retracts and geodesics in Reidemeister graphs},
+  pdfauthor={},pdfsubject={Knot diagrams and Reidemeister distance},
+  pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\X}{\mathcal X}
+\newcommand{\bG}{\mathbf G}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cl}[1]{\widehat{\,#1\,}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\dist}{d_{\mathrm R}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\boxint}[1]{[0,#1]_{\Z}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\title[Isometric retracts and geodesics]{Isometric retracts and geodesics\\ in Reidemeister graphs}
+\author{}
+\date{}
+\begin{abstract}
+For every knot type we construct isometric copies of integer lattices of arbitrary finite rank in both the planar and the spherical Reidemeister graph. Each copy admits a $1$-Lipschitz retraction from the whole graph. More generally, we realize products in which three coordinate distances prescribe the numbers of moves of types I, II and III on \emph{every} shortest path between any two points. The proof uses Fox colorings of the individual components of oriented smoothings. We also construct boxes of side $L$ and rank $r$ in a single type III component using $O(r\sqrt L)$ crossings. This order is sharp when the Hass--Nowik linking-number invariant certifies a fixed fraction of the corner distances. In every asymptotic cone we obtain a nonseparable $L^1$ space as an isometric retract.
+\end{abstract}
+\maketitle
+
+
+\section{Introduction}
+How much freedom is there in a shortest sequence of Reidemeister moves? Can the numbers of moves of the three types vary independently with the endpoints, yet be determined by them on \emph{all} geodesics? We give large families of diagrams with this property.
+
+Problem~1.76(b) in the K3 problem list \cite[pp.~71--72]{K3} asks \emph{What is the structure of the unknot Reidemeister graph?} We study its metric structure for all knot types, leaving the recognition problem in part~(a) aside.
+
+Write $\R=\R_\Sigma(K)$ for the graph of diagrams of a classical knot $K$ on $\Sigma=\mathbb R^2$ or $S^2$ up to ambient isotopy, without reflections. Each Reidemeister move costs one. We use the vertex metric $\dist$ and allow retractions to collapse edges. We may fix an oriented or unoriented knot type. Geodesics are shortest sequences with unrestricted intermediate diagrams. Type II is \emph{matched} if the two strands run in the same direction through the bigon, and \emph{unmatched} otherwise.
+
+\subsection{Products with prescribed move counts}
+Use the sum metric on products. Write $\N=\{0,1,\ldots\}$ and $\boxint{N}=\{0,\ldots,N\}$. Our basic factor is
+\[
+ \X=\{(h,a_1,a_2,\ldots)\in\N^{\mathbb N_0}: a_i=0\text{ for }i>h\},
+ \quad d((h,a),(l,b))=|h-l|+\sum_{i\ge1}|a_i-b_i|.
+\]
+Raising the height $h$ by one makes another unbounded coordinate available. 
+
+\begin{main}\label{thm:product}
+Let $q,r,b\ge0$ be integers and $N_1,\ldots,N_b$ positive integers. There is an isometric embedding into $\R$ of
+\begin{equation}\label{eq:product}
+ \Z\ \times\ \bigl(\X^q\times\Z^r\bigr)\
+ \times\ \prod_{\nu=1}^b\boxint{N_\nu}
+\end{equation}
+whose image is a $1$-Lipschitz retract of $\R$.  If the respective distances in these three factors are $d_1,d_2,d_3$, every geodesic in $\R$ between the corresponding diagrams uses exactly
+\[
+ d_1\ \text{moves of type I},\qquad
+ d_2\ \text{matched moves of type II},\qquad
+ d_3\ \text{moves of type III}.
+\]
+No unmatched move occurs. In every type III move the crossing of the top and bottom strands is positive.
+\end{main}
+
+\newpage
+In particular, $\Z^r$ alone occurs as a retract with all geodesics between its points consisting entirely of matched moves. There are also copies of $\X$ with every height and coordinate change realized by a matched move on a closed three-braid. The stronger assertion about \emph{all} geodesics uses a different construction. We do not claim convexity of the displayed copies.
+
+
+\subsection{Three-braids at fixed crossing number}
+For $k,m\ge1$ let $\mathcal Y_{k,m}$ be the Young diagrams contained in a $k$ by $m$ rectangle. Write $|\lambda\triangle\mu|$ for the area of the symmetric difference. To discuss the crossing cost of a box we use the Hass--Nowik invariant $I=I_{\lk}$ \cite{HN}. Let $d_I$ denote the word distance between invariant values using the full formal list of one-move changes, given in \eqref{eq:HN}. Thus $d_I\le\dist$.
+
+\begin{main}\label{thm:braids}
+The planar and spherical unknot graphs have the following families of closed three-braid diagrams of writhe two.
+\begin{enumerate}
+\item For each $k,m$ there are diagrams $D_\lambda$, $\lambda\in\mathcal Y_{k,m}$, with $16k+4m-6$ crossings and
+\[
+ \dist(D_\lambda,D_\mu)=4|\lambda\triangle\mu|.
+\]
+\item For any positive integers $k_1,\ldots,k_r$ there is an isometric copy of
+$\prod_i\boxint{4k_i^2}$ using at most $20\sum_i k_i+2$ crossings. The image is a $1$-Lipschitz retract of the whole graph.
+\end{enumerate}
+Within each family all diagrams have the same crossing number and belong to one type III component. Every ambient geodesic between family members uses only type III moves with positive top--bottom crossing, and $d_I=\dist$ on the family. These metric and move assertions persist after tying in any common fixed diagram.
+\end{main}
+
+For square Young diagrams the number of geodesics from the empty diagram to the full one grows as $\exp(D\log n+O(D))$, where $n$ is the crossing number, $D$ the distance, and geodesics are counted by vertex sequences (Proposition~\ref{prop:counts}). The second family has unit steps, including all the intermediate positions of a braid exchange.
+
+\begin{main}\label{thm:cost}
+Suppose an isometric copy of $\boxint{L}^r$, $r,L\ge1$, uses diagrams with at most $n$ crossings. If $d_I\ge a\dist$ for all pairs of corners, where $0<a\le1$, then $n\ge c r\sqrt{aL}$ for an absolute $c>0$.
+\end{main}
+For $a=1$ the order is attained by restricting the boxes of Theorem~\ref{thm:braids}. The hypothesis concerns a specific lower bound. We do not obtain an unconditional crossing lower bound for arbitrary isometric boxes.
+
+\begin{main}\label{thm:cone}
+Let $\mathcal C$ be any asymptotic cone of $\R$, with arbitrary base diagrams $D_n$, scales $s_n\to\infty$ and nonprincipal ultrafilter. There is a basepoint-preserving isometric embedding of
+\[
+ E=\ell^1\bigl(\{0,1\}^{\mathbb N};L^1[0,1]\bigr)
+\]
+into $\mathcal C$ with a $1$-Lipschitz retraction. Given any positive $\psi(s)\to\infty$, representatives can be chosen by inserting local unknot diagrams in $D_n$, with $O(\sqrt{s_n}\,\psi(s_n))$ and simultaneously $o(s_n)$ extra crossings. At each $n$ the chosen representatives of all points of $E$ lie in a single type III component, which need not contain $D_n$.
+\end{main}
+At cost $O(\sqrt{s_n})$ a uniform lower bound by $d_I$ forces relative compactness instead (Proposition~\ref{prop:compact}). For comparison, the first family of Theorem~\ref{thm:braids} gives a compact retract at exactly that order of cost.
+
+\subsection{Earlier work and method}
+Barbensi and Celoria \cite[Proposition~4.1]{BC} proved non-hyperbolicity and described an isometric rank-two lattice in their proof. Their work concerns both planar and spherical graphs. Recent related questions include lifting diagrams through a filtration by ropelength \cite{O} and local minima of diagram energy \cite{AB}. Our retractions are defined on all vertices, with no filtration or restriction on the number of crossings.
+
+Hass and Nowik introduced the smoothing invariant and used equality in a word-length bound to constrain minimal sequences \cite[Theorem~3.1]{HN}. They also obtained quadratic lower bounds for unknotting diagrams \cite{HNq}. Hayashi and Hayashi studied minimal sequences between torus knot diagrams \cite{HH}. In particular, the determination of move counts on all geodesics for special pairs has precedent. For the unknot examples of Hayashi, Hayashi, Sawada and Yamada \cite[Theorem~1.1]{HHSY}, the allowed directions of the moves, together with writhe, crossing number and length, determine all three counts. Their type II moves are unmatched. Theorem~\ref{thm:product} allows independent variation of all three distances for every pair in one product and every knot type. To separate matched moves from type III moves we supplement linking number by a carefully spaced set of Fox coloring dimensions. The constituent knots of a smoothing can change under type III, so a bound on this change is essential.
+
+The three-braid exchange and the extremal quadratic example underlying Theorem~\ref{thm:braids} are due to Hass, Kalka and Nowik \cite[Theorem~2.3 and Section~3]{HKN}. Their scalar estimate already gives the endpoint lower bound for that exchange. We keep the individual levels of two different estimates. Separating the levels for different rows or blocks prevents cancellation when coordinates move in opposite directions. The same levels provide a quantitative restriction on the crossing cost through a packing estimate for monotone sequences.
+
+Sections~\ref{sec:basics}--\ref{sec:product} prove Theorem~\ref{thm:product}. The remaining results use only the linking-number part of Section~\ref{sec:basics} and can be read independently of the coloring construction.
+
+
+\section{Smoothing estimates and a first retract}\label{sec:basics}
+Orient a diagram $D$ and smooth a crossing $c$ compatibly with the orientation. Write $\lambda(c)$ for the linking number of the resulting two components, half the signed number of mixed crossings. Reversing the knot reverses both components and preserves the sign of every crossing. In the free abelian group on $X_j,Y_j$, $j\in\Z$, put
+\[
+ I(D)=\sum_{c\text{ positive}}X_{\lambda(c)}
+       +\sum_{c\text{ negative}}Y_{\lambda(c)}.
+\]
+The changes, up to overall sign, are \cite[Section~2]{HN}
+\begin{equation}\label{eq:HN}
+\begin{array}{c|l}
+\text{move}&\text{change}\\ \hline
+\mathrm I & X_0\ \text{or}\ Y_0\\
+\mathrm{II}\ \text{unmatched} & X_j+Y_j\\
+\mathrm{II}\ \text{matched} & X_{j-1}+Y_j\\
+\mathrm{III} & X_j-X_{j-1}\ \text{or}\ Y_j-Y_{j-1}.
+\end{array}
+\end{equation}
+These elements and their negatives generate the group by telescoping. Their word norm of $I(D)-I(D')$ is $d_I(D,D')$. The only possibly changing smoothing in type III is at the crossing of the top and bottom strands. We revisit the constituent knots of this smoothing in Section~\ref{sec:fox}.
+
+We will use the following elementary equality criterion. If an integer vector valued function on the vertices changes by at most one in $\ell^1$ on an edge, its endpoint difference bounds distance from below. Equality forces each step of every geodesic to change just one entry by a unit, always in the direction of its net change. Indeed, equality must hold in the triangle inequality in each coordinate and in the estimate for every edge. This applies simultaneously to any number of such functions attaining the same bound.
+
+\subsection{Conventions for diagrams}
+Braid words are read downwards, with $\sigma_i$ positive and the strand on the left passing over the one on the right. The hat denotes closure without additional crossings. Words specify actual diagrams. Group simplifications are used to identify link types or compute smoothing data. Any distance upper bound requires a path of moves.
+
+For variable lengths we draw the braid in an annulus, read clockwise, with tracks numbered from inside to outside. The chart taking the horizontal coordinate to radius and the downward coordinate to clockwise angle preserves the orientation of the page. In a word
+\begin{equation}\label{eq:seam}
+ (P_h^{a_h}x^{-1})\cdots(P_1^{a_1}x^{-1})\,C\,x^h
+\end{equation}
+the middle part $C$ is fixed, $x$ is a single generator and each $P_i$ a generator followed by its inverse. The seam is between the last and first letters. On each side of $C$ reserve consecutive angular intervals indexed outwards from $C$ towards the seam, with summable widths. Each diagram uses only finitely many intervals. Increasing $a_i$ costs one matched move, after respacing the crossings by isotopy. If $a_h=0$ and $h>0$, the last $x$ and first $x^{-1}$ bound an empty bigon across the seam on their two tracks. Its disk lies in an annular sector missing the center, the other tracks and $C$. Removing it lowers $h$ by one. Thus the path to a lower height deletes just the excess coordinates before dropping each level, then adjusts the common coordinates. Reversing such paths gives the upper bound $|h-l|+\sum|a_i-b_i|$ in either surface.
+
+To combine several such unknot diagrams with a fixed diagram of $K$, choose a stationary subarc of each unknot away from all move disks. On its sphere remove a small open disk meeting just that arc. The remaining closed disk, containing all the moves, can be inserted by an orientation-preserving identification in an arc disk of the fixed diagram, matching the knot orientation. Use disjoint disks for different insertions. This gives planar paths even if the stationary arc was not incident to the unbounded face in the annular drawing. No step requires moving the point at infinity. Smoothing on either side of a join ties the other summand into just one component, so $I$ adds under these specified joins.
+
+\subsection{Integer thresholds}
+Let $e_j$ be the $j$th unit vector. The vectors
+\[
+ U_j(t)=\one_{\{t\ge j\}}-\one_{\{0\ge j\}},\quad j\in\Z,\qquad
+ F(D)=\sum_c\sgn(c)\,U(\lambda(c))
+\]
+have finite support and $U(t)-U(t-1)=e_t$. Thus $F$ is unchanged by type I and unmatched type II, changes by $-e_j$ on a matched addition in \eqref{eq:HN}, and by a signed unit vector on type III. The map $(w,F)$, with $w$ the writhe, is still $1$-Lipschitz since only type I changes $w$.
+
+\begin{prop}\label{prop:warm}
+Let $x=\sigma_1$, $y=\sigma_2$, $P=yy^{-1}$. For $u,v\in\{-1,1\}$ take
+\[
+ D_h^{u,v}(a)=\cl{(P^{a_h}x^{-1})\cdots(P^{a_1}x^{-1})\,x^u y^v x^h}.
+\]
+The choice $u=v=-1$ realizes $\X$ as an isometric retract of the unknot graph. For $u=v=1$, $h=2n$, $a_{2i}=b_i$, $a_{2i-1}=0$, the distance between parameters $(n,b)$ and $(m,b')$ is
+\[
+ 2|n-m|+\sum_{i\ge1}|b_i-b'_i|.
+\]
+Both assertions hold after any fixed insertion as above.
+\end{prop}
+\begin{proof}
+Clearing the inverse pairs and lowering the height leaves the closure of $x^u y^v$, an unknot. With no $P$ present, smoothing a letter $x^\epsilon$ gives the closure of $x^{u-\epsilon}y^v$ up to conjugacy, with linking number $(u-\epsilon)/2$. Smoothing $y^v$ gives linking number zero. Hence the empty-coordinate value of $F$ is $-h e_{(1+u)/2}$.
+
+Smooth a crossing of an inserted pair, leaving $y^\epsilon$. All other pairs can be canceled and the word read from the core as $x^u y^v x^t y^\epsilon x^{-t}$ for coordinate $t$. The core exits in order $2,3,1$ in terms of entrance labels. For $t$ even the singleton cycle is $3$, and its signed mixed sum is $v+t+\epsilon$. For $t$ odd the singleton is $1$, with sum $u+v+\epsilon-t$. Thus for the negative crossing of the pair the linking number is
+\[
+ k(t)=\begin{cases}(1+v+t)/2 & t\text{ even},\\
+ (1+u+v-t)/2 & t\text{ odd}.\end{cases}
+\]
+The positive crossing gives $k(t)-1$. Each pair contributes $-e_{k(t)}$, and existing smoothings are unaffected by its insertion. For $u=v=-1$ the height uses index $0$ and the successive coordinates use $-1,1,-2,2,\ldots$. In the second family the height uses $1$ and the retained coordinates use $i+1$. The lower bounds agree with the paths in \eqref{eq:seam}. For the first family take the negative of the indicated entries relative to the origin and apply Lemma~\ref{lem:repair} below. This is a nonexpanding left inverse. Composing with the embedding gives the retraction.
+\end{proof}
+
+\begin{lem}\label{lem:repair}
+In the integer lattice of finitely supported sequences with the $\ell^1$ metric, $\X$ is a $1$-Lipschitz retract.
+\end{lem}
+\begin{proof}
+Take positive parts of all entries, writing the result as $(H,A)$. For $i=1,2,\ldots$ repeat the following operation $i$ times. If $H<i$ and $A_i>0$, replace $(H,A_i)$ by $(H+1,A_i-1)$. Otherwise do nothing. A unit edge with only one end changed crosses either $H=i-1,i$ or $A_i=0,1$, so it maps to a unit edge on the other axis. Each operation is nonexpanding. After stage $i$, either $H\ge i$ or $A_i=0$ and this persists. Finite support permits a common finite truncation for any two inputs. Every point of $\X$ is fixed.
+\end{proof}
+
+The height gaps of two in the second family preclude a retraction onto that entire family, since a connected graph must have connected image under a nonexpanding vertex map. Also, $F$ by itself can record the same unit change for moves of two different types. The next construction resolves this ambiguity.
+
+
+\section{Colorings of the constituent knots}\label{sec:fox}
+For an odd prime $p$ let $f_p(J)$ be the dimension of the space of Fox $p$-colorings of a knot $J$, less one for constant colorings. At a crossing the overstrand has color $a$ and an understrand of color $z$ exits with color $R_a(z)=2a-z$ in $\F_p$. The identities
+\[
+ R_a(a)=a,\qquad R_a^2=1,\qquad R_aR_bR_a=R_{R_a(b)}
+\]
+give unique transport of colorings across the three moves with exterior colors fixed. We will color each component of a smoothing separately, deleting the other component.
+
+\begin{lem}\label{lem:colors}
+A crossing change on a knot changes $f_p$ by at most one. Given a fixed one-string knot tangle without closed components, for all but finitely many primes it has only constant colorings.
+\end{lem}
+\begin{proof}
+In the first assertion keep all exterior equations and impose zero alternating sum of the four boundary colors in cyclic order. Either crossing imposes just one further equation, equality of the two colors on its overstrand, with unique extension. The two dimensions differ by at most one. In the second assertion reduce the integer coloring matrix modulo two. Colors then travel straight through every crossing, so the nullity is one. A maximal minor of rank one less than the number of variables is nonzero over the integers. Exclude its prime divisors and use the constant solutions.
+\end{proof}
+
+Fix a finite set $\mathcal P$ of odd primes. If $J_1,J_2$ are the constituent knots at $c$, set
+\[
+ A(c)=\bigl(\min\{f_p(J_1),f_p(J_2)\}\bigr)_{p\in\mathcal P}.
+\]
+The minimum avoids choosing an order for the components.
+
+\begin{lem}\label{lem:change}
+The crossing created by type I has $A=0$. The two crossings of a type II move have the same $A$. At the top--bottom crossing of type III,
+\[
+ \norm{A_{\rm after}-A_{\rm before}}_\infty\le1 .
+\]
+All corresponding crossings other than this one in type III, and all crossings outside a move, retain their smoothing link type.
+\end{lem}
+\begin{proof}
+Type I splits off a trivial circle. For unmatched type II the two smoothings are isotopic after removing a kink. In matched type II they differ by switching the remaining crossing, which is mixed. Indeed, smoothing one of the two parallel crossings separates the two passages through the bigon. These are the local comparisons in \cite[Section~2]{HN}. Smoothing outside the move leaves the move available, and at either of the other two crossings of type III the remaining strand slides past the smoothing entirely above or entirely below.
+
+For the last comparison put the unoriented move disk in the form
+$\sigma_1\sigma_2\sigma_1\leftrightarrow\sigma_2\sigma_1\sigma_2$, allowing reflection for this local inspection. To see that this suffices, read the six ends around the boundary. The three strands occur in the same order twice, since each pair intersects once. Choose a starting end and a sense of reading so the first three are top, middle, bottom. Their directions can be arbitrary. The crossing in question is the middle letter on either side. Figure~\ref{fig:smooth} shows the two local comparisons.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.7cm,y=.7cm,line cap=round,line width=1.05pt,
+  over/.style={preaction={draw=white,line width=4.3pt}},font=\small]
+\foreach \s in {0,1}{
+ \begin{scope}[shift={({4*\s},0)}]
+ \foreach \side in {0,1,2}{
+   \pgfmathtruncatemacro{\col}{\side}
+   \ifnum\col=0\def\shade{ink}\else\ifnum\col=1\def\shade{black}\else\def\shade{rust}\fi\fi
+   \pgfmathtruncatemacro{\adj}{\side==\s?1:(\side==\s+1?-1:0)}
+   \draw[\shade] (\side,1.35)--(\side,1)--({\side+\adj},.12)--({\side+\adj},-.12)--(\side,-1)--(\side,-1.35);
+ }
+ \ifnum\s=0\def\upcol{ink}\def\downcol{black}\else\def\upcol{black}\def\downcol{rust}\fi
+ \draw[over,\upcol] (\s,1)--({\s+1},.12);
+ \draw[over,\downcol] (\s,-.12)--({\s+1},-1);
+ \node at (1,-1.85) {$\sigma_{\ifnum\s=0 1\else 2\fi}^2$};
+ \end{scope}
+}
+\node at (3,0) {$\longleftrightarrow$};
+\foreach \s in {0,1}{
+ \begin{scope}[shift={({9+4*\s},0)}]
+ \draw (1,1.35)--(1,-1.35);
+ \draw[ink,over] (0,1.35) .. controls (0,.22) and (2,.22) .. (2,1.35);
+ \draw[rust,over] (0,-1.35) .. controls (0,-.22) and (2,-.22) .. (2,-1.35);
+ \ifnum\s=0
+  \draw[over] (1,-.12)--(1,-1.12);
+  \node at (1,-1.85) {$\sigma_1e_2\sigma_1$};
+ \else
+  \draw[over] (1,.12)--(1,1.12);
+  \node at (1,-1.85) {$\sigma_2e_1\sigma_2$};
+ \fi
+ \end{scope}
+}
+\node at (12,0) {$\longleftrightarrow$};
+\end{tikzpicture}
+\caption{Smoothing the top--bottom crossing of type III. On the left the directions agree, and on the right they disagree. The two arcs from the smoothing lie on different components. In each picture the strand entering at the middle belongs to one of these components.}\label{fig:smooth}
+\end{figure}
+
+If the top and bottom strands run the same way in these coordinates, their smoothings leave $\sigma_1^2$ and $\sigma_2^2$. Each becomes three straight strands after one switch and a type II move. In both pictures, tracks $1$ and $3$ each contain one of the two smoothing arcs and hence lie on different components. The center belongs to one of them. Exactly one switch is a self-crossing change.
+
+If the directions are opposite, let $e_i$ here denote a cap and cup on positions $i,i+1$. The smoothings are $\sigma_1e_2\sigma_1$ and $\sigma_2e_1\sigma_2$. Both connect the two outer upper ends, the two outer lower ends, and the two middle ends. In the first picture the upper arc goes over the middle strand and the lower arc goes under. The second reverses both crossings. The upper and lower arcs contain the two smoothing arcs and belong to different components. Again just one switch is a self-crossing change. Lemma~\ref{lem:colors} and the minimum give the bound in either case.
+\end{proof}
+
+For example, append $\sigma_1^{-3}$ to the two positive words in the proof and close. Smoothing the middle letter leaves $\sigma_1^2\sigma_1^{-3}$ on one side and $\sigma_2^2\sigma_1^{-3}$ on the other. In the latter, deleting the third track leaves the closure of $\sigma_1^{-3}$, whereas both constituents in the former are unknotted. Equality of constituent knot types would therefore be too strong.
+
+\subsection{A pair of parallel strands}
+Cut one closing arc of the standard diagram of $T(2,p)$ and concatenate two copies of the resulting long knot. Call the result $J_p$, and add curls so that its writhe is zero. In a disk take two blackboard parallels of this diagram. We need the very different effects of retaining one strand and retaining both.
+
+\begin{lem}\label{lem:parallel}
+With just one parallel retained, the two end colors agree. At a prescribed end color the dimension of the space of extensions over $\F_\ell$ is two for $\ell=p$ and zero for any other prime. With both parallels retained their boundary relation and extension multiplicity are those of two straight strands. If they run in opposite directions their mutual signed crossing sum is zero.
+\end{lem}
+\begin{proof}
+The positive two-braid generator acts on colors by $(a,b)\mapsto(2a-b,a)$. Its $p$th power adds $p(a-b)$ to both entries. Closing just one strand imposes $p(a-b)=0$ and makes the open end colors equal. Concatenation doubles the dimension at a fixed end color, and adding curls has no effect.
+
+Temporarily order the two parallels left and right along the direction of the original long arc, irrespective of their actual orientations. In a crossing square of the double, each of the two lower strands passes under the upper pair in the same order. If the upper colors are $a,b$, the two successive reflections translate each lower color by $2(b-a)$, or its negative for the reverse order. Thus the difference between right and left colors is propagated unchanged along the entire arc, including on the overpassing pair. Write this difference as $\delta$. The order in which the upper pair is met is determined by the sign of the original crossing, with a common choice of sign convention. The total translation is therefore $\pm2\delta w(J_p)=0$.
+
+This argument also constructs the extension. Given both entrance colors, propagate the colors outside all crossing squares by the translations just computed using $\delta$. This requires no prior knowledge of colors farther along the arc. Then the upper colors in each square are known and uniquely determine the intermediate underpass colors. The exit colors equal the entrance colors. Finally, each original crossing contributes two mutual crossings, both with reversed sign when one strand is reversed. Their total is $-2w(J_p)=0$.
+\end{proof}
+
+
+\section{A product with prescribed moves}\label{sec:product}
+We first construct \eqref{eq:product} with $r=0$. A matched addition with index $k$ at its negative crossing creates entries at consecutive levels $k-1,k$. We will arrange that within each fixed value of $A$ all such $k$ have one parity. This prevents a type III move from transferring a count between two matched coordinates. The finite box uses a separate set of consecutive pairs, both entries there being positive crossings.
+
+\subsection{The four-track diagrams}
+For copy $j$ of $\X$, $1\le j\le q$, use four tracks and put
+\[
+ m=2j,\qquad z=\sigma_1,\quad x=\sigma_2,\quad y=\sigma_3,\qquad
+ W=x(zy)^m x^{-1},\qquad C=W x^{-1}z^{-1}y^{-1}W^{-1}.
+\]
+The braid $W$ is pure. After conjugacy the closure of $C$ is the closure of $x^{-1}z^{-1}y^{-1}$, an unknot by removing the outer strands and then the remaining curl.
+
+Choose two distinct odd primes $p_L,p_R$ for each copy, all $2q$ primes distinct and larger than $2q+1$. Exclude the finitely many exceptions of Lemma~\ref{lem:colors} for the fixed knot $K$ cut open at any of the finitely many insertion sites. Take these primes as $\mathcal P$. On the left, bend the entrance and exit segments of track position $1$ into a disk beside $C$. Its boundary meets the two segments in order $a,b,c,d$, paired as $ab,cd$, with $b,c$ next to $C$. View these as two parallels from $(a,d)$ to $(b,c)$ and replace them by the double of $J_{p_L}$. The knot runs from $a$ to $b$ and from $c$ to $d$. Do the same at position $4$ on the right using $p_R$. Denote the decorated diagram by $\widetilde C$ (Figure~\ref{fig:core}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.8pt,font=\small,>=Latex]
+\draw[fill=ink!5,draw=ink] (-1.68,-.51) rectangle (1.68,.51);
+\node at (0,0) {$W x^{-1} z^{-1} y^{-1} W^{-1}$};
+\foreach \x in {-.46,.46}{
+ \draw[->] (\x,1.9)--(\x,1.05);
+ \draw (\x,1.05)--(\x,.51);
+ \draw[->] (\x,-.51)--(\x,-1.9);}
+\foreach \s/\lab in {-1/L,1/R}{
+ \begin{scope}[xscale=\s]
+ \draw[rounded corners=4pt] (1.36,1.9)--(1.36,1.5)--(2.44,1.5);
+ \draw[rounded corners=4pt] (2.44,.95)--(1.36,.95)--(1.36,.51);
+ \draw[rounded corners=4pt] (1.36,-.51)--(1.36,-.95)--(2.44,-.95);
+ \draw[rounded corners=4pt] (2.44,-1.5)--(1.36,-1.5)--(1.36,-1.9);
+ \draw[->] (1.65,1.5)--(2.16,1.5);
+ \draw[->] (2.16,.95)--(1.65,.95);
+ \draw[->] (1.65,-.95)--(2.16,-.95);
+ \draw[->] (2.16,-1.5)--(1.65,-1.5);
+ \draw[draw=rust,fill=rust!5,rounded corners=5pt] (2.44,-1.7) rectangle (4.28,1.7);
+ \node[align=center,text=rust] at (3.36,0) {double of\\[2pt]$J_{p_{\lab}}$};
+ \foreach \yy/\letter in {1.5/a,.95/b,-.95/c,-1.5/d}{
+  \fill (2.44,\yy) circle (1.6pt);
+  \node at (2.68,\yy) {$\letter$};}
+ \draw[very thick,densely dotted,ink] (2.44,1.5)--(2.44,1.69)
+   --(4.27,1.69)--(4.27,-1.69)--(2.44,-1.69)--(2.44,-1.5);
+ \end{scope}}
+\foreach \xx/\t in {-1.36/1,-.46/2,.46/3,1.36/4}
+ \node[above] at (\xx,1.9) {$\t$};
+\foreach \xx/\t in {-1.36/3,-.46/1,.46/4,1.36/2}
+ \node[below] at (\xx,-1.9) {$\t$};
+\end{tikzpicture}
+\caption{The fixed part of the four-track diagram opened at the seam. Each side disk contains two ribbon edges paired $ab,cd$. With the variables cleared, the outside return arc can be put along the dotted boundary interval from $a$ to $d$ on the sphere. The numbers are entrance labels.}\label{fig:core}
+\end{figure}
+
+With no variables, the two outer return arcs can be pushed to the short sides $ad$ of the two ribbons, on the respective sides of the annulus on the sphere. Take the boundary intervals missing $b,c$. The two long edges and this short side of each embedded ribbon slide across it to the side $bc$, disjointly from the rest of the knot. Thus the decorated closure is still an unknot. This is a knot-type calculation, with no assertion of a free planar simplification.
+
+Use \eqref{eq:seam} with $C$ replaced by $\widetilde C$ and
+\[
+ P_t=g_t g_t^{-1},\qquad
+ g_t=\begin{cases} y&t\equiv1,2\pmod4,\\ z&t\equiv3,0\pmod4.\end{cases}
+\]
+The seam move uses positions $2,3$. All variable moves miss the side disks and a stationary subarc just before the core in position $2$. These are diagrams with a fixed decorated part, with no braid-index assertion.
+
+\subsection{The two entries of a matched move}
+After smoothing one crossing of a height pair or a coordinate pair let $\epsilon$ denote the sign of the crossing left over. For computing link data, cancel the other pairs and change the cut to obtain, respectively,
+\[
+ \widetilde C x^\epsilon,\qquad \widetilde C x^t g_t^\epsilon x^{-t}.
+\]
+We write $k$ for the linking number when $\epsilon=1$, so the original crossing is negative. The data are
+\begin{equation}\label{eq:core}
+\begin{array}{ccccc}
+\toprule
+\text{parameter}&\text{partition or singleton}&\text{mixed sum}& k & A\\
+\midrule
+h & 13\mid24& -2m-1+\epsilon & -m &0\\
+t\equiv1 &2&-2-t+\epsilon&-(t+1)/2&2e_{p_R}\\
+t\equiv2 &4&-1+t+\epsilon&t/2&2e_{p_R}\\
+t\equiv3 &3&-2-t+\epsilon&-(t+1)/2&2e_{p_L}\\
+t\equiv0 &1&-1+t+\epsilon&t/2&2e_{p_L}\\
+\bottomrule
+\end{array}
+\end{equation}
+Here $e_p$ is the coordinate vector indexed by the prime $p$, and residues are modulo four.
+
+To check the table, the exit labels of $C$ are $3,1,4,2$. Its signed crossing sums by pairs of entrance labels are
+\[
+ a_{13}=a_{24}=m-1,\quad a_{12}=a_{34}=-m,\quad
+ a_{23}=-1,\quad a_{14}=0.
+\]
+Indeed, the outer letters of $W$ cancel in these sums, its middle contributes $m$ to $13$ and $24$, and $W^{-1}$ contributes $-m$ to the relabeled pairs $34$ and $12$. The three remaining crossings involve $23,13,24$. At height the middle transposition gives exit labels $3,4,1,2$. For even $t$ only the side transposition affects the final order. For odd $t$ conjugate that transposition by the middle transposition. Taking fixed labels gives the singleton column. The singleton sums in $C$ for labels $1,2,3,4$ are respectively $-1,-2,-2,-1$. For even $t$ the singleton participates in $x^t$ only, for odd $t$ in $x^{-t}$ only, and $g_t^\epsilon$ is always mixed. Lemma~\ref{lem:parallel} gives zero additional mixed sum.
+
+At height each parallel pair lies entirely in one constituent, so it may be straightened for coloring purposes. Both constituent braids have two strands and exponent $m-1$, giving only constant colorings for our primes. For a coordinate, exactly one side pair splits between the two constituents. The singleton was unknotted before decoration. It acquires two extra dimensions at the corresponding prime and none at the others. The complementary knot also gains two dimensions there, since the other pair is retained together. The minimum is thus exactly as displayed. Tying in the other modules adds local unknots, and the fixed knot has no effect by the exclusion of primes above.
+
+In particular $(A,k)$ distinguishes all these parameters. At $A=0$ the heights use distinct negative even integers $-2j$. For each right-hand prime the levels are all the odd integers, and for each left-hand prime they are the nonzero even integers.
+
+
+\subsection{A finite box of type III moves}
+For $b>0$ take a separate three-braid with $x=\sigma_1$, $y=\sigma_2$. Put
+\[
+ L=xyx,\quad M=yxy,\quad i_\nu=2q+5+3(\nu-1),\quad n=i_b .
+\]
+At $i=i_\nu$ let $Q_i=(ML^{-1})^{s_\nu}(LL^{-1})^{N_\nu-s_\nu}$, where $0\le s_\nu\le N_\nu$. Let the other $Q_i$ be empty. Use the diagram
+\[
+ \cl{(Q_n x^{-2})\cdots(Q_1x^{-2})\,xy\,x^{2n}} .
+\]
+It represents the unknot because $M=L$ in the braid group. A unit increase of $s_\nu$ is one type III move from $L$ to $M$. The core supplies a stationary joining arc.
+
+Smoothing the middle letter leaves $x^2L^{-1}$ or $y^2L^{-1}$, which reduce to $xy^{-1}x^{-1}$ or $yx^{-1}y^{-1}$, using $L=M$ in the second case. Read from there, the rest reduces to $x^{-2i}xy x^{2i}$. Both initial triples exit in order $3,2,1$ and the final order is $2,1,3$. Label $3$ forms a singleton. Its signed mixed sum in the triples is $-2$ or $0$, and in the suffix it is $-2i+2$. Thus the changing positive crossing has
+\[
+ (A,\lambda)=(0,-i)\quad\longrightarrow\quad(0,1-i).
+\]
+The zero coloring label follows already from the unknotted singleton and the choice of primes for $K$. At $A=0$ the pairs of levels for distinct box coordinates are separated by a gap of at least two in their values, and the same holds between box levels and height levels.
+
+\subsection{Two parity tests}
+Insert the modules in disjoint disks of a fixed diagram as in Section~\ref{sec:basics}. On another arc put $|v|$ curls of sign $\sgn v$ for $v\in\Z$, using no curls at zero. This realizes the first factor by moves of type I. All coordinate paths together give the upper bound in Theorem~\ref{thm:product}.
+
+For each parameter use one output coordinate and the following two records, with input $(A,\lambda,\sgn c)$ and the indicated weight.
+\[
+\begin{array}{c|cc}
+ &\text{first record and weight}&\text{second record and weight}\\ \hline
+\text{height or }a_t &(A,k-1,+)\ \mapsto +1 &(A,k,-)\ \mapsto +1\\
+s_\nu &(0,-i_\nu,+)\ \mapsto -1 &(0,1-i_\nu,+)\ \mapsto +1 .
+\end{array}
+\]
+For each pair $(A,\lambda)$ there is at most one record, since the $k$'s for any one $A$ have the same parity and the box levels are separated as above. No record has $(A,\lambda)=(0,0)$.
+
+For $\eta=0,1$ let $J_\eta(D)$ sum the weights of all hits in their respective coordinates, using only $\lambda\equiv\eta\pmod2$. Any diagram gives a finitely supported vector. Each map $(w,J_\eta)$ is $1$-Lipschitz. Indeed type I changes only $w$. In unmatched type II the two crossings have the same $(A,\lambda)$ and opposite signs, so at most one can contribute. Matched type II has opposite parities. In type III only one crossing changes its data and its old and new levels have opposite parities.
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Subtract the value at the all-zero diagram. A matched addition in the construction increases the corresponding coordinate by one in both tests. A forward box move removes a contribution of $-1$ from one test and adds $+1$ to the other, both on the same axis. The relative writhe is $v$. Thus each map recovers the parameters on the image, giving equality with the path upper bound. Applying Lemma~\ref{lem:repair} to each $\X$ and clipping the finite coordinates to their intervals gives a nonexpanding left inverse defined on the entire graph. Compose it with the embedding.
+
+Along any geodesic both tests, with writhe included, must be sharp at every step. Writhe forces exactly $d_1$ moves of type I. An unmatched move can change only one parity test and is impossible. A matched move must hit both records. Its negative crossing determines a height or coordinate $(A,k)$, and the positive crossing at $k-1$ must contribute to the very same coordinate.
+
+For type III both the old and new entries must hit records. Distinct prescribed values of $A$ are at least two apart in the supremum norm, so Lemma~\ref{lem:change} forces the same $A$. Among height and coordinate records of a fixed $A$ and sign, all levels have the same parity. Consequently the only possible adjacent levels are the two positive records of one box axis. This proves the counts and also fixes the direction and number of changes of each recorded coordinate by the equality criterion.
+
+Finally, for $r>0$ invoke the case just proved with $q+1$ copies of $\X$ and no middle lattice, choosing the primes and all $i_\nu$ with $q+1$ in place of $q$. Use the last copy of $\X$ at fixed height $2r$. Encode $z_i$ by $(z_i^+,z_i^-)$ in successive coordinates, where $z^\pm=\max(\pm z,0)$. This preserves all distances and taking the corresponding differences is a nonexpanding left inverse. The preceding geodesic assertion applies to the restricted endpoints. All empty factors may be omitted.
+\end{proof}
+
+\section{Young diagrams and type III geodesics}\label{sec:young}
+For pure type III geodesics two simpler estimates suffice. For $d\ge1$ put $f(j)_d=\one_{\{|j|\ge d\}}$. Apply the following homomorphisms to $I$, using the same notation for the resulting functions on diagrams.
+\begin{equation}\label{eq:G}
+\begin{array}{c|cc}
+ & X_j& Y_j\\ \hline
+ \bG & f(j)&-f(j)\\
+ \bG'& f(j)&-f(j-1)\\
+ \bP & f(j)&0
+\end{array}
+\end{equation}
+The first two are nonexpanding for $d_I$ by \eqref{eq:HN}, since successive values of $f$ have distance one. Summing the entries of $\bG'$ recovers the scalar used in \cite[Section~3]{HKN}. The third map is nonexpanding along paths consisting of type III moves.
+
+\begin{lem}\label{lem:sharp}
+Suppose two diagrams can be joined in $D$ moves and their differences under each of $\bG,\bG',\bP$ have $\ell^1$ norm $D$. Then $\dist=d_I=D$ for this pair. Every geodesic consists of type III moves with positive top--bottom crossing. More precisely, let $x_j$ be the coefficient of $X_j$ in $I$ and $T_h=\sum_{j>h}x_j$. For every integer $h$ there are exactly $|\Delta T_h|$ moves crossing the level between $h$ and $h+1$ in the smoothing index, all in the direction given by $\Delta T_h$.
+\end{lem}
+\begin{proof}
+The distance follows from $\bG$. Type I and unmatched type II are invisible to $\bG$, matched type II to $\bG'$. Thus only type III is possible on a shortest path, and $\bP$ excludes negative top--bottom crossings. Each such positive move changes exactly one $T_h$ by a unit. The differences have finite support because the number of positive crossings is fixed. Since the negative entries are unchanged,
+\[
+ \Delta\bG_d=\Delta T_{d-1}-\Delta T_{-d},\qquad
+ D=\norm{\Delta\bG}_1\le\sum_{h\in\Z}|\Delta T_h|\le D .
+\]
+Equality proves the assertion.
+\end{proof}
+
+\subsection{Exchange and smoothing calculation}
+In three-braid words write $1,2$ for $\sigma_1,\sigma_2$ and set
+\[
+ V=11,\qquad W=2112,\qquad \delta=21 .
+\]
+Here $W$ is local to the three-braid construction. The single letter $1$ commutes with $W$ in the group by $12112\to21212\to21121$. The basic four-move exchange of \cite{HKN} can be written
+\begin{equation}\label{eq:slide}
+ VW=112112\to121212\to212212\to212121\to211211=WV.
+\end{equation}
+Each arrow applies the positive braid relation once. We use the reverse sequence to move a $W$ to the right.
+
+Shuffle $k$ copies of $W$ with $M$ copies of $V$ in a positive word $U$, and let $e_j$ be the number of $V$'s before the $j$th $W$. Consider the closed word
+\begin{equation}\label{eq:shuffle}
+ \cl{V^c W^{-k} U V^{-M}V^{-c}\delta},\qquad c\ge0 .
+\end{equation}
+The word before $\delta$ represents the identity, so the closure is an unknot. All crossings except those in the $W$'s of $U$ make a combined contribution to $I$ independent of the shuffle. For a smoothing outside $U$ this follows by commuting the complete blocks. Within a $V$ of $U$ the remaining letter $1$ also commutes with $W$. These simplifications concern smoothed links only.
+
+
+Smoothing in a downward braid deletes the chosen letter. For deletion of letter $l$ of the $j$th $W$, let $e=c+e_j$ and write $W_{\widehat l}$ for the shortened word. Commuting complete blocks on each side gives
+\[
+ W^{-k}\,V^e\,W^{j-1}\,W_{\widehat l}\,W^{k-j}\,V^{-e}\,\delta .
+\]
+Both $V,W$ are pure. The shortened words in order are $112,212,212,211$. The first and last exit in order $1,3,2$, giving order $2,1,3$ after $\delta$. The other two exit in order $3,2,1$, giving $1,3,2$ after $\delta$. The table follows the singleton strand, listing its signed mixed sums.
+\begin{center}
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+$l$ & singleton&$W^{-k}$&$V^e$&$W^{j-1}$&$W_{\widehat l}$&$W^{k-j}$&$V^{-e}$&$\delta$\\
+\midrule
+$1$&$3$&$-4k$&$0$&$4(j-1)$&$1$&$2(k-j)$&$-2e$&$1$\\
+$2,3$&$1$&$-2k$&$2e$&$2(j-1)$&$2$&$4(k-j)$&$0$&$2$\\
+$4$&$3$&$-4k$&$0$&$4(j-1)$&$3$&$2(k-j)$&$-2e$&$1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the strand entering $W$ in position three meets four crossings, and the others meet two each. After deletion of the first letter the singleton moves to position two, so each subsequent $W$ contributes two. Dividing row sums by two gives the list
+\begin{equation}\label{eq:four}
+ -u_j,\quad u_j,\quad u_j,\quad 1-u_j,
+ \qquad u_j=c+k+1-j+e_j.
+\end{equation}
+All four crossings are positive. In each of the three vectors in \eqref{eq:G} their contribution at $d$ is $3\one_{\{u_j\ge d\}}+\one_{\{u_j\ge d+1\}}$.
+
+\subsection{Separating the rows}
+Write a partition as $0\le a_1\le\cdots\le a_k\le m$, with row lengths $a_k,\ldots,a_1$ from the top. In \eqref{eq:shuffle} choose
+\[
+ c=0,\qquad M=2(k-1)+m,\qquad e_j=2(j-1)+a_j.
+\]
+These data specify a unique shuffle of blocks. Denote its diagram by $D(a)$. Its crossing number is $8k+4M+2=16k+4m-6$ and its writhe is two. An admissible unit increase of $a_j$ replaces $WV$ by $VW$, costing four moves. To go from $a$ to $b$, lower entries to their coordinatewise minimum in increasing order of $j$, then raise them to $b$ in decreasing order. All intermediate partitions are admissible.
+
+Now $u_j=k+j-1+a_j$ is strictly increasing. Write $h_d(a)=\#\{j:u_j(a)\ge d\}$ and $H_d=h_d(a)-h_d(b)$. The vector differences for all three estimates have entries $3H_d+H_{d+1}$. Since each height occurs at most once per sequence, $|H_d-H_{d+1}|\le1$. Adjacent integer values cannot have strictly opposite signs. As $H_1=0$,
+\begin{equation}\label{eq:nocancel}
+ \sum_{d\ge1}|3H_d+H_{d+1}|
+ =4\sum_{d\ge1}|H_d|
+ =4\sum_j|u_j(a)-u_j(b)|=4\norm{a-b}_1.
+\end{equation}
+The middle equality counts levels. Above each level the indices form terminal intervals, so the size of their symmetric difference is the absolute difference of their sizes. Lemma~\ref{lem:sharp} proves the first part of Theorem~\ref{thm:braids}. For example $(0,2)$ and $(1,1)$ have equal total size and equal scalar estimates from $\bG'$, yet their diagram distance is eight.
+
+
+\begin{prop}\label{prop:counts}
+Take $k=m=t$ and let $N$ count geodesics by vertex sequences between the empty and full partitions. For $n=20t-6$, $D=4t^2$ and $(l_i)=(1,2,\ldots,t-1,t,t-1,\ldots,1)$,
+\[
+ \prod_i \frac{(4l_i)!}{(4!)^{l_i}}\ \le N\le (Cn)^D,\qquad
+ \log N=D\log n+O(D)
+\]
+with an absolute constant $C$.
+\end{prop}
+\begin{proof}
+Add cells in batches in increasing order of row plus column, numbering from the top left. All $l$ additions of a batch are available at its start since every required predecessor lies in an earlier batch. They use disjoint six-letter subwords $WV$. Their four-step exchanges can be interleaved in any order preserving the internal orders.
+
+For an addition in row $r$, column $s$ we have $j=t+1-r$, $a_j=s-1$ just before the addition. Its change in $\bG$ is one at $u_j$ and three at $u_j+1$. Within the batch $r+s$ is constant, so successive $u_j$ differ by two. Each step increases one of the assigned levels by one, by equality in \eqref{eq:nocancel}. This remains true with other exchanges partly performed. When smoothing the changing crossing, the other disjoint subwords can be returned to their starting words by braid moves without affecting its linking number. Thus summing the increment over each assigned pair of levels recovers the progress of that exchange. The interleavings give distinct vertex sequences even up to spherical isotopy. Multiplying the multinomial counts gives the lower bound.
+
+Every geodesic uses only type III, so it stays at $n$ crossings. A type III move uses a triangular face. There are $n+2$ faces and at most a constant number of choices per such face. This proves the upper bound. Finally $\log(j!)=j\log j+O(j)$ and $\sum_{j\le t}j\log j=\tfrac12t^2\log t+O(t^2)$ give the assertion.
+\end{proof}
+
+\section{Boxes with quadratic side lengths}\label{sec:boxes}
+\begin{proof}[Proof of Theorem~\ref{thm:braids}, second part]
+For $1\le i\le r$ set $c_i=2\sum_{h<i} k_h$ and consider blocks
+\[
+ V^{c_i}W^{-k_i}\,U_i\,V^{-k_i}V^{-c_i}.
+\]
+Choose a sequence of $k_i^2$ adjacent exchanges $WV\to VW$ from $W^{k_i}V^{k_i}$ to $V^{k_i}W^{k_i}$, using \eqref{eq:slide} backwards. The word $U_i$ is the state after $p_i$ individual moves, including the intermediate states within each exchange. Thus $0\le p_i\le4k_i^2$. Concatenate the blocks in order, append $\delta$, and close. In defining every diagram write the intervening powers $V^{-c_i}V^{c_{i+1}}$ directly as $V^{2k_i}$. Retain the final $V^{-c_r}$. This makes the crossing number
+\[
+ 12\sum_i k_i+4c_r+2\le20\sum_i k_i+2 .
+\]
+Each block represents the identity before the indicated merging. All the displayed diagrams have writhe two. The choices of $p_i$ are independent, so the ambient distance is at most the sum of absolute differences.
+
+Hold all other blocks fixed at any intermediate states. For a smoothing in $U_i$ the intervening powers can be split again for the link calculation, and the other blocks removed. The extreme positions of $U_i$ therefore give \eqref{eq:four} with $c=c_i$, $k=M=k_i$, and $e_j=0$ or $k_i$. The initial $u_j$ run from $c_i+1$ to $c_i+k_i$ and each increases by $k_i$. The other crossings have unchanged total contribution, by the same commutations used for \eqref{eq:shuffle}. In each of $\bG,\bG',\bP$ this is a nonnegative change of total size $4k_i^2$ supported in
+\[
+ I_i=\{c_i+1,\ldots,c_i+2k_i\}.
+\]
+The displayed path uses exactly $4k_i^2$ type III moves. Consequently every forward step increments one entry in $I_i$ in each vector. These intervals are disjoint. Between arbitrary parameters, move one block at a time monotonically. No cancellation occurs in any vector, so Lemma~\ref{lem:sharp} applies.
+
+Let $O$ denote the zero diagram. With $\clip$ denoting nearest-point projection onto an interval, set
+\begin{equation}\label{eq:box}
+ R_i(D)=\clip_{[0,4k_i^2]}
+ \left(\sum_{d\in I_i}\bigl(\bG_d(D)-\bG_d(O)\bigr)\right).
+\end{equation}
+Disjointness makes $R$ nonexpanding on the entire graph. It recovers $p_i$ in every coordinate and gives the claimed retraction. Both constructions of Theorem~\ref{thm:braids} allow a fixed insertion as in Section~\ref{sec:basics}. This just adds common terms to the vectors.
+\end{proof}
+
+\begin{lem}\label{lem:base}
+After insertion into any base diagram the zero diagram $O$ of the box is at distance $O(1+\sum_i k_i)$ from that base diagram, with an absolute constant.
+\end{lem}
+\begin{proof}
+Draw closing arcs on the right with the return from position one outermost, and use a cut on that arc. At zero each $W^{-k_i}W^{k_i}$ and $V^{k_i}V^{-k_i}$ cancels by adjacent inverse letters. The remaining powers of $V$ cancel against the final inverse power. The closure of $21$ straightens by two curl removals, from the innermost closing arc outwards, missing the cut. The moves take place in the inserted disk.
+\end{proof}
+
+
+\section{A crossing bound for linking-number estimates}\label{sec:entropy}
+The formal word norm allows intermediate group elements which need not be realized by diagrams. Any metric estimate on the group changing by at most one under translation by each generator of \eqref{eq:HN} is bounded by $d_I$. The following packing estimate applies to all of them.
+
+\begin{lem}\label{lem:packing}
+If a collection of at least two diagrams with at most $n$ crossings is pairwise $\delta$-separated in $d_I$, $\delta>0$, then its cardinality is at most
+$\exp(C n(n+1)/\delta)$ for an absolute constant $C$.
+\end{lem}
+\begin{proof}
+We have $n\ge1$. Write $x_j,y_j$ for the nonnegative coefficients of $X_j,Y_j$. They vanish for $|j|>n$. Encode $x$ by two nonincreasing sequences of length $N=n+1$, each beginning with $\sum_j x_j$, followed respectively by
+\[
+ \sum_{j\ge d}x_j,\qquad \sum_{j\le-d}x_j\qquad(1\le d\le n).
+\]
+Do the same for $y$ and concatenate the four sequences to form $H(D)$. Then
+\[
+ d_I(A,B)\le\norm{H(A)-H(B)}_1 .
+\]
+Indeed, expand each $X_j$ from $X_0$ by successive differences on its half-axis. Their coefficients are the indicated tails, and the coefficient of $X_0$ is the total mass. The duplicated initial entry only increases the upper bound. The same expansion works for $Y_j$.
+
+For any positive integer $m$ there is a coding with at most $2^{16m}$ codes such that equal codes give distance at most $16nN/m$. If $m\le N$, put $q=\lfloor N/m\rfloor$ and divide each sequence into consecutive groups of size $q$ with the last possibly shorter. Replace each group by its initial value rounded down to a multiple of $q$. The error per sequence is at most
+\[
+ qn+N(q-1)\le 2nq ,
+\]
+since the drops within groups sum to at most $n$. There are at most $2m$ groups and at most $2m+1$ possible values. By monotonicity the number of codes for one sequence is at most $\binom{4m}{2m}\le2^{4m}$. Two inputs with the same code differ by at most twice the total approximation error. For $m>N$ simply keep the exact sequences, with at most $\binom{N+n}{n}$ choices each.
+
+Take $m=\lceil32 nN/\delta\rceil$. Equal codes would give distance less than $\delta$, and $\delta\le4nN$ absorbs the rounding into an absolute constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cost}]
+Since $d_I=0$ for crossing-free diagrams, $n\ge1$. Identify the corners with binary strings of length $r$. Greedily select strings, deleting at each stage the Hamming ball of radius $\lfloor r/4\rfloor$ about the chosen string. Its size is at most $\exp(r H(1/4))$, where $H(t)=-t\log t-(1-t)\log(1-t)$. Indeed, in the binomial expansion of $(1/4+3/4)^r$ each term up to that radius has weight per string at least $\exp(-rH(1/4))$. The retained set has at least $\exp(r(\log2-H(1/4)))$ elements and pairwise diagram distance greater than $rL/4$. Lemma~\ref{lem:packing} gives
+\[
+ r(\log2-H(1/4))\le \frac{4C n(n+1)}{arL},
+\]
+as required. Conversely take $k_i=\lceil\sqrt L/2\rceil$ in Theorem~\ref{thm:braids} and clip the retraction to the smaller box. The crossing cost is at most $20r\lceil\sqrt L/2\rceil+2$ with $d_I=\dist$ throughout. When all diagrams come from a common base by a local insertion, the base contribution to $I$ cancels. The same lower bound then applies to the number of added crossings alone.
+\end{proof}
+
+
+\section{Retracts of asymptotic cones}\label{sec:cones}
+Fix base diagrams $D_n$, scales $s_n\to\infty$ and a nonprincipal ultrafilter $\omega$ on the natural numbers. The cone $\mathcal C$ consists of sequences $A_n$ at bounded rescaled distance from $D_n$, with distance $\lim_\omega\dist(A_n,B_n)/s_n$, identifying sequences at distance zero.
+
+We recall a useful completeness observation. For nonempty subsets $S_n$ with chosen points at bounded rescaled distance from the base, the set of points represented in $S_n$ is complete. Indeed, pass from a Cauchy sequence to a subsequence with successive distances less than $2^{-j}$ and choose representatives in $S_n$. For each $j$ take a decreasing sequence of $\omega$-large sets on which the first $j$ successive rescaled distances are at most $2^{1-i}$ at step $i\le j$, also requiring $n\ge j$. At index $n$ use the representative of the $(j+1)$st point for the largest available $j$, and the first representative if none is available. The geometric tail bound gives both bounded distance to the base and convergence to this sequence. This also proves completeness of the whole cone.
+
+\subsection{A nonseparable retract}
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+Write $\Lambda=\{0,1\}^{\mathbb N}$. Disregarding finitely many indices, take $h=h_n$ the largest power of two at most $\min(s_n^{1/8},\psi(s_n)^{1/3})$. Use the box of Section~\ref{sec:boxes} with $2h^2$ axes, indexed by a binary string of length $\log_2 h$, a dyadic interval $B$ of length $1/h$ in $[0,1]$, and a sign. All $k_i$ equal $k=\lceil h\sqrt{s_n}\rceil$. Insert the box in a fixed arc disk of $D_n$ at each $n$. Its capacity per axis divided by $s_n$ tends to infinity. The crossing cost and the distance from the box origin to $D_n$ are both bounded by
+\[
+ O(h^3\sqrt{s_n})=o(s_n),\qquad
+ h^3\sqrt{s_n}\le\psi(s_n)\sqrt{s_n},
+\]
+by Theorem~\ref{thm:braids} and Lemma~\ref{lem:base}. In particular the origin represents the basepoint.
+
+First embed $f=(f_\alpha)$ supported on finitely many $\alpha\in\Lambda$. For each such label take its initial $\log_2 h$ bits, denoted $\alpha|_h$. In the two axes for this prefix and $B$, place the positive and negative parts of the nearest integer to $s_n\int_B f_\alpha$. If two labels collide, use zero at that scale, and truncate any overflow to capacity. For fixed finite data neither exception occurs eventually. For two inputs the absolute difference of signed integers equals the sum of the two differences in absolute value after splitting into parts. Thus the rescaled distance differs by $O_{f,g}(h/s_n)$ from
+\[
+ \sum_\alpha\sum_B\left|\int_B(f_\alpha-g_\alpha)\right|.
+\]
+This tends to $\sum_\alpha\norm{f_\alpha-g_\alpha}_1$ by $L^1$ convergence of dyadic averages, which follows by continuous approximation and contractivity. The embedding extends to $E$ by density and the completeness observation with $S_n$ equal to the respective boxes. In particular the representatives stay in those same boxes.
+
+For a general point represented by $A_n$ take the coordinates of $R(A_n)$ in \eqref{eq:box}. For each $\alpha$ put a signed measure on $[0,1]$ by distributing uniformly on each $B$ the mass
+\[
+ \frac{R_{\alpha|_h,B,+}(A_n)-R_{\alpha|_h,B,-}(A_n)}{s_n}.
+\]
+The total variations are uniformly bounded by the rescaled distance to the box origin. Take weak-star limits along $\omega$ in $C[0,1]^*$ to get finite signed measures $\mu_\alpha(A)$. For any finite $F\subset\Lambda$ its prefixes are eventually distinct. Contractivity of $R$ and lower semicontinuity of the total variation norm therefore give
+\[
+ \sum_{\alpha\in F}\norm{\mu_\alpha(A)-\mu_\alpha(A')}_{\rm TV}
+ \le d_{\mathcal C}(A,A').
+\]
+This proves independence of representatives. Taking the supremum over $F$, and comparing also with the origin, gives the required summability. Pass in each coordinate to the density of the absolutely continuous part with respect to Lebesgue measure. This linear operation has norm at most one, giving a nonexpanding map to $E$.
+
+For an embedded finite input the step densities converge in $L^1$ to the given functions by the same dyadic estimate and rounding bound. Any other fixed label is eventually separated from its support. Hence the map is a left inverse on a dense subset and therefore everywhere. Composing with the embedding proves the theorem.
+\end{proof}
+
+\begin{prop}\label{prop:compact}
+Suppose a subset of the cone admits a simultaneous choice of representatives with at most $M\sqrt{s_n}$ crossings, and for some $a>0$ every pair satisfies
+\[
+ \lim_\omega d_I(A_n,B_n)/s_n\ge a\, d_{\mathcal C}(A,B).
+\]
+Then its closure is compact. The same holds if only the inserted diagrams have this crossing bound and all insertions at each scale are into one common base diagram.
+\end{prop}
+\begin{proof}
+For any finite $\epsilon$-separated set of points, all pairwise $d_I$ distances are at least $a\epsilon s_n/2$ simultaneously on an $\omega$-large set. Lemma~\ref{lem:packing} bounds the cardinality in terms of $M,a,\epsilon$ alone. This gives total boundedness and completeness gives the claim. For the common base use additivity of $I$.
+\end{proof}
+In particular the slowly diverging factor in Theorem~\ref{thm:cone} cannot be replaced with a constant under this uniform lower-bound hypothesis, even on the unit ball. In fact one cannot allow a separate finite constant $M$ for each point of an infinite-dimensional Banach unit ball while keeping a common $a$ and simultaneous representatives. Grouping points by integer bounds on $M$ would cover the closed ball by countably many compact subsets, contradicting the Baire theorem since no compact subset contains a relative open ball.
+
+
+\subsection{A compact retract at the square-root scale}
+The partition construction gives a different limit. Its image in the discrete graph has distances divisible by four, so there is no retraction of the connected graph onto that image when it has more than one point. The following retraction appears after rescaling.
+
+\begin{prop}\label{prop:w}
+For fixed base diagram and scales $4t^2$, every such cone contains the space of probability measures on $[0,1]$ with the $1$-Wasserstein distance as an isometric $1$-Lipschitz retract. Representatives come from the square partitions of Theorem~\ref{thm:braids}, with $O(t)$ added crossings.
+\end{prop}
+\begin{proof}
+Identify the target with the nondecreasing functions $[0,1]\to[0,1]$ modulo equality almost everywhere in $L^1$, via quantile functions. Indeed, for each level any coupling has probability of disagreement of the two superlevel indicators at least the absolute difference of their probabilities. Pairing quantiles achieves equality simultaneously, since both superlevel sets are terminal intervals. Integrating proves the identification. This function space is compact by diagonal subsequence selection on the rationals, convergence at continuity points of the monotone limit and dominated convergence.
+
+Use $k=m=t$ and identify $a$ with the step function of value $a_j/t$ on interval $j$ of the equal subdivision. Formula \eqref{eq:nocancel} identifies the rescaled diagram distance exactly with $L^1$ distance. These grids approximate every target function by taking interval averages and rounding down in units of $1/t$. All diagrams are within $O(t^2)$ moves of the base. Move every $W$ to the left inside $U$ at a cost of at most $4kM$, then cancel inverse letters and remove the last two curls as in Lemma~\ref{lem:base}. The grids therefore give an isometric embedding in the cone.
+
+For $1\le d\le3t$ put $C_d=\bG_d(D(0))-3h_d(0)-h_{d+1}(0)$, including the common base in $D(0)$. On an arbitrary diagram $D$ set
+\[
+ z_d=\clip_{[0,t]}((\bG_d(D)-C_d)/4),\qquad
+ Q_z(v)=\#\{d:z_d>t-v\}\quad(0<v<t).
+\]
+The vector $z$ is $1/4$-Lipschitz for the unscaled distance. The map $z\mapsto Q_z$ is nonexpanding into $L^1(0,t)$ by integrating the differences of the individual indicators. Form
+\[
+ B_z(v)=\clip_{[0,t]}(Q_z(v)-t-\lfloor v\rfloor).
+\]
+Rearrange $B_z$ in increasing order, substitute $v=tx$ and divide its values by $t$. Rearrangement is nonexpanding by the same superlevel-set comparison. Thus the map to the target is nonexpanding for distance divided by $4t^2$.
+
+On $D(a)$ the input vector is $z_d=(3h_d(a)+h_{d+1}(a))/4$. Its $\ell^1$ distance to $h(a)$ is $t/4$ by telescoping. With $h(a)$ in place of $z$, for $j-1<v<j$ the count $Q_h(v)$ is exactly $u_j=t+j-1+a_j$. This gives the prescribed step function exactly. The actual error is at most $1/(4t)$. Compactness gives a target-valued ultralimit, and the error estimate gives a left inverse.
+\end{proof}
+
+\subsection*{Further questions}
+The move counts in Theorem~\ref{thm:product} determine neither the positions of the moves nor the intervening diagrams. It would be interesting to characterize the ambient intervals between points of these products. Another question is whether the order $r\sqrt L$ in Theorem~\ref{thm:cost} persists without the hypothesis on $d_I$. A more efficient construction would have to exploit distances that the formal linking-number changes fail to detect.
+
+\clearpage
+\section*{Declaration on the use of AI}
+OpenAI's ChatGPT and Codex were used in developing the mathematical constructions and proofs, searching and comparing the literature, writing and running finite checks, reviewing arguments, and drafting and editing this manuscript. The reviews included AI-assisted attempts to find counterexamples. The finite checks are supplementary to the proofs. No independent human verification is claimed.
+
+
+\begin{thebibliography}{HHSY}
+\setlength{\itemsep}{3pt}
+\bibitem[AB]{AB}
+J.~Ayala Hoffmann and F.~Bauermeister,
+\emph{Gordian diagrams and energy on the Reidemeister graph},
+\arx{2612.39631} (2026).
+
+\bibitem[BC]{BC}
+A.~Barbensi and D.~Celoria,
+\emph{The Reidemeister graph is a complete knot invariant},
+Algebr. Geom. Topol. \textbf{20} (2020), 643--698.
+\href{https://doi.org/10.2140/agt.2020.20.643}{doi:10.2140/agt.2020.20.643}.
+
+\bibitem[K3]{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman,
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{preliminary version} (2026), Problem~1.76, recorded by M.~Lackenby.
+
+\bibitem[HKN]{HKN}
+J.~Hass, A.~Kalka and T.~Nowik,
+\emph{Complexity of relations in the braid group},
+\arx{0906.0137} (2009).
+
+\bibitem[HN1]{HN}
+J.~Hass and T.~Nowik,
+\emph{Invariants of knot diagrams},
+Math. Ann. \textbf{342} (2008), 125--137. \arx{0708.2509}.
+
+\bibitem[HN2]{HNq}
+J.~Hass and T.~Nowik,
+\emph{Unknot diagrams requiring a quadratic number of Reidemeister moves to untangle},
+Discrete Comput. Geom. \textbf{44} (2010), 91--95. \arx{0711.2350}.
+
+\bibitem[HH]{HH}
+C.~Hayashi and M.~Hayashi,
+\emph{The minimal sequence of Reidemeister moves bringing the diagram of $(n+1,n)$-torus knot to that of $(n,n+1)$-torus knot},
+\arx{1003.1349} (2010).
+
+\bibitem[HHSY]{HHSY}
+C.~Hayashi, M.~Hayashi, M.~Sawada and S.~Yamada,
+\emph{Minimal unknotting sequences of Reidemeister moves containing unmatched RII moves},
+\arx{1011.3963} (2010).
+\href{https://doi.org/10.1142/S021821651250099X}{doi:10.1142/S021821651250099X}.
+
+\bibitem[O]{O}
+M.~Ozawa, \emph{Ropelength-filtered Reidemeister graphs},
+\arx{2605.03350v4} (2026).
+\end{thebibliography}
+\end{document}

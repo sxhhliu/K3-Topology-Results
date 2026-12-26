@@ -1,0 +1,902 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=5.75in,textheight=8.62in,centering,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{164F66}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={},pdfcreator={LaTeX},pdftitle={Disk surgery on four-valent graphs and a sharp three-face threshold}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sg}{\Sigma_g}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\SL}{\operatorname{SL}}
+
+\newcommand{\zeroX}{\X_{g,F}^{0}}
+\newcommand{\Hh}{H_1(\Sg;\F)}
+\newcommand{\med}{\mathrm M}
+\newcommand{\iso}{\simeq}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title[Disk surgery on four-valent graphs]{Disk surgery on four-valent graphs\\ and a sharp three-face threshold}
+\begin{document}
+\begin{abstract}
+We study disk surgeries on cellular four-valent graphs up to isotopy
+on a fixed closed oriented surface of positive genus. For graphs whose
+total mod-two homology class vanishes, two faces give infinitely many
+isolated vertices of the surgery graph, whereas every fixed number of
+faces at least three gives a single component. The key step realizes
+a change of spanning tree on a marked surface spine by surgeries on
+medial graphs with three faces. Inserting a small loop induces a
+surjection on components from each level with at least two faces to
+the next. Together with the unicellular theorem of Salter and Sane
+and a direct torus argument, this gives a classification by mod-two
+homology for every fixed face number at least three in genus one
+and in every genus at least three.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Salter asks in Problem~2.13 of the \emph{K3} list~\cite[pp.~94--95]{k3}
+when two isotopy classes of graphs embedded in a surface are related
+by surgeries. A surgery joins two intervals of the graph across a disk
+face and exchanges the two pairs of opposite sides of the resulting
+rectangle. Even if every complementary region is a disk initially, the
+operation can produce an annulus. A second difficulty comes from the
+marking. A change of coordinates on the surface can preserve the entire
+combinatorial description of a graph while changing its surgery class.
+
+Fix a closed connected oriented surface $\Sg$ of genus $g\geq 1$.
+Write $\Mod(\Sg)$ for its orientation-preserving mapping class
+group. An embedding is cellular if every complementary component
+is an open disk. The vertices of $\X_{g,F}$ are ambient isotopy
+classes of connected four-valent graphs in $\Sg$ whose complement
+consists of exactly $F$ open disks.
+The graphs are unlabelled. Loops, multiple edges, monogons and bigons
+are allowed. The edges of $\X_{g,F}$ are surgeries with cellular
+target, as specified in Section~\ref{sec:disk}. In particular, every
+graph along a path has exactly
+\begin{equation}\label{eq:counts}
+       V=2g+F-2\quad\text{vertices and}\quad E=2V\quad\text{edges}.
+\end{equation}
+Write $\X_{g,F}^a$ for the subgraph with prescribed total edge class
+\[
+         z(G)=\Big[\sum_{e\in E(G)} e\Big]=a\in\Hh .
+\]
+This class is invariant under surgery. Its zero fiber consists precisely
+of graphs admitting a checkerboard coloring of the faces.
+
+\begin{theorem}[Three-face threshold]\label{thm:zero}
+For every $g\geq 1$, the graph $\zeroX$ is empty for $F=1$ and
+consists of infinitely many isolated vertices for $F=2$.
+For each $F\geq 3$ it is nonempty and connected.
+\end{theorem}
+
+At two faces distinct checkerboard graphs cannot be joined by
+cellular surgeries. After inserting a curl into each, all lie in a
+single component, including every mapping class translate. In fact, the stabilizer in $\Mod(\Sg)$ of
+a two-face zero-class component is finite, whereas the stabilizer
+of the three-face zero-class component is all of $\Mod(\Sg)$.
+
+A \emph{curl} is inserted by replacing a short arc of an edge inside
+a disk by an arc with one transverse double point bounding a small
+monogon. We regard the double point as a vertex. Insertion increases
+both $V$ and $F$ by one. It is an auxiliary operation used to compare
+different surgery graphs.
+
+\begin{theorem}[Stabilization]\label{thm:stab}
+Insertion of one curl defines a map on components
+\[
+  s_F\colon \pi_0(\X_{g,F})\longrightarrow \pi_0(\X_{g,F+1}).
+\]
+This map is $\Mod(\Sg)$-equivariant and preserves $z$.
+It is surjective for $F\geq 2$. The image of $s_1$ consists of
+all components with nonzero total edge class.
+\end{theorem}
+
+Sane~\cite{sane} developed surgery on unicellular collections.
+Salter and Sane~\cite[Theorem~A]{saltersane} proved connectivity in
+each mod-two class for the marked unicellular problem in genus at
+least three. Stabilization transports this result to every face
+number. Theorem~\ref{thm:zero} supplies the class which is inaccessible
+from the unicellular problem.
+
+\begin{corollary}\label{cor:classification}
+Let $g=1$ or $g\geq 3$. Every nonzero fiber of $\X_{g,F}$ is
+nonempty and connected for every $F\geq 1$. In particular,
+\[
+ \big|\pi_0(\X_{g,F})\big|=
+ \begin{cases}
+  2^{2g}-1 & F=1,\\
+  \aleph_0 & F=2,\\
+  2^{2g}   & F\geq 3 .
+ \end{cases}
+\]
+For $F\geq 3$ the component map given by $z$ is an equivariant
+bijection onto $\Hh$.
+\end{corollary}
+
+Both theorems include genus two. We leave connectivity of the
+nonzero fibers in that genus open here. We also distinguish two
+readings of the surgery question. A sequence of forward surgeries
+starting and ending at cellular graphs can never leave the cellular
+locus (Proposition~\ref{prop:forward}). If one formally reverses
+arrows with noncellular target, the answer changes already on the
+torus (Section~\ref{sec:symmetric}).
+
+\subsection*{The role of the third face}
+A checkerboard graph with two faces is the medial graph of a bouquet
+of $2g$ loops with disk complement. With three faces one may choose
+the coloring so that the associated graph has two vertices and one
+face. Contracting an edge between its vertices gives a bouquet.
+A single surgery implements this contraction on the medial graph.
+The medial vertex corresponding to the contracted edge survives
+as the vertex of a curl. Two different
+contractions of the same embedded graph then give a two-step path
+between curled medial graphs. The point is to obtain enough such
+pairs on the \emph{fixed} surface. We do this by changing spanning
+trees along a path of marked trivalent spines. The construction uses
+only the connectivity of the marked fatgraph complex described
+in~\cite[Sections~2.1--2.2]{bene}.
+
+\subsection*{Relation with quadrangulations}
+The dual of $G$ is a quadrangulation with $F$ vertices and $2V$ edges,
+possibly with repeated incidences. The parity of the length of a
+closed dual walk is its mod-two intersection with $z(G)$. This
+identifies the relevant cycle parity with the Poincar\'e dual of
+$z(G)$. In particular, the dual is bipartite in the zero class.
+Nakamoto and Ota~\cite{ota1,ota2} study diagonal transformations up
+to isotopy for sufficiently large simple quadrangulations
+(see also~\cite[Section~6]{nakamoto}). At $F=2,3$ even the edge count
+precludes simplicity. In a checkerboard surgery one color loses
+a face and the other gains one, as the disk calculation below shows.
+
+Funar's classification of marked surface cubications under cubical
+flips~\cite[Theorem~2.1]{funar} involves a mod-two class and the
+parity of the number of squares. That move system permits changes
+of size. See also Suzuki~\cite{suzuki} for flips of simple
+quadrangulations and Korablev~\cite{korablev} for moves allowing
+subdivision. Here we require a path of rectangle exchanges with the
+same number of vertices at every step. The isolated vertices of
+Theorem~\ref{thm:zero} illustrate why endpoint invariants for a
+larger move system alone cannot give such a path.
+
+\section{Disk surgery and the complement}\label{sec:disk}
+
+Choose an embedded rectangle $R$ meeting the graph in exactly two
+opposite sides, called the attaching intervals. They are disjoint
+compact intervals in edge interiors. We allow two intervals of the
+same edge. The interior of $R$ lies in a single disk face, the
+\emph{source}. Delete the interiors of the attaching intervals and
+insert the other two sides, rounding corners. For repeated
+incidences we specify actual intervals and sides of approach.
+No circle created by the move is discarded.
+
+Use the compact complement obtained by removing the interior of
+a thin regular neighborhood of the graph. Thus a disk face is a
+genuine disk before its boundary is mapped to the graph. Cut the
+source disk along the core of $R$ joining the attaching intervals.
+At each attaching interval the incidence on the other side of the
+graph will be called its \emph{back}. Locate both backs in the
+complement \emph{after} this cut.
+
+\begin{lemma}[Disk test]\label{lem:disk}
+Starting from a cellular graph, surgery has cellular target if and
+only if the two backs lie in distinct components after the cut.
+Every such surgery has a reverse surgery with disk source.
+\end{lemma}
+
+\begin{proof}
+The cut splits the source into two disks. The remaining change of
+the compact complement consists of attaching a band between the
+two back intervals. Indeed the sides formerly in the graph become
+the passages into the band, and the new graph sides bound it.
+Two different disks become one disk. A band on a single disk gives
+an annulus, since the surface is orientable. This description also
+works for backs on the old source, using their positions in the
+cut disk. In the first case the inverse rectangle crosses the
+merged disk. A cellular target is automatically connected, since
+attaching disks along connected boundary circles cannot join
+components of a graph. In our positive-genus setting the graph has
+vertices, so no separate vertex-free circle can survive this test.
+\end{proof}
+
+\begin{proposition}\label{prop:forward}
+Every forward sequence of disk surgeries between cellular graphs
+stays cellular. Its face number is constant.
+\end{proposition}
+
+\begin{proof}
+For the compact complement $C$ put
+$b(C)=\dim H_1(C;\F)=|\pi_0(C)|-\chi(C)$. Each component has
+boundary. The cut increases both $\chi$ and the component count
+by one. The band decreases $\chi$ by one and decreases the component
+count by either one or zero. Thus $b$ is nondecreasing, even for
+disconnected intermediate graphs. It vanishes precisely when $C$
+is a union of disks. The assertion follows since $\chi(C)$ stays
+constant.
+\end{proof}
+
+The sum of the edges is a cycle over $\F$ by even valence. Its change
+under a surgery is the boundary of $R$ after subdivision. For a
+cellular graph this cycle bounds exactly when the faces can be
+assigned coefficients in $\F$ whose sum across every edge is one,
+by the cellular boundary formula. These coefficients give the two
+colors. When such a coloring exists both colors occur. In particular,
+$\X_{g,1}^{0}$ is empty. In a checkerboard surgery the backs lie in
+faces of the color opposite to the source. They must be distinct,
+and the two new source disks and the merged disk inherit their
+respective colors. Consequently no vertex of $\X_{g,2}^{0}$ admits
+a cellular surgery.
+
+\subsection*{Corners}
+A dart is an edge directed from one of its ends. Let $\alpha$
+reverse darts and let $\sigma$ rotate the outgoing darts at each
+vertex counterclockwise. Then $\phi=\sigma\alpha$ traces faces on
+the right. For two darts $a,b$ on the source boundary belonging
+to different edges, surgery at these occurrences gives
+\begin{equation}\label{eq:trans}
+       \alpha'=(a\ b)\alpha(a\ b).
+\end{equation}
+Indeed the initial part of $a$ is joined to the terminal part of $b$
+and conversely. This formula will always be used with a specified
+rectangle satisfying the disk test.
+
+\begin{lemma}\label{lem:corner}
+Suppose $G$ has no monogon. If $F\geq 3$, or if $F=2$ and
+$z(G)\ne 0$, then there exists a cellular surgery on $G$ that creates a monogon.
+\end{lemma}
+
+\begin{proof}
+At a corner take successive darts $a,b=\phi(a)$. They are distinct,
+and $b=\alpha(a)$ would force $\sigma(b)=b$. A short rectangle
+cutting off the corner gives the pair $(b,\alpha(a))$, so that
+$\phi'(b)=b$. Neither back is in the little corner disk. Hence the
+test is exactly that the two sectors flanking the chosen sector
+belong to different faces, even if one of them belongs to the source.
+
+If this fails at every corner, each vertex has cyclic sector labels
+$A,B,A,B$, possibly with $A=B$. All incident edges then have the
+same unordered pair of side labels. This pair agrees at the two
+ends of every edge, so connectedness propagates it to the entire
+graph. There are at most two faces, and if there are two, their
+labels give a checkerboard coloring. Both cases contradict the
+hypotheses.
+\end{proof}
+
+\section{Transporting a curl}\label{sec:lift}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.97,line width=.86pt,line cap=round,
+  every node/.style={font=\small}]
+\foreach \j in {0,1,2}{
+ \begin{scope}[xshift=\j*4.5cm]
+ \coordinate (A) at (-.49,-.36);
+ \coordinate (B) at (.49,.36);
+ \draw[gray!75,line width=.43pt] (0,0) circle(1.32);
+ \foreach \i in {0,1,2,3}{
+   \coordinate (E\i) at ({90*\i}:1.32);
+   \node at ({90*\i}:1.60) {$P_{\i}$};}
+ \draw (E0)--(B)--(A)--(E3);
+ \fill (A) circle(1.9pt) (B) circle(1.9pt);
+ \ifnum\j=0
+   \draw (E2)--(A) .. controls (-.45,.16) and (-.63,.77) .. (E1);
+   \draw[fill=ink!15] (B) .. controls (.8,1.21) and (-.52,.74) .. (B);
+ \else
+   \draw (E1)--(B);
+   \ifnum\j=1
+    \draw (E2)--(A);
+    \draw[fill=ink!15] (A) .. controls (-.57,.37) and (-.22,.6) .. (B)--cycle;
+   \else
+    \draw (B) .. controls (-.18,.75) and (-.88,.31) .. (E2);
+    \draw[fill=ink!15] (A) .. controls (-.85,.37) and (-1.32,-.76) .. (A);
+   \fi
+ \fi
+ \end{scope}}
+\foreach \x/\lab in {2.25/{(4,1)},6.75/{(5,2)}}{
+ \draw[-{Stealth},ink] (\x-.40,.47)--(\x+.40,.47);
+ \node[above] at (\x,.50) {$\lab$};}
+\end{tikzpicture}
+\caption{A passage from arm $0$ to arm $3$. The $P_i$ are fixed
+boundary ports. Arrow labels are the attaching darts in the proof.
+The shaded disk is first a monogon, then a bigon, then a monogon
+at the other vertex.}\label{fig:pass}
+\end{figure}
+
+A monogon can be reduced by deleting its loop and smoothing the
+bivalent vertex left behind. In the applications there is another
+vertex. A neighborhood of the closed monogon and short outgoing
+arms is a disk, and reduction replaces its contents by a single
+arc between the two boundary ports. It gives a cellular graph
+with one fewer face and the same class $z$. In particular it
+inverts curl insertion up to isotopy.
+
+\begin{lemma}\label{lem:transport}
+All single-curl insertions into a fixed embedded graph $G$ lie in
+one component of $\X_{g,F+1}$. Each change of side or completed
+passage past a vertex reduces at its two ends to the same marked
+graph.
+\end{lemma}
+
+\begin{proof}
+All labels in the following computations denote local darts.
+Boundary ports of the supporting disk are distinct even if the
+arms are connected to one another outside it.
+
+\smallskip\noindent
+\emph{Changing sides.}
+Give the curl vertex cyclic order $(4,5,6,7)$, with loop $(4,5)$,
+and write $\alpha(6)=0$. The face segment $4,6$ permits the short
+corner surgery on $(4,6)$. Its backs are $5$, the monogon, and
+$0$, outside that monogon. The new pairs are $(4,0)$ and $(6,5)$.
+The port formerly reached through $6$ is now reached through $4$,
+and the port through $7$ is fixed. In the old cyclic order the
+loop lies between $7$ and $6$ going counterclockwise, and in the
+new order between $4$ and $7$. Thus the side has changed. Both
+reductions join the same ports by an arc.
+
+\smallskip\noindent
+\emph{Passing a vertex (Figure~\ref{fig:pass}).}
+Give the central vertex cyclic order $(0,1,2,3)$ and the curl
+vertex order $(4,5,6,7)$. The internal pairs are $(0,6),(4,5)$,
+and the exterior ports of the old arms $0,1,2,3$ are reached
+through $7,1,2,3$, respectively. Use a thin collar of the boundary
+segment $4,6,1$ for a surgery on $(4,1)$. The back $5$ is in
+the monogon and the other back is outside it. The resulting pair
+$(1,5)$ gives a bigon with boundary cycle $(6,1)$. Now $5,2$
+are successive darts. Operate on $(5,2)$. Its first back $1$
+is in the bigon. The mate of $2$ cannot be $1$ or $6$, which
+are paired to $5$ and $0$. Thus both operations pass the disk
+test. The second creates a monogon with loop $(1,2)$ at the old
+central vertex.
+
+The two transpositions in~\eqref{eq:trans} send the old port labels
+$7,1,2,3$ to $7,4,5,3$, even if two ports are joined outside.
+After reducing that monogon, the former curl vertex is the center.
+Its darts $4,5,6,7$ now lead to the old ports $1,2,3,0$, in this
+order. In particular the curl has moved from arm $0$ to arm $3$.
+Both operations take place in a disk thickening the original
+monogon disk, the connecting edge and the short arms. The reduced
+stars have identical cyclically ordered ends on its boundary,
+so they are isotopic relative to that boundary. The same relative
+statement holds for the arcs in the side change.
+
+One can move along an edge by isotopy. Using the side change to
+choose the local configuration, the two-surgery passage just described or its reverse
+reaches an adjacent arm. Iterating reaches all arms, and hence all
+edges by connectedness.
+\end{proof}
+
+\begin{remark}\label{rem:intermediate}
+A curl need not exist halfway through a passage. On the torus take
+$\sigma=(0\,1\,2\,3)(4\,5\,6\,7)$ and
+$\alpha=(0\,6)(4\,5)(1\,3)(2\,7)$. After the first surgery on
+$(4,1)$ the face cycles are $(0\,7\,3\,5\,2\,4)$ and $(6\,1)$.
+Neither is a monogon. We use reductions only at the ends of a
+completed passage.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stab}]
+Given a rectangle realizing $G\to G'$, first transport the curl
+to an open segment of an edge retained by the surgery. Such a segment
+exists even for two attaching intervals on one edge. Choose the
+small disk of insertion disjoint from the rectangle. If the curl
+cuts off a monogon from the source, the rest of the source is still
+a disk containing the interior of the rectangle. Performing the
+same replacement now yields $G'$ with a curl on the retained segment.
+This is cellular. Lemma~\ref{lem:transport} allows arbitrary choices
+of curl at each end. Concatenation lifts every path, proving
+well-definedness on components. Insertion is local and natural
+under homeomorphisms, giving preservation of $z$ and equivariance.
+
+At level $F+1\geq 3$ every component contains a graph with a
+monogon by Lemma~\ref{lem:corner}. Reduction gives a preimage.
+At level two this argument works for every nonzero class, and
+level one has no zero class. All actual steps of the lifted paths
+are surgeries at the higher level.
+\end{proof}
+
+\section{A contraction on a medial graph}\label{sec:med}
+
+Choose a checkerboard coloring. Place a vertex in each black disk
+and at each crossing join its two black sectors by an edge. In each
+disk the incident ends are arranged as a star in the order of their
+boundary occurrences. The resulting black \emph{Tait graph} $B$
+has one complementary disk per white face, as is seen by thickening
+the stars and the connecting strips. In particular $B$ is connected.
+Its medial graph $\med(B)$ has a vertex at each edge midpoint and
+an edge around each corner of $B$, joining consecutive midpoints.
+The stars and strips may be chosen so that $\med(B)$ recovers the
+given graph up to isotopy. Conversely, for a cellular $B$ with at
+least one edge the vertex and face disks color $\med(B)$.
+
+For two faces in the zero class we obtain a one-vertex one-face
+graph $A$, necessarily a bouquet of $2g$ loops. For three faces
+choose the coloring with two black disks. Then $B$ has two vertices,
+$2g+1$ edges and a single face. A nonloop edge $e$ of $B$ can be
+contracted inside a disk thickening it and its endpoints, giving a
+bouquet $B/e$ on the same surface. Write $G^+$ for any graph
+obtained from $G$ by a single curl insertion.
+
+\begin{lemma}\label{lem:med}
+Let $B$ be a two-vertex one-face graph on $\Sg$ and let $e$ join
+its vertices. A single cellular surgery takes $\med(B)$ to
+$\med(B/e)^+$ for some choice of curl. The identification holds
+up to ambient isotopy on $\Sg$.
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.95, line width=.85pt,line cap=round,
+ every node/.style={font=\small}]
+\begin{scope}
+\fill[ink!18] (-1.43,.95)--(0,0)--(-1.43,-.95)--cycle;
+\fill[ink!18] (1.43,.95)--(0,0)--(1.43,-.95)--cycle;
+\draw (-1.43,.95)--(1.43,-.95) (-1.43,-.95)--(1.43,.95);
+\fill (0,0) circle(1.8pt);
+\draw[ink,dashed,line width=1.15pt] (-.76,-.505)--(.76,-.505);
+\node at (-1.04,0) {$B_1$};
+\node at (1.04,0) {$B_2$};
+\node at (-.59,.68) {$h_0$};
+\node at (.59,.68) {$k_1$};
+\node at (-1.46,-.62) {$h_1$};
+\node at (1.46,-.62) {$k_0$};
+\node at (0,-1.3) {white corner};
+\end{scope}
+\draw[-{Stealth}] (1.84,0)--(2.74,0);
+\begin{scope}[xshift=4.6cm]
+\fill[ink!18] (-1.43,.95)--(0,0)--(1.43,.95)--(1.43,-.95)
+ .. controls (.73,-.5) and (-.73,-.5) .. (-1.43,-.95)--cycle;
+\draw (-1.43,.95)--(0,0)--(1.43,.95);
+\draw[fill=white] (0,0) .. controls (-.92,-.61) and (.92,-.61) .. (0,0);
+\fill (0,0) circle(1.8pt);
+\draw (-1.43,-.95) .. controls (-.73,-.5) and (.73,-.5) .. (1.43,-.95);
+\node at (0,-1.3) {after surgery};
+\end{scope}
+\draw[-{Stealth},dashed] (6.46,0)--(7.36,0);
+\begin{scope}[xshift=9.2cm]
+\fill[ink!18] (-1.43,.95) .. controls (-.73,.5) and (.73,.5) ..(1.43,.95)
+ --(1.43,-.95).. controls (.73,-.5) and (-.73,-.5) ..(-1.43,-.95)--cycle;
+\foreach \u in {1,-1}{
+\draw (-1.43,\u*.95) .. controls (-.73,\u*.5) and (.73,\u*.5) .. (1.43,\u*.95);}
+\node at (0,-1.3) {after reduction};
+\end{scope}
+\end{tikzpicture}
+\caption{The midpoint of $e$. The shaded sectors belong to distinct
+black disks $B_1,B_2$. The dashed segment is the core of the
+rectangle. Only the solid arrow is a surgery. The four local
+strands may meet again outside this picture.}\label{fig:med}
+\end{figure}
+
+\begin{proof}
+Use the white corner at the midpoint of $e$ indicated in
+Figure~\ref{fig:med}. We check the attaching edges and the resulting
+connections, including the case of a leaf.
+
+On $B$ let $\alpha$ reverse darts and take $\rho$ to be the
+\emph{clockwise} vertex order. The darts of $\med(B)$ can be
+indexed by $x_0,x_1$ for darts $x$ of $B$. Around the midpoint of
+an edge with ends $h,k=\alpha h$ take the counterclockwise order
+$(h_0,h_1,k_0,k_1)$, with $h_0,h_1$ adjacent to the vertex disk
+of $h$. Following a corner clockwise around that disk pairs
+$x_1$ with $(\rho x)_0$. Thus the medial rotation $\sigma$ and
+pairing $m$ satisfy
+\[
+ \begin{array}{ll}
+ \sigma(x_0)=x_1, &\sigma(x_1)=(\alpha x)_0,\\
+ m(x_0)=(\rho^{-1}x)_1, & m(x_1)=(\rho x)_0.
+ \end{array}
+\]
+In particular $\sigma m$ takes $x_1$ to $(\rho x)_1$ and $x_0$
+to $(\alpha\rho^{-1}x)_0$. The subscripts $1$ and $0$ distinguish
+the black and white boundary walks.
+
+For the chosen $e$ write the two cycles of $\rho$ as
+$(h,U)$ and $(k,W)$ with $U=(u_1,\ldots,u_r)$ and
+$W=(w_1,\ldots,w_t)$. Here $r+t=4g$. The darts
+$d=(\rho h)_0$ and $b=k_0$ are successive on the white face.
+They are distinct since $h,k$ are at different vertices, and
+$m(d)=h_1\ne b$. Their backs $h_1$ and $(\rho^{-1}k)_1$ are in
+different black disks. The short corner surgery therefore passes
+Lemma~\ref{lem:disk}. Formula~\eqref{eq:trans} pairs $k_0$ with
+$h_1$, yielding a white monogon. The remaining darts at this
+vertex are $h_0,k_1$.
+
+Reduce the monogon for identification. When $r,t>0$ the surgery
+has connected $(u_1)_0$ to $(w_t)_1$, and smoothing connects
+$(u_r)_1$ to $(w_1)_0$. These are precisely the two new corners of
+the contracted cyclic order $(U,W)$. If $r=0$ then $d=h_0$, now
+paired to $(w_t)_1$, so smoothing gives $(w_t)_1$ paired to
+$(w_1)_0$. If $t=0$ the surgery pairs $k_1$ to $(u_1)_0$, and
+smoothing gives $(u_r)_1$ paired to $(u_1)_0$. The two lists
+cannot both be empty. Every other pairing away from the removed
+darts agrees with the contracted order.
+
+For the marking, take a disk $D$ thickening the two endpoint stars
+and the edge $e$, stopping all other arms short of their midpoints.
+Its core is a tree. All other medial vertices are outside $D$.
+Realize $B/e$ by one star in this same disk. Along each other
+edge strip let the medial strands run parallel to its sides from
+the midpoint to the same ports on $\partial D$ in both pictures. The reduced graph and
+$\med(B/e)$ agree outside $D$. Inside they consist of proper disjoint
+arcs, with no closed component by the preceding computation. Their
+boundary matchings agree, including when arms are joined to one
+another outside $D$. Two such arc systems are isotopic relative
+to the boundary, by successively matching outermost arcs. Extending
+this isotopy by the identity proves the marked assertion.
+\end{proof}
+
+\section{Common expansions on a marked surface}\label{sec:trees}
+
+A \emph{bouquet} in this section always has one face on $\Sg$.
+Call a pair of bouquets related by a common expansion if they are
+isotopic to $B/e$ and $B/f$ for a single embedded two-vertex
+one-face graph $B$ and two edges $e,f$ joining its vertices.
+
+\begin{proposition}\label{prop:trees}
+Any two bouquets on $\Sg$ are joined by a finite sequence of
+common expansions, up to isotopy.
+\end{proposition}
+
+\begin{proof}
+We first describe how spanning trees remove the choices in passing
+from a one-face graph $G$ to a bouquet. Contracting a forest in $G$
+means replacing a disk neighborhood of each tree component by a
+star with the same boundary ports. This preserves the thickened
+graph up to isotopy, hence also the number of faces. A star with
+prescribed ports in a disk is unique up to isotopy relative to the
+boundary. In particular one can contract a forest in stages, using
+nested neighborhoods, with the same marked result.
+
+\smallskip\noindent
+\emph{Changing the tree.}
+Each spanning tree $T$ gives a bouquet $G/T$. For an exchange
+$T'=T-e+f$, the spanning forest $K=T-e$ has two components.
+In $B=G/K$ both $e$ and $f$ join the two vertices and
+\[
+                 G/T\iso B/e,\qquad G/T'\iso B/f .
+\]
+Here and below $\iso$ denotes ambient isotopy. Any two trees are
+related by such exchanges. Indeed, add an edge of the desired
+tree that is missing from the current tree and delete an edge on
+the resulting cycle that is absent from the desired tree. Each
+step increases the number of common edges.
+
+\smallskip\noindent
+\emph{Changing the spine.}
+We use the following standard marked version of Whitehead
+connectivity, in the form described by Bene~\cite[Sections~2.1--2.2]{bene}.
+On a genus $g$ surface with one boundary component, take bordered
+trivalent fatgraph spines with a single tail ending at a fixed
+boundary point $q$. The vertices are marked by isotopy classes
+of embeddings. Any two such spines are joined by Whitehead moves
+on nontail edges. Indeed these graphs and moves are the vertices
+and edges of the marked dual fatgraph complex, which is homotopy
+equivalent to Teichm\"uller space. A move contracts an edge and
+resolves the four-valent vertex the other way in a disk. The
+contracted edge is a nonloop. A loop at a trivalent vertex would
+give a separate boundary cycle on one side.
+
+Given the two bouquets, take a small closed disk $\Delta$ disjoint
+from both and put $S=\Sg\setminus\operatorname{int}\Delta$.
+Choose $q\in\partial S$ and the auxiliary boundary basepoint
+$p\ne q$ of~\cite{bene} in common. For each bouquet, its cut-open
+complement in $S$ is an annulus. Join $q$ to a corner at the
+vertex by a tail cutting this annulus to a disk. Expand the star
+at the vertex to a planar trivalent tree respecting all the
+ports, including the tail. This gives two marked bordered spines
+in the same $S$.
+
+Take a Whitehead path between them and cap by the original disk
+$\Delta$ throughout. Keep the tail as a leaf edge, forgetting
+the distinguished boundary points. Each capped graph has a
+regular neighborhood of genus $g$ with one boundary circle,
+hence disk complement in $\Sg$. Isotopies of the spines give
+isotopies after capping, which extend to ambient isotopies.
+At either end, contracting the expansion tree together with
+the tail recovers the initial bouquet there. Indeed the star
+can be restored in its original vertex disk, with the unused
+tail neighborhood free of other edges.
+
+For a single move the two capped graphs $G,G'$ have a common
+contraction $C=G/d=G'/d'$ up to isotopy, since the move is
+performed relative to the boundary of its disk. Choose any
+spanning tree $L$ of $C$. Its edges lifted to $G$ together
+with $d$ form a spanning tree, and likewise for $G'$ and $d'$.
+In both cases the lifted subgraph is connected with one fewer
+edge than vertices. Both trees yield the same marked bouquet
+$C/L$ by contraction in stages. Change trees by exchanges on
+each successive graph to join these choices to one another and
+to the prescribed endpoint trees. This proves the proposition
+without changing the marking of the surface.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero}]
+The one-face exclusion and two-face isolation were proved in
+Section~\ref{sec:disk}. The usual cut system from a $4g$-gon
+gives a bouquet, and its medial graph gives a two-face vertex.
+The stabilizer of any cellular graph in $\Mod(\Sg)$ is finite.
+Indeed choose graph-preserving representatives. Only finitely many
+dart permutations occur. The quotient of two representatives
+inducing the same permutation can be isotoped to fix every edge
+pointwise by isotopy extension. It then fixes all sides, and the
+Alexander trick on the cut-open disks finishes the isotopy to the
+identity. Since $\Mod(\Sg)$ is infinite, even one such orbit gives
+infinitely many isolated vertices.
+
+At three faces every zero-class graph is $\med(B)$ as in
+Lemma~\ref{lem:med}. Since $B$ is connected it has a nonloop edge,
+so one step reaches a curled bouquet medial. For any common
+expansion, the same lemma gives actual surgery edges
+\[
+        \med(B/e)^+\ \longleftrightarrow\ \med(B)\
+                     \longleftrightarrow\ \med(B/f)^+ .
+\]
+Lemma~\ref{lem:transport} joins the possibly different choices of
+curl at consecutive ends. Proposition~\ref{prop:trees} now proves
+connectivity at three faces. Each step uses exactly $2g+1$ vertices.
+Repeated insertion gives nonemptiness at all higher levels, and
+Theorem~\ref{thm:stab} gives connectivity by induction. The
+surjectivity restricts to the zero class since $s_F$ preserves $z$.
+\end{proof}
+
+\section{Nonzero classes}\label{sec:nonzero}
+
+We give the details needed to pass from the one-face theorem
+to Corollary~\ref{cor:classification}, including the low-genus
+conventions.
+
+\subsection*{Existence and the one-face input}
+In the vertex disk of a bouquet replace the $4g$-armed star by a
+plane tree with $4g$ boundary ports and all internal vertices of
+valence four. For example, start with a four-armed star and replace
+a terminal arm by a fork with three terminal arms $2g-2$ times.
+Fit the ports in cyclic order. The neighborhood is unchanged and
+the resulting graph is four-valent and unicellular. Its class is
+nonzero. The mapping class group acts transitively on the nonzero
+vectors of $\Hh$. Indeed in an integral symplectic basis a nonzero
+binary vector lifts to a primitive integral vector by taking entries
+zero or one. Such a vector is represented by a nonseparating simple
+closed curve~\cite[Proposition~6.2]{fm}, and any two such curves are
+related by a change of coordinates. This gives all nonzero classes
+for every $g$.
+
+For $g\geq 3$ we apply Salter and Sane~\cite[Theorem~A]{saltersane}.
+Their topological surgery graph uses embedded graphs up to isotopy,
+with regular four-valent unicellular graphs as collections. Their
+cut and regluing in the complementary disk, including the prescribed
+order for two intervals on one edge, gives rectangles allowed here
+\cite[Section~2, Figure~2 and Remark~2.5]{saltersane}. Only this
+inclusion of their moves is needed.
+
+For clarity, the minimal-position description of unicellular
+collections imposes no further restriction in this application.
+For $g\geq 2$ give the cut-open face the metric of a regular
+right-angled hyperbolic $(8g-4)$-gon and identify paired sides
+by isometries according to the given embedding. The four angles
+at each vertex sum to $2\pi$. Thus opposite continuation at the
+vertices gives closed geodesics on the marked surface. Following
+these continuations uses each edge once in the entire collection,
+so there are no iterates or duplicate geodesics. Distinct crossing
+lifts have alternating endpoints at infinity. Each such unordered
+pair forces an intersection for any transverse representatives of
+the same free homotopy classes, since the corresponding lifted
+lines retain their endpoints. Counting these pairs up to deck
+transformations counts each double point once, including
+self-intersections, and geodesic lines cross at most once. This
+proves minimality.
+
+We use the genus range of Theorem~A and the generating set theorem
+\cite[Theorem~5.2]{saltersane}. The wider genus range printed in
+Corollary~B of the cited author version is not needed. We give an
+independent argument in genus one.
+
+\subsection*{A torus component}
+Identify $\Sigma_1$ with $\mathbb R^2/\Z^2$. Let $W$ consist of
+the two coordinate circles, and use their homology basis. Every
+one-face graph on the torus is a mapping class translate of $W$.
+Indeed it has one vertex and two loops by~\eqref{eq:counts}, and
+only the interlacing pairing of four ends gives a single face.
+A cyclic-order preserving identification extends from a regular
+neighborhood over the disk complement.
+
+The component containing $W$ is stabilized by the two matrices
+\[
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&2\\0&1\end{pmatrix}
+       \quad\text{in }\Mod(\Sigma_1)=\SL(2,\Z).
+\]
+Indeed $J$ fixes $W$. For $P$ use the square-twist surgery
+of~\cite[Lemma~3.5]{saltersane}, which can be seen directly here.
+A thin annulus about a displaced horizontal circle meets $W$ in
+one radial arc. Use coordinates
+$(\mathbb R/\Z)\times[-1,1]$ with this arc at $x=0$. Project the
+rectangle
+\[
+   0\leq x\leq 1,\qquad |y-\varepsilon(2x-1)|\leq\delta,
+                 \qquad 0<\delta<\varepsilon<1/2 .
+\]
+Its attaching intervals project disjointly and its interior lies in
+the disk face. Starting at the bottom with $x=0$, the new lifted
+arc follows the lower long side to $x=1$, traverses the middle
+radial segment backwards, and follows the translate of the upper
+long side to $x=2$ before finishing at the top. This accounts for
+every segment and leaves no circle. Relative winding classifies
+spanning arcs in the annulus with fixed endpoints, so the result
+is $P W$ or $P^{-1} W$, according to the twist convention. Either
+one implies that $P$ stabilizes the component.
+
+These two matrices generate the stabilizer of $z(W)=(1,1)^t$.
+Modulo two this stabilizer consists of the identity and the image
+of $J$. Also $J^2=-I$ and $JPJ^{-1}$ is the lower shear by $-2$.
+For a matrix congruent to $I$ modulo two, the primitive first
+column $(a,c)^t$ has $a$ odd and $c$ even. If $c\ne 0$, subtract
+a nearest even multiple of the smaller entry in absolute value
+from the larger. The remainder has absolute value at most that
+of the smaller entry, and equality is excluded by parity.
+Iterating these shears gives $(\pm1,0)^t$. An optional $-I$ and
+an even upper shear finish the reduction. This proves the generation
+claim. Hence every translate of $W$ with class $z(W)$ belongs to
+its component. Transitivity on nonzero classes proves the assertion
+for all three fibers.
+
+\begin{proof}[Proof of Corollary~\ref{cor:classification}]
+For $g=1$ or $g\geq3$ each nonzero fiber at level one is connected
+by the preceding arguments. Theorem~\ref{thm:stab} carries this
+to all levels. Theorem~\ref{thm:zero} accounts for the remaining
+fiber. For fixed $g,F$ only finitely many pairings and cyclic
+orders occur. Each cellular embedding with a given oriented
+rotation system lies in one mapping class orbit, by extending over
+the disks. The mapping class group is countable, giving the stated
+count at $F=2$. Equivariance follows from naturality of $z$.
+\end{proof}
+
+\section{Reversing noncellular arrows on the torus}\label{sec:symmetric}
+
+Let $\mathcal U$ be the undirected graph obtained by allowing every
+disk surgery in either direction, including formal reversals when
+the target is noncellular. We allow disconnected intermediate
+graphs and retain any circle components. Such circles contribute
+to $z$ and may carry attaching intervals just as edges do. The following result
+locates the effect of this convention on cellular torus endpoints.
+
+\begin{proposition}\label{prop:symmetric}
+Two four-valent cellular graphs on the torus are connected in
+$\mathcal U$ if and only if their face numbers and total mod-two
+classes agree. There are infinitely many pairwise distinct vertices
+of $\X_{1,2}^{0}$ at pairwise distance two in $\mathcal U$.
+\end{proposition}
+
+\begin{proof}
+Surgery preserves the number of four-valent vertices and the
+mod-two class in either direction, so necessity follows from
+\eqref{eq:counts}. By Corollary~\ref{cor:classification} and
+Theorem~\ref{thm:zero} only the two-face zero class requires
+a construction. All its vertices lie in one mapping class orbit.
+In fact their Tait graphs are one-face two-loop torus bouquets,
+whose oriented homeomorphism type was identified above.
+
+Take the representative $Z=a\cup b$ with $a(t)=(t,0)$ and
+$b(t)=(t,2t)$ in $\mathbb R^2/\Z^2$. Their lifts form a grid of
+parallelograms, giving two vertices and two disk faces downstairs,
+and $z(Z)=0$. Put $\ell=3/16$ and $u=5/16$. Consider separately
+the rectangles
+\[
+ \begin{array}{lll}
+ R_h: & \ell\leq y\leq u, & y/2\leq x\leq(y+1)/2,\\
+ R_v: & \ell\leq x\leq u, & 0\leq y\leq 2x .
+ \end{array}
+\]
+Their interiors avoid $Z$. The first attaches to two arcs of $b$
+and the second to one arc each of $a,b$. The respective targets
+$H_h,H_v$ are noncellular by two-face isolation. They are connected
+since $a$ survives in the first case and the remaining part of $a$
+in the second case still joins both vertices, with all remaining
+strands attached to them.
+
+Before rounding corners, the horizontal strip $\ell<y<u$ misses
+$H_h$ and the vertical strip $\ell<x<u$ misses $H_v$. Support
+the twists in slightly narrower strips so that they still fix
+the respective targets pointwise after rounding.
+Choosing signs gives the elementary shears $T(x,y)=(x+y,y)$
+and $L(x,y)=(x,y+x)$ on homology. Applying powers of these twists
+to the original arrows gives
+\[
+ T^n Z\longrightarrow H_h\longleftarrow Z,\qquad
+ L^n Z\longrightarrow H_v\longleftarrow Z\qquad(n\in\Z).
+\]
+Since $T,L$ generate $\SL(2,\Z)$, translates of these paths connect
+the whole orbit in $\mathcal U$. The graphs $T^nZ$ are distinct
+up to isotopy. Their opposite continuations have unordered homology
+classes $(1,0)$ and $(1+2n,2)$ up to individual signs, which
+determine $n$. All share $H_h$ as a neighbor, and no two are
+adjacent by the disk test. This proves the distance assertion.
+\end{proof}
+
+\subsection*{Scope}
+The construction uses monogons both to lift paths and to realize
+changes of a spanning tree. It gives no classification with
+monogons forbidden. For general surfaces the problem of relating
+graphs with prescribed noncellular complements also remains beyond
+the cellular classification proved here.
+
+\subsection*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used to develop the mathematical
+arguments, seek counterexamples, search and compare the literature,
+write and run finite checks, and draft and revise this manuscript.
+The proofs do not depend on the finite checks.
+
+\begin{thebibliography}{99}
+\bibitem{k3}
+R.~\.Inan\c{c} Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Math. Surveys Monogr. \textbf{295}, Amer. Math. Soc., 2026.
+Problem~2.13, proposed by N.~Salter,
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf}{author's preliminary version}.
+
+\bibitem{bene}
+A.~J.~Bene, A chord diagrammatic presentation of the mapping class
+group of a once bordered surface, \emph{Geom. Dedicata}
+\textbf{144} (2010), 171--190. \doi{10.1007/s10711-009-9395-9}.
+Section numbers refer to \href{https://arxiv.org/abs/0802.2747v1}{arXiv:0802.2747v1}.
+
+\bibitem{fm}
+B.~Farb and D.~Margalit, \emph{A Primer on Mapping Class Groups},
+Princeton Math. Ser. \textbf{49}, Princeton Univ. Press, 2012.
+
+\bibitem{funar}
+L.~Funar, Surface cubications mod flips, \emph{Manuscripta Math.}
+\textbf{125} (2008), 285--307. \doi{10.1007/s00229-007-0149-4}.
+
+\bibitem{korablev}
+P.~Korablev, Quadrangulation moves, 2026,
+\href{https://arxiv.org/abs/2608.01044}{arXiv:2608.01044}.
+
+\bibitem{nakamoto}
+A.~Nakamoto, Quadrangulations on closed surfaces,
+\emph{Interdiscip. Inform. Sci.} \textbf{7} (2001), 77--98.
+\doi{10.4036/iis.2001.77}.
+
+\bibitem{ota1}
+A.~Nakamoto and K.~Ota, Diagonal transformations in quadrangulations
+and Dehn twists preserving cycle parities,
+\emph{J. Combin. Theory Ser. B} \textbf{69} (1997), 125--141.
+\doi{10.1006/jctb.1997.1730}.
+
+\bibitem{ota2}
+A.~Nakamoto and K.~Ota, Diagonal transformations of graphs and
+Dehn twists of surfaces, \emph{J. Combin. Theory Ser. B}
+\textbf{70} (1997), 292--300. \doi{10.1006/jctb.1997.1759}.
+
+\bibitem{saltersane}
+N.~Salter and A.~K.~Sane, Connected components of the topological
+surgery graph of a unicellular collection, \emph{Groups Geom. Dyn.}
+(2025), published online first. \doi{10.4171/GGD/916}.
+Numbering follows the
+\href{https://nsalter.science.nd.edu/research/unicellular.pdf}{author version of May 6, 2025}.
+
+\bibitem{sane}
+A.~K.~Sane, Curves on surfaces and surgeries,
+\emph{European J. Combin.} \textbf{93} (2021), 103281.
+\doi{10.1016/j.ejc.2020.103281}.
+
+\bibitem{suzuki}
+Y.~Suzuki, Cubical flips in quadrangulations of closed surfaces,
+\emph{Discrete Math.} \textbf{349} (2026), 114752.
+\doi{10.1016/j.disc.2025.114752}.
+\end{thebibliography}
+\end{document}

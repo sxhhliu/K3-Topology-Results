@@ -1,0 +1,1046 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,array}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.97in,centering,headsep=17pt,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyvrb}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Shortest positive factorizations of boundary multitwists with many boundary components},pdfauthor={},pdfsubject={Mapping class groups and Lefschetz pencils}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\title[Shortest positive factorizations of boundary multitwists]{Shortest positive factorizations of boundary\\ multitwists with many boundary components}
+\begin{document}
+\begin{abstract}
+We determine the minimum length of a positive factorization of the boundary
+multitwist on a genus-$g$ surface with $b$ boundary components when
+$g\ge3$ and $2g-2<b\le4g+4$. Separating twists are allowed.
+The answer is $8g+4-12\lfloor(4g+4-b)/8\rfloor$ with exactly
+$71$ exceptions, the last at $(g,b)=(17,57)$.
+The square of the adjoint class of a pencil member either vanishes or is
+at least $g+h-2$, where $h$ is the ruling genus. This gap confines all
+improvements on the formula to two possible ruling genera and a bounded
+number of blowups. We construct pencils attaining every minimum and
+determine the entire length spectrum for $b\ge3g+7$ in this range.
+\end{abstract}
+\maketitle
+\markboth{Shortest positive factorizations of boundary multitwists}{Shortest positive factorizations of boundary multitwists}
+
+\section{Introduction}
+
+Let $S_g^b$ be a compact connected oriented surface of genus $g$ with $b$
+boundary components. Mapping classes fix the boundary pointwise. For
+each boundary component choose a parallel curve $\delta_i$ in the interior.
+Write $T_c$ for a right-handed Dehn twist. We consider relations
+\begin{equation}\label{word}
+  T_{c_1}\cdots T_{c_\ell}=\Delta_{g,b}:=T_{\delta_1}\cdots T_{\delta_b}
+        \qquad\text{in }\Mod(S_g^b)
+\end{equation}
+in which each $c_i$ is a simple closed curve homotopic neither to a point
+nor to a boundary component. Both separating and nonseparating curves
+are admissible. Let $\LL_{g,b}$ be the set of lengths $\ell$ of these
+relations and let $m_{g,b}=\min\LL_{g,b}$ when the set is nonempty.
+Baykur asks for $m_{g,b}$ and for factorizations attaining it
+in \cite[Problem 2.21, pp.~102--103]{K3}.
+
+The number of boundary components matters even after the curves are
+capped. Relation~\eqref{word} prescribes $b$ disjoint sections of square
+$-1$ in a Lefschetz fibration over the sphere. Blowing them down gives
+a pencil on a four-manifold $Y$ with a smooth member $C$ of square $b$.
+The length is $4g-4+b+\eul(Y)$, where $\eul$ denotes the topological
+Euler characteristic. Increasing $b$ can prevent a manifold of small
+Euler characteristic from occurring. Conversely, capping a subset of the
+boundary circles in a relation whose curves stay essential on the closed
+surface gives a relation of the same length for fewer boundary components.
+
+Throughout the paper set
+\begin{equation}\label{range}
+  g\ge3,\qquad 2g-2<b\le4g+4,\qquad
+  r=4g+4-b=8H+s,\quad 0\le s\le7.
+\end{equation}
+Thus $H=\lfloor r/8\rfloor$. We use $L=8g+4-12H$ as a comparison length.
+
+\begin{theorem}\label{main}
+In the range \eqref{range}, $m_{g,b}=L$ except for the pairs in
+Table~\ref{table}, where the indicated smaller values hold.
+All the minima are realized by the monodromies of the pencils
+constructed in Sections~\ref{sect:stairs} and~\ref{sect:examples}.
+In particular the formula holds without exception for $g\ge18$,
+and this uniform genus threshold is sharp.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{All strict exceptions to $m_{g,b}=L$. Each entry gives the
+boundary count $b$ (inclusive intervals), the minimum and a pencil
+realizing it at the right endpoint. The two blocks are read downwards.}
+\label{table}
+\small
+\setlength{\tabcolsep}{5.6pt}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}crrl@{\hspace{19pt}}crrl@{}}
+\toprule
+$g$&$b$&$m_{g,b}$&Pencil&$g$&$b$&$m_{g,b}$&Pencil\\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+3&5&13&$E_{5,1}$                  &9&17&49&$E_{17,1}$\\
+ &6&14&$E_{3,2}$                  & &18&50&$E_{9,2}$\\
+ &9--16&27&$P_4$                  & &33&69&$P_7(4)$\\
+4&7&19&$E_{7,1}$                  &10&21&57&$E_{7,3}$\\
+ &8&20&$E_{4,2}$                  &11&25&65&$E_{5,5}$\\
+ &9&21&$E_{3,3}$                  &12&37&87&$P_7(2,2,2)$\\
+ &13--18&34&$Q_{3,3}$             &13&25--27&71&$B_9$\\
+5&9&25&$E_{9,1}$                  &  &41&94&$P_7(2,2)$\\
+ &10&26&$E_{5,2}$                 &14&29--30&78&$B_{10}$\\
+ &11--12&28&$E_{3,4}$             &  &37--39&91&$E_{3,13}$\\
+ &17--21&41&$P_5(2)$              &  &45&101&$P_7(2)$\\
+6&13--15&35&$E_{3,5}$             &15&33&85&$B_{11}$\\
+ &21--25&48&$P_5$                 &  &41--42&98&$E_{3,14}$\\
+7&17--18&42&$E_{3,6}$             &  &49&108&$P_7$\\
+ &25--27&55&$P_6(3)$              &  &50--51&111&$P_{10}(7)$\\
+8&15&43&$E_{15,1}$                &16&45&105&$E_{3,15}$\\
+ &21&49&$E_{3,7}$                 &  &53--54&118&$Q_{3,9}$\\
+ &29--30&62&$Q_{3,5}$             &17&57&125&$P_{11}(8)$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{.985\linewidth}
+\footnotesize
+$P_d(m_1,\ldots,m_n)$ denotes the proper transform of plane curves
+of degree $d$ with the specified multiplicities. $Q_{u,v}$ is a
+bidegree on the quadric. $E_{a,q}$ and $B_q$ denote pencils on
+ruled surfaces over curves of genus one and two, of ruling degrees
+$a$ and $3$ and squares $aq$ and $3q$, respectively.
+\end{minipage}
+\end{table}
+
+Near the largest possible boundary count the same comparison
+determines all lengths. Since $r=4g+4-b$, the condition $g\ge r+3$
+is equivalent to $b\ge3g+7$.
+
+\begin{theorem}\label{spectra}
+If $g\ge r+3$, then
+\[
+  \LL_{g,b}=\{8g+4-12h:0\le h\le H,\ h\in\Z\},
+\]
+with one additional length at each of $(3,16)$ and $(6,25)$, namely
+$27$ and $48$, respectively. At the last exception to
+Theorem~\ref{main} the full spectrum is
+$\LL_{17,57}=\{125,128,140\}$.
+\end{theorem}
+
+\newpage
+The factorizations in the theorem are given geometrically.
+A pencil, a choice of reference member with disks removed around the
+retained base points, and a distinguished system of paths to the
+critical values specify the curves in~\eqref{word}.
+For example, in genus $15$ the plane septic realizes $108$ twists at
+$49$ base points. Increasing the number to $50$ forces at least $111$
+twists. A degree-ten curve with one ordinary point of multiplicity
+seven provides the new minimum after resolving that point and
+retaining $50$ of the $51$ simple base points.
+
+The two ranges differ. A general pencil of plane octics has
+$(g,b)=(21,64)$ and length $147$. Here $m_{21,64}=136$, and
+$147$ lies outside the progression of Theorem~\ref{spectra}.
+
+\subsection{Previous results and the fixed boundary count}
+Stipsicz \cite{St} studied the minimum number of singular fibers for
+fibrations over the sphere with $b_2^+=1$. The specified collection of
+exceptional sections in~\eqref{word} imposes an additional constraint.
+Baykur, Monden and Van Horn-Morris \cite{BMV} study the supremum of
+positive lengths using nonseparating curves. Their proof of Theorem~6 gives the rational and
+ruled reduction and the numerical inequalities underlying our
+comparison. Akhmedov and Monden \cite{AM} also study restrictions
+on the genera and the number of blowups for fibrations on ruled
+surfaces. Tanaka \cite{Tan} gives explicit relations
+with $4g+4$ boundary twists.
+
+There is a close algebraic antecedent to the numbers in our formula.
+For a relatively minimal algebraic fibration $X\to\PP^1$ with
+$K_X^2=-4(g-1)$ and $\chi(\OO_X)\ge3-g$, Nguyen
+\cite[Theorems 3.3--3.4 and \S\S3.5--3.6]{Ng} obtains the count
+$8g+4-12h$ for the sum of local Euler contributions, with $h$ the
+irregularity, and constructs pencils of double sections with
+$4g+4-8h$ base points under very ampleness hypotheses.
+The equation on $K_X^2$ says exactly that $(K_Y+C)^2=0$.
+On rational surfaces, the classical bound $\rho(X)\le3g+8$ for
+relatively minimal fibrations of nonhyperelliptic curves gives
+$(K_Y+C)^2\ge g-2$ in that setting
+\cite{NS,GKL}. These precedents account for both of the numerical
+phenomena that enter the proof.
+
+For the minimization one must compare all possible ruling genera,
+including pencils with positive adjoint square. The adjoint
+representative theorem of Li and Zhang \cite{LZ} gives a gap for
+symplectic pencils without a gonality hypothesis. The gap and the
+cost of each blowup force any strict improvement to occur at
+$h=H$ or $H-1$ in genus at most $17$. An integer calculation then
+gives lower bounds, and a separate geometric argument attains them.
+For elliptic rulings with the ratio of square to ruling degree
+one or two, the construction requires special care. We use explicit free quotients of products and a
+topological test for essentiality after perturbation.
+The hypothesis $b>2g-2$ enters at the first reduction. In particular
+the case $(8,13)$ lies outside both theorems.
+
+
+
+\section{Pencils and the adjoint class}\label{sect:adjoint}
+
+\subsection{Capping and the four-manifold}
+A curve on $S_g^b$ may be essential and still bound a disk after
+capping. The exponent one on every boundary twist rules out this
+possibility in~\eqref{word}. We give the group argument for clarity.
+The corresponding pencil statement also follows from
+Hamada and Hayano \cite[Lemma 3.3]{HH}.
+
+\begin{lemma}\label{cap}
+For every relation \eqref{word} with $g\ge1$ and $b\ge1$, all $c_i$
+remain essential on the closed surface.
+\end{lemma}
+\begin{proof}
+Suppose one curve bounds a disk after capping. On the original surface
+its planar side contains at least two boundary components. Keep just
+one of these, say $\delta$, and fill the others, including all holes
+outside this side. The chosen twist becomes the central boundary
+twist $T_\delta$ and cancels the entire right side of~\eqref{word}.
+The remaining positive product is the identity. On a surface with
+nonempty boundary a product containing a nontrivial right twist and
+otherwise only right twists cannot be the identity
+\cite[Proposition 5]{BMV}. Indeed one can cyclically move a nontrivial
+factor to act first on an arc that it moves strictly to the right.
+The remaining twists preserve the weak order on arcs based at the
+same boundary point. Consequently all the original curves bound disks
+after capping every hole.
+
+For each curve record the labels on its planar side. Retaining each
+hole in turn and using the infinite order of the remaining boundary
+twist shows that every label occurs exactly once. Choose two labels
+in the same part of this partition. Cap the boundaries, keeping just
+these two centers as marked points. Only one factor survives, a twist
+about a disk containing both points. It is nontrivial on the
+twice-marked surface of positive genus, whereas the image of the
+boundary multitwist is trivial. This is impossible.
+\end{proof}
+
+We use the usual monodromy correspondence for Lefschetz pencils
+\cite{GS,BMV,HH}. A word as in~\eqref{word} gives a genus-$g$
+Lefschetz fibration on $X$ over $S^2$, with distinct critical values
+and $b$ disjoint exceptional sections. Its length is positive, as is
+seen by retaining a single boundary. Lemma~\ref{cap} makes this
+fibration relatively minimal. Equip it with a compatible symplectic
+form making the sections symplectic and blow these sections down.
+The resulting pencil on $Y$ has a smooth symplectic member $C$.
+It is relatively minimal as well, since a sphere component in the
+pencil would give a sphere component in the resolved fibration.
+We identify cohomology and homology classes by Poincar\'e duality
+and write $K=K_Y$ for the symplectic canonical class. We have
+\begin{equation}\label{Euler}
+ C^2=b,\qquad K\cdot C=2g-2-b,\qquad
+ \ell=4g-4+\eul(X)=4g-4+b+\eul(Y).
+\end{equation}
+
+In particular $K\cdot C<0$. Thus $Y$ is rational or ruled, as in
+\cite[proof of Theorem 6]{BMV}. One way to see the implication for
+a possibly nonminimal $Y$ is to use \cite[Lemmas 3.3--3.4]{LZ}.
+In nonnegative symplectic Kodaira dimension, $K$ for $b_2^+>1$
+or $2K$ for $b_2^+=1$ pairs nonnegatively with an embedded symplectic
+surface of positive square. Indeed one can subtract a set of
+distinct exceptional classes as in Lemma~3.3 there, then add their
+separate nonnegative pairings back in. The contradiction uses only the
+smooth member.
+
+Write $h$ for the genus of the ruling base, setting $h=0$ in the
+rational case. Let $k$ count blowups from an oriented sphere bundle,
+with $k=-1$ for $\CP^2$. Thus
+\begin{equation}\label{top}
+ \eul(Y)=4-4h+k,\qquad K^2=8-8h-k,\qquad
+ \ell=4g+b-4h+k.
+\end{equation}
+We first check $h<g$ directly. For $h>0$ compose blowdown to a sphere
+bundle with projection to the ruling base. Its restriction to $C$
+has positive degree $C\cdot T$, where $T$ is the positive ruling fiber
+class. Indeed $C$ has positive square and area, and $T$ is nonzero
+in the closure of the same positive cone. Any vanishing circle dies
+in $Y$ by its thimble and so maps to a null-homotopic loop.
+Compress $C$ along one such circle, using the same null-homotopy
+on the two capping disks. The sum of the degrees on the resulting
+components is unchanged. Each has genus less than $g$ by
+Lemma~\ref{cap}, and one has nonzero degree, hence genus at least
+$h$ by injectivity on rational first cohomology.
+
+\subsection{The gap}
+Let $D=K+C$ and write $p=D^2$. Blowing up a base point pulls back
+the adjoint class, since the exceptional terms in the canonical class
+and the proper transform cancel. Equations~\eqref{Euler} and~\eqref{top}
+give
+\begin{align}
+ p&=K_X^2+4(g-1)=r-8h-k,\label{p}\\
+ \ell&=8g+4-12h-p,\qquad
+ 1+\tfrac12(D^2+K\cdot D)=p+2-g.\label{ell}
+\end{align}
+
+\begin{proposition}\label{gap}
+We have $p\ge0$. If $p>0$, then $p\ge g+h-2$. If $p=0$, then
+$D=(g-1)A$ for a symplectic sphere class $A$ with
+$A^2=0$ and $C\cdot A=2$. When $h>0$, $A$ is the ruling fiber class.
+\end{proposition}
+\begin{proof}
+The pencil member is maximal in the sense of
+\cite[Definition 3.7 and the observation following it]{LZ}.
+By \cite[Lemma 3.9]{LZ}, $C\cdot E>0$ for every symplectic
+exceptional class $E$. The class $C$ has positive symplectic area
+and adjunction genus $g$. The exceptional case in
+\cite[Lemma 3.15]{LZ} of a section of a sphere bundle over a
+positive-genus curve is excluded by $g>h$.
+That lemma therefore represents $D$ by a union of disjoint embedded
+symplectic surfaces of nonnegative self-intersection. In particular
+$p\ge0$.
+
+If $p>0$, some component has positive square. Its orthogonal complement
+is negative definite, since $b_2^+(Y)=1$. Each other component would
+have nonzero class by positive area, a contradiction. The representative
+is connected and has genus $p+2-g$ by~\eqref{ell}. For $h>0$, let $T$
+denote the positive fiber class of a ruling after blowing down to a
+sphere bundle, viewed in $Y$ by pullback. It is a nonzero isotropic
+class in the closure of the positive cone determined by the symplectic
+form. Thus $D\cdot T>0$. The map from the representative to the base,
+obtained by blowing down and projecting, has this degree. Its pullback
+on rational first cohomology is injective by Poincar\'e duality, so the
+genus is at least $h$. This also holds trivially when $h=0$.
+
+When $p=0$, \cite[Corollary 3.16]{LZ} gives either homologous
+square-zero spheres or square-zero tori with proportional classes.
+Since $K\cdot D=2-2g$, adjunction excludes the tori and counts exactly
+$g-1$ spheres. Their class $A$ satisfies $C\cdot A=2$.
+For $h>0$, a sphere maps to the base with degree zero, so $A$ is a
+multiple of $T$ plus exceptional summands. Its square forces those
+summands to vanish, and $K\cdot A=-2$ fixes the multiple to be one.
+\end{proof}
+
+By~\eqref{p}, we recover
+\begin{equation}\label{St}
+ 8h+k\le r,\qquad 0\le h\le H .
+\end{equation}
+Here $k\ge0$ when $h>0$. The first inequality is precisely the
+Stipsicz bound \cite{St} used in \cite[proof of Theorem 6, (1)--(2)]{BMV},
+since $b_1(X)=2h$, $b_2^+(X)=1$, and $b_2^-(X)=1+b+k$.
+
+\subsection{Which pencils can improve the comparison length?}
+Put $j=H-h$. The decisive comparison is
+\begin{equation}\label{cost}
+ \ell-L=12j-p=4j+k-s,\qquad p=8j+s-k.
+\end{equation}
+A strict improvement requires $k<s-4j$. Since $k\ge-1$,
+we must have $j\in\{0,1\}$. In particular $p$ is positive and
+\begin{equation}\label{pbound}
+ p\le
+ \begin{cases}
+ 8 & j=0,\\
+ 15 & j=1,\ h>0,\\
+ 16 & j=1,\ h=0.
+ \end{cases}
+\end{equation}
+For $g\ge18$, Proposition~\ref{gap} leaves just one possibility,
+namely $g=18$, $h=0$, $H=1$, $s=7$, $k=-1$. It requires
+a class of square $61$ in the plane. Thus $\ell\ge L$ throughout
+this genus range.
+
+There is rigidity at equality. For $g\ge17$ and $\ell=L$, we have
+$p=12j$. A positive value with $j=1$ violates the gap, and $j\ge2$
+forces $j=2,s=7,k=-1$ by~\eqref{cost}. This would give $p=24$ in
+the plane, again a nonsquare. Consequently
+\begin{equation}\label{rigidity}
+ g\ge17,\quad \ell=L
+ \quad\Longrightarrow\quad h=H,\quad k=s,\quad D^2=0 .
+\end{equation}
+For instance, if $H>0$, every such pencil has $C=(g-1)T-K$.
+This conclusion concerns the member class and does not require
+uniqueness of the monodromy.
+
+
+
+\section{Double sections and length spectra}\label{sect:stairs}
+
+\subsection{Reading a factorization}
+Here and below, each pencil with $b_0\ge b$ simple base points is used
+as follows. Blow up $b_0-b$ of them. In a smooth member delete small
+open disks about the remaining points and choose an identification
+with $S_g^b$. In the parameter sphere take a closed disk containing
+all critical values, with a regular reference value on its boundary.
+Take embedded arcs from the reference value to the critical values,
+disjoint off that value, ordered so that the positive meridians
+multiply to the positive boundary loop. Trivialize near the base
+points using pencil coordinates. Transport the vanishing circle of
+each local model $uv=t$ back along the corresponding arc.
+These are the $c_i$ of~\eqref{word}. The local monodromies are
+right twists, and each of the remaining exceptional sections in
+the fully resolved pencil contributes one boundary twist to the
+product. All our constructions have essential vanishing circles
+on the closed surface, so any selection of the $b$ points works.
+This convention specifies a family of factorizations and leaves
+the usual choices of marking and vanishing paths free.
+
+\begin{proposition}\label{upper}
+For every $0\le h\le H$, there is a factorization of length
+$8g+4-12h$ with all twists nonseparating.
+\end{proposition}
+\begin{proof}
+Set $c=g-2h+1$. Since $8h\le2g+5$ and $g\ge3$, we have $c\ge2$
+and $4c\ge b$. We will pull back a pencil on
+$\PP^1_x\times\PP^1_z$ by a degree-$c$ map on the first factor.
+This implements the double-section construction even when degree $c$
+is too small to embed a curve of genus $h$.
+
+Take the graphs $x=P_t(z)/Q_t(z)$, interpreted by bihomogenizing
+$xQ_t-P_t=0$, where
+\[
+ P_t=z^2+tz+1,\qquad Q_t=tz^2+z+t+1 .
+\]
+Eliminating $x$ from the two coefficients of the pencil gives
+$z^4+z^2-z+1=0$ for the base points, and the resultant of $P_t,Q_t$
+in $z$ is
+\[
+ R(t)=t^4+t^3-2t^2-t+2 .
+\]
+Both quartics have discriminant $257$. At each base root the two
+linear equations in the homogeneous $x$ coordinates have rank one,
+so we get four distinct base points. Their total intersection number
+is four, hence each is simple. At $t=\infty$ the pair is
+$(z,z^2+1)$ in homogeneous degree two and has no common root.
+At each zero of $R$ there is exactly one common linear factor,
+since a common factor of degree two would make the resultant vanish
+to order at least two. Removing the common factor leaves a
+degree-one graph meeting the constant-$z$ component transversely in
+one point. All other members are smooth graphs.
+
+For fixed $x$, let $D_x(t)$ be the discriminant in $z$ of
+$xQ_t-P_t$. Direct expansion gives
+\[
+ D_x(t)=(1-4x^2)t^2+(6x-4x^2)t+x^2+4x-4,\qquad
+ \operatorname{disc}_t D_x=16(2x^4+x^3-2x^2-x+1).
+\]
+Choose $2h+2c-2$ distinct finite $x$-values away from the base point
+projections, the node projections and the zeros of the leading
+coefficient and discriminant above. We may require their two
+tangency parameters each to be distinct from all the others and
+from the roots of $R$. Indeed each forbidden parameter excludes
+only finitely many $x$-values, as $D_x(t)$ is never identically zero
+in $x$ for fixed $t$.
+
+There is a connected simply branched covering $u:B\to\PP^1_x$
+of degree $c$ with these branch values. For a meridian system take
+the adjacent transpositions $(1\,2),\ldots,(c-1\,c)$, each repeated
+twice consecutively, followed by $h$ more pairs of $(1\,2)$.
+The product is trivial and the action transitive. Riemann existence
+and Riemann--Hurwitz give the covering with $B$ of genus $h$.
+Pull back by $u\times\mathrm{id}$. There are $4c$ simple base points.
+A general member is a double cover of $B$ branched at $2c$ points,
+hence connected of genus $2h-1+c=g$.
+
+Each of the four reducible members lifts to two copies of $B$ meeting
+in $c$ transverse nodes. Smoothing all but any chosen node connects
+the two components since $c\ge2$. Each simple tangency over a branch
+value of $u$ gives one node, locally $v^2-w^2=t-t_0$ after a change
+of coordinates, since the discriminant has a simple zero in the
+parameter. Its normalization is a double cover of $B$ with $2c-2>0$
+remaining simple branch points and is connected. Away from these
+points the covering is locally unramified or the graph is transverse
+to the branch divisor, so there are no further critical points.
+One can separate coincident critical values in disjoint balls by
+adding small constants to the local maps, cut off near the boundaries.
+On the compact transition annuli submersivity is open in the $C^1$
+topology. The local vanishing circles persist and the connectivity
+checks give nonseparating twists. The length is
+\[
+ 4c+2(2h+2c-2)=8g+4-12h .
+\]
+Retain $b$ base points as described above.
+\end{proof}
+
+Taking $h=H$ proves the upper bound $m_{g,b}\le L$.
+Together with~\eqref{pbound} this proves Theorem~\ref{main} for
+$g\ge18$.
+
+\begin{remark}\label{maximum}
+For every pair in~\eqref{range}, the maximum length is $8g+4$ even
+if one requires nonseparating twists. Indeed~\eqref{ell} bounds all
+lengths from above and $h=0$ in Proposition~\ref{upper} attains it.
+This clarifies a discrepancy with the finite maximum printed
+in \cite[Theorems A and 6]{BMV}. For example, at $(3,16)$ the
+printed expression $6g+18$ gives $36$, while the inequalities
+(1)--(2) in that paper give at most $28$ on the rational or ruled
+branch, the only possible branch for sixteen base points.
+Capping can only decrease the number of boundary components.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{spectra}]
+If $g\ge r+3$, then $p\le r+1\le g-2$.
+Positive $p$ forces equality throughout by Proposition~\ref{gap},
+so $h=0$, $k=-1$, and $Y=\CP^2$. For a degree-$d$ member,
+\[
+ b=d^2,\qquad g=(d-1)(d-2)/2,\qquad r=(d-2)(d-4).
+\]
+The equation $g=r+3$ reduces to $(d-4)(d-5)=0$. General pencils
+of quartics and quintics give the two additional lengths by
+\eqref{Euler} (see also Lemma~\ref{linear} below). The lengths with
+$p=0$ follow from~\eqref{ell} and Proposition~\ref{upper}.
+
+At $(17,57)$ we have $r=15$ and $h=0$ or $1$. If $h=1$ then
+$p\le7$ forces $p=0$. If $h=0$, positive $p$ lies in $[15,16]$.
+The value $16$ requires a class of square $57$ in the plane. The
+value $15$ gives length $125$ and occurs on the one-point blowup
+of the plane in class $11F-8E$, where $F$ denotes the line class.
+Indeed its square is $57$ and its canonical pairing is $-25$.
+This is $P_{11}(8)$ in Section~\ref{sect:examples}. The two
+zero-square adjoints give $128$ and $140$.
+\end{proof}
+
+
+
+\section{The finite lower bound}\label{sect:finite}
+
+It remains to compare the lengths for $3\le g\le17$.
+We give a short integer certificate using necessary conditions on the
+class $C$. The rational test allows arbitrary signed coefficients,
+so there is no reduction algorithm or choice of a reduced chamber
+in the computation.
+
+\subsection{Rational surfaces}
+Put $A=b-2g+2>0$. In the rational case $h=0$, a strict improvement
+in~\eqref{cost} requires $-1\le k\le6$. Apart from the unblown
+quadric, which is possible at $k=0$, write
+\[
+ Y=\CP^2\# n\overline{\CP}^{\,2},\qquad n=k+1\le7 .
+\]
+In a standard marking $K=-3F+\sum E_i$, with $F$ the line class and
+the $E_i$ an orthogonal exceptional basis. Such a marking follows from
+the symplectic classification and the equivalence of canonical classes
+on rational surfaces under orientation-preserving diffeomorphisms
+\cite[\S3]{LL}. Concretely, in the blowup of the quadric with ruling
+classes $U,V$ and exceptional class $E$, one may use
+$F=U+V-E$ and $U-E,V-E$ as the first two exceptional classes.
+Writing $C=dF-\sum m_iE_i$ gives
+\begin{equation}\label{plane}
+ \sum_{i=1}^n m_i=3d-A,\qquad
+ \sum_{i=1}^n m_i^2=d^2-b,\qquad
+ 1\le d\le\left\lfloor\frac{6A}{9-n}\right\rfloor .
+\end{equation}
+Indeed $|3d-A|\le\sqrt{n(d^2-b)}\le\sqrt n\,|d|$ rules out $d\le0$
+and gives $d\le A/(3-\sqrt n)\le6A/(9-n)$. The extra quadric test
+asks for positive integers $x,y$ with $2xy=b$ and $(x-1)(y-1)=g$.
+The positive signs follow from $xy>0$ and $2(x+y)=A$.
+
+\subsection{Irrational ruled surfaces}
+For $h\ge1$ take a section class $U$ with $U^2=\epsilon$ and a
+positive fiber $T$ in the sphere bundle of a minimal model. In the
+blowup basis we have
+\[
+ K=-2U+(2h-2+\epsilon)T+\sum E_i,\qquad
+ C=aU+vT-\sum m_iE_i .
+\]
+In particular $a=C\cdot T>0$ by the positive cone. Both $E_i$ and
+$T-E_i$ are symplectic exceptional classes. Indeed they have smooth
+exceptional sphere representatives and canonical pairing $-1$, so
+\cite[Lemma 3.5(2)]{LL} applies. For the smooth representatives one
+can place the blowups on distinct fibers in the smooth marking.
+See also \cite[proof of Theorem 3.21]{LZ}.
+Maximality gives $1\le m_i\le a-1$. For $a=1$ this forces $k=0$,
+and adjunction would give $g=h$. Eliminating $v$ gives
+\begin{align}
+ \sum_{i=1}^k m_i(a-m_i)&=b-aA-2a^2(h-1)=:w,\label{moments}\\
+ b+\sum_{i=1}^k m_i^2&=a q,\qquad q=a\epsilon+2v.\label{parity}
+\end{align}
+In particular $2\le a\le b/A$, $0\le w\le k\lfloor a^2/4\rfloor$,
+and for even $a$ the left side of~\eqref{parity} must be divisible
+by $2a$. These tests include both parities of the sphere bundle.
+
+\begin{lemma}\label{finite}
+For $3\le g\le17$ in~\eqref{range}, every word has length at least
+the entry in Table~\ref{table} if present, and at least $L$ otherwise.
+\end{lemma}
+\begin{proof}
+Start with $L$ and minimize it together with the numbers $4g+b-4h+k$
+for $h\in\{H-1,H\}\cap\Z_{\ge0}$ and
+$-\mathbf 1_{\{h=0\}}\le k<s-4(H-h)$. Discard candidates with
+$p<g+h-2$ and those failing the appropriate lattice test above.
+By~\eqref{cost} every actual length below $L$ contributes a candidate.
+We therefore obtain a lower bound even if some surviving classes
+have no geometric representative.
+
+For completeness, Appendix~\ref{app} gives the entire calculation.
+The predicate $V(n,S,N)$ for a signed vector of sum $S$ and squared
+norm $N$ starts with $V(0,S,N)=[S=N=0]$. For $n>0$ it discards
+$N<0$ and $S^2>nN$, then takes the disjunction of
+$V(n-1,S-x,N-x^2)$ over $x^2\le N$. This is exact by removing the
+first coordinate. In the ruled test start with $(0,0)$ and add
+$(x(a-x),x^2)$ for $1\le x<a$ at each of $k$ steps, taking the union
+and discarding first coordinates greater than $w$. No later addition
+can reduce that coordinate. The second coordinate supplies the
+divisibility test. This proves the two recursions by induction.
+
+The numbers of strict entries, in order from genus $3$ to $17$, are
+\[
+ 10,\ 9,\ 9,\ 8,\ 5,\ 4,\ 3,\ 1,\ 1,\ 1,\ 4,\ 6,\ 6,\ 3,\ 1 .
+\]
+The $71$ entries, grouped by constant value on consecutive boundary
+counts, are exactly the numerical columns of Table~\ref{table}.
+The remaining $\sum_{g=3}^{17}(2g+6)-71=319$ pairs retain $L$.
+\end{proof}
+
+
+
+\section{Pencils for the exceptional lengths}\label{sect:examples}
+
+All the algebraic surfaces in this section are complex. We first
+record how to pass from a linear system to a positive word.
+
+\begin{lemma}\label{linear}
+Let $M$ be a smooth connected projective surface. A general pencil in
+a very ample system on $M$ has simple base points and at most one
+ordinary node in each singular member, with no other singularities.
+If the member genus is $g$ and $b_1(M)<2g$, every vanishing cycle
+is nonseparating.
+\end{lemma}
+\begin{proof}
+Bertini gives smooth connected general members and transverse base
+points. For the singular members one can use the classical Lefschetz
+pencil theorem over $\mathbb C$. We recall the incidence argument
+since we will also need it on an open set. In the system $\PP^N$,
+pairs $(x,[f])$ with $f(x)=df(x)=0$ form a projective bundle of
+dimension $N-1$ over $M$ when nonempty. The three conditions are
+independent by very ampleness. Its image is irreducible. If this
+image has codimension at least two a general line misses it.
+Otherwise the projection to the discriminant hypersurface is
+generically finite and generically unramified in characteristic zero.
+At a general point of the hypersurface all preimages have this
+property. The differential in the $x$ direction has kernel given by
+the kernel of the Hessian, so the singularities are ordinary nodes.
+Differentiating $f(x)=0$ shows that the tangent hyperplane to the
+discriminant is $\dot f(x)=0$. As the system separates points,
+this determines a unique $x$. A general line meets this open part
+transversely and misses the remaining locus.
+
+The open set of sections with a unique ordinary node is connected
+when nonempty. Local triviality along this stratum, or parallel
+transport along its small transverse disks, identifies the vanishing
+circles up to diffeomorphism of the smooth member. Thus if any one
+were separating, all would vanish in first homology. For the
+fibration obtained by blowing up the base points, van Kampen expresses
+the fundamental group of the total space as the fiber group modulo
+the normal closure of the vanishing circles. Here the section kills
+the base loop when the last disk is attached. Abelianizing would
+give first Betti number $2g$, contrary to the hypothesis since
+blowing up preserves $b_1$.
+\end{proof}
+
+\begin{lemma}\label{ruletest}
+Suppose $M$ is an oriented sphere bundle over a closed surface of
+positive genus. In a positive Lefschetz pencil on $M$ with distinct
+critical values and $C\cdot T=a\ge2$, every vanishing circle is
+essential on the closed member.
+\end{lemma}
+\begin{proof}
+A null-homotopic vanishing circle gives a sphere component of square
+$-1$ in the resolved singular fiber. Indeed it meets the other
+component once and pairs trivially with the fiber. If $j$ exceptional
+sections meet the sphere, their blowdown gives a sphere $S$ on $M$
+with $S^2=j-1$ and $C\cdot S=j$. Every sphere projects to the base
+with degree zero and hence represents an integral multiple of $T$.
+Consequently $j=1$ and $a$ divides $1$, which is impossible.
+\end{proof}
+
+\subsection{Plane and quadric pencils}
+For $P_d(m_1,\ldots,m_n)$ blow up $n\le3$ distinct coordinate points
+of $\PP^2$. Take the complete system of class $dF-\sum m_i E_i$.
+The invariants are
+\begin{equation}\label{pex}
+ b_0=d^2-\sum m_i^2,\quad
+ g=\frac{(d-1)(d-2)-\sum m_i(m_i-1)}2,\quad \eul(Y)=3+n .
+\end{equation}
+For all entries of the table $d$ exceeds the sum of the two largest
+multiplicities, using zeros for missing ones. To see very ampleness
+directly, write the system as a tensor product of $m_i$ copies of
+$F-E_i$ for each $i$, and $d-\sum m_i$ copies of $F$.
+For the listed entries $d-\sum m_i\ge1$, including $P_7(2,2,2)$.
+The blowdown and the projections from the blown-up points together
+embed the blowup as the graph closure in
+$\PP^2\times(\PP^1)^n$. Locally at each point only its own projection
+needs to be resolved, giving precisely the graph of the ordinary
+blowup. The positive multidegree on the product gives the required
+embedding. For $Q_{u,v}$ use $\OO(u,v)$ on $\PP^1\times\PP^1$, with
+\[
+ b_0=2uv,\qquad g=(u-1)(v-1),\qquad \eul(Y)=4 .
+\]
+Lemma~\ref{linear} applies to both families.
+
+\subsection{Elliptic ruled surfaces}
+Write $E_{a,q}$ for a pencil on a sphere bundle over an elliptic curve
+with
+\begin{equation}\label{Edata}
+  C\cdot T=a,\qquad b_0=aq,\qquad
+  g=1+(a-1)q/2,\qquad \eul(Y)=0 .
+\end{equation}
+For even $q\ge6$, on the product take the exterior tensor product of
+a line bundle of degree $q/2$ on the elliptic curve and
+$\OO_{\PP^1}(a)$. For odd $q\ge3$, the table uses odd $a\ge3$.
+Take an elliptic ruled surface of invariant $-1$ with minimal section
+$U$ of square one, and use $aU+\pi^*D_0$ with
+$\deg D_0=(q-a)/2$. Such a surface is obtained from a nonsplit
+extension of a degree-one line bundle by the trivial line bundle
+on an elliptic curve. The extension is stable since a subline bundle
+of degree at least one would split it, and is normalized since it
+contains the trivial subline bundle. Homma's criterion
+\cite[Theorem 3.4]{Ho} for $a\ge2$ requires
+$\deg D_0\ge(3-a)/2$, precisely $q\ge3$. These very ample systems
+satisfy~\eqref{Edata} by adjunction. Apply Lemma~\ref{linear}.
+
+For the remaining $E_{a,q}$ we will use pencils with all members
+reduced and with simple base points. We spell out the perturbation
+used in passing to Lefschetz pencils. On the blowup the critical
+points of such a holomorphic map are isolated. A critical curve
+would be contained in a fiber, and at its generic point that fiber
+would have multiplicity at least two. Near each base point the
+resolved map is already a submersion. Choose disjoint small coordinate
+balls around the finitely many critical points, away from a fixed
+regular member. In a target chart perturb the holomorphic function by
+a small general complex linear form. Regular values of the gradient
+map give only nondegenerate complex critical points. Cut the perturbation
+off in a surrounding annulus on which the original map is submersive.
+Smallness in $C^1$ preserves this property there. Small locally
+constant shifts near the new critical points, cut off in the same way,
+separate their values. The result has only positive Lefschetz critical
+points, with the same base points and reference member. We perform
+this operation on the quotient surface when a finite group is used.
+Lemma~\ref{ruletest} then applies directly to the perturbed pencil.
+
+\subsubsection*{The pencils $E_{a,2}$ and $E_{3,4}$}
+Let $U(w)$ be an odd rational function of degree $a$ with simple zeros
+and poles. For later use, such functions in any degree $d$ are given by
+\begin{equation}\label{odd}
+ R_{2j+1}(w)=w\frac{\prod_{i=1}^{j}(w^2-A_i)}
+                         {\prod_{i=1}^{j}(w^2-B_i)},\qquad
+ R_{2j}(w)=w\frac{\prod_{i=1}^{j-1}(w^2-A_i)}
+                       {\prod_{i=1}^{j}(w^2-B_i)}
+\end{equation}
+with distinct nonzero parameters. Take the smooth completion $E$ of
+$v^2=(z^2-1)(z^2-\lambda^2)$, where $\lambda\ne0,\pm1$.
+On $E\times\PP^1_w$ consider
+\[
+                    t=z/U(w).
+\]
+The involution $(z,v,w)\mapsto(-z,-v,-w)$ acts freely and preserves
+the function. At $z=0,\infty$ it exchanges the two points of $E$
+over each value, using $v/z^2$ at infinity. The quotient is a
+$\PP^1$-bundle over the elliptic quotient of $E$.
+
+The $4a$ base points upstairs occur at common zeros or common poles
+of $z$ and $U$. Both functions give independent local coordinates
+there, after inversion at poles. A general fiber is the pullback
+of $E\to\PP^1_z$ along $z=tU(w)$. It is a connected double cover
+branched at $4a$ simple points, hence has genus $2a-1$. Every finite
+nonzero parameter gives the pullback of a nonconstant graph.
+It is reduced because the double covering is unramified at the
+generic point of this graph and finite flat. At zero and infinity
+the horizontal and vertical components all have multiplicity one.
+The free quotient has $2a$ base points and member genus $a$.
+A ruling fiber lifts to a union of ruling fibers mapped
+isomorphically onto it, and the degree on each is $a$. This proves
+\eqref{Edata} for $q=2$. Taking $a=3$ and using the product itself
+gives $E_{3,4}$ with twelve base points and genus five.
+
+\subsubsection*{The pencils $E_{a,1}$}
+Write $a=2k+1$ with $k=g-1\ge2$ in this construction. Take the smooth
+completion of
+\[
+ E:\quad v^2=(z^2-\lambda^2)(z^2-\lambda^{-2}),\qquad
+                 \lambda\ne0,\quad\lambda^4\ne1 .
+\]
+On $E\times\PP^1_w$ the commuting involutions
+\[
+ \sigma(z,v,w)=(-z,-v,-w),\qquad
+ \tau(z,v,w)=(-1/z,v/z^2,-1/w)
+\]
+generate a Klein four-group. The possible fixed $z$-values for
+$\sigma,\tau,\sigma\tau$ are respectively $\{0,\infty\}$,
+$\{\pm i\}$ and $\{\pm1\}$. At each one the corresponding element
+exchanges the two points of $E$. The action on $E$ is therefore free,
+and the diagonal quotient is a sphere bundle over an elliptic curve.
+
+Choose $P=R_k$ as in~\eqref{odd}, avoiding zeros and poles at $\pm1$,
+and put
+\[
+ p(w)=P\left(\frac{w^2-1}{w^2+1}\right),\qquad
+                  t=p(w)\frac{z+w}{z-w}.
+\]
+The function $p$ has degree $2k$, with simple zeros and poles away
+from $0,\infty$. It satisfies $p(-w)=p(w)$ and
+$p(-1/w)=-p(w)$. The second transformation changes the sign of the
+fraction as well, so $t$ descends.
+
+Choose $\lambda$ general. The base points on the product lie over
+\[
+ (w,z)=(0,0),(\infty,\infty),\qquad
+ p(w)=0,\ z=w,\qquad p(w)=\infty,\ z=-w .
+\]
+The two lifts of each point are distinct by choice of $\lambda$.
+At the first two points use $z+w,z-w$ or the corresponding reciprocal
+coordinates. At the others use a simple zero of $p$ or $1/p$ and
+the vanishing linear factor. Thus all $4+8k$ base points are
+simple and give $2k+1=a$ points on the quotient.
+
+For nonzero finite $t$ the graph component before pullback to $E$ is
+\begin{equation}\label{gr}
+                  z=w\,\frac{t+p(w)}{t-p(w)} .
+\end{equation}
+It generically has degree $2k+1$. Fixing one general parameter and
+avoiding its finitely many branch values when choosing $\lambda$
+gives a smooth connected double cover with $4(2k+1)$ simple branch
+points. Its genus is $4k+1$, so the quotient has genus $k+1$.
+The ruling degree is $2k+1$, as can be read off at a general $z$.
+
+To verify reducedness also at special parameters, write $p=N/M$
+in homogeneous coordinates $w=W_1/W_0$. The pair defining~\eqref{gr}
+is $[W_1(tM+N):W_0(tM-N)]$. The forms $tM+N$ and $tM-N$ have no
+common zero. Cancellation occurs only for $t=p(0)=-p(\infty)$, when
+$W_1$ and $W_0$ each cancel once and each contributes a single
+vertical component. Even after both cancellations the degree is
+at least $2k-1>0$. The residual graph and these vertical components
+are generically unramified under the double cover on the first
+factor. For $t=0,\infty$ the graphs are $z=-w,z=w$ with the
+simple vertical components from the zeros or poles of $p$.
+This proves reducedness upstairs and hence on the free quotient.
+The preceding perturbation gives $E_{a,1}$.
+
+\subsection{Triple sections over a genus-two curve}
+Let $B$ be a smooth curve of genus two. The models $B_q$ have
+\begin{equation}\label{Bdata}
+ C\cdot T=3,\qquad b_0=3q,\qquad g=q+4,\qquad \eul(Y)=-4 .
+\end{equation}
+For $q=10$ take the exterior tensor product of a degree-five line
+bundle on $B$ and $\OO_{\PP^1}(3)$ and apply Lemma~\ref{linear}.
+For $q=9,11$ fix $p_0\in B$ and use the quotient convention for
+\[
+ Y=\PP_B(\OO\oplus\OO(p_0)),\qquad
+ \mathcal A=\OO_Y(3)\otimes\pi^*D_0,\qquad
+ \deg D_0=(q-3)/2 ,
+\]
+where $D_0$ is general. With $\xi=c_1(\OO_Y(1))$ we have
+$\xi^2=1$ and $K_Y=-2\xi+\pi^*(K_B+p_0)$, giving~\eqref{Bdata}.
+The four coefficient bundles $D_0(ip_0)$ for $0\le i\le3$ are
+globally generated, and the last two are very ample. Indeed a
+degree-three bundle with a base point is $K_B(x)$ for some $x$,
+by Riemann--Roch, and these form a proper subset of $\Pic^3(B)$.
+The higher degrees follow by the usual degree criteria.
+
+In fiber coordinates $[z_0:z_1]$ use $z_1^3$ for the last coefficient.
+Where $z_1\ne0$ the morphism given by $\mathcal A$ recovers the base
+point from that coefficient block, and the fiber coordinate from
+the block for $z_0z_1^2$. Thus it embeds this open set. On the section
+$Z=\{z_1=0\}$ the restriction is the nonconstant map of $D_0$.
+The normal derivative is independent of the tangent derivative
+where the latter is nonzero, by global generation of $D_0(p_0)$.
+The rank is two except possibly at finitely many points of $Z$,
+where it is at least one. Consequently singularity at a prescribed
+point of $Z$ imposes three linear conditions except at finitely many
+points where it imposes at least two. The union of these bad systems
+has codimension at least two. A general pencil avoids it.
+
+The incidence argument in Lemma~\ref{linear} on $Y\setminus Z$
+now gives a single ordinary node at any singular parameter.
+Indeed the boundary of the incidence over that open set can only
+contribute hyperplanes singular somewhere along $Z$.
+General base points are transverse by Bertini. The morphism is
+finite because it embeds the complement of $Z$ and is nonconstant
+on $Z$, so $\mathcal A$ is ample and its smooth general member is
+connected. Lemma~\ref{ruletest} completes the check.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For each pencil in the table, \eqref{pex}, the quadric formula,
+\eqref{Edata} or \eqref{Bdata} gives the indicated genus, with
+$b_0$ equal to the largest boundary count in the entry. Its length
+is $4g-4+b_0+\eul(Y)$ by~\eqref{Euler}. In particular the elliptic
+models have lengths $4g-4+aq$, and the genus-two base models have
+lengths $4g-8+3q$. These give the displayed values. Blowing up
+$b_0-b$ base points increases $\eul(Y)$ by $b_0-b$ while leaving
+the length unchanged. This realizes every lower bound of
+Lemma~\ref{finite} that is strictly below $L$. The other entries
+follow from Proposition~\ref{upper}, as do the upper bounds in
+all higher genera.
+\end{proof}
+
+
+
+\clearpage
+\appendix
+\section{Reproducing the lower-bound table}\label{app}
+The following Python 3.8+ program uses only integer arithmetic and the
+standard library. Each row lists exactly the $(b,m)$ pairs below $L$.
+The function \texttt{minimum} computes the arithmetic lower bound.
+The identification of that bound with the minimum uses the pencils
+of Section~\ref{sect:examples}.
+\begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.91]
+from math import isqrt
+from functools import lru_cache
+
+@lru_cache(None)
+def vector(n, s, t):
+    if n == 0:
+        return s == t == 0
+    if t < 0 or s*s > n*t:
+        return False
+    return any(vector(n-1, s-x, t-x*x)
+               for x in range(-isqrt(t), isqrt(t)+1))
+
+def possible(g, b, h, k):
+    A = b-2*g+2
+    if h == 0:
+        if k == 0 and any(2*x*y == b and (x-1)*(y-1) == g
+                          for x in range(1,b+1)
+                          for y in [b//(2*x)]):
+            return True
+        n = k+1
+        return any(vector(n, 3*d-A, d*d-b)
+                   for d in range(1, 6*A//(9-n)+1))
+    for a in range(2, b//A+1):
+        w = b-a*A-2*a*a*(h-1)
+        if not 0 <= w <= k*(a*a//4):
+            continue
+        states = {(0, 0)}
+        for i in range(k):
+            states = {(u+x*(a-x), v+x*x)
+                      for u,v in states for x in range(1,a)
+                      if u+x*(a-x) <= w}
+        if any(u == w and (b+v) % (a if a%2 else 2*a) == 0
+               for u,v in states):
+            return True
+    return False
+
+def minimum(g, b):
+    H,s = divmod(4*g+4-b, 8)
+    L = best = 8*g+4-12*H
+    for h in range(max(0,H-1), H+1):
+        for k in range(-1 if h == 0 else 0, s-4*(H-h)):
+            if 8*(H-h)+s-k < g+h-2:
+                continue
+            if possible(g,b,h,k):
+                best = min(best, 4*g+b-4*h+k)
+    return best, L
+
+for g in range(3,18):
+    row = []
+    for b in range(2*g-1,4*g+5):
+        m,L = minimum(g,b)
+        if m < L:
+            row.append((b,m))
+    print(g,row)
+\end{Verbatim}
+
+\section*{Disclosure of AI assistance}
+OpenAI's ChatGPT and Codex were used extensively in developing the
+mathematical arguments and constructions, searching the literature,
+testing possible counterexamples, writing and running the integer
+checks, and drafting and revising the manuscript. These checks
+included separate AI-assisted reviews of the arguments. Independent
+human verification remains pending.
+
+\begin{thebibliography}{99}
+\bibitem{AM}
+A. Akhmedov and N. Monden,
+\emph{Geography of symplectic $4$-manifolds admitting Lefschetz
+fibrations and their indecomposability},
+J. Math. Soc. Japan \textbf{76} (2024), 337--391.
+\doi{10.2969/jmsj/87478747}.
+
+\bibitem{K3}
+R.~\.I. Baykur, R.~C. Kirby and D. Ruberman,
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Mathematical Surveys and Monographs \textbf{295}, American
+Mathematical Society, Problem 2.21 by R.~\.I. Baykur,
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf}{authors' preliminary version}.
+
+\bibitem{BMV}
+R.~\.I. Baykur, N. Monden and J. Van Horn-Morris,
+\emph{Positive factorizations of mapping classes},
+Algebr. Geom. Topol. \textbf{17} (2017), 1527--1555.
+\arx{1412.0352}.
+
+\bibitem{GS}
+R.~E. Gompf and A.~I. Stipsicz,
+\emph{4-Manifolds and Kirby Calculus},
+Graduate Studies in Mathematics \textbf{20}, American Mathematical
+Society, 1999.
+
+\bibitem{GKL}
+C. Gong, S. Kitagawa and J. Lu,
+\emph{Extremal trigonal fibrations on rational surfaces},
+J. Math. Soc. Japan \textbf{73} (2021), 505--524.
+\doi{10.2969/jmsj/82438243}.
+
+\bibitem{HH}
+N. Hamada and K. Hayano,
+\emph{Classification of genus-$1$ holomorphic Lefschetz pencils},
+Turkish J. Math. \textbf{45} (2021), 1079--1119.
+\arx{2008.02925}.
+
+\bibitem{Ho}
+Y. Homma,
+\emph{Projective normality and the defining equations of an elliptic
+ruled surface with negative invariant},
+Nat. Sci. Rep. Ochanomizu Univ. \textbf{33} (1982), 17--26.
+\href{https://teapot.lib.ocha.ac.jp/record/34791/file_preview/KJ00004830508.pdf}{Institutional archive}.
+
+\bibitem{LL}
+T.-J. Li and A.-K. Liu,
+\emph{Uniqueness of symplectic canonical class, surface cone and
+symplectic cone of $4$-manifolds with $b^+=1$},
+J. Differential Geom. \textbf{58} (2001), 331--370.
+\arx{math/0012048v3}. We use the numbering of the preprint.
+
+\bibitem{LZ}
+T.-J. Li and W. Zhang,
+\emph{Additivity and relative Kodaira dimensions},
+\arx{0904.4294}. Numbering refers to this version.
+
+\bibitem{Ng}
+K.~V. Nguyen,
+\emph{On upperbounds of virtual Mordell--Weil ranks},
+Osaka J. Math. \textbf{34} (1997), 101--114.
+\doi{10.18910/8516}.
+
+\bibitem{NS}
+V. Nguyen Khac and M.-H. Saito,
+\emph{On Mordell--Weil lattices for non-hyperelliptic fibrations on
+surfaces with zero geometric genus and irregularity},
+\href{https://doi.org/10.1070/IM2002v066n04ABEH000397}{Izv. Math. \textbf{66} (2002), 789--805}.
+
+\bibitem{St}
+A.~I. Stipsicz,
+\emph{Singular fibers in Lefschetz fibrations on manifolds with
+$b_2^+=1$}, Topology Appl. \textbf{117} (2002), 9--21.
+\doi{10.1016/S0166-8641(00)00105-X}.
+
+\bibitem{Tan}
+S. Tanaka,
+\emph{On sections of hyperelliptic Lefschetz fibrations},
+Algebr. Geom. Topol. \textbf{12} (2012), 2259--2286.
+\arx{1201.4797}.
+\end{thebibliography}
+\end{document}

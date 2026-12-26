@@ -1,0 +1,1224 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=5.82in,textheight=8.6in,centering,headsep=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,102}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Normal cores of quasiconformal subgroups of big mapping class groups}]{hyperref}
+\usepackage{enumitem}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Sym}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\arX}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\title[Normal cores of quasiconformal subgroups]{Normal cores of quasiconformal subgroups of big mapping class groups}
+\date{}
+\begin{document}
+\begin{abstract}
+For a Riemann surface of infinite type the normal core of its
+quasiconformal subgroup consists of the classes of finite-type support
+unless both cusps and funnels occur, in which case it consists of the
+compactly supported classes. We give a normality criterion using
+finite-type covers and realize the least possible subgroup for each
+assignment of cusp and funnel ends with finitely many compatible
+marked lengths prescribed. We prove a separation theorem for every $\sigma$-compact
+subgroup containing the finite-type support group $F$. A closed group
+of multitwists isomorphic to $\Z^{\N}$ conjugates it to subgroups with
+pairwise intersection $F$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Conjugation by a homeomorphism can destroy quasiconformal
+realizability. Which mapping classes retain it after every change
+of marking of a single Riemann surface?
+
+Throughout, $S$ is a connected, orientable, second countable surface of
+infinite topological type without boundary. Write $G=\Map^+(S)$ for the
+group of orientation-preserving homeomorphisms up to ordinary isotopy.
+For a marked conformal structure $X$ on $S$, let $Q_X\le G$ consist of the
+classes with a quasiconformal representative on $X$. There is no extra
+marking of the ideal boundary. Intersecting these groups over
+orientation-preserving changes of marking gives the normal core of
+$Q_X$ in $G$. Patel's Problem 2.39(c) in \cite{K3} asks how to
+recognize members of $Q_X$ and when $Q_X$ is normal. The latter
+question is also Problem 3.6 of Chandran, Patel and Vlamis \cite{CPV}.
+
+Two support conditions enter the answer. Write $U$ for the classes
+with a compactly supported representative and $F$ for those supported
+on a finite-type subsurface. Such a subsurface may include finitely
+many punctures, which may be permuted. For the set $I$ of isolated
+planar ends, the action on ends induces the exact sequence
+\begin{equation}\label{exact}
+ 1\longrightarrow U\longrightarrow F\xrightarrow{\ \rho\ }\Sym(I)
+ \longrightarrow 1 ,
+\end{equation}
+where $\Sym$ means permutations moving only finitely many points
+\cite[Remark 2.6]{PW}. Color each end in $I$ according as it is a cusp
+or a funnel in the complete Poincar\'e metric of $X$. Denote the color
+classes by $I_c,I_f$, and set
+\[
+       F_X=\rho^{-1}\bigl(\Sym(I_c)\times\Sym(I_f)\bigr)\le F .
+\]
+
+\begin{main}\label{normal}
+For every $X$, one has $Q_X\cap F=F_X$ and
+\[
+ \core_G(Q_X):=\bigcap_{g\in G}gQ_Xg^{-1}
+ =\begin{cases}
+ F &\text{if at most one color occurs},\\
+ U &\text{if both colors occur}.
+ \end{cases}
+\]
+Consequently $Q_X$ is normal if and only if $Q_X=F_X$ and either at
+most one color occurs or each color occurs exactly once.
+\end{main}
+
+The first case includes $I=\varnothing$. If there are ends of both
+colors and at least three ends in $I$, a transposition of two ends
+of the same color belongs to $Q_X$ and has a conjugate outside $Q_X$.
+
+There is an analytic test for the other obstruction, the existence of
+an element of $Q_X$ outside $F$. Write $X=\D/\Gamma$ and exhaust
+$\Gamma$ by increasing finitely generated nonelementary subgroups
+$\Gamma_j$. For $f\in G$ choose an automorphism $\alpha$ of $\Gamma$
+induced by $f$. Let $D_j$ be the infimal dilatation for the prescribed
+isomorphism $\Gamma_j\to\alpha(\Gamma_j)$ between the corresponding
+covers, as specified in Section~\ref{analytic}. Then
+\[
+ f\in Q_X\quad\Longleftrightarrow\quad \sup_j D_j<\infty .
+\]
+In fact the supremum equals the infimal dilatation on $X$, allowing
+infinity. Combining this test with two locally finite systems of curves
+gives a criterion for normality involving only compatible finite data
+and extremal problems on surfaces of finite type
+(Corollary~\ref{tree}). It does not assert finite termination.
+
+\subsection*{Relation to the classification by quasiconformal type}
+Basmajian and Chandran \cite[Theorems C and 7.6]{BC} study spaces
+$\mathcal C_P$ of marked convex structures with cusps at all isolated
+planar ends and with a quasiconformally invariant property $P$.
+They identify the classes stabilizing every Teichm\"uller subspace
+of $\mathcal C_P$ as the classes of finite-type support.
+In particular, in this setting one may take $P$ to be orientation-preserving
+quasiconformal equivalence to the underlying surface of $X$. The subspaces in question
+are then exactly the translates of the subspace through $X$, with
+stabilizers conjugate to $Q_X$. Thus the all-cusp conclusion in their
+setting already follows from their theorem. Their observation following
+Theorem C about the whole space of convex structures takes an
+intersection over different underlying structures. With funnels present
+the answer for an individual surface depends on which colors occur.
+Our proof treats arbitrary uniformizing groups, including groups of
+the second kind, and separates whole conjugate subgroups at once.
+
+\subsection*{Separation by multitwists}
+Equip $G$ with its usual quotient topology. By Bavard, Dowdall and
+Rafi \cite[Proposition 4.2]{BDR}, finite-type support is detected
+by countability of an individual conjugacy class. We ask how far
+conjugation can separate a whole subgroup from itself. Every pair of
+conjugates of a subgroup containing $F$ has intersection containing $F$.
+
+\begin{main}\label{main}
+Suppose $F\le H\le G$ and $H$ is $\sigma$-compact.
+In every neighborhood of the identity there is a closed subgroup
+$A\le\overline U$, topologically isomorphic to the product $\Z^{\N}$
+of discrete groups, such that $A\cap F=1$ and
+\[
+       aHa^{-1}\cap bHb^{-1}=F\qquad(a,b\in A,\ a\ne b).
+\]
+All elements of $A$ are multitwists on a single pants decomposition.
+Their twist annuli may be chosen disjoint from any prescribed compact
+subset of $S$.
+\end{main}
+
+In particular, $\{0,1\}^{\N}\subset\Z^\N$ gives a Cantor set of
+conjugators. The subgroups are distinct whenever $H\ne F$.
+Applying Theorem~\ref{main} to $JF$ for a $\sigma$-compact subgroup
+$J$ shows that every normal subgroup contained in $J$ lies in $F$.
+Thus $F$ is the largest $\sigma$-compact normal subgroup of $G$.
+We will prove that $Q_X$ is $\sigma$-compact. Application to $Q_XF$
+then gives, for a single such $A$,
+\begin{equation}\label{qcsep}
+       aQ_Xa^{-1}\cap bQ_Xb^{-1}=F_X \qquad(a\ne b\text{ in } A).
+\end{equation}
+This is the step that removes all classes of infinite support in
+Theorem~\ref{normal}. Relabeling the isolated planar ends accounts
+for the remaining difference between $F_X$ and the core.
+
+Large abelian groups of multitwists are familiar in big mapping class
+groups, for example in the homological constructions of Palmer and
+Wu \cite[Section 5]{PWbig}. The issue here is uniformity over $H$
+and over every nonidentity element of $A$. A multitwist fixes its
+supporting curves, so large exponents alone cannot exclude other
+twists on the same decomposition. We first adapt the decomposition
+to $H$ so that fixing almost every cuff forces an element of $H$ into
+$F$. We then use congruences to make both the exponents and their
+pairwise differences grow along every nonzero parameter, even one
+with unbounded coordinates. Section~\ref{variants} treats decompositions
+chosen before $H$ and gives the sharp threshold for the number of
+compact sets needed to cover $H$.
+
+\subsection*{Realization}
+For a prescribed coloring $\chi$ of $I$ write $F_\chi$ for the
+corresponding inverse image in \eqref{exact}. A marked length is the
+translation length of a conjugacy class of $\pi_1(S)$, which need
+not have a simple representative.
+
+\begin{main}\label{real}
+Fix $\chi$ and prescribe finitely many marked lengths, consistently
+with some structure of coloring $\chi$. Among the structures realizing
+these data there are continuum many pairwise quasiconformally
+inequivalent surfaces $X$ with $Q_X=F_\chi$.
+On each of these, only finitely many classes admit representatives of
+dilatation at most $K$, for each finite $K$. The same prescribed data
+also admit a structure with $Q_X\supsetneq F_\chi$.
+\end{main}
+
+Inequivalence here allows a change of marking and reversal of
+orientation. In particular, whenever the color condition in
+Theorem~\ref{normal} permits normality, no consistent finite list of
+marked lengths decides it.
+
+The use of rapidly increasing cuff lengths goes back to Matsuzaki
+\cite{M05}, who constructed a countable modular group. His later
+work \cite{M07} gives an example with trivial action on asymptotic
+Teichm\"uller space. See also the observation preceding
+\cite[Problem 3.6]{CPV} about compact support.
+Ni\~no Hern\'andez \cite[Theorem 1 and Note 1]{NH} constructs
+countable examples in finite genus and explains the difficulty
+with handles. Basmajian and Chandran \cite[Section 10]{BC} state the
+existence of countable examples for every topology. Theorem~\ref{real}
+specifies the entire subgroup, including its allowed puncture
+permutations, and keeps a finite part of the original geometry.
+The two cuffs of each new handle correspond to parallel edges in the dual graph.
+Counting disjoint images across the two cuffs prevents a
+quasiconformal map from moving handles out along the surface.
+
+\section{Quasiconformal representatives on a fixed surface}\label{analytic}
+
+A curve means an unoriented isotopy class of essential nonperipheral
+simple closed curves. The action of $G$ on the countable set $\CC$
+of curves is faithful and the pointwise stabilizers of finite subsets
+form a neighborhood basis at the identity
+\cite[Sections 3 and 4.1]{AV}. In particular $G$ is metrizable.
+We compose maps from right to left.
+
+\subsection{Ends and finite-type support}
+A finite-type support is a properly embedded subsurface obtained
+from a compact surface with boundary by removing finitely many
+interior points. A representative must be the identity off this
+subsurface. Both support conditions are invariant under conjugation.
+For \eqref{exact}, a disk with two punctures, obtained by joining
+puncture neighborhoods with a band, supports a half-twist interchanging
+them. Conversely, if the induced permutation is trivial, fill the
+punctures of the support by marked points. The map can be isotoped
+relative to those points and the boundary to be the identity on
+small disks about the points. Deleting the points gives a compactly
+supported representative. A compact exhaustion and countability of
+finite-type mapping class groups show that $U$ is countable. Since
+$I$ is countable, so is $F$.
+
+Every element of $F$ fixes all but finitely many members of any
+locally finite family of curves. Indeed, truncate the puncture
+neighborhoods of a support. A connected curve missing the resulting
+compact part can enter a removed tail only by lying entirely in it,
+which is impossible for a curve in $\CC$.
+
+\begin{lem}\label{ends}
+For every $X$ one has $Q_X\cap F=F_X$. For a $K$-quasiconformal
+homeomorphism $h:X\to Y$ and a closed curve $\gamma$ one has
+\begin{equation}\label{length}
+ K^{-1}\ell_X(\gamma)\le \ell_Y(h\gamma)\le K\ell_X(\gamma).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+A peripheral generator about an isolated planar end is parabolic or
+hyperbolic. In the parabolic case a sufficiently small horoball
+neighborhood descends to a cusp. In the hyperbolic case the peripheral
+geodesic bounds an annular end, the quotient of the outer half-plane
+by the cyclic stabilizer of the axis, hence a funnel. Here one uses
+completeness of the Poincar\'e metric. Equivalently, lift the annular
+side of the geodesic to the cyclic cover, where it is the whole side
+of the lifted core. See also \cite[Section 2]{BS}. We impose no
+classification of the geometry of other ends.
+
+The length assertion is immediate for null-homotopic curves.
+The cyclic cover of a parabolic element has infinite conformal modulus.
+For a hyperbolic element of length $\ell$, taking logarithms in the
+upper half-plane gives a cylinder of height $\pi$ and circumference
+$\ell$, of modulus $\pi/\ell$. The lift of $h$ to cyclic covers changes
+moduli by factors between $1/K$ and $K$. This proves \eqref{length}
+and preservation of the two colors.
+
+Compactly supported classes can be represented smoothly on a compact
+subsurface, with identity on a boundary collar. They lie in $Q_X$.
+To exchange two cusps, identify sufficiently small tails by an isometry.
+For two funnels of possibly different waist lengths use the identity
+in coordinates with metric
+\[
+             dt^2+\ell^2\cosh^2(t)\,d\theta^2,\qquad
+             \theta\in\mathbb R/\Z .
+\]
+This identification is bilipschitz. In either case choose oriented
+coordinates, interchange the two tails, and extend across the compact
+connecting pair of pants by a smooth orientation-preserving interchange
+which is the identity near the remaining boundary. The circle
+identifications can be matched on collars by isotopy. The resulting
+map is quasiconformal. These exchanges generate the permitted
+permutations, so \eqref{exact} gives the assertion.
+\end{proof}
+
+\subsection{Compactness and finite-type covers}
+We use normalized compactness in the following form. A family of
+$K$-quasiconformal self-maps of $\D$ sending a prescribed triple of
+distinct boundary points to a prescribed triple of distinct points
+is relatively compact among $K$-quasiconformal maps, with uniform
+convergence on the closed disk for maps and inverses. Indeed, use
+boundary extension and reflection in the circle and apply normalized
+compactness on the sphere \cite[Theorem 2.1]{BH}. The limit preserves
+the disk by the boundary normalization and orientation. Uniform
+convergence to a homeomorphism on a compact space also gives uniform
+convergence of inverses.
+
+\begin{prop}\label{sigma}
+For each marked conformal structure $X$, the subgroup $Q_X$ is
+$\sigma$-compact in $G$.
+\end{prop}
+\begin{proof}
+Choose two hyperbolic elements $u,v$ of $\Gamma$ with disjoint sets of
+fixed points. Every quasiconformal representative lifts to a disk map
+$B$ with $B\Gamma B^{-1}=\Gamma$. Fix an integer bound on dilatation
+and prescribe the two elements $BuB^{-1},BvB^{-1}$ of $\Gamma$.
+In a nonempty family these prescriptions fix the images of at least
+three points, since attracting and repelling points are preserved
+under conjugacy. The family of all such lifts is compact. Indeed,
+normalized compactness gives a limiting homeomorphism and closedness
+of $\Gamma$ gives $B\Gamma B^{-1}\subset\Gamma$ in the limit. Applying
+this also to inverses gives equality.
+
+Passage to the descended mapping class is continuous. By discreteness,
+for each fixed $\gamma\in\Gamma$ its conjugate is eventually constant
+along a convergent sequence of lifts, so in particular each curve
+image is eventually constant. There are countably many choices of
+the bound and of the two group elements, proving the claim.
+\end{proof}
+
+For an isomorphism $\beta:\Lambda\to\Lambda'$ between finitely
+generated nonelementary subgroups of $\Gamma$, put
+\[
+ d(\beta)=\inf\{K(B)\mid B\gamma B^{-1}=\beta(\gamma)
+                 \text{ for all }\gamma\in\Lambda\},
+\]
+where $B$ ranges over orientation-preserving quasiconformal
+self-maps of $\D$. The empty infimum is infinite. Only generators
+need to be tested. This is the extremal dilatation problem on the
+finite-type surfaces $\D/\Lambda$ and $\D/\Lambda'$ with prescribed
+isomorphism up to inner automorphism of the \emph{target subgroup}.
+Indeed a lift can be adjusted by a target deck transformation.
+Finite type follows from finite generation of the surface groups.
+The covering degrees may be infinite.
+
+\begin{prop}\label{cover}
+Let $\Gamma_1\le\Gamma_2\le\cdots$ be as in the introduction and
+let $\alpha$ represent the action of $f\in G$ on $\Gamma$.
+For the infimal dilatation $K_X(f)$ in the class $f$ one has
+\[
+ D_j=d(\alpha|_{\Gamma_j})\ \nearrow\ K_X(f).
+\]
+Whenever $K_X(f)$ is finite it is attained.
+\end{prop}
+
+\begin{proof}
+Restriction of the equations gives monotonicity and the upper bound.
+Suppose $D=\sup_jD_j<\infty$ and choose solutions $B_j$ for the $j$th
+system with $K(B_j)\le D_j+1/j$. Two independent hyperbolic elements
+in $\Gamma_1$ give the same three-point normalization for all $B_j$.
+Their images are hyperbolic with distinct endpoints since already
+$B_1$ conjugates them. A subsequence converges to $B$ of dilatation
+at most $D$, by applying compactness with bound $D+\epsilon$ to
+each sufficiently late tail. For every $\gamma\in\Gamma$ the exact
+conjugacy equation holds eventually, hence holds for $B$. Thus $B$
+descends to a quasiconformal self-map of $X$ inducing $\alpha$.
+Its action on curves agrees with that of $f$, and faithfulness proves
+the result.
+\end{proof}
+
+This is the exhaustion argument familiar from approximation in
+Teichm\"uller theory \cite[Section 1]{Ga}. For the same compactness
+argument within a fixed realizable class see \cite[Lemma 2.1]{Liu}.
+The finite problems in \cite[Theorem 2.3]{Liu} concern iterates and
+distance to dilatation sublevel sets in a component. Here the input
+class may have no quasiconformal representative on $X$.
+
+\section{Curves detecting support}\label{detect}
+
+Let $\iota$ denote geometric intersection number and $T_p$ a right Dehn
+twist around $p$. We use the single-twist estimate
+\begin{equation}\label{tw}
+  \big|\iota(T_p^n u,v)-|n|\,\iota(u,p)\iota(p,v)\big|\le \iota(u,v)
+\end{equation}
+from \cite[Proposition 3.4]{FM}. It applies in a finite-type essential
+subsurface containing the curves and twist annulus, by the bigon
+criterion. All pants decompositions here are locally finite. The cuffs
+of a decomposition are its curves in $\CC$, excluding peripheral
+circles. For each cuff $p_j$ there is a dual curve $d_j$ crossing
+only $p_j$ among the cuffs. Cut along the other cuffs and use the
+usual transversal on a four-holed sphere or a one-holed torus, with
+punctures allowed. It crosses twice or once respectively, and remains
+in minimal position on regluing, by the bigon criterion. The duals
+can be chosen locally finitely in the incident pairs of pants.
+
+\subsection{A choice of pants decomposition}
+For general pants decompositions one must account for exchanges of
+two punctures on one pair of pants and for the two sides of a loop
+in the dual graph. We choose the topology of the decomposition to
+avoid both issues outside a finite part. The same choice will be
+useful for Theorem~\ref{real}.
+
+\begin{lem}\label{model}
+Given a compact set in $S$, there is a connected finite-type subsurface
+$T_0$ containing it with finitely many frontier circles, each leading
+to a distinct infinite-type component. Each component has a decomposition
+obtained by attaching pairs of pants in succession, using the following
+operations.
+\begin{enumerate}
+ \item Replace one opening by two continuing openings.
+ \item Replace one opening by one continuing opening and one puncture.
+ \item Replace one opening by two and join both to a second pair of
+ pants with one continuing opening.
+\end{enumerate}
+Each opening is used at a finite stage. Cutting after complete
+operations gives an exhaustion by finite-type subsurfaces with
+infinite-type complementary components, each attached along one circle.
+\end{lem}
+
+\begin{proof}
+Begin with a compact connected subsurface of negative Euler
+characteristic containing the given set in its interior. Include all
+finite-type complementary components. If a remaining component has
+several boundary circles, add a band along an embedded arc joining
+two of them. Cutting along this arc leaves the component connected
+and reduces its number of boundary circles by one. Repeat finitely
+often. We can begin with a subsurface carrying two intersecting
+essential curves, so the resulting frontier circles are essential,
+nonperipheral and pairwise nonisotopic.
+
+Consider one exterior component. If its genus is finite, first
+realize this genus by finitely many operations of type (iii).
+For the remainder let $E$ be the end space and $E_g\subset E$ the
+closed set of ends accumulated by genus. Call a nonempty clopen set
+active if it is infinite or meets $E_g$. An opening carries an active
+set, initially $E$. At each such set meeting $E_g$ perform (iii)
+once before subdividing. A singleton in $E_g$ just repeats this
+operation indefinitely. Otherwise split the set at the first
+nonconstant binary coordinate of a fixed embedding of $E$ in the
+Cantor set. If both parts are active use (i). An inactive part is a
+finite set of isolated planar ends. Remove its points one at a time
+using (ii), continuing with the active part. Both parts cannot be
+inactive.
+
+Process the resulting rooted trees in order of increasing depth,
+keeping the two pants of (iii) consecutive. Infinite descending
+branches give precisely the remaining ends, since the successive
+clopen partitions separate points. Each end in $E_g$ sees handles
+arbitrarily far out and each end outside $E_g$ eventually has a
+planar neighborhood. This realizes the end space with its specified
+closed subset and the correct genus. The classification of surfaces
+\cite[Theorem 1]{Ri} identifies the model with the given component.
+For the one boundary circle one can cap it with a disk, apply the
+classification, and match disks and boundary parametrizations by
+isotopy. The identification can be taken orientation preserving.
+Any prescribed coloring can now be pulled back along this
+identification.
+\end{proof}
+
+Complete the decomposition across $T_0$, and denote its cuffs by
+$P=(p_i)_{i\ge1}$. We say that a map \emph{fixes almost all} members
+of a family if it fixes all but finitely many curve classes individually.
+For comparison, Branman \cite[Theorem 3.7]{Br} detects finite-type
+support by preservation of every component of the pants graph.
+
+\begin{lem}\label{tails}
+If $h\in G$ fixes almost all of $P$, then outside a finite union of
+pairs of pants it is represented by a multitwist on $P$. If it also
+fixes almost all of the duals $(d_i)$, then $h\in F$.
+\end{lem}
+
+\begin{proof}
+Straighten the fixed cuffs simultaneously by the Alexander method
+\cite[Main theorem, part (1)]{Sh}. The subfamily of fixed cuffs is a
+locally finite Alexander system. Far from the exceptional cuffs and
+the initial subsurface, every pair of pants has at least two distinct
+incident cuffs, no self-identification and at most one puncture.
+Its image is a complementary pair of pants with the very same
+incident cuffs. Two different such vertices in the dual graph could
+have identical incident edge sets only if they formed a whole finite
+component. Thus sufficiently far out every pair of pants and every
+side of each cuff is fixed. In particular the two pants of (iii)
+are distinguished by their third cuffs.
+
+Isotope to the identity on these cuffs in disjoint collars. An
+orientation-preserving map of a pair of pants fixing its ends and
+boundary components individually is isotopic to the identity with
+boundary parametrizations free. Relative to the boundary, the remaining
+classes are boundary twists, as is seen by recording the rotations
+of the circles during such an isotopy. A twist around a puncture is
+trivial. The isotopies relative to the cuffs fit together locally
+finitely. Adding the two contributions at each cuff gives the claimed
+multitwist, up to a factor supported on a finite-type subsurface.
+For all sufficiently large $i$ we therefore have
+$h(d_i)=T_{p_i}^{m_i}d_i$ for an integer $m_i$. If $h(d_i)=d_i$,
+\eqref{tw} gives $m_i=0$. This proves the second assertion.
+\end{proof}
+
+\subsection{Adapting the cuffs to the subgroup}
+We shall use a countable increasing cover
+\begin{equation}\label{layers}
+ H=\bigcup_{j\ge1}K_j,\qquad K_j=K_j^{-1},\qquad
+ \#(K_j c)<\infty\quad(c\in\CC).
+\end{equation}
+Compact sets have finite images on each curve, so every
+$\sigma$-compact subgroup admits such a cover. A multitwist along
+a locally finite disjoint system is the limit in $G$ of its finite
+partial products, by disjoint annular supports. If $h$ fixes almost
+all of that system, its commutator with the multitwist lies in $U$.
+Indeed, after removing finitely many factors, every partial product
+commutes with $h$, and hence so does the limit. The removed product
+belongs to the normal subgroup $U$. No closedness of $U$ is used.
+
+\begin{lem}\label{lock}
+Let $K\subset G$ have finite images on each curve and suppose
+$\iota(a,b)>0$. For all sufficiently large $n$, every $h\in K$ fixing
+$T_a^n b$ fixes both $a$ and $b$.
+\end{lem}
+\begin{proof}
+Write $c=ha$. Since $\iota(c,T_a^n b)=\iota(a,b)$, \eqref{tw} and the
+finitely many possibilities for $c$ force $\iota(c,a)=0$ for large $n$.
+If $c\ne a$, choose a curve $e$ disjoint from $c$ and crossing $a$.
+Indeed, $a$ is still essential and nonperipheral after cutting along
+$c$, so one can take a transversal there. Now
+\[
+ hb=T_c^{-n}T_a^n b,\qquad
+ \iota(e,hb)=\iota(e,T_a^n b)\ge n\,\iota(e,a)\iota(a,b)-\iota(e,b).
+\]
+This contradicts finiteness of $Kb$ for large $n$, uniformly by
+choosing one $e$ for each possible $c$. Thus $ha=a$ and cancellation
+gives $hb=b$.
+\end{proof}
+
+\begin{prop}\label{adapt}
+For every subgroup satisfying \eqref{layers}, there is a pants
+decomposition $R$ such that an element of $H$ fixing almost all of
+$R$ belongs to $F$.
+\end{prop}
+
+\begin{proof}
+Color the cuffs of $P$ with five colors so that distinct cuffs on
+a common pair of pants have different colors. Greedy coloring works
+since each cuff has at most four neighbors. In each color the duals
+can be taken disjoint. For each $i$ choose $l_i>0$ by
+Lemma~\ref{lock} with $K=K_i$, $a=d_i$, $b=p_i$. Write $D_t$ for
+the product of $T_{d_i}^{l_i}$ in color $t$. Starting with $P_0=P$,
+let $P_t=D_t P_{t-1}$ for $1\le t\le5$, and set $R=P_5$.
+
+Suppose $h\in K_s$ fixes almost all of $P_t$. For each index $i$ of
+color $t$ the corresponding member of $P_t$ is exactly
+$T_{d_i}^{l_i}p_i$, since earlier colors fix $p_i$. Except for finitely
+many such indices we have $i\ge s$ and $h$ fixes this member. Hence
+$h$ fixes $p_i$ and $d_i$ for almost every index of color $t$.
+It follows that $D_t^{-1}hD_t$ differs from $h$ by an element of $U$.
+The former fixes almost all of $P_{t-1}$, so the latter does too.
+Descending through the five colors gives the claim by Lemma~\ref{tails}.
+\end{proof}
+
+\section{Separating conjugates}\label{separate}
+
+\begin{lem}\label{coding}
+Suppose $H$ satisfies \eqref{layers}, and let $R=(r_i)$ be any
+pants decomposition. Given an initial segment of its cuffs, there is
+a closed subgroup $A\cong\Z^\N$ of multitwists along the remaining
+cuffs, with $A\cap F=1$, having the following property. If $h,k\in H$
+and $h=DkD^{-1}$ for $1\ne D\in A$, then $h,k$ both fix almost all
+of $R$.
+\end{lem}
+
+\begin{proof}
+Choose duals $e_i$ for $r_i$. We first measure the intersections
+that can occur within a layer. For each $j$ let
+\begin{align*}
+ E_j&=\{i\mid \iota(g r_i,r_j)>0\text{ for some } g\in K_j\},\\
+ B_j&=\{l\mid g r_j=r_l\text{ for some } g\in K_j\},\\
+ M_j&=\max\{\iota(g r_i,e_j)\mid i\in E_j,\ g\in K_j\},\\
+ C_j&=\max\{\iota(g e_j,e_l)\mid l\in B_j,\ g\in K_j\}.
+\end{align*}
+An empty maximum is zero. The first set is finite by local finiteness
+and finiteness of $K_j^{-1}r_j$, and the second by finiteness of
+$K_jr_j$. Thus the maxima are finite. The element $g$ in a maximum
+is independent of the one witnessing membership in the indexing set.
+
+Choose positive integers $N_j$ successively so that
+\begin{equation}\label{Nj}
+        N_j>4(1+M_j+C_j),\qquad
+        N_j(j+1)^j\ \text{divides}\ N_{j+1}.
+\end{equation}
+Let $b\ge0$ be the number of omitted cuffs. For $x=(x_t)\in\Z^\N$
+put $n_j(x)=0$ if $j\le b$ and otherwise put
+\begin{equation}\label{encode}
+ n_j(x)=N_j\sum_{t=1}^{j-b}(j+1)^{t-1}x_t,\qquad
+ D(x)=\prod_{j\ge1}T_{r_j}^{n_j(x)}.
+\end{equation}
+The map $D$ is a continuous homomorphism. Each curve sees only
+finitely many twists, and each exponent uses finitely many coordinates.
+The image of $e_j$ determines $n_j$ by \eqref{tw}, and the triangular
+system \eqref{encode} recovers $x$ successively. In particular, if
+$D(x^{(m)})$ converges in $G$, each exponent is eventually constant,
+so each coordinate of $x^{(m)}$ is eventually constant. Continuity
+identifies the limit with the image of the coordinatewise limit.
+This proves that $D$ is a topological embedding with closed image $A$.
+
+Fix $x\ne0$, abbreviate $n_j=n_j(x)$ and let $t$ be its first nonzero
+coordinate index. For $j\ge b+t$ and $j+1>|x_t|$ one has
+\[
+   n_j/N_j\equiv (j+1)^{t-1}x_t\not\equiv0\pmod{(j+1)^t}.
+\]
+For every $l>j$, the number $n_l$ is divisible by $N_j(j+1)^j$.
+Consequently, for all sufficiently large $j$,
+\begin{equation}\label{gaps}
+ |n_j|\ge N_j,\qquad |n_l-n_j|\ge N_j\quad(l>j).
+\end{equation}
+This argument allows arbitrary signs and arbitrarily large later
+coordinates. The first inequality and the duals show that $D(x)\notin F$.
+
+Now write $D=D(x)$ and suppose $h=DkD^{-1}$ with $h,k\in K_s$.
+Take $j\ge s$ large enough for \eqref{gaps}. If $kr_i$ crosses $r_j$,
+then $i\in E_j$ and $hr_i=Dkr_i$. Since every factor of $D$ except
+the $j$th fixes $e_j$, we get
+\[
+ M_j\ge \iota(hr_i,e_j)=\iota(T_{r_j}^{n_j}kr_i,e_j)
+       \ge |n_j|-M_j ,
+\]
+contrary to \eqref{Nj}. The finitely many earlier $r_j$ meet only
+finitely many $kr_i$. For almost all $i$, maximality of the pants
+decomposition therefore gives
+\[
+                    hr_i=kr_i=r_l
+\]
+for some $l$. We may discard finitely many more indices so both
+$i$ and $l$ exceed the threshold in \eqref{gaps} and are at least $s$.
+
+If $i<l$ then $l\in B_i$. The curve $D^{-1}e_i$ is
+$T_{r_i}^{-n_i}e_i$, and $k$ takes $r_i$ to $r_l$. Moving all twists
+except the $l$th off the intersection with $e_l$ now gives
+\[
+ C_i\ge \iota(he_i,e_l)=\iota(T_{r_l}^{n_l-n_i}ke_i,e_l)
+       \ge |n_l-n_i|-C_i .
+\]
+Here $\iota(ke_i,r_l)=\iota(e_i,r_i)>0$. This contradicts \eqref{gaps}.
+If $l<i$, apply the same argument to $h^{-1}=Dk^{-1}D^{-1}$ at
+index $l$, using symmetry of $K_s$. Thus $l=i$ for almost all $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $R$ from Proposition~\ref{adapt} and apply Lemma~\ref{coding}.
+We may omit an initial segment including all cuffs whose chosen
+locally finite annuli meet the prescribed compact set or representatives
+of a finite set of curves defining the desired neighborhood.
+All finite partial twists belong to $U$, so $A\le\overline U$.
+For $1\ne D\in A$, every element of $H\cap DHD^{-1}$ fixes almost
+all of $R$ and hence belongs to $F$. The opposite inclusion follows
+from normality of $F$. Conjugate this equality by $a$ with $D=a^{-1}b$
+to obtain the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{normal}]
+The group $Q_XF$ is $\sigma$-compact by Proposition~\ref{sigma}
+and countability of $F$. Apply Theorem~\ref{main} to it. For distinct
+$a,b\in A$, the left side of \eqref{qcsep} lies in $F$. Its intersection
+with $F$ is $aF_Xa^{-1}\cap bF_Xb^{-1}=F_X$ by Lemma~\ref{ends},
+since the multitwists fix all ends. This gives \eqref{qcsep}.
+
+In particular the core lies in $F$. If at most one color occurs,
+$F_X=F$ is normal in $G$, giving equality. Otherwise any $f\in F$
+moving $p$ to $q\ne p$ has a conjugate which sends an end of one
+color to an end of the other. Indeed a finite permutation takes
+$(p,q)$ to any prescribed ordered pair of distinct ends in $I$,
+and \eqref{exact} lifts it. This excludes every element of
+$F\setminus U$ from the core. Since $U$ is normal and lies in $Q_X$,
+the formula follows. In the mixed case $F_X=U$ precisely when both
+color classes are singletons, giving the normality criterion.
+\end{proof}
+
+\begin{rem}\label{number}
+When at most one color occurs, two markings suffice to recover
+the core by \eqref{qcsep}. In the mixed case finitely many markings
+suffice if and only if $I$ is finite. Indeed, starting with the two
+markings in \eqref{qcsep}, add a marking separating each pair of
+distinct ends in $I$ by color. The resulting intersection is $U$,
+and the family is at most countable. Conversely $m$ markings give
+each end a word of $m$ colors. Two ends with the same word can be
+interchanged by a single half-twist belonging to all $m$ groups.
+Thus $|I|\le 2^m$ is necessary for a mixed core to be recovered
+with $m$ markings.
+\end{rem}
+
+\subsection{Tests for normality and commensuration}
+Here is a version of Theorem~\ref{normal} in which even the condition
+$Q_X=F_X$ can be stated using finite-type covers alone. Enumerate
+$\Gamma$ and interleave the cuffs and duals of Lemma~\ref{tails}
+as a sequence $(c_i)$. Choose $\gamma_i\in\Gamma$ representing $c_i$
+and fix two independent hyperbolic elements $u,v$ of $\Gamma$.
+
+For an integer $K\ge1$, consider the tree of finite sequences of
+isomorphisms
+$\beta_n:\Lambda_n\to\Lambda'_n$ between finitely generated
+subgroups of $\Gamma$, each extending its predecessor. At step $n$
+require the following.
+\begin{enumerate}
+\item Both subgroups contain the first $n$ elements of $\Gamma$,
+and $\Lambda_n$ contains $u,v$.
+\item $d(\beta_n)\le K$.
+\item For some $i\ge n$, the element $\gamma_i$ belongs to $\Lambda_n$
+and $\beta_n(\gamma_i)$ is conjugate in $\Gamma$ to neither
+$\gamma_i$ nor $\gamma_i^{-1}$.
+\end{enumerate}
+The witness index can be included in the node. A node is specified
+by finite lists of generators, images and witnesses.
+
+\begin{cor}\label{tree}
+$Q_X$ is normal if and only if the color condition of
+Theorem~\ref{normal} holds and for every positive integer $K$ the
+tree above has no infinite branch.
+\end{cor}
+\begin{proof}
+An infinite branch gives an automorphism of $\Gamma$ by (i).
+The compactness proof of Proposition~\ref{cover}, applied directly
+to the equations, realizes it by a $K$-quasiconformal map without any
+initial topological realization assumption. By (iii) it moves infinitely
+many test curves, so its class lies outside $F$. Conversely a class
+in $Q_X\setminus F$ moves infinitely many test curves by
+Lemma~\ref{tails}. Choose an integer bound for a representative.
+Restrict its induced automorphism successively, adjoining the next
+group element, its inverse image and a new witness at each step.
+This gives a branch. Since $Q_X\cap F=F_X$, the assertion follows.
+The tree can have infinite branching. K\"onig's lemma alone therefore
+does not allow one to replace the branch condition by the existence
+of arbitrarily long finite sequences.
+\end{proof}
+
+\begin{cor}\label{comm}
+The subgroup $Q_X$ is commensurated by $G$ if and only if
+$[Q_X:F_X]<\infty$ and either $I$ is finite or at most one color occurs.
+\end{cor}
+\begin{proof}
+Commensuration means that the intersection with every conjugate
+has finite index in both groups. Equation~\eqref{qcsep} gives
+the index condition. Intersecting commensurable groups with the normal
+subgroup $F$ would also give commensurable groups. If both colors
+occur and $I$ is infinite, interchange one point of an infinite
+color class with a point of the other class by $g\in F$.
+The intersection $F_X\cap gF_Xg^{-1}$ fixes the chosen point of the
+infinite class, whose $F_X$-orbit is infinite. This is impossible.
+Conversely, under the stated conditions $Q_X$ contains either $U$
+or $F$ as a finite-index normal subgroup of $Q_X$ which is normal
+in $G$. This suffices.
+\end{proof}
+
+\section{Two refinements of separation}\label{variants}
+
+\subsection{Supports chosen in advance}
+There is a distinction between choosing a decomposition for a
+subgroup and using fixed decompositions for every subgroup.
+
+\begin{prop}\label{fixed}
+There are two pants decompositions depending only on $S$ such that,
+for every $H$ as in Theorem~\ref{main}, the separation conclusion
+holds for a Cantor set of conjugators containing the identity,
+each a product of one multitwist on each decomposition. The
+neighborhood and compact avoidance conclusions still hold.
+No one fixed decomposition suffices.
+\end{prop}
+\begin{proof}
+Take $P$ as in Lemma~\ref{tails}. In the five-color construction
+of Proposition~\ref{adapt} take all $l_i=1$ and let $R=(r_i)$ be
+the resulting decomposition. The factors before the twist on $d_i$
+fix $p_i$, as do the factors after it. Moving the latter across the
+intersection pairing gives $\iota(r_i,p_i)=\iota(d_i,p_i)^2>0$.
+If $h$ fixes almost all of $P$ and $R$, then for all sufficiently
+large $i$ and every positive integer $m$,
+\[
+ \iota(r_i,d_i)=\iota(r_i,h^m d_i)=\iota(r_i,T_{p_i}^{m m_i}d_i)
+\]
+by the tail description of Lemma~\ref{tails}. Formula \eqref{tw}
+as $m\to\infty$ gives $m_i=0$. Thus $h\in F$.
+
+Enlarge $H$ to $H'=\langle H,\prod_i T_{p_i}\rangle$. This group
+is $\sigma$-compact and strictly contains $F$, by the dual curves.
+Use Lemma~\ref{coding} for $H'$ on $P$, restricting the parameters
+to $x\in\{0,1\}^{\N}$, and call the maps $A_x$. The group generated
+by $H'$ and this compact set is again $\sigma$-compact. Use the lemma
+for that group on $R$ to obtain $C_x$ with the same parameter set.
+Take $B_x=C_x A_x$, choosing both families in a sufficiently small
+neighborhood and avoiding the prescribed compact set.
+
+Suppose $x\ne y$ and $f$ belongs to both corresponding conjugates of
+$H'$ by $B_x,B_y$. Then $h=C_x^{-1}fC_x$ and $k=C_y^{-1}fC_y$ are
+in the enlarged group and conjugate by $C_x^{-1}C_y$. They fix
+almost all of $R$, and so does $f$. By the commutator observation
+after \eqref{layers}, $f$ differs from each of $h,k$ by an element
+of $U$. Thus $f$ belongs to both $A_xH'A_x^{-1}$ and $A_yH'A_y^{-1}$.
+Applying the lemma on $P$ to the two pullbacks shows that $f$ also
+fixes almost all of $P$. Hence $f\in F$. Since $H'\ne F$, the $B_x$
+are distinct, and continuity and compactness give an embedding.
+Restriction to $H$ preserves the intersection equality.
+Finally, for any single fixed decomposition the product of one
+twist about every cuff commutes with every supported multitwist.
+Adjoining that product to $F$ gives a countable counterexample.
+\end{proof}
+
+\subsection{The compact covering threshold}
+Write $f\le^*u$ if $f(j)\le u(j)$ for all but finitely many $j$.
+The bounding number $\bb$ is the least size of a family in $\N^\N$
+with no common upper bound for $\le^*$. A diagonal maximum shows
+that $\bb$ is uncountable.
+
+\begin{thm}\label{sharp}
+Theorem~\ref{main} holds for any subgroup containing $F$ covered by
+fewer than $\bb$ compact sets in $G$. There exists a proper subgroup
+$F\le H<G$ which is a union of $\bb$ compact sets and satisfies
+\[
+ \left|\left(\bigcap_{g\in W}gHg^{-1}\right)/F\right|=2^{\aleph_0}
+              \quad\text{whenever }0<|W|<\bb,\quad W\subset G .
+\]
+\end{thm}
+\begin{proof}
+Enumerate $\CC=(c_t)$. For each compact set $K$ in the cover bound
+the indices of $Kc_j\cup K^{-1}c_j$ by a function of $j$. There is
+a common eventual bound. Its countably many finite modifications
+provide pointwise bounds, one for each group of compact sets sharing
+such a bound. Taking unions within groups, intersecting with the
+subgroup, symmetrizing and taking successive finite unions gives
+\eqref{layers}. This is all the proof of Theorem~\ref{main} used.
+
+For the converse fix a family $\mathcal B$ of size $\bb$ with no
+common eventual bound. For $f\in\mathcal B$ let $K_f$ consist of
+products of squared twists obtained as follows. At position $j$
+leave a blank or choose $q_j=c_t$ with $t\le f(j)$ disjoint from
+and distinct from $p_1,\ldots,p_j$. Require all nonblank choices
+to be pairwise disjoint and distinct. Take $\prod T_{q_j}^{2}$ over
+these choices.
+
+The parameter space is closed in a product of finite discrete spaces.
+To see the twists are well defined, realize $P$ with all cuffs of
+length one and punctures cuspidal, and take geodesic representatives.
+This metric is complete by the uniform collars about the cuffs.
+For any finite union of pants, once $j$ exceeds the indices of all
+its cuffs, $q_j$ cannot enter it, since no pair of pants contains
+another essential nonperipheral simple geodesic. Thus the systems
+escape every compact set uniformly and admit locally finite disjoint
+twist annuli. Each test curve sees only finitely many positions
+uniformly, so the product map is continuous and $K_f$ compact.
+Set
+\[
+                   H=\big\langle F,\ \bigcup_{f\in\mathcal B}K_f
+                          \big\rangle .
+\]
+Finite products and inverses give a cover by at most $\bb$ compact sets.
+
+Fix $W$ as in the statement. For each $g\in W$ and each $j$, all
+sufficiently late $g^{-1}p_i$ are disjoint from and distinct from
+$p_1,\ldots,p_j$. Take a common eventual bound on the corresponding
+cutoff functions, and choose strictly increasing $i_j$ above this
+bound at $j$. For each $g$ the required avoidance now holds for
+$g^{-1}p_{i_j}$ eventually. Take a second common eventual bound $u(j)$
+on the indices in $\CC$ of these curves, one function per $g$.
+Some $f\in\mathcal B$ satisfies $f(j)>u(j)$ on an infinite set $J$.
+For any $L\subset J$, the product $\prod_{j\in L}T_{p_{i_j}}^2$ lies
+in every $gHg^{-1}$. Indeed, after pulling back by $g$ all but finitely
+many factors give an element of $K_f$ and the remaining factors
+belong to $U$. Infinite symmetric differences give distinct cosets
+by the dual curves. This gives the lower bound, and $G$ itself has
+cardinality at most continuum by its faithful action on $\CC$.
+
+Finally $H$ is proper. In infinite genus its elements act on
+$H_1(S;\Z/2)$ by maps differing from the identity by finite rank.
+Squared twists act trivially, also for a locally finite product
+since cycles are compact. A map supported on a finite-type subsurface
+changes cycles by classes from that subsurface, as seen by cutting
+cycles at its frontier. A product of single twists on one meridian
+in each of infinitely many disjoint handles fails this rank condition,
+by testing on the corresponding longitudes.
+In finite genus all ends are planar and $H$ acts on them by finitary
+permutations. An infinite compact metrizable zero-dimensional end
+space admits a homeomorphism of infinite support. If there are
+infinitely many isolated points, swap successive pairs in a sequence
+of distinct such points converging to one limit. Otherwise the
+complement of the finitely many isolated points is a nonempty clopen
+Cantor set. In both cases such a homeomorphism lifts to $G$
+\cite[equation (3)]{AV}. This proves properness.
+\end{proof}
+
+
+\section{Realizing the least subgroup}\label{realize}
+
+We now prove Theorem~\ref{real}. The first step is to retain a finite
+part of a given metric. All growth conditions will concern only
+the curves introduced outside that part.
+
+\subsection{Keeping the prescribed lengths}
+Take a marked surface $X_0$ realizing the given data. In the absence
+of length constraints every coloring is possible. Indeed, use the
+decomposition of Lemma~\ref{model} with unit cuffs, replacing each
+puncture by the indicated cusp or a funnel of waist length one.
+Uniform collars ensure completeness. For general consistent data apply
+Lemma~\ref{model} to a compact set containing representative loops
+for the prescribed classes. Straighten the finitely many frontier
+circles of $T_0$ simultaneously to closed geodesics on $X_0$.
+Indeed, the curves are essential and nonperipheral, and their
+geodesic representatives are simple and disjoint. Carry the
+subsurface and the loops by the straightening isotopy.
+Keep the metric of $T_0$, including its complete puncture ends,
+and make all replacements on the exterior side of the frontier.
+Gluing in new pieces along geodesic boundaries of the same lengths
+leaves the holonomy of every loop in $T_0$ unchanged up to conjugacy.
+In particular this works for self-intersecting loops and for
+peripheral classes, without any simplicity hypothesis on the data.
+
+Use the ordering in Lemma~\ref{model} outside $T_0$, interleaving
+the finitely many components. Count the two pants of a handle as
+two consecutive steps. At each step we glue one pair of pants
+along either one or two \emph{incoming} cuffs. There is at least
+one \emph{outgoing} cuff to be used at a later step. A puncture
+in operation (ii) is realized by a cusp or by a geodesic circle
+of length one with a funnel attached, according to $\chi$.
+We reserve the word cuff for the nonperipheral curves.
+
+Number the new cuffs $p_1,p_2,\ldots$ in the order in which they
+become incoming cuffs, using consecutive indices in either order
+for a double entrance. The frontier of $T_0$ has fixed lengths and
+is excluded from this numbering. Its members are used in finitely
+many initial steps. Write $T_n$ for the subsurface after step $n$,
+including the complete ends attached so far. At each sufficiently
+late step the incoming cuffs form a block $B_n=[a,b]$ of one or two
+indices, and every outgoing cuff of that step has index greater than
+$b$. In particular another opening of $T_{n-1}$ which is still unused
+after this step also has index greater than $b$.
+
+Prescribe lengths $L_i>0$ for the new cuffs. Completeness is important
+here, since these lengths may grow very fast. On each exterior
+component, regard the entrance from $T_0$ temporarily as a closed
+geodesic boundary. Apply Basmajian and \v Sari\'c
+\cite[Theorem 5.1 and the end of its proof]{BS} to choose the twists
+with the given cuff lengths so that adding funnels at the closed
+boundary components gives a geodesically complete surface. Remove
+the open funnel at the temporary entrance. The remaining surface
+with its intrinsic metric is complete. Indeed it is closed in the
+complete surface and the intrinsic and subspace topologies agree
+locally, also at the geodesic boundary. Gluing these pieces to $T_0$
+along finitely many compact circles preserves completeness. A Cauchy
+sequence approaching the union of the circles has a convergent
+subsequence there. Otherwise the sequence eventually stays on
+one side a positive distance from the circles and is intrinsically
+Cauchy on that side. Thus no twists in the retained region need be
+changed.
+
+\subsection{A length bound from the last crossing}
+From now on take the lengths strictly increasing with
+\begin{equation}\label{growth}
+                          L_{i+1}/L_i\longrightarrow\infty .
+\end{equation}
+The bound below accounts for both sides of a handle.
+
+\begin{lem}\label{arc}
+Let $\delta$ be a simple closed geodesic crossing a numbered cuff
+transversely. Suppose the last block it crosses in the order of
+attachment is $[a,s]$, beyond the initial exceptional steps. Then
+\[
+                \ell(\delta)\ \ge\ (L_{s+1}-2L_s)/2 .
+\]
+\end{lem}
+
+\begin{proof}
+Follow $\delta$ across an incoming cuff into the new pants.
+It misses the outgoing cuffs by maximality. It cannot enter a
+funnel, since a lift would cross the same bounding axis twice.
+Cusp excursions return. Thus we get an arc with endpoints on
+incoming cuffs. A simple arc returning to
+the same incoming cuff separates the other two ends of the pair
+of pants, since a boundary-parallel arc would give a geodesic bigon.
+The arc and a subarc of the incoming cuff enclose an outgoing
+cuff. The arc therefore has length at least $L_{s+1}-L_s$.
+
+The remaining case occurs in the second pair of pants of a handle.
+If the arc joins the two incoming cuffs, the third boundary of a
+thin regular neighborhood of their union with the arc is freely
+homotopic to the outgoing cuff. Following the two incoming circles
+and both sides of the arc gives
+\[
+                  L_{s+1}\le 2L_s+2\ell(\text{arc}).
+\]
+This proves the estimate in both cases.
+\end{proof}
+
+\begin{prop}\label{rig}
+For every $K<\infty$ there exists $n(K)$ such that every
+$K$-quasiconformal self-map fixes all the numbered cuffs attached
+after step $n(K)$, individually up to isotopy.
+\end{prop}
+
+\begin{proof}
+Choose a pants decomposition of $T_0$ and include its finitely many
+interior curves throughout the count. At a late step with block
+$[a,b]$, let $r$ be the number of interior pants curves of $T_{n-1}$.
+The $r+b-a+1$ interior pants curves of $T_n$ have length at most
+$L_b$. Their geodesic images have length at most $K L_b$ by
+\eqref{length}. By \eqref{growth} we can assume that
+\[
+ K L_{a-1}<L_a,\qquad
+ K L_j < (L_{j+1}-2L_j)/2\quad\text{for all } j\ge a .
+\]
+No image can cross a cuff of the current or any later block, by
+Lemma~\ref{arc}. No image can equal a cuff of a later block either.
+A curve outside $T_{n-1}$ disjoint from all current and later cuffs
+is confined to a single pair of pants unless it is a cuff. Peripheral
+classes are excluded. The only possibilities are therefore interior
+non-boundary-parallel curves of $T_{n-1}$ and the cuffs of $[a,b]$.
+
+At most $r$ pairwise disjoint, distinct images can lie in the first
+category, by the complexity of $T_{n-1}$. Thus every cuff of the
+block is an image. No earlier curve can map to it, since all earlier
+lengths are at most $L_{a-1}$ for late steps. In a two-cuff block
+the shorter one cannot map to the longer one. This forces individual
+fixation. All thresholds are independent of the map.
+\end{proof}
+
+\subsection{Detecting twisting at a single cuff}
+By Lemma~\ref{tails} a mapping class as in Proposition~\ref{rig}
+is a multitwist outside a finite part, with the exceptional part
+chosen uniformly for fixed $K$. Indeed in that lemma it suffices to
+enlarge the exceptional pants by their neighbors and truncate after
+complete operations. To keep control of $K$ we estimate the twist
+at a remote cuff using the original quasiconformal map itself.
+Compare the bounds for products of twists in \cite[Theorem 1]{M03}.
+
+\begin{lem}\label{bound}
+There is $M(K)\ge1$ depending only on $K$ such that the coefficient
+$m_i$ of each cuff $p_i$ sufficiently far out in the multitwist
+description satisfies
+\[
+                        |m_i|L_i\le 2\log M(K).
+\]
+The required cutoff is uniform for the maps in Proposition~\ref{rig}.
+\end{lem}
+\begin{proof}
+Take the two incident pants in the region where the class is
+represented by twists. Lift their common cuff to the axis with
+endpoints $0,\infty$ in $\HH$ and write $P(z)=e^{L_i}z$ for the
+primitive translation, choosing its direction accordingly.
+Choose a basepoint off the twisting collars on one side, a path
+across this cuff once to the other side, and loops in the two pants
+avoiding all other twisting collars. In each pant take a loop
+parallel to another nonperipheral cuff. Such a cuff exists on
+each side by Lemma~\ref{model}. These choices work also when the
+pants share a second cuff, since the path need not cross it.
+
+For the topological twist representative, loops based on the
+first side are unchanged. The path to the second side gains $m_i$
+turns with a sign depending on orientation, so the action on the
+second pant group, transported along this path, is conjugation by
+$P^{\pm m_i}$. More explicitly, a based loop on that side is the
+crossing path followed by the loop and the reverse path. The
+added turns occur at its two ends with opposite signs. Here the
+lift of the common cuff is the one crossed by the lifted path.
+Choose the lift $B$ of the original quasiconformal map inducing this
+same automorphism of the deck group, adjusting by a deck transformation.
+It commutes with $P$. Its boundary map $H$ fixes $0,\infty$ individually.
+
+Take one fixed point of the other cuff element on each side, writing
+them $x>0>y$. They lie in opposite complementary intervals of the
+axis endpoints since the lifted pants lie on opposite sides.
+Equivariance on attracting and repelling points gives
+\begin{equation}\label{log}
+ \log|H(x)/H(y)|-\log|x/y|=\pm m_i L_i .
+\end{equation}
+Replacing $x$ by $P^k x$ adds $kL_i$ to both logarithms. If $m_i\ne0$,
+we can therefore arrange that the two logarithms lie on opposite
+sides of zero, allowing equality.
+
+For $t>0$, the map $B(tz)/H(t)$ fixes $0,1,\infty$ on the boundary.
+Normalized compactness after reflection bounds the absolute value
+of its boundary value at $-1$ between $1/M(K)$ and $M(K)$. The same
+bound applies to the inverse after its own normalization. If
+$x\le |y|$ and $H(x)\ge |H(y)|$, monotonicity gives
+$H(x)/|H(y)|\le M(K)$ and the inverse bound gives $|y|/x\le M(K)$.
+The reversed inequalities are handled by interchanging the map and
+its inverse. Thus both logarithms in \eqref{log} have absolute
+value at most $\log M(K)$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{real}]
+By \eqref{growth} and Lemma~\ref{bound}, all sufficiently late twist
+coefficients vanish. Every quasiconformal class therefore lies in
+$F$, and Lemma~\ref{ends} gives $Q_X=F_\chi$.
+
+For fixed $K$ the cutoffs in Proposition~\ref{rig} and Lemma~\ref{bound}
+give a common finite-type support. Also, only finitely many curves in
+$\CC$ have length below any given bound. By Lemma~\ref{arc} and
+\eqref{growth} their geodesics lie in a finite-type region and all
+meet a common compact set, since each truncated tail is peripheral.
+Lift intersection points to a fixed compact set upstairs. Proper
+discontinuity gives only finitely many deck transformations moving
+some point there by at most the given bound.
+
+Choose a stage after complete operations containing the common
+support in its interior. Test on the interior and frontier cuffs
+and their duals. By \eqref{length} there are only
+finitely many possible image lists. Two classes with the same list
+differ by a class supported at this stage and fixing the tests. This
+stabilizer is finite. After straightening cuffs, the permutations of
+the finitely many pants, punctures and cuff sides have finitely many
+possibilities, with the exterior fixed. The kernel of these
+permutations consists of twists on the interior and frontier cuffs,
+by the relative pants argument of Lemma~\ref{tails}. The duals kill
+every such coefficient, including those on the frontier. This proves
+the asserted finiteness.
+
+For the family of inequivalent surfaces choose
+\[
+              L_i=((i+5)!)^3 (i+5)^{\epsilon_i},
+                    \qquad \epsilon_i\in\{0,1\}.
+\]
+The least possible length at $i+1$ divided by the greatest possible
+one at $i$ tends to infinity. For a quasiconformal equivalence between
+two members of this family, the proof of Proposition~\ref{rig} applies
+with source lengths in the upper bounds and target lengths in the
+lower bounds. The respective finite stages have the same complexity.
+Thus the equivalence must match all sufficiently late cuffs by index,
+even if it reverses orientation. Equation~\eqref{length} then forces
+the sequences to agree eventually. There are continuum many sequences
+modulo eventual agreement, since each equivalence class is countable.
+
+Finally, keep $T_0$ and the colors but give all new cuffs length one.
+Choose complete gluing as above. The collar lemma gives pairwise
+disjoint collars of a common positive width about the new cuffs.
+In coordinates $dt^2+\cosh^2(t)\,d\theta^2$ on a smaller fixed width,
+a twist $(t,\theta)\mapsto(t,\theta+\eta(t))$ with a fixed smooth
+transition from $0$ to $1$ has uniformly bounded distortion.
+Using it on every new cuff gives a quasiconformal multitwist outside
+$F$, as witnessed by the duals. This proves the last assertion.
+\end{proof}
+
+\clearpage
+\subsection*{Use of artificial intelligence}
+OpenAI's ChatGPT and Codex were used extensively to develop the
+mathematical arguments, search the literature, test possible
+counterexamples, check proofs in separate sessions, and draft and
+revise the manuscript. These tools contributed to the construction
+of the separating multitwists and the geometric realization argument.
+The checks in those sessions were AI-assisted and do not constitute
+independent human verification.
+
+
+\begin{thebibliography}{PW2}
+
+\bibitem[AV]{AV} J.~Aramayona and N.~G.~Vlamis,
+\emph{Big mapping class groups: an overview},
+in \emph{In the Tradition of Thurston}, Springer (2020), 459--496.
+\arX{2003.07950v3}.
+
+\bibitem[BC]{BC} A.~Basmajian and Y.~Chandran,
+\emph{A Bers type classification of big mapping classes},
+preprint (2024), \arX{2410.05606v1}.
+
+\bibitem[BS]{BS} A.~Basmajian and D.~\v Sari\'c,
+\emph{Geodesically complete hyperbolic structures},
+Math. Proc. Cambridge Philos. Soc. \textbf{166} (2019), 219--242.
+\arX{1508.02280v2}.
+
+\bibitem[BDR]{BDR} J.~Bavard, S.~Dowdall and K.~Rafi,
+\emph{Isomorphisms between big mapping class groups},
+Int. Math. Res. Not. IMRN \textbf{2020} (2020), 3084--3099.
+
+\bibitem[K3]{K3} R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Math. Surveys Monogr. \textbf{295}, Amer. Math. Soc. (2026).
+\href{https://doi.org/10.1090/surv/295}{doi:10.1090/surv/295}.
+
+\bibitem[BH]{BH} Y.~Benoist and D.~Hulin,
+\emph{Quasicircles and the conformal group},
+Conform. Geom. Dyn. \textbf{20} (2016), 282--302.
+
+\bibitem[Br]{Br} B.~Branman,
+\emph{Spaces of pants decompositions for surfaces of infinite type},
+\arX{2010.13169v3} (2021).
+
+\bibitem[CPV]{CPV} Y.~Chandran, P.~Patel and N.~G.~Vlamis,
+\href{https://vlamis.nyc/assets/files/InfTypeProblems.pdf}{\emph{Infinite-type
+surfaces and mapping class groups: open problems}},
+2021 Nearly Carbon Neutral Geometric Topology Conference, problem session notes.
+
+\bibitem[FM]{FM} B.~Farb and D.~Margalit,
+\emph{A Primer on Mapping Class Groups}, Princeton Math. Ser.
+\textbf{49}, Princeton Univ. Press (2012).
+
+\bibitem[Ga]{Ga} F.~P.~Gardiner,
+\emph{Approximation of infinite dimensional Teichm\"uller spaces},
+Trans. Amer. Math. Soc. \textbf{282} (1984), 367--383.
+
+\bibitem[Li]{Liu} W.~Liu,
+\emph{Extremal dilatation and nonattainment on surfaces of infinite type},
+\href{https://hexagonmath.org/2612.04739v1}{Hexagon 2612.04739v1} (2026).
+
+\bibitem[M03]{M03} K.~Matsuzaki,
+\emph{The infinite direct product of Dehn twists acting on infinite
+dimensional Teichm\"uller spaces}, Kodai Math. J. \textbf{26} (2003), 279--287.
+
+\bibitem[M05]{M05} K.~Matsuzaki,
+\emph{A countable Teichm\"uller modular group},
+Trans. Amer. Math. Soc. \textbf{357} (2005), 3119--3131.
+
+\bibitem[M07]{M07} K.~Matsuzaki,
+\emph{A quasiconformal mapping class group acting trivially on the
+asymptotic Teichm\"uller space},
+Proc. Amer. Math. Soc. \textbf{135} (2007), 2573--2579.
+
+\bibitem[NH]{NH} R.~Ni\~no Hern\'andez,
+\emph{Countable modular groups of infinite type surfaces},
+J. Topol. Anal., \href{https://doi.org/10.1142/S1793525326500354}{doi:10.1142/S1793525326500354}.
+\arX{2310.12388v2}.
+
+\bibitem[PW1]{PWbig} M.~Palmer and X.~Wu,
+\emph{Big mapping class groups with uncountable integral homology},
+Doc. Math. \textbf{29} (2024), 159--189.
+
+\bibitem[PW2]{PW} M.~Palmer and X.~Wu,
+\emph{Compact and finite-type support in the homology of big mapping class
+groups}, J. Lond. Math. Soc. (2) \textbf{112} (2025), e70258.
+\arX{2405.03512}.
+
+\bibitem[Ri]{Ri} I.~Richards,
+\emph{On the classification of noncompact surfaces},
+Trans. Amer. Math. Soc. \textbf{106} (1963), 259--269.
+
+\bibitem[Sh]{Sh} R.~Shapiro,
+\emph{An Alexander method for infinite-type surfaces},
+New York J. Math. \textbf{28} (2022), \mbox{1137--1151}.
+\end{thebibliography}
+\end{document}
