@@ -18,6 +18,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 Every nonempty upper set in a smooth concordance class has the same countable universal homogeneous integer ultrametric. Finite integer ultrametrics occur on antichains with identical Seifert matrices.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L93-L122) | 1 | [681–741](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L681-L741) | Check that every pair has both a realizing path and a matching obstruction. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L166-L179) | 2 | [793–862](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L793-L862) | Check order reflection as well as the upper and lower distance estimates. |
+| [1.4](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L188-L198) | 3 | [866–909](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L866-L909) | Check countable branching at every scale and surjectivity of the coding. |
+
 ### How the proof works
 
 A connected summand common to two knots can mask a difference if one only records the longest torsion bar. The argument uses a family of Laurent polynomials indexed by the cutoff. Multiplicativity and cancellation at every cutoff recover the graded data needed for the lower bound.
@@ -25,6 +37,14 @@ A connected summand common to two knots can mask a difference if one only record
 ### Check and result
 
 Tensoring two elementary pairs of lengths $n\le\ell$ gives two bars of length $n$ after a basis change. Their terminal degrees are $e+e'$ and $e+e'-\ell$. For cutoff $d<n$ the contribution is $z^{e+e'}(1+z^{-n})(1+z^{-\ell})$. Both bars disappear for $d\ge n$. Omitting the second bar would destroy the product formula.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [494–537](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L494-L537) · [875–909](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L875-L909)
+
+At $p=2$ the range $1\le i\le p-2$ is empty. After the unit pairs are removed, $A_4,\gamma$ start two length-two pairs and $E_1^1,E_1^3$ start two length-one pairs, accounting for $3p-2=4$ pairs. At the two levels the long generators have degrees $-2,-1,2,3$. The dual degrees $2-e$ sort to $-1,0,3,4$, agreeing with the shift by one. Separately, each addition of $B_{p,1}$ stays in the upper set and multiplies $N_{p-1}$ by nine. This gives distinct subballs at every scale if the path obstruction applies in the full class.
 
 ### What to verify next
 
@@ -42,6 +62,18 @@ Compare the cited input or precedent in [Ozsváth–Szabó](https://github.com/s
 
 在一个光滑结协和类中，每个非空上集配上带状距离，都等距于同一个可数普适齐性整数超度量空间。任意有限整数超度量还能由具有相同 Seifert 矩阵的反链实现。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L93-L122) | 1 | [681–741](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L681-L741) | 逐对配齐实现距离的路径与相应障碍。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L166-L179) | 2 | [793–862](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L793-L862) | 除距离上下界外还要验证像中的序关系能推出原序关系。 |
+| [1.4](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L188-L198) | 3 | [866–909](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L866-L909) | 逐尺度核对可数无穷分支与编码满射性。 |
+
 ### 证明如何推进
 
 两结若有共同连和项，仅看最长挠条会遮住差异。证明使用按截断阶编号的一族 Laurent 多项式，逐阶运用乘法性和消去律，再恢复下界所需的分次数据。
@@ -49,6 +81,14 @@ Compare the cited input or precedent in [Ozsváth–Szabó](https://github.com/s
 ### 复核过程与结果
 
 两个长度为 $n\le\ell$ 的基本对作张量积，换基后得到两条长度为 $n$ 的条，终点次数为 $e+e'$ 与 $e+e'-\ell$。当 $d<n$ 时贡献为 $z^{e+e'}(1+z^{-n})(1+z^{-\ell})$。当 $d\ge n$ 时两条都消失。漏掉第二条会破坏乘法公式。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [494–537](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L494-L537) · [875–909](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L875-L909)
+
+取 $p=2$ 时 $1\le i\le p-2$ 为空。消去单位对后，$A_4,\gamma$ 给两对长度二的链，$E_1^1,E_1^3$ 给两对长度一的链，共 $3p-2=4$ 对。两层中长链生成元的次数为 $-2,-1,2,3$，对偶取 $2-e$ 后按序为 $-1,0,3,4$，与整体平移一格一致。另在上集中每次添加 $B_{p,1}$ 仍留在上集且使 $N_{p-1}$ 乘九。只要路径障碍对整个类有效，这就给出每个尺度上互异的子球。
 
 ### 请优先复查
 

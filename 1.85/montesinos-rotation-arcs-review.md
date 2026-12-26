@@ -18,6 +18,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 For three-tangle Montesinos knots with hyperbolic base triangle and odd denominators of greatest common divisor one, the canonical character curve is defined over the rationals and contains an arc of rotation characters.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L66-L76) | 1 | [324–352](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L324-L352) · [432–438](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L432-L438) | Check the descent at odd primes separately from the prime two. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L80-L86) | 2 | [453–470](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L453-L470) · [524–565](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L524-L565) · [570–639](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L570-L639) | Track the two complete lifts on the claimed component for odd pretzels. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L88-L90) | 2 | [166–174](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L166-L174) | Separate existence on a conjugate curve, faithfulness off a countable set and stabilization. |
+
 ### How the proof works
 
 The descent argument tracks the component containing the complete character. An odd prime can divide two orders at once. That case needs a two-variable relation and a square-free initial form. Control of odd inertia still leaves the prime two and the real arc construction to check.
@@ -25,6 +37,14 @@ The descent argument tracks the component containing the complete character. An 
 ### Check and result
 
 In characteristic three take $a=b=3$, vanishing gradient and $\lambda=\pm1$. With $U=X-\lambda V$ and weights $(4,2)$, the initial form is $U^3+CUV^4+C'V^6$ with $C\ne0$. The last coefficient need not vanish. The derivative in $U$ is $CV^4$, coprime to the initial form since it contains $U^3$.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [182–191](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L182-L191) · [324–331](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L324-L331) · [351–352](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L351-L352)
+
+At an odd residue characteristic, the involution $Q\mapsto-Q$ has invariant parameter $Q^2$. At the point used in the proof, $(x+yz)^2=(1-y^2)(1-z^2)\ne0$, so $D_x$ is a unit. Holding $y,z$ fixed, Taylor expansion of $Q^2=4D$ modulo $Q^3$ gives $x-\bar x=Q^2/(4D_x)$. The coefficient is invertible, which is the local coordinate test needed for the change of invariant parameters. This test presupposes a relative deformation satisfying the power relations. It cannot be reused in characteristic two.
 
 ### What to verify next
 
@@ -42,6 +62,18 @@ Compare the cited input or precedent in [Porti](https://github.com/sxhhliu/K3-To
 
 对底三角形双曲、三个分母均为奇数且整体互素的由三个有理缠结构成的 Montesinos 结，规范特征曲线定义在有理数域上并含旋转特征弧。三个分母允许两两有公因子。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L66-L76) | 1 | [324–352](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L324-L352) · [432–438](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L432-L438) | 分别检验奇素数及素数二处的下降。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L80-L86) | 2 | [453–470](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L453-L470) · [524–565](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L524-L565) · [570–639](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L570-L639) | 在奇数扭转的 pretzel 情形追踪两个完备提升所在的分支。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L88-L90) | 2 | [166–174](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L166-L174) | 区分共轭曲线上的存在性、可数集外的忠实性与链稳定。 |
+
 ### 证明如何推进
 
 下降论证要始终追踪含完备特征的分支。一个奇素数可能同时整除两个阶，此时要用二变量关系及无重因子的首项。控制奇素数惯性群后，还要分别处理素数二和实弧构造。
@@ -49,6 +81,14 @@ Compare the cited input or precedent in [Porti](https://github.com/sxhhliu/K3-To
 ### 复核过程与结果
 
 在特征三下取 $a=b=3$、梯度消失且 $\lambda=\pm1$。置 $U=X-\lambda V$ 并取权 $(4,2)$，首项为 $U^3+CUV^4+C'V^6$，其中 $C\ne0$。末项系数不必为零。对 $U$ 求导得 $CV^4$，因原式含 $U^3$ 而与之互素。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [182–191](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L182-L191) · [324–331](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L324-L331) · [351–352](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.85/montesinos-rotation-arcs.tex#L351-L352)
+
+奇剩余特征下，对合 $Q\mapsto-Q$ 的不变参数为 $Q^2$。在证明所用点，$(x+yz)^2=(1-y^2)(1-z^2)\ne0$，所以 $D_x$ 可逆。固定 $y,z$，把 $Q^2=4D$ 作 Taylor 展开并模去 $Q^3$，得到 $x-\bar x=Q^2/(4D_x)$。系数可逆，满足替换不变参数所需的局部坐标检验。这里仍需相对形变满足幂关系，此检验不能照搬到特征二。
 
 ### 请优先复查
 

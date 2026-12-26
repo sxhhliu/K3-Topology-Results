@@ -18,6 +18,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 A local obstruction at neighboring hyperbolic blocks detects covers with no complete hyperbolic metric. It yields a classification of the free abelian covers of the double of the magic manifold.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L31-L33) | 1 | [90–111](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L90-L111) | Verify rank one on the chosen pair and the peripheral hypotheses on both blocks. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L37-L49) | 1 | [172–184](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L172-L184) | Handle $v=0$ first. Otherwise test whether the half-vector is integral. |
+| [5.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L134-L136) | 7 | [137–139](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L137-L139) | Check the rational fibered direction in the span restricted to one copy. |
+
 ### How the proof works
 
 A restriction inside a fibre cone is only part of the positive test. The product circle must also survive. If it dies, its image in the covering subgroup centralizes a nonabelian subgroup of the product block, contradicting the centralizer condition for a discrete torsion-free subgroup of $\mathrm{PSL}_2(\mathbb C)$.
@@ -25,6 +37,14 @@ A restriction inside a fibre cone is only part of the positive test. The product
 ### Check and result
 
 Set $a=1$ in $(a-4b,3a-4b,-3a+6b)$. At $b=2/5$ and $3/5$ two absolute values equal $3/5$ but the third is $7/5$. These are not ties for the maximum. The remaining ties occur at $0,1/2,1$. The product circle adds $ma-b=0$. At $a=0$ with $b\ne0$ the last coordinate dominates.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [92–103](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L92-L103)
+
+Suppose the scale is nonunit and choose the contracting direction, so $0<a<1$. The fixed horizontal coordinate is $x_*=b/(1-a)$. In each period both the distance to $x_*$ and the radii of the opposite semicircles shrink by $a$. On any compact interval of positive heights the triangles therefore fill a one-sided strip up to the missing axis. Its period length is $\lvert\log a\rvert$. Equivariance gives the target translation length as a lower bound on the endpoint distance, while the nonexpanding bending map gives the same upper bound. Equality forces the boundary to map to the axis. The cusp case $a=1$ uses a different argument.
 
 ### What to verify next
 
@@ -42,6 +62,18 @@ Compare the cited input or precedent in [Canary](https://github.com/sxhhliu/K3-T
 
 相邻双曲块给出覆盖不可双曲化的局部障碍。应用包括 magic manifold 加倍后的自由阿贝尔覆盖分类，以及一族可约映射环面的例外提升。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L31-L33) | 1 | [90–111](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L90-L111) | 核准所选两块之并上的秩一条件及两块各自的边界假设。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L37-L49) | 1 | [172–184](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L172-L184) | 先处理 $v=0$，其余情形再检验半向量是否为整向量。 |
+| [5.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L134-L136) | 7 | [137–139](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L137-L139) | 在限制到单份的张成空间中检验有理纤维化方向。 |
+
 ### 证明如何推进
 
 正向判据既要求限制空间内存在纤维化方向，也要求乘积圆在商中非零。若该圆被杀掉，覆盖子群里就有一个非平凡元与乘积块的非阿贝尔子群交换，违背无挠离散双曲等距群的中心化子条件。
@@ -49,6 +81,14 @@ Compare the cited input or precedent in [Canary](https://github.com/sxhhliu/K3-T
 ### 复核过程与结果
 
 将 $(a-4b,3a-4b,-3a+6b)$ 中的 $a$ 归一为一。取 $b=2/5,3/5$ 时，两项绝对值同为 $3/5$，第三项却为 $7/5$，所以不是最大值并列。余下并列点是 $0,1/2,1$，乘积圆另给 $ma-b=0$。当 $a=0,b\ne0$ 时末项最大。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [92–103](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L92-L103)
+
+倍率不为一时取收缩方向，使 $0<a<1$。固定横坐标为 $x_*=b/(1-a)$。每过一周期，到 $x_*$ 的横距与对边半圆半径均乘 $a$。所以在任意正高度紧区间内，三角形会填满逼近缺失轴的单侧条带。轴的周期长度为 $\lvert\log a\rvert$。等变性给出的端点距离下界是目标平移长度，不增距的弯折映射给出相同上界，取等迫使边界映到轴。$a=1$ 的尖点情形须另论。
 
 ### 请优先复查
 

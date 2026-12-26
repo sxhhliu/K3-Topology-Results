@@ -16,7 +16,19 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 ### Claim under review
 
-Every suspension of a nonempty finite simplicial complex occurs up to homotopy as the order complex of an open ribbon concordance interval. Both endpoints can be prime fibered ribbon knots.
+The unreduced suspension of any finite simplicial complex with at least one vertex occurs up to homotopy as the order complex of an open ribbon concordance interval. All knots in the corresponding closed interval can be prime fibered ribbon knots.
+
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L53-L59) | 1 | [470–484](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L470-L484) · [515–521](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L515-L521) | Check that whole chains lift and that the two contractible pieces have the claimed intersection. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L65-L71) | 1 | [342–368](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L342-L368) | Recover the face order from the common predecessors, retaining the empty face as specified. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L87-L94) | 2 | [285–311](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L285-L311) | Check necessity and the reverse construction separately for graph knots. |
 
 ### How the proof works
 
@@ -25,6 +37,18 @@ The realization needs control of every intermediate knot. Constructing a copy of
 ### Check and result
 
 If a matching label lies inside another companion copy, its complementary bivector has rank zero by additivity and maximality. The remaining coefficient is either $-1/q$ or $-1/q+1/(pab)$. Cancellation within the second expression would force $p$ to divide $q$. Copies under the same root have identical nonzero contributions, so balance requires another root. Mutual divisibility then identifies the periods.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [199–206](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L199-L206) · [470–484](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L470-L484)
+
+An annulus induces opposite boundary orientations, so the two twist exponents cancel at the same unoriented label. In the interval argument, checking only vertices would leave a gap. Adjoin the endpoints to a chain and follow a bijective matching at each step down from $(A,B)$. The bottom order is either $(x,b)$ or $(b,x)$, so one ordering works for the entire chain. Common vertices with the same ordering would give the deleted top. Opposite orderings leave $x$ and an element of the common lower interval other than $b$. The common chains therefore give the subdivision used in the suspension argument, conditional on the predecessor classification.
+
+### Check against the original source
+
+[McCullough, Theorem 2](https://arxiv.org/pdf/math/0604358#page=2) gives a boundary isotopy to a product of twists on disks and annuli with boundary circles in the indicated classes. Combining parallel curves and deleting inessential curves first matters. The argument only needs the boundary isotopy, followed by the label calculation.
 
 ### What to verify next
 
@@ -40,7 +64,19 @@ Compare the cited input or precedent in [Miyazaki](https://github.com/sxhhliu/K3
 
 ### 所核命题
 
-任意非空有限单纯复形的悬挂都能作为带状协和偏序中某个开区间的序复形的同伦型，且两端可以都是素纤维带状结。
+任意至少有一个顶点的有限单纯复形，其非约化悬挂都能作为带状协和偏序中某个开区间的序复形的同伦型。相应闭区间中的所有结均可取为素纤维带状结。
+
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L53-L59) | 1 | [470–484](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L470-L484) · [515–521](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L515-L521) | 验证整条链能提升，并核准两个可缩子复形的交。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L65-L71) | 1 | [342–368](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L342-L368) | 由共同前驱还原面偏序，按文中约定处理空面。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L87-L94) | 2 | [285–311](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L285-L311) | 对图结分别核对必要性与逆向构造。 |
 
 ### 证明如何推进
 
@@ -49,6 +85,18 @@ Compare the cited input or precedent in [Miyazaki](https://github.com/sxhhliu/K3
 ### 复核过程与结果
 
 若匹配标签落在另一伴结副本内部，秩可加性与最大性迫使补项双向量秩为零。剩余系数为 $-1/q$ 或 $-1/q+1/(pab)$。后者若为零则 $p$ 整除 $q$。同根副本贡献相同且非零，平衡必须来自另一根。再由周期互相整除得到相等。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [199–206](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L199-L206) · [470–484](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L470-L484)
+
+环带两端的诱导边界定向相反，所以同一无向标号下的扭转指数抵消。区间部分若只核对顶点会遗漏单形。给任一链补入端点，从 $(A,B)$ 向下逐步沿双射匹配，底端只能是 $(x,b)$ 或 $(b,x)$，因而整条链可按同一种排序提升。共同顶点若同序，只能给出已删除的顶端。反序时剩下 $x$ 和公共下区间中异于 $b$ 的元素。以前驱分类为前提，这才得到悬挂论证中所用的细分。
+
+### 对照文献原文
+
+[McCullough 定理 2](https://arxiv.org/pdf/math/0604358#page=2)给出的边界同痕将边界作用化为盘和环带上的扭转之积，其边界圈属于指定同痕类。须先合并平行曲线并去除非本质曲线。此处只需边界同痕，再接上标号计算。
 
 ### 请优先复查
 

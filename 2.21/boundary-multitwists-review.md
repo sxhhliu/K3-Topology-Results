@@ -16,7 +16,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 ### Claim under review
 
-For $g\geq 3$ and $2g-2 < b \leq 4g+4$, we determine the shortest positive factorizations of the boundary multitwist, including all 71 exceptions to the general formula.
+For $g\ge 3$ and $2g-2 < b \le 4g+4$, the paper determines the minimum length of a positive factorization of the boundary multitwist, with 71 exceptions to the general formula. Twists must be about essential nonperipheral curves. Both separating and nonseparating curves are allowed.
+
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L83-L90) | 1 | [521–540](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L521-L540) · [878–890](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L878-L890) | Compare the lower bound with the exceptional pencils and check the cutoff at genus eighteen. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L141-L150) | 1 | [497–517](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L497-L517) | Check the spectrum in its stated range and the isolated extra lengths. |
 
 ### How the proof works
 
@@ -25,6 +36,14 @@ Blowing down the marked sections gives a pencil member of square $b$ and length 
 ### Check and result
 
 For $3\le g\le17$ each genus has $2g+6$ admissible boundary counts. Their sum is $390$. An independent enumeration with signed plane multiplicities and the ruled parity constraint returned the same 71 improvements, leaving 319 pairs at the general bound. The last plane candidate at genus 18 would require a square equal to 61, strictly between 49 and 64.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [509–516](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L509-L516) · [618–655](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L618-L655) · [673–695](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L673-L695)
+
+For $(g,b)=(17,57)$ consider the one-point blowup of the plane. The class $11F-8E=3F+8(F-E)$ is the restriction of $\mathcal O(3,8)$ under the graph embedding of the blowdown and the pencil of lines. Its square is $121-64=57$, and its canonical pairing is $-33+8=-25$. Adjunction gives $1+(57-25)/2=17$. The length is $4(17-1)+57+4=125$. If all vanishing cycles separated, the blown-up fibration with section would retain the fibre's first homology, contradicting $b_1=0$. Connectedness of the nodal stratum is needed to pass from one to all. This verifies the example without settling the exclusions.
 
 ### What to verify next
 
@@ -40,7 +59,18 @@ Compare the cited input or precedent in [Akhmedov–Monden](https://github.com/s
 
 ### 所核命题
 
-对属 $g\ge3$ 且边界数满足 $2g-2<b\le4g+4$ 的曲面，确定边界多扭转的最短正分解，包括通式的全部 71 个例外。
+当亏格 $g\ge3$ 且边界数满足 $2g-2<b\le4g+4$ 时，给出边界多重扭转的正分解最短长度及通式的 71 个例外。扭转曲线必须本质且不平行于边界，允许分离和非分离曲线。
+
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L83-L90) | 1 | [521–540](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L521-L540) · [878–890](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L878-L890) | 把下界与例外铅笔的构造配对，核对亏格十八的分界。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L141-L150) | 1 | [497–517](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L497-L517) | 在规定范围内检验长度谱以及额外出现的孤立长度。 |
 
 ### 证明如何推进
 
@@ -49,6 +79,14 @@ Compare the cited input or precedent in [Akhmedov–Monden](https://github.com/s
 ### 复核过程与结果
 
 当 $3\le g\le17$ 时，每个属有 $2g+6$ 个允许的边界数，共 390 对。保留平面情形的带符号重数和直纹情形的奇偶约束后，独立枚举复得同样的 71 个改进项，余下 319 对保留通界。属十八最后的平面候选要求平方数等于介于 49 与 64 之间的 61。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [509–516](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L509-L516) · [618–655](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L618-L655) · [673–695](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L673-L695)
+
+对 $(g,b)=(17,57)$，取平面的一点吹起。吹下与过该点的直线铅笔给出图嵌入，$11F-8E=3F+8(F-E)$ 是 $\mathcal O(3,8)$ 的限制。自交 $121-64=57$，典范配对 $-33+8=-25$，伴随公式给亏格 $1+(57-25)/2=17$。长度为 $4(17-1)+57+4=125$。若消失圈全部分离，吹起后有截面的纤维化会保留纤维的一阶同调，与 $b_1=0$ 矛盾。从一个分离圈推到全部需要节点层连通。这核对了构造，其他长度的排除仍须另证。
 
 ### 请优先复查
 

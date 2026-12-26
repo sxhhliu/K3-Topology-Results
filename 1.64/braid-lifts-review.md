@@ -16,7 +16,20 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 ### Claim under review
 
-We separate covering degrees that are incomparable under divisibility and determine the minimum number of strands for nonquasipositive knot examples with arbitrarily long positive allowable factorizations in prescribed covers.
+For a finite set of covering degrees, every downward-closed failure pattern can be realized by pure braids on sufficiently many strands. A separate theorem gives the minimum strand count for nonquasipositive knot examples with arbitrarily long positive allowable factorizations in all prescribed covers.
+
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L47-L53) | 1 | [533–572](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L533-L572) | Assemble principal divisor sets without introducing an unwanted degree. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L74-L81) | 2 | [430–449](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L430-L449) · [459–487](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L459-L487) | Check the obstruction exactly one step beyond each divisible threshold. |
+| [1.4](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L87-L93) | 2 | [577–651](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L577-L651) | Isolate degree five and check the endpoint of the positive range. |
+| [1.5](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L101-L112) | 3 | [668–702](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L668-L702) | Verify existence and minimality separately for each possible minimum degree. |
 
 ### How the proof works
 
@@ -25,6 +38,14 @@ The pure braid theorem allows sufficiently many strands to prescribe the failure
 ### Check and result
 
 In $\{2,3,6\}$ a downward-closed prescription containing six must contain two and three. The singleton containing two is also allowed. In the separate five-strand construction take $A=8,Q=16$. The estimates give four-ball genus at least $20$ and distance at least $\lceil33/2\rceil=17$ from every quasipositive knot.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [421–449](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L421-L449)
+
+After capping all but one boundary, $V^d=W^s=T$. At $Q=dA+1$ right-veering would force $V^{ds}\alpha\preceq W^{ds}\alpha$, hence $T^s\alpha\preceq T^d\alpha$, impossible for an essential arc if $d<s$. Equality at $d=s$ forces $V=W$. In the capped homology quotient their images of $e_1-e_2$ differ by $e_1-2e_2+e_3$, which is nonconstant. At $s=4$ in characteristic two this is $(1,0,1,0)$, still nonzero modulo constants. The argument uses the specified page and the right-veering implication.
 
 ### What to verify next
 
@@ -40,7 +61,20 @@ Compare the cited input or precedent in [Baykur–Monden–Van Horn-Morris](http
 
 ### 所核命题
 
-在有限覆盖次数集上指定按整除关系向下封闭的正分解失败集。对各指定次数均有任意长正允许分解的非拟正结例，最少股数依最小次数分别为五、四、三。
+对有限个覆盖次数，任一按整除关系向下封闭的正分解失败集，都能由股数充分大的纯辫实现。另一定理研究在所有指定次数下都能作任意长正允许分解的非拟正结例。最小覆盖次数为二、三、至少四时，最少股数依次为五、四、三。
+
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L47-L53) | 1 | [533–572](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L533-L572) | 组合主因子集时须排除额外覆盖次数。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L74-L81) | 2 | [430–449](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L430-L449) · [459–487](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L459-L487) | 对整除的覆盖次数，在阈值后一格检验障碍。 |
+| [1.4](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L87-L93) | 2 | [577–651](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L577-L651) | 单独处理五次覆盖并核对正分解区间的端点。 |
+| [1.5](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L101-L112) | 3 | [668–702](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L668-L702) | 按最小覆盖次数分别核对构造与股数下界。 |
 
 ### 证明如何推进
 
@@ -49,6 +83,14 @@ Compare the cited input or precedent in [Baykur–Monden–Van Horn-Morris](http
 ### 复核过程与结果
 
 在 $\{2,3,6\}$ 中，若指定六失败，向下封闭要求二、三也失败。只指定二失败也允许。另取五股构造的 $A=8,Q=16$，代入得到四维球亏格至少 $20$，与任一拟正结的协和距离至少 $\lceil33/2\rceil=17$。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [421–449](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L421-L449)
+
+封帽至只剩一个边界后 $V^d=W^s=T$。在 $Q=dA+1$，右偏性将迫使 $V^{ds}\alpha\preceq W^{ds}\alpha$，即 $T^s\alpha\preceq T^d\alpha$。当 $d<s$，本质弧的严格右移排除了这种可能。当 $d=s$，取等会迫使 $V=W$。但在全封帽同调商中，二者对 $e_1-e_2$ 的像相差非常向量 $e_1-2e_2+e_3$。即使 $s=4$ 且特征为二，此向量仍为 $(1,0,1,0)$，模常向量后非零。论证依赖指定的页及正分解蕴含右偏性。
 
 ### 请优先复查
 

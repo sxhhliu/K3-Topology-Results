@@ -18,6 +18,17 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 For maps between Seifert rational homology spheres, we compare truncated reduced Floer ranks at orders $Dc$ and $c$, where $D$ is the absolute degree. The dilation by $D$ is sharp.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L53-L63) | 1 | [244–246](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L244-L246) · [329–337](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L329-L337) | Distinguish the degree-one normalization from the general multiplicity estimate. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L71-L77) | 2 | [341–363](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L341-L363) · [397–405](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L397-L405) | Test strictness below $Dc$ separately from attainment at and above it. |
+
 ### How the proof works
 
 The rank comparison sums over all spin-c structures. The proof passes from graded roots to a counting problem, groups signed local degrees and controls their multiplicities. The degree-one result includes division by the order of first homology. The arbitrary-degree comparison uses unnormalized ranks.
@@ -25,6 +36,14 @@ The rank comparison sums over all spin-c structures. The proof passes from grade
 ### Check and result
 
 For $w<0$ the negative contribution is bounded by $1+\kappa(\lvert w\rvert-1)/m$. Since $\kappa\le m$, this is at most $\lvert w\rvert$, including $w=-1$. If $u<Dc$, each cyclic block satisfies $\min(u,\ell)\ge u\min(Dc,\ell)/(Dc)$. This gives the lower estimate for the ratio but does not prove sharpness.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [128–138](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L128-L138) · [352–387](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L352-L387)
+
+An independent two-state calculation used the floor formula for $d(t)$ before simplifying it. Start at $(x,y)=(0,0)$. At each step $d$ replace the pair simultaneously by $(\min(x,y)+d^-,\min(x+u,y)+d^+)$ and take the smaller final entry. For all twelve pairs $1\le D\le4$, $1\le c\le3$, with $p=D+1,M=2c$, the source through $u=Dc$ and the $D$ residue subsequences through $u=c$ agreed with the formulas. At $D=c=2$ the source gave $94,176,246,304$. Each subsequence gave $88,152$. Their sums recover the second and fourth entries. This tests the finite rows, conditional on the graded-root interpretation.
 
 ### What to verify next
 
@@ -42,6 +61,17 @@ Compare the cited input or precedent in [Némethi](https://github.com/sxhhliu/K3
 
 对 Seifert 有理同调球间绝对度为 $D>0$ 的映射，源端 $Dc$ 阶截断秩控制目标端 $c$ 阶。给出各阶最优比值及何时可取到。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L53-L63) | 1 | [244–246](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L244-L246) · [329–337](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L329-L337) | 区别一次映射的归一化估计与一般次数的重数估计。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L71-L77) | 2 | [341–363](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L341-L363) · [397–405](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L397-L405) | 分开检查低于 $Dc$ 时的严格性与达到或超过阈值时的取等。 |
+
 ### 证明如何推进
 
 秩对全部 spin-c 结构求和。证明先把分次根转成计数问题，再将带符号的局部次数分组并控制重数。度一结果可除以一阶同调群阶数。任意度比较使用未归一化的秩。
@@ -49,6 +79,14 @@ Compare the cited input or precedent in [Némethi](https://github.com/sxhhliu/K3
 ### 复核过程与结果
 
 当 $w<0$ 时，负项总量至多 $1+\kappa(\lvert w\rvert-1)/m$。由 $\kappa\le m$ 可压到 $\lvert w\rvert$，包括 $w=-1$。当 $u<Dc$，每块满足 $\min(u,\ell)\ge u\min(Dc,\ell)/(Dc)$，只给比值下界，尚不足以证明锐性。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [128–138](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L128-L138) · [352–387](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L352-L387)
+
+直接使用化简前的取整公式生成 $d(t)$。从 $(x,y)=(0,0)$ 开始，每遇到一步 $d$，同步更新为 $(\min(x,y)+d^-,\min(x+u,y)+d^+)$，末端取较小值。令 $1\le D\le4$、$1\le c\le3$、$p=D+1,M=2c$。十二组中，源行算到 $u=Dc$，按模 $D$ 拆出的各行算到 $u=c$，均与公式一致。$D=c=2$ 时源行为 $94,176,246,304$，两个子行各为 $88,152$，相加恰为源行第二、四项。这只检验有限行的计算，仍依赖分次根的解释。
 
 ### 请优先复查
 

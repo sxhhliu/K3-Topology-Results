@@ -18,6 +18,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 On the round three-sphere, smooth self-repulsive energies can approximate the Möbius energy uniformly, agree with all its variations at great circles, and have only great circles as critical curves.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L44-L51) | 1 | [251–272](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L251-L272) | Check strict increase away from great circles and equality of jets on them. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L62-L68) | 2 | [122–144](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L122-L144) | Test the differential inequality and the optimal constant on round circles. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L79-L87) | 2 | [175–186](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L175-L186) | Verify existence, uniqueness and the domain of the balancing map. |
+
 ### How the proof works
 
 The construction uses a bounded perturbation that is flat at zero curvature. Flatness gives agreement of all jets on great circles. Excluding other critical points needs a separate strict directional derivative along a conformal one-parameter subgroup.
@@ -25,6 +37,14 @@ The construction uses a bounded perturbation that is flat at zero curvature. Fla
 ### Check and result
 
 For $a>0$ the second derivative of $a^2\exp(-1/(2a^2))$ is $\exp(-1/(2a^2))(2+a^{-2}+a^{-4})>0$. Together with the boost identity this gives $H''\ge3H$ for the flat functional. Even when $J_e=0$, the factor $1/(1+J_e^2)$ is one, so the derivative is positive whenever the curvature is not identically zero.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [93–100](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L93-L100) · [251–272](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L251-L272)
+
+For a latitude $x=ce+\sqrt{1-c^2}\,y$ with $0<c<1$ and $y$ a great circle perpendicular to $e$, arclength differentiation gives $K=c^2/(1-c^2)$ and $u=z=c$. Thus $J_e=Lc[2(1+K)F'(K)-F(K)]$ for length $L$. The bracket equals $e^{-1/K}(3K^2+6K+2)$ and is positive. This tests the sign of the perturbation using an explicit family. At $c=0$ all derivatives of the extension of $F$ vanish. The prescribed boost used to test criticality is distinct from a gradient flow of the energy.
 
 ### What to verify next
 
@@ -42,6 +62,18 @@ Compare the cited input or precedent in [Freedman–He–Wang](https://github.co
 
 在圆三维球面上构造仅以大圆为临界曲线的光滑自排斥结能量。它们可以一致任意逼近 Möbius 能量，并在每个大圆处保持所有阶变分。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L44-L51) | 1 | [251–272](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L251-L272) | 核对大圆以外的严格递增性和大圆上的各阶导数。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L62-L68) | 2 | [122–144](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L122-L144) | 以圆检验微分不等式及最优常数。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L79-L87) | 2 | [175–186](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L175-L186) | 核对平衡映射的存在性、唯一性和定义域。 |
+
 ### 证明如何推进
 
 扰动有界，并在曲率为零处平坦。这保证两种能量在大圆处的全部阶变分相同。排除其他临界点还需沿一个共形单参数子群证明严格的方向导数估计。
@@ -49,6 +81,14 @@ Compare the cited input or precedent in [Freedman–He–Wang](https://github.co
 ### 复核过程与结果
 
 当 $a>0$ 时，$a^2\exp(-1/(2a^2))$ 的二阶导为 $\exp(-1/(2a^2))(2+a^{-2}+a^{-4})>0$。结合共形流的恒等式，平坦泛函满足 $H''\ge3H$。即使 $J_e=0$，因子 $1/(1+J_e^2)$ 仍为一，曲率不恒为零时方向导数仍严格为正。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [93–100](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L93-L100) · [251–272](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L251-L272)
+
+取纬圆 $x=ce+\sqrt{1-c^2}\,y$，其中 $0<c<1$，$y$ 是垂直于 $e$ 的大圆。对弧长求导得 $K=c^2/(1-c^2)$、$u=z=c$。设曲线长为 $L$，则 $J_e=Lc[2(1+K)F'(K)-F(K)]$，方括号内恰为正数 $e^{-1/K}(3K^2+6K+2)$。这个显式族检验了扰动符号。$c=0$ 时延拓后的 $F$ 各阶导数皆为零。检验临界性所用的指定共形流与能量本身的梯度流须分清。
 
 ### 请优先复查
 

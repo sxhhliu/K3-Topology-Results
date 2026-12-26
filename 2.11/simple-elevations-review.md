@@ -16,7 +16,20 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 ### Claim under review
 
-For primitive closed geodesics sampled uniformly up to length $T$ on a fixed closed negatively curved surface, the least degree of a simple elevation has order $T/\log T$ both in mean and with high probability.
+For primitive closed geodesics sampled uniformly in length balls or fixed-width windows on a closed oriented negatively curved surface, the typical minimum cover degree for a simple elevation has order $T/\log T$. For each primitive class and each $m\ge2$, a finite regular cover realizes winding exactly $m$ with all elevations simple and nonseparating.
+
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L69-L83) | 1 | [638–686](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L638-L686) | Track the probability loss after conditioning on homology and when taking moments. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L146-L152) | 2 | [595–636](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L595-L636) · [642–674](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L642-L674) | The same exceptional set must work for every regular cover and winding. |
+| [2.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L201-L209) | 3 | [438–513](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L438-L513) | Check the number of chains in the short length window before enlarging it. |
+| [6.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L697-L703) | 9 | [831–912](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L831-L912) | Preserve the exact period and embeddedness when passing between surface groups. |
 
 ### How the proof works
 
@@ -25,6 +38,14 @@ The typical-degree theorem samples primitive oriented geodesics. The lower bound
 ### Check and result
 
 For winding greater than one, cut out one period at an interior point of a base edge. Its ends cannot lie on the same lifted edge, since projection is injective there. In the one-winding obstruction, if $r>1$ is odd and $2^r\equiv1\bmod r$, the least prime $p$ dividing $r$ forces the order of two modulo $p$ to divide both $p-1$ and $r$, hence to be one, a contradiction.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [844–894](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L844-L894)
+
+Write $U$ up to conjugacy as $v^e$, with cyclic length $C=e\lvert v\rvert$. A proper divisor of $em$ is at most $em/2$, contradicting the quoted spelling bound for the corresponding power of $v$. Thus $U$ has order $m$. At $m=2$ both pieces survive, excluding $A_p=1,U_p$. At $m\ge3$ membership of both pieces in the cyclic subgroup would give a nonempty relation of length strictly below $2mC/3\le(m-1)C$. Strictness matters at $m=3$. A product of separating quotients keeps both the period and all crossing exclusions, assuming residual finiteness.
 
 ### What to verify next
 
@@ -40,7 +61,20 @@ Compare the cited input or precedent in [Aougab–Gaster](https://github.com/sxh
 
 ### 所核命题
 
-固定负曲率闭曲面上，典型闭测地线的最小简单提升度为 $T/\log T$ 量级。另在有限正则覆盖中实现任意指定的至少二次绕行。
+在闭定向负曲率曲面上，从长度球或固定宽度的窗口中均匀抽取本原闭测地线，其典型最小简单提升度为 $T/\log T$ 量级。另对每个本原类及每个整数 $m\ge2$，存在有限正则覆盖，使所有提升均恰好绕行 $m$ 次且为非分离简单闭曲线。
+
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L69-L83) | 1 | [638–686](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L638-L686) | 追踪按同调条件化及求矩时的概率损失。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L146-L152) | 2 | [595–636](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L595-L636) · [642–674](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L642-L674) | 同一例外集必须同时适用于所有正则覆盖和绕行数。 |
+| [2.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L201-L209) | 3 | [438–513](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L438-L513) | 先在短长度窗口内估计链数，再扩大窗口。 |
+| [6.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L697-L703) | 9 | [831–912](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L831-L912) | 换曲面群时同时保持精确周期与嵌入性。 |
 
 ### 证明如何推进
 
@@ -49,6 +83,14 @@ Compare the cited input or precedent in [Aougab–Gaster](https://github.com/sxh
 ### 复核过程与结果
 
 多次绕行时在底边内点切出一个周期，两个端点不能在同一条提升边上，否则投影在该边单射，会提前回到同一点。一次绕行障碍中，若奇数 $r>1$ 满足 $2^r\equiv1\bmod r$，取其最小素因子 $p$。二模 $p$ 的阶同时整除 $p-1$ 与 $r$，只能为一，矛盾。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [844–894](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.11/simple-elevations.tex#L844-L894)
+
+令 $U$ 共轭于 $v^e$，循环长度为 $C=e\lvert v\rvert$。若 $v$ 的阶为 $em$ 的真因子，则至多为 $em/2$，与文中引用的拼写下界冲突。因此 $U$ 的阶恰为 $m$。当 $m=2$，两段都非平凡，排除 $A_p=1,U_p$。当 $m\ge3$，两段都在循环子群里会给出长度严格小于 $2mC/3\le(m-1)C$ 的非空关系，临界 $m=3$ 正需严格不等式。以剩余有限性为前提，有限多个分离商取直积即可同时保持周期并排除各交叉。
 
 ### 请优先复查
 

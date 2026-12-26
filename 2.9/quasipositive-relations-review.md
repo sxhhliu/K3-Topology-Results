@@ -18,6 +18,17 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 On three or more strands, every presentation of the quasipositive monoid on all positive half-twists requires infinitely many simultaneous conjugacy classes of relations in every degree at least two.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L82-L87) | 1 | [308–316](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L308-L316) · [383–411](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L383-L411) | Check short products and the effect of adding strands on each factorization. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L132-L139) | 2 | [447–518](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L447-L518) | Keep the ordered matrices at $-1$ fixed and use traces at $2$ to separate products. |
+
 ### How the proof works
 
 Fix a product with two length-$p$ factorizations that cannot be joined by shorter replacements. Every derivation stays in the same product fibre and has constant length. A step must therefore replace the whole word. One conjugacy orbit of relations yields just one conjugacy class of products, so infinitely many pairwise nonconjugate products force infinitely many orbits.
@@ -25,6 +36,18 @@ Fix a product with two length-$p$ factorizations that cannot be joined by shorte
 ### Check and result
 
 For the Euclidean case $p=6$, planar rotations alone lose the central height. Translating the first centre to zero gives $\lvert e\rvert=\lvert d\rvert\sin(\beta/2)/\sin((\alpha+\beta)/2)$. Substitution in the two heights recovers the negative correction. A separate trace calculation at $z=2$ agreed in all 66 cases $2\le p\le12$ and $0\le r\le5$.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [283–316](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L283-L316) · [388–397](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L388-L397)
+
+In the hyperbolic case let $S$ be a nonempty proper prefix and $H$ the remaining suffix. Monotonicity gives $x<S(x)<S(H(x))=A^k(x)<x+1$ when $k<p$. Each prefix thus stays on the required branch. The half-trace decreases strictly as the centers move apart. Along the elliptic path the lifted angle cannot cross an integer. Each new factor adds at least $1/p$ to the translation number. The final value $k/p$ forces equality at every step and hence a common center. This argument uses $k<p$ throughout.
+
+### Check against the original source
+
+[Orevkov, combinatorial proof of Theorem 3.1](https://www.math.univ-toulouse.fr/~orevkov/wim.pdf#page=7) starts with the given factorization. Positivity excludes a factor involving the last strand in the maximal order class. The conjugacy argument then puts each half-twist in the smaller group. This factorwise conclusion is what allows the iteration along a replacement path. The equality of the two monoids in the theorem statement alone would not suffice.
 
 ### What to verify next
 
@@ -42,6 +65,17 @@ Compare the cited input or precedent in [Guynee](https://github.com/sxhhliu/K3-T
 
 取全部正半扭转为生成元，三股及以上的拟正辫幺半群在每个至少为二的次数均需无穷多个关系的同时共轭轨道。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L82-L87) | 1 | [308–316](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L308-L316) · [383–411](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L383-L411) | 核准短乘积刚性及增股对给定分解中每一个因子的影响。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L132-L139) | 2 | [447–518](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L447-L518) | 固定 $-1$ 处的有序矩阵组，在 $2$ 处用迹区分乘积。 |
+
 ### 证明如何推进
 
 固定一个有两种长度 $p$ 分解、且短替换不能连通它们的乘积。推导始终留在同一乘积纤维，字长不变，故至少一步须替换全字。一个关系同时共轭轨道只产生一个乘积共轭类，无穷多个两两不共轭的乘积便迫出无穷多个轨道。
@@ -49,6 +83,18 @@ Compare the cited input or precedent in [Guynee](https://github.com/sxhhliu/K3-T
 ### 复核过程与结果
 
 欧氏情形 $p=6$ 中，仅看平面旋转会丢掉中心高度。将首个中心移至零，得到 $\lvert e\rvert=\lvert d\rvert\sin(\beta/2)/\sin((\alpha+\beta)/2)$，代回两个高度可恢复负修正项。另在 $z=2$ 处复算 $2\le p\le12,0\le r\le5$ 的 66 个迹，均一致。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [283–316](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L283-L316) · [388–397](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L388-L397)
+
+双曲情形取非空真前缀 $S$ 与余下后缀 $H$。当 $k<p$，保序性给出 $x<S(x)<S(H(x))=A^k(x)<x+1$，故每个前缀都在所需分支上。中心距离增大时半迹严格递减，沿椭圆路径提升角不能穿越整数。每增加一个因子，平移数至少增加 $1/p$。终值为 $k/p$，迫使每步取等，故中心重合。这里全程使用了 $k<p$。
+
+### 对照文献原文
+
+[Orevkov 定理 3.1 的组合证明](https://www.math.univ-toulouse.fr/~orevkov/wim.pdf#page=7)从给定分解出发，用正性排除落在涉及末股的最高序类中的因子，再用共轭论证把每个半扭转放回较小的辫群。沿替换路径迭代时需要这个逐因子结论，单凭定理陈述中的幺半群等式还不够。
 
 ### 请优先复查
 

@@ -18,6 +18,20 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 For a two-parameter family of mixed three-braids, we compute reduced HOMFLY–PT homology in all three gradings and find free direct summands in smooth concordance at each positive four-ball genus.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L91-L123) | 2 | [473–529](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L473-L529) · [615–656](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L615-L656) · [730–757](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L730-L757) | Check the grading shifts and possible cancellations on each side of $u=v$. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L173-L184) | 3 | [1328–1360](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1328-L1360) | Distinguish the four-ball genus from the concordance genus bounds. |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L192-L203) | 3 | [1364–1405](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1364-L1405) | Preserve both prescribed sequences while choosing increasing indices. |
+| [7.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1439-L1448) | 19 | [1490–1497](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1490-L1497) · [1681–1713](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1681-L1713) | Check that the jump coordinates have finite support and split the stated tail. |
+| [7.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1450-L1469) | 19 | [1681–1730](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1681-L1730) | Track multiplicity weights and the cyclotomic term in the lower bound. |
+
 ### How the proof works
 
 The homology calculation first limits possible extra terms by grading. The concordance argument then uses exclusive signature jumps to split a tail of each fixed row. The rows are treated separately. Only for $d=1,2$ is the entire row included in the splitting statement without a cutoff.
@@ -25,6 +39,14 @@ The homology calculation first limits possible extra terms by grading. The conco
 ### Check and result
 
 Acyclicity requires $Y_0=q^2X_0$, whereas the two reflection identities give $Y_0=q^{-2}X_0$. In a Laurent polynomial domain this forces both terms to vanish. No commutation of the differential with reflection is required. Separately, direct Burau multiplication checked the Alexander identity on the 576 pairs $1\le u,v\le24$.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [1484–1497](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1484-L1497) · [1681–1715](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1681-L1715)
+
+At fixed $d$, a shared upper-semicircle root would give $\cos(M\theta)=\cos(M'\theta)$ for distinct positive $M,M'$. Thus $(M-M')\theta$ or $(M+M')\theta$ lies in $2\pi\mathbb Z$, forcing a root of unity. The selected infinite-order roots are therefore exclusive. Each knot has only finitely many Alexander roots, so the signed half-jumps land in a direct sum. At each chosen simple root the squared sign is one, yielding the corresponding basis vector. Cyclotomic generators contribute zero. Existence of enough simple infinite-order roots and the homology calculation are distinct questions.
 
 ### What to verify next
 
@@ -42,6 +64,20 @@ Compare the cited input or precedent in [Chandler–Gorsky](https://github.com/s
 
 计算混合三股辫族的有理约化 HOMFLY–PT 三分次同调。固定任一正四维球亏格，参数行的充分大尾段给出光滑协和群的自由直和因子。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L91-L123) | 2 | [473–529](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L473-L529) · [615–656](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L615-L656) · [730–757](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L730-L757) | 核对分次平移以及 $u=v$ 两侧可能的抵消。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L173-L184) | 3 | [1328–1360](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1328-L1360) | 区分四维球内亏格的等式与协和亏格的界。 |
+| [1.3](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L192-L203) | 3 | [1364–1405](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1364-L1405) | 选择严格递增的指标时同时满足两列预设条件。 |
+| [7.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1439-L1448) | 19 | [1490–1497](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1490-L1497) · [1681–1713](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1681-L1713) | 验证跳跃坐标有有限支撑，并在指定尾部给出分裂。 |
+| [7.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1450-L1469) | 19 | [1681–1730](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1681-L1730) | 追踪下界中的重数权重及圆分项。 |
+
 ### 证明如何推进
 
 同调计算先用分次限制可能多出的项。协和论证再用独占的签名跳跃分裂每个固定参数行的尾段。各行分别处理。仅对 $d=1,2$ 明确给出无需截去首段的整行结论。
@@ -49,6 +85,14 @@ Compare the cited input or precedent in [Chandler–Gorsky](https://github.com/s
 ### 复核过程与结果
 
 无同调要求 $Y_0=q^2X_0$，两个反射恒等式给 $Y_0=q^{-2}X_0$。Laurent 多项式环是整环，故两项都为零，无需假设微分与反射交换。另对 $1\le u,v\le24$ 的 576 对参数直接相乘 Burau 矩阵，复得 Alexander 恒等式。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [1484–1497](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1484-L1497) · [1681–1715](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1681-L1715)
+
+固定 $d$，若两个结共享上半圆根，则对不同正整数 $M,M'$ 有 $\cos(M\theta)=\cos(M'\theta)$。于是 $(M-M')\theta$ 或 $(M+M')\theta$ 落在 $2\pi\mathbb Z$，该根必为单位根。所选无限阶根因而各自独有。每个结的 Alexander 根有限，故带符号半跳跃落在直和中。所选单根处符号的平方为一，给出标准基向量。圆分生成元贡献零。足够多的无限阶单根是否存在及同调计算仍须各自检验。
 
 ### 请优先复查
 

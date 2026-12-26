@@ -18,6 +18,19 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 Every knot type admits integer lattices of arbitrary finite rank as isometric retracts of both Reidemeister graphs. Other examples prescribe how many moves of each type occur on every shortest path.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [A](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L69-L82) | 1 | [351–381](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L351-L381) · [416–424](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L416-L424) | Sum the move counts with the prescribed types and signs. |
+| [B](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L91-L102) | 2 | [426–448](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L426-L448) · [525–548](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L525-L548) | Verify the braid families in both planar and spherical graphs. |
+| [C](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L106-L108) | 2 | [558–591](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L558-L591) | Keep the corner-distance hypothesis in the crossing lower bound. |
+| [D](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L111-L117) | 2 | [600–626](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L600-L626) | Check the retraction and the crossing budget at arbitrary base diagrams. |
+
 ### How the proof works
 
 A path inside a product gives an upper bound for distance. The lower bound has to hold for paths leaving the product as well. Smoothing data and colouring estimates control changes under individual moves. Equality of the total distance forces equality in the separate move budgets.
@@ -25,6 +38,14 @@ A path inside a product gives an upper bound for distance. The lower bound has t
 ### Check and result
 
 For one marked block the four linking numbers are $(-u,u,u,1-u)$. Their threshold contribution is $3\mathbf1_{u\ge d}+\mathbf1_{u\ge d+1}$. Independent enumeration of the 912 partitions in rectangles of side lengths one to five gave the expected factor of four times the symmetric difference for all 55,055 distinct unordered pairs in the same rectangle.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [297–305](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L297-L305) · [345–381](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L345-L381)
+
+Label the four entrances and swap adjacent labels after recording the sign of each letter. Form cycles of the final permutation. Sum signs only across different cycles and compare each decorated entrance with its exit at the end of the core $C$, before the extra word. For $1\le j\le8$, $0\le t\le32$ and both signs, all 528 checks of the partition, mixed sum and split sides matched the table, with $t=0$ denoting the height case. At $j=t=\epsilon=1$ the singleton is $2$, the sum is $-2$, and only the right pair splits. This finite test does not establish the coloring bound for arbitrary moves.
 
 ### What to verify next
 
@@ -42,6 +63,19 @@ Compare the cited input or precedent in [Hass–Nowik](https://github.com/sxhhli
 
 每种结型的平面和球面 Reidemeister 图都含任意有限秩整数格的等距收缩像。另在指定乘积中确定任意两点间每条最短路的各类移动次数。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [A](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L69-L82) | 1 | [351–381](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L351-L381) · [416–424](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L416-L424) | 按指定类型与符号核对移动次数的总和。 |
+| [B](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L91-L102) | 2 | [426–448](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L426-L448) · [525–548](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L525-L548) | 分别在平面图与球面图中检验这些辫子族。 |
+| [C](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L106-L108) | 2 | [558–591](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L558-L591) | 交叉数下界须保留角点距离假设。 |
+| [D](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L111-L117) | 2 | [600–626](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L600-L626) | 对任意基图核对收缩映射与新增交叉数的界。 |
+
 ### 证明如何推进
 
 乘积内部的路径给出距离上界。下界必须同时约束离开乘积的路径。平滑数据与染色估计分别控制一次移动的变化。总距离取等后，各类移动的预算也必须同时取等。
@@ -49,6 +83,14 @@ Compare the cited input or precedent in [Hass–Nowik](https://github.com/sxhhli
 ### 复核过程与结果
 
 一个标记块给出四个链接数 $(-u,u,u,1-u)$，对应阈值贡献为 $3\mathbf1_{u\ge d}+\mathbf1_{u\ge d+1}$。独立枚举边长各为一至五的矩形中的 912 个带框分拆。同框的 55,055 对不同无序分拆，阈值向量距离均为对称差大小的四倍。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [297–305](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L297-L305) · [345–381](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L345-L381)
+
+给四条入口编号，每读一个字母先记录交叉符号再交换相邻标号。以最终置换的循环划分分支，只累加异支之间的符号。检验装饰时，要把入口同核心 $C$ 结束处、附加词之前的出口比较。取 $1\le j\le8$、$0\le t\le32$ 和两个符号，共 528 例，分支划分、异支带符号交叉数之和及分开的装饰侧均与表格一致，$t=0$ 代表高度情形。$j=t=\epsilon=1$ 时单支标号为二，总和为 $-2$，仅右侧分开。这项有限检验不能证明任意移动下的染色界。
 
 ### 请优先复查
 

@@ -18,6 +18,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 A free group of countably infinite rank lies in the common kernel of the $u$-polynomial and all coverings of degree at least two. It is a retract of the subgroup represented by diagrams with all arrow indices odd.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [A](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L78-L82) | 1 | [249–264](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L249-L264) · [280–301](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L280-L301) | Verify that reading one level recovers every free generator in the stated subgroup. |
+| [B](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L88-L93) | 1 | [351–385](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L351-L385) · [441–470](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L441-L470) | Check additivity across the cut and finite support of the character vector. |
+| [2.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L177-L180) | 3 | [181–240](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L181-L240) | Use the separation assumption before reducing the boundary word. |
+
 ### How the proof works
 
 For a slice diagram, the selected translates of the boundary curve bound disjoint embedded disks. Pulling these disks back to a disk map gives disjoint arcs in the parameter disk. The boundary signs pair inverse letters. A pair of smallest span is adjacent, and deleting it preserves the noncrossing pairing.
@@ -25,6 +37,14 @@ For a slice diagram, the selected translates of the boundary curve bound disjoin
 ### Check and result
 
 For $m=4$ the even arrows have indices $3,1,-1,-3$ and the odd arrows have indices $1,1,-1,-1$. The signed counts cancel. A third covering keeps two even arrows in the order $1,2,1,2$. In general the surviving arrows have two identical ordered runs, giving the reflection pairing. The empty case is immediate.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [339–385](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L339-L385)
+
+For arrows in distinct blocks the cross term is $b(e,f)=\delta_f n(e)-\delta_e n(f)$. Substituting $e-\delta_e s$ and $f-\delta_f s$ cancels it because $b(s,f)=-n(f)$. Take arrows $(0,3),(1,5),(2,4)$ on the interval. Their indices are $2,-1,-1$. The first arrow pairs with the others by $2,1$. Moving the cut just past endpoint zero subtracts $s$ from its corrected class, changing the pairings to $1,0$. Thus $\lambda_{2,1}$ changes from three to one. Additivity for open diagrams does not imply invariance under moving the cut.
 
 ### What to verify next
 
@@ -42,6 +62,18 @@ Compare the cited input or precedent in [Bouchebaba](https://github.com/sxhhliu/
 
 开虚弦协边群中，$u$ 多项式及所有非平凡覆盖的共同核含可数秩自由群。在可用全奇指标图表示的子群上还得到收缩。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [A](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L78-L82) | 1 | [249–264](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L249-L264) · [280–301](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L280-L301) | 检验在指定子群上按层读取能还原每个自由生成元。 |
+| [B](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L88-L93) | 1 | [351–385](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L351-L385) · [441–470](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L441-L470) | 核对切口处的可加性与特征向量的有限支撑。 |
+| [2.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L177-L180) | 3 | [181–240](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L181-L240) | 先用分离条件，再约化边界词。 |
+
 ### 证明如何推进
 
 对切片图，所选边界曲线的平移像围出互不相交的嵌入盘。拉回到参数盘后得到互不相交的弧，端点符号使配对字母互逆。跨度最小的一对必相邻，删除后仍是无交叉配对。
@@ -49,6 +81,14 @@ Compare the cited input or precedent in [Bouchebaba](https://github.com/sxhhliu/
 ### 复核过程与结果
 
 取 $m=4$，偶端点箭的指标为 $3,1,-1,-3$，奇端点箭为 $1,1,-1,-1$，正负计数抵消。三重覆盖留下顺序为 $1,2,1,2$ 的两支箭。一般剩余端点由两个同序段组成，反射提供配对，空图另行成立。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [339–385](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L339-L385)
+
+分属两块的箭头满足 $b(e,f)=\delta_f n(e)-\delta_e n(f)$。代入 $e-\delta_e s$ 和 $f-\delta_f s$，由 $b(s,f)=-n(f)$ 恰好抵消。用区间上的三箭 $(0,3),(1,5),(2,4)$ 核对符号，指标为 $2,-1,-1$，第一箭与另两箭的配对为 $2,1$。切口刚越过端点零时，第一箭的修正类减去 $s$，配对变为 $1,0$，故 $\lambda_{2,1}$ 从三变一。开图的可加性不蕴含任意换切口不变。
 
 ### 请优先复查
 

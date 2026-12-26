@@ -18,6 +18,18 @@ Manuscript author · 论文作者 **Wenbiao Liu**<br>
 
 On a free direct summand of the topological knot concordance group, concordance genus and concordance $\mathbb Z$-genus agree with the same weighted $\ell^1$ norm.
 
+<a id="map-en"></a>
+
+### Theorems and proof locations
+
+Open the theorem number for the statement and the line ranges for key arguments. Pages refer to the PDF. These are reading checkpoints. The calculations below describe the checks actually performed.
+
+| Theorem | PDF page | Argument in TeX | What to check |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L69-L92) | 1 | [325–338](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L325-L338) | Compare the signed coordinate lower bound with the surface upper bound. |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L101-L115) | 2 | [598–617](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L598-L617) | Distinguish sums over layers from bounds available one layer at a time. |
+| [2.6](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L210-L222) | 5 | [223–225](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L223-L225) | Check block cancellation, the section of the forgetful map and the subquotient bound. |
+
 ### How the proof works
 
 The splitting requires integer coordinates on the ambient group in addition to a family attaining a genus bound. A cancellation lemma for linking forms equipped with functions is crucial. An admissible subgroup of two reduced objects meets neither axis, so it is a graph. Its projections could still have radicals.
@@ -25,6 +37,14 @@ The splitting requires integer coordinates on the ambient group in addition to a
 ### Check and result
 
 For an element $r$ of a projected radical, translation by its graph gives a constant increment of the function along $x+jr$. Summing over a period gives zero. As the order of $r$ is invertible in the coefficient field, the increment vanishes. The radical is then admissible and hence zero. The argument fails in matching characteristic.
+
+<a id="test-en"></a>
+
+### Additional check
+
+**Source lines** [223–236](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L223-L236) · [325–338](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L325-L338) · [609–616](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L609-L616)
+
+For a finite abelian $3$-group $A$, the number of cyclic factors is both $\dim A[3]$ and $\dim A/3A$ over $\mathbb F_3$. Use the first description for subgroups and the second for quotients. Thus a subquotient cannot increase the number of generators. In the double-cover calculation $t-1$ is invertible on the Alexander module, so imposing $t^2=1$ leaves $t=-1$. Modulo three each module generator supplies at most one dimension. With the signed block estimate this gives $2D\le d_3\le n_{\mathrm{Nak}}\le u_a\le2g_{\mathbb Z}\le2g_3$, where $d_3$ is the mod-three dimension of the branched double cover. The signature input remains essential.
 
 ### What to verify next
 
@@ -42,6 +62,18 @@ Compare the cited input or precedent in [Gilmer](https://github.com/sxhhliu/K3-T
 
 拓扑结协和群有一个自由直和因子，协和亏格和协和 $\mathbb Z$ 亏格在其上等于同一个带权 $\ell^1$ 范数。每个正整数权重都能出现无穷多次。
 
+<a id="map-zh"></a>
+
+### 定理与证明定位表
+
+点击定理编号可读陈述，点击行号可读关键论证。页码以 PDF 为准。表中列出核读要点，实际复算的范围见下文。
+
+| 定理 | PDF 页码 | 论证所在行 | 核读要点 |
+|---|---:|---|---|
+| [1.1](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L69-L92) | 1 | [325–338](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L325-L338) | 比较带符号坐标下界与曲面上界。 |
+| [1.2](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L101-L115) | 2 | [598–617](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L598-L617) | 区分跨层总和与每次仅对一层成立的估计。 |
+| [2.6](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L210-L222) | 5 | [223–225](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L223-L225) | 核对块抵消、遗忘映射的截面及子商估计。 |
+
 ### 证明如何推进
 
 直和分裂需要定义在整个群上的整坐标，还需要构造取到亏格界的族。带函数的链接型消去引理是关键。两个约化对象的可容许子群与两轴都只交于零，故为图像，但投影限制仍可能退化。
@@ -49,6 +81,14 @@ Compare the cited input or precedent in [Gilmer](https://github.com/sxhhliu/K3-T
 ### 复核过程与结果
 
 对投影根基中的 $r$，用相应图像元素平移，沿 $x+jr$ 的函数增量恒定。绕一周期求和为零。由于 $r$ 的阶在系数域可逆，增量必为零，根基因而可容许，只能为零。同特征时该论证失效。
+
+<a id="test-zh"></a>
+
+### 补充核查
+
+**源码行号** [223–236](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L223-L236) · [325–338](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L325-L338) · [609–616](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/concordance-genus.tex#L609-L616)
+
+对有限阿贝尔 $3$ 群 $A$，循环直和项数同时等于 $\mathbb F_3$ 上的 $\dim A[3]$ 与 $\dim A/3A$。对子群用前者，对商群用后者，故子商不会增加生成元数。双覆盖计算中 $t-1$ 在 Alexander 模上可逆，施加 $t^2=1$ 后只剩 $t=-1$。模三后每个模生成元最多贡献一维。结合带符号块估计得到 $2D\le d_3\le n_{\mathrm{Nak}}\le u_a\le2g_{\mathbb Z}\le2g_3$，其中 $d_3$ 为二重分支覆盖的一阶模三同调维数。这仍依赖签名估计。
 
 ### 请优先复查
 
