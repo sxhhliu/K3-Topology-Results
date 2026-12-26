@@ -1,8 +1,8 @@
 # A finite set of Dehn fillings determines ungraded Heegaard Floer homology
 
-**05 / 24 · K3 3.62 · Proof review / 证明审查**<br>
+**11 / 30 · K3 3.62 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-05)** · [PDF](../finite-dehn-fillings.pdf) · [LaTeX](../finite-dehn-fillings.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-11)** · [PDF](../finite-dehn-fillings.pdf) · [LaTeX](../finite-dehn-fillings.tex) · [中文审查](#zh) · [English review](#en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -111,4 +111,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 04](../../1.64/reviews/braid-lifts-review.md) · [Next · 下一篇 · 06](seifert-degree-bounds-review.md)
+[Previous · 上一篇 · 10](../../README.md#paper-10) · [Next · 下一篇 · 12](seifert-degree-bounds-review.md)

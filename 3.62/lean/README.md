@@ -30,7 +30,7 @@ These are **partial formalizations** of two papers. The project contains no cons
 
 <a id="fillings"></a>
 
-### 05 · A finite set of Dehn fillings determines ungraded Heegaard Floer homology
+### A finite set of Dehn fillings determines ungraded Heegaard Floer homology
 
 [Manuscript · 论文](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/finite-dehn-fillings.tex#L274-L310) · [FillingProbes.lean](FillingProbes.lean)
 
@@ -40,7 +40,7 @@ These are **partial formalizations** of two papers. The project contains no cons
 
 <a id="seifert"></a>
 
-### 06 · Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds
+### Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds
 
 [Manuscript · 论文](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L99-L201) · [Compute.lean](Compute.lean) · [PathSampling.lean](PathSampling.lean)
 

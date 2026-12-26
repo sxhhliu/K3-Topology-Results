@@ -1,0 +1,1181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,textwidth=5.68in,textheight=8.58in,centering,headsep=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds,calc}
+\usepackage{enumitem}
+\usepackage[bookmarksnumbered,colorlinks]{hyperref}
+\usepackage{bookmark}
+% Preserve large operators and delimiters when copying text from pdfTeX.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{productdisplay.1}{220F}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{producttext.1}{220F}
+  \pdfglyphtounicode{coproductdisplay}{2210}
+  \pdfglyphtounicode{coproductdisplay.1}{2210}
+  \pdfglyphtounicode{coproducttext}{2210}
+  \pdfglyphtounicode{coproducttext.1}{2210}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+  \pdfglyphtounicode{uniondisplay.1}{22C3}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{uniontext.1}{22C3}
+  \pdfglyphtounicode{unionsqdisplay}{2A06}
+  \pdfglyphtounicode{unionsqdisplay.1}{2A06}
+  \pdfglyphtounicode{unionsqtext}{2A06}
+  \pdfglyphtounicode{unionsqtext.1}{2A06}
+  \pdfglyphtounicode{simequal}{2245}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{slashbig}{002F}
+  \pdfglyphtounicode{backslashbig}{005C}
+\fi
+\definecolor{ink}{HTML}{183C56}
+\definecolor{water}{HTML}{09665D}
+\hypersetup{linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={Spaces of long links and knot exteriors},pdfauthor={Wenbiao Liu},
+ pdfsubject={Topology of spaces of embeddings in dimension three}}
+\setlist[enumerate]{leftmargin=2.25em,label=\textup{(\roman*)},itemsep=3pt,topsep=4pt}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rel}{\mathbin{\mathrm{rel}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\mc}{\mathcal H}
+\newcommand{\cut}{\mathbin{\backslash\!\backslash}}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Int}{int}
+\DeclareMathOperator{\Conf}{Conf}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\im}{im}
+\newcommand{\weak}{\xrightarrow{\ \simeq_w\ }}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\title[Spaces of long links and knot exteriors]{Spaces of long links and knot exteriors}
+\subjclass[2020]{Primary 57K10, 57K30\quad Secondary 57R40, 57S05}
+\keywords{Long links, string links, spaces of embeddings, relative diffeomorphism groups, characteristic submanifolds, ribbon concordance}
+
+\author{Wenbiao Liu}
+\address[Wenbiao Liu]{School of Mathematical Sciences, East China Normal University}
+\email{52300155012@stu.ecnu.edu.cn}
+\begin{abstract}
+Every path component of the space of parametrized long links in three-space
+has the homotopy type of a finite product of long-knot components.
+We locate the factors inside the link exterior. More generally, for a compact
+connected three-dimensional submanifold of the three-sphere with connected
+nonempty boundary, extension by the identity from disjoint knot exteriors
+induces a weak equivalence of boundary-relative diffeomorphism groups.
+At each characteristic annulus, the fixed boundary on one adjacent
+piece forces the relative twist number to vanish.
+Conversely, starting with any long link of at least two strands, one can
+realize every such product by changing just one prescribed strand through
+a ribbon concordance. There are infinitely many realizations with pairwise
+nonhomeomorphic exteriors. For these links, forgetting the modified strand is
+nullhomotopic, and the inclusion of each fiber component is a homotopy
+equivalence.
+\end{abstract}
+\maketitle
+\markboth{Spaces of long links and knot exteriors}{Spaces of long links and knot exteriors}
+
+\section{Introduction}\label{sec:intro}
+
+A motion of a long link can involve all its strands, even when each strand,
+considered separately, is unknotted. Which spaces are needed to describe
+such motions up to homotopy? For a single strand, Hatcher and Budney
+reduce the answer to standard spaces and actions read from the satellite
+structure of a knot. For several strands the exterior has a single boundary
+surface of higher genus. It can have compressing disks, and even after
+compression its characteristic decomposition can contain annuli as well
+as tori. It is therefore natural to expect new types of factors.
+
+Write $\E_L$ for the component of a smooth long link $L$ with $m\geq 1$
+labelled, parametrized strands. The strands agree with prescribed affine
+lines outside a fixed box. We use the smooth topology. In the ball model
+the intervals are proper and their values and all derivatives at their
+ends are prescribed, as in \cite[Definition~1.1]{BK}. Write $\K_J$ for the
+one-strand component obtained by opening a knot $J\subset S^3$ along a
+short trivial arc. All products below are finite, and the empty product
+is a point.
+
+\begin{mainthm}[Long-link components]\label{thm:links}
+For each $L$ there are nontrivial knots $J_1,\ldots,J_s$ such that
+\begin{equation}\label{eq:product}
+                  \E_L \simeq \prod_{j=1}^{s}\K_{J_j}.
+\end{equation}
+The factors can be read from the compact exterior of $L$ by the procedure
+in Section~\ref{sec:procedure}. They occur with multiplicity, with no
+quotient by permutations of equal factors.
+\end{mainthm}
+
+Together with Budney's recursion \cite{Budney}, this answers
+Koytcheff's Problem~1.89(a) in the K3 list \cite{K3}. In particular, the
+one-strand spaces suffice even for prime noncentral two-string links, the
+first question at the end of \cite{BK}. The knots in \eqref{eq:product}
+need not be the closures of individual strands. They are specified by
+\emph{regions of the exterior}. The number of such regions is unbounded
+already for two strands.
+
+\subsection{Where the factors live}
+For a compact manifold $V$ let $\D(V)$ denote the group of smooth
+diffeomorphisms whose infinite jet on $\partial V$ is that of the identity.
+This boundary convention makes extension by the identity a smooth
+operation. It gives the same weak homotopy type as pointwise fixation of
+the boundary. Put $E(J)=S^3\setminus\Int\nu J$, where $\nu$ denotes a
+closed tubular neighborhood.
+
+\begin{mainthm}[Support in knot exteriors]\label{thm:support}
+Let $X\subset S^3$ be a compact connected smooth three-dimensional
+submanifold with connected nonempty boundary. There are pairwise disjoint
+compact submanifolds $Q_j\subset\Int X$, each diffeomorphic to the exterior
+of a nontrivial knot $J_j$, for which simultaneous extension by the identity
+is a weak homotopy equivalence of topological groups
+\begin{equation}\label{eq:support}
+              \prod_{j=1}^{s}\D(Q_j) \weak \D(X).
+\end{equation}
+\end{mainthm}
+
+Thus every relative mapping class has a representative supported on
+the indicated regions. A relation between such representatives holds
+precisely when it holds on each region separately. In particular no
+twists on the interfaces have to be divided out of the groups on the
+left of \eqref{eq:support}.
+
+\subsection{Realization with fixed strands}
+For a chosen strand $i$ let $p_i$ forget that strand. Given an initial
+link $C$, put $U=C_{\widehat i}$, the union of its other strands. By
+a ribbon concordance from $C$ to $L$ we mean a smooth concordance in
+$B^3\times[0,1]$ with $C$ at height zero, $L$ at height one, vertical
+ends and no interior local maxima of the height function.
+
+\begin{mainthm}[One moving strand]\label{thm:realization}
+Fix $m\geq2$, an $m$-strand long link $C$, an index $i$, and a product
+$P=\K_{J_1}\times\cdots\times\K_{J_s}$. There are infinitely many $L$
+with pairwise nonhomeomorphic compact exteriors such that
+\begin{enumerate}
+\item $L_{\widehat i}=U$ pointwise. The strand $L_i$ is homotopic to
+$C_i$ relative to its ends in the complement of $U$. There is a ribbon
+concordance from $C$ to $L$ equal to the product on $U$.
+\item $\E_L\simeq P$. The map $p_i\colon\E_L\to\E_U$ is nullhomotopic.
+\item For the strict fiber $F=p_i^{-1}(U)$ in $\E_L$, the inclusion of
+each path component of $F$ into $\E_L$ is a homotopy equivalence.
+The group $\pi_1(\E_U,U)$ acts freely and transitively on $\pi_0 F$.
+\end{enumerate}
+\end{mainthm}
+
+In particular, every link-homotopy class and every smooth concordance
+class at fixed strand number $m\geq2$ exhibits the full range of
+component types. More is true in the construction. A single family
+representing the homotopy type of $\E_L$ can be obtained by motions
+inside disjoint balls missing $U$ (Proposition~\ref{prop:local}).
+This explains the assertion about the strict fiber, in which the other
+strands are fixed throughout a motion.
+
+\subsection{Relation to previous work}
+Burke and Koytcheff identify the component of a string link with a
+classifying space of diffeomorphisms of its exterior and prove the
+product formula for split string links \cite[Lemma~6.7 and
+Proposition~6.11]{BK}. Their stacking theorem
+\cite[Theorem~6.8]{BK} and the colored operad of Batelier and
+Ducoulombier \cite[Theorem~4.11]{BD} describe how two-string-link
+components are assembled. In the latter description three long-knot
+inputs account for local knots on either strand and cabling both strands
+together. The components of prime noncentral two-string links remain
+as generating spaces. Theorem~\ref{thm:links} determines their underlying
+homotopy types. Taking the noncentral input to be trivial in the proof
+of \cite[Theorem~4.11]{BD} already realizes any three long-knot factors
+on two strands. Replacing one input by a connected sum need not give
+a product of the summand spaces (Example~\ref{ex:copies}).
+Theorem~\ref{thm:realization} realizes arbitrarily many independent
+factors even on two strands with one fixed. We do not address
+compatibility with all operadic compositions.
+
+For closed links, Havens and Koytcheff \cite[Theorem~1.1(A)]{HK}
+give a recursion for irreducible framed links modulo rotations of $S^3$.
+The boundary marking for long links is different. The endpoints and
+the tubes around the strands together give one fixed surface. In the
+atoroidal case with $m\geq2$, the vanishing of the relative mapping
+class group already follows from Cho and Koda's work on handlebody-knots
+\cite[Lemma~2.3]{CK}. Our concern is the contribution of the toroidal
+regions and the possibility of relations between them.
+
+The main input for Theorem~\ref{thm:support} is the analysis of relative
+diffeomorphism groups by Hatcher and McCullough \cite{HM}. Their general
+result gives a finite aspherical classifying space and a filtration of
+the mapping class group. To obtain the direct product here we use the
+boundary marking twice. First, on one side of each characteristic annulus
+the marking forces its relative twist number to vanish. Second, the piece
+meeting a boundary of genus at least two has a trivial relative mapping
+class group even when its frontier tori are free to move. Its relative
+diffeomorphism group also has trivial fundamental group. These two
+vanishings have different roles in the proof.
+
+Sections~\ref{sec:model}--\ref{sec:procedure} prove the product formula.
+Section~\ref{sec:real} combines the support calculation with Myers'
+excellent arc theorem \cite{Myers} to prove Theorem~\ref{thm:realization}.
+Section~\ref{sec:read} describes the groups and gives examples.
+
+\section{The boundary marking}\label{sec:model}
+
+\subsection{Relative groups and collars}
+Write
+\[
+ \mc(V,C\rel R)=\pi_0\Diff(V,C\rel R)
+\]
+for isotopy classes of diffeomorphisms preserving $C$ setwise and fixing
+$R$ pointwise, with these conditions imposed throughout an isotopy.
+We omit $C$ when there is no setwise marking. We write $V\cut C$ for the
+result of cutting along a properly embedded two-sided surface. We use
+product neighborhoods at cuts and round corners when taking exteriors.
+
+We recall two conventions concerning smooth gluing. The inclusion
+$\D(V)\to\Diff(V\rel\partial V)$ is a weak equivalence, as used in
+\cite[proof of Proposition~4.7]{BD}. One may also use maps equal to
+the identity in a collar of the boundary. When a two-sided cutting
+surface is fixed pointwise and its sides are preserved, cutting gives
+independent relative mapping classes on the two faces. In the reverse
+direction we use representatives equal to the identity on collars,
+or equivalently glue maps with identity jets.
+
+Here is the collar argument at the level of mapping classes. A map fixing
+a face carries its product collar to another collar with the same zero
+section. The uniqueness of collars, applied on both sides to the germ
+of a bicollar, straightens the map to the identity on a smaller product
+neighborhood. Equivalently, rescaling the normal coordinate first
+linearizes the germ in the normal direction, and the remaining positive
+normal multiplier contracts to $1$. Isotopy extension realizes this
+deformation on a neighborhood of the face. At the boundary of a proper
+face one first straightens the outer boundary in product coordinates
+adapted to the face. All these choices can be made for a path, relative
+to endpoints already straightened, by the parametric collar theorem.
+Thus gluing is injective as well as surjective on the mapping classes
+with the faces fixed. The argument works with further disjoint interior
+markings. We use the restriction fibrations of isotopy extension
+\cite{Palais}, including the relative versions for manifolds with
+boundary \cite[Corollaries~3.7 and~3.8]{KM}.
+
+We spell out the end convention. On cutting a smooth long link at the
+faces of the box, the interior jets agree to all orders with those of
+the prescribed exterior arcs. This is precisely what is needed to glue
+the arcs back smoothly. For the usual cylinder $[-1,1]\times D^2$ with
+standard strands $t\mapsto(t,x_k)$ one can also leave a fixed outer
+collar stationary. For $0<a\leq1$, replace each strand $e_k$ on
+$[-a,a]$ by $T_a e_k(t/a)$, where $T_a(t,x)=(at,x)$, and continue by
+the standard strand outside that interval. As $a$ decreases from $1$
+to a fixed $a_0>0$, this gives a homotopy into the fixed-collar model.
+It preserves that subspace throughout and commutes with deletion of
+strands. We use the all-orders convention for both the cores and the
+end disks of parametrized tubes.
+
+\subsection{The exterior model}
+Put $X_L=\overline{B^3\setminus\nu L}$. The punctured sphere left on the
+boundary of the ball and the lateral annuli of the $m$ tubes form a
+connected closed surface of genus $m$. In the complementary ball in $S^3$,
+attaching the same tubes gives a handlebody of genus $m$.
+
+\begin{prop}\label{prop:model}
+There are homotopy equivalences
+\[
+  \E_L \simeq B\D(X_L) \simeq K\bigl(\mc(X_L\rel\partial X_L),1\bigr).
+\]
+The component has the homotopy type of a finite CW complex. In the
+one-strand case $\K_J\simeq B\D(E(J))$.
+\end{prop}
+
+\begin{proof}
+We recall the orbit construction of \cite[Section~5.1 and
+Lemma~6.7]{BK}, since we will use the orbit map itself. Thicken the
+intervals to parametrized tubes with prescribed ends. The space of such
+thickenings of a fixed core has the homotopy type of its space of normal
+framings, by tubular neighborhood uniqueness. On each strand this is
+$\Omega\SO(2)$ after choosing a reference framing. Close the strand and
+a pushoff by fixed framed arcs outside the ball. Their linking number
+changes by one under a full twist and is invariant in a family of thick
+links. The zero choice therefore picks out a contractible component of
+each framing fiber, without monodromy on the choices. Forgetting the
+thickening on this component is a homotopy equivalence.
+
+Let $G=\D(B^3)$ act on the thick links. The orbit map is a locally
+trivial fibration, as in \cite[Proposition~4.8]{BD}. The same proof
+works for a finite union of tubes. To see the jet condition in local
+isotopy extension, write a nearby tube embedding in exponential
+coordinates along the given one, using a product metric at the ends.
+The displacement is flat on the end disks. Extend this vector field
+across the lateral faces in product charts, with a cutoff. Near a rim
+use a smooth extension in the lateral variable only, which preserves
+flatness in the end variable. A partition of unity gives a continuous
+local extension flat on $\partial B^3$. Exponentiating small extensions
+gives local sections. For cores the same construction extends fields
+constantly in the normal directions before applying a cutoff.
+
+The group $G$ is weakly contractible by collar comparison and Hatcher's
+proof of the Smale conjecture \cite[Appendix]{Smale}. Its stabilizer
+fixes the parametrized tubes pointwise. Restriction and extension by
+the identity identify the stabilizer up to weak equivalence with
+$\D(X_L)$, using product coordinates before rounding the corners.
+This proves the first equivalence. As usual one can take CW models for
+these classifying spaces. The smooth embedding spaces and the spaces
+with fixed collars have CW type, by their local charts as open sets of
+spaces of smooth maps in the ball model.
+
+A compact connected codimension-zero submanifold of $S^3$ with connected
+nonempty boundary has connected exterior. Indeed, each exterior component
+meets the boundary, and the exterior collar is connected. A sphere in the
+interior of the submanifold has this exterior on one side, so the ball
+on the other side lies in the submanifold by smooth Schoenflies
+\cite[Chapter~1]{Hatcher3}. In particular $X_L$ is irreducible.
+The Main Theorem of \cite{HM}, with the full boundary fixed, now gives
+the second equivalence and finiteness. Closing one interval by a trivial
+arc adds only a collar to its exterior, giving the last assertion.
+\end{proof}
+
+We will use the following more general consequence of the same theorem.
+If $V$ is compact, connected, orientable and irreducible, and $R$ is a
+nonempty union of boundary components including every compressible one,
+then
+\begin{equation}\label{eq:HM}
+              \pi_q\Diff(V\rel R)=0\qquad(q\geq1).
+\end{equation}
+In particular, to prove \eqref{eq:support} it suffices to compute the
+map on components. This avoids any assumption about higher homotopy
+groups of spaces of systems of cutting surfaces.
+
+\section{Disks and annuli}\label{sec:annuli}
+
+Throughout this section $X$ satisfies the hypotheses of
+Theorem~\ref{thm:support}. Its embedding in $S^3$ will be used both
+to control the boundary after cutting and to identify the pieces
+responsible for the relative mapping classes.
+
+\begin{lem}\label{lem:connect}
+After any sequence of cuts along disjoint proper disks and annuli, every
+connected component has connected boundary and is irreducible.
+\end{lem}
+\begin{proof}
+Alexander duality gives $H_2(X;\Z)=0$ since the exterior is connected.
+Reverse one cut by adjoining a product neighborhood of the cutting
+surface. The intersection with the cut manifold is a pair of copies of
+a disk or annulus, with zero second homology. Mayer--Vietoris therefore
+injects the direct sum of the second homology groups of the cut pieces
+into the preceding second homology group. This also covers a
+nonseparating cut.
+
+For a connected piece $Y$ with $b$ boundary components, the boundary
+of its relative fundamental class generates the diagonal in
+$H_2(\partial Y;\Z)=\Z^b$, using boundary orientations. Since
+$H_2(Y;\Z)=0$, this diagonal is the whole group. Thus $b=1$.
+Realize the cuts by deleting small open product neighborhoods in $S^3$.
+The sphere argument of Proposition~\ref{prop:model} proves irreducibility.
+\end{proof}
+
+\begin{lem}\label{lem:disks}
+Let $D$ be a complete system of compressing disks, so that all components
+$M$ of $X\cut D$ have incompressible boundary. Gluing induces an
+isomorphism
+\[
+          \prod_M\mc(M\rel\partial M)\xrightarrow{\ \cong\ }
+                         \mc(X\rel\partial X).
+\]
+\end{lem}
+\begin{proof}
+As in \cite[Section~4, p.~106]{HM}, the space of parametrized embeddings
+of $D$ with the given boundary has trivial $\pi_0$ and $\pi_1$.
+Restriction to $D$ therefore identifies the relative mapping class group
+with the group obtained by also fixing $D$ pointwise. The fixed outer
+boundary distinguishes the two sides of each disk and every cut piece
+meets an open part of that boundary. Cutting and gluing give the stated
+map. A system as above exists by successive compression and the loop
+theorem.
+\end{proof}
+
+\subsection{The undoubled characteristic system}
+Fix one $M$ whose boundary $S_0$ has genus at least two. We use the
+torus--annulus decomposition in the precise form of
+\cite[Section~4, pp.~106--107]{HM}. Choose an inclusion-minimal system
+$\T\cup\A$ of incompressible tori and proper incompressible annuli.
+We use it \emph{before} the doubling of the cutting surfaces in that
+reference. For each cut piece $W$ use subscripts to denote its faces.
+The three possibilities are as follows.
+\begin{enumerate}
+\item In a simple piece the torus components $T_W$ of the boundary
+and the annular frontier $A_W$ are the cusp faces. The remaining
+surface $B_W=\overline{\partial W\setminus(T_W\cup A_W)}$ is on $S_0$.
+Each of its components has negative Euler characteristic. Simplicity
+includes the conditions on maps of tori and annuli in \cite[Section~3]{HM}.
+\item In an interval bundle over a surface of negative Euler
+characteristic, $B_W=W\cap S_0$ is the entire horizontal boundary and
+$A_W$ is the vertical boundary.
+\item In a Seifert fibered piece, $W\cap S_0$ is a union of fibers.
+\end{enumerate}
+Here and below an intersection with the old boundary is understood on
+the cut-open manifold. In the first two cases, whenever $B_W$ is
+nonempty, we have
+\begin{equation}\label{eq:side}
+                     \mc(W,A_W\rel B_W)=1.
+\end{equation}
+For the simple case, Proposition~3.2 of \cite{HM} identifies the group
+with $H_1(R_0;\Z)$, where $R_0$ consists of the Euler characteristic
+zero components of the fixed surface. There are none for $R=B_W$.
+For the interval bundle use Lemma~2.1 of \cite{HM} with the horizontal
+boundary fixed.
+
+\begin{lem}[Detection of annular twists]\label{lem:twists}
+For $f\in\Diff(M,\T\cup\A\rel S_0)$ and every $A\in\A$, the restriction
+$f|_A$ represents zero in $\pi_0\Diff(A\rel\partial A)\cong\Z$.
+\end{lem}
+\begin{proof}
+The fixed boundary circles distinguish each annulus. Near a boundary
+circle the two sides of the annulus are distinguished by the two sides
+of the circle in $S_0$. Hence $f$ preserves both incident faces, even
+if the faces belong to the same cut piece.
+
+We claim that at least one incident piece is simple or an interval
+bundle. Suppose both faces belonged to Seifert pieces. Each face is
+vertical. Indeed, its boundary circles are fibers and the intervening
+annulus on the boundary torus is saturated. Choose fiber coordinates
+$S^1\times[0,1]$ on both faces. A gluing carrying the boundary circles
+to their prescribed partners can be made fiber preserving by isotopy
+relative to these circles. To see this, first interpolate the prescribed
+circle diffeomorphisms by a path in the appropriate component of
+$\Diff(S^1)$, reversing the interval parameter if necessary. The
+difference from the desired gluing is a relative mapping class of the
+annulus. Each such class has a fiber-preserving representative
+\[
+                       (z,t)\longmapsto(e^{2\pi\mathrm{i}kt}z,t),
+                       \qquad k\in\Z .
+\]
+One can make the rotation constant near the ends by reparametrizing $t$.
+
+Consequently the Seifert structures join, with the remaining old boundary
+still saturated. In the self-gluing case this identifies two disjoint
+boundary intervals of the base orbifold. Rounding their endpoints again
+gives a Seifert fibration, possibly with fiber orientation reversed around
+a loop. Deleting $A$ would thus preserve the permitted piece types and
+face conditions, contrary to minimality.
+
+Choose the simple or interval-bundle side $W$. It meets $S_0$ along an
+open face and is preserved by $f$. By \eqref{eq:side} the restriction
+$f|_W$ is isotopic to the identity through maps preserving the annular
+frontier and fixing $B_W$. Restrict this isotopy to the chosen copy of
+$A$. Both boundary circles stay fixed pointwise, as required.
+\end{proof}
+
+\subsection{Cutting without losing the torus marking}
+For $Y$ a component of $M\cut\A$, put $\T_Y=\T\cap Y$. We retain these
+tori from $M$ because cutting along the annuli changes the boundary
+pattern.
+
+\begin{prop}\label{prop:annuli}
+Gluing and forgetting, respectively, induce isomorphisms
+\begin{align}
+ \prod_Y\mc(Y\rel\partial Y)&\xrightarrow{\ \cong\ }\mc(M\rel S_0),
+                                              \label{eq:glueann}\\
+ \mc(Y,\T_Y\rel\partial Y)&\xrightarrow{\ \cong\ }\mc(Y\rel\partial Y)
+                                         \quad\text{for each }Y.
+                                              \label{eq:keeptori}
+\end{align}
+\end{prop}
+\begin{proof}
+Consider the forgetful maps
+\[
+ \mc(M,\T\cup\A\rel S_0)\longrightarrow
+ \mc(M,\A\rel S_0)\longrightarrow\mc(M\rel S_0).
+\]
+Their composite is an isomorphism by relative uniqueness and the
+isotopy statement in \cite[Section~4, p.~107]{HM}. The second arrow
+is injective by \cite[Lemma~1.3(i)]{HM}. Indeed, an isotopy from the
+identity to a map preserving $\A$ can be deformed, with endpoints and
+$S_0$ fixed, to one preserving $\A$ at all times. Both arrows are
+therefore isomorphisms.
+
+In either stabilizer restrict to the parametrized annuli. By
+Lemma~\ref{lem:twists} and the first isomorphism the image lies in
+\[
+                         \prod_{A\in\A}\Diff_0(A\rel\partial A).
+\]
+Each factor is contractible by the surface diffeomorphism theorem
+\cite{Gramain}. Restriction is a fibration onto this product. Concretely,
+in a product neighborhood $A\times[-\epsilon,\epsilon]$ extend a
+time-dependent vector field on $A$ by multiplying by a bump function
+of the normal coordinate equal to one at zero. The field vanishes on
+$\partial A$, so its extension vanishes on $S_0$. These neighborhoods
+are disjoint from one another and from $\T$. This construction also
+lifts families of isotopies.
+
+It follows in both stabilizers that pointwise fixation of all annuli
+induces an isomorphism on components. Each cut piece meets an open part
+of $S_0$ and the two sides of each annulus are preserved. After collar
+straightening the two fiber groups on components are the products of
+the relative groups of $Y$, respectively with and without $\T_Y$.
+This proves \eqref{eq:glueann}. The map between the two products is
+the product of the individual forgetful maps. Since it is an isomorphism,
+so is each of those maps, proving \eqref{eq:keeptori}.
+\end{proof}
+
+\section{The piece meeting the boundary}\label{sec:procedure}
+
+Let $Y$ be an annulus-cut piece with $S=\partial Y$ of genus at least
+two. Each retained torus is incompressible in $Y$ since it was
+incompressible in $M$. It separates $Y$ because it separates $S^3$.
+The dual graph of $\T_Y$ is therefore a tree. By
+Lemma~\ref{lem:connect}, exactly one vertex $W$ meets $S$. We call it
+the root. Write $F_1,\ldots,F_r$ for its frontier tori and $Q_j$ for
+the closure of the side of $F_j$ away from $S$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+ piece/.style={circle,draw=ink,fill=white,minimum size=5.4mm,inner sep=0pt},
+ region/.style={rounded corners=6pt,draw=water!68,fill=water!6,line width=.55pt},
+ every node/.style={font=\small}]
+ \node[piece,minimum size=10mm,fill=ink!8] (w) at (0,0) {$W$};
+ \node[piece] (u) at (2.35,.87) {};
+ \node[piece] (v) at (3.45,1.32) {};
+ \node[piece] (x) at (3.45,.42) {};
+ \node[piece] (z) at (4.53,.42) {};
+ \node[piece] (a) at (2.35,-.94) {};
+ \node[piece] (b) at (3.45,-.94) {};
+ \node[piece] (c) at (-2.45,0) {};
+ \begin{scope}[on background layer]
+ \node[region,fit=(u)(v)(x)(z),inner sep=6pt] (one) {};
+ \node[region,fit=(a)(b),inner sep=6pt] (two) {};
+ \node[region,fit=(c),inner sep=6pt] (three) {};
+ \draw[ink] (w)--(u) (w)--(a) (w)--(c) (u)--(v) (u)--(x)--(z) (a)--(b);
+ \end{scope}
+ \node[above=1pt,text=water] at (one.north) {$Q_1$};
+ \node[right=3pt,text=water] at (two.east) {$Q_2$};
+ \node[above=1pt,text=water] at (three.north) {$Q_3$};
+ \node[above=1pt] at (1.07,.42) {$F_1$};
+ \node[below=1pt] at (1.07,-.43) {$F_2$};
+ \node[above=1pt] at (-1.22,0) {$F_3$};
+ \node[above=2pt,text=ink] at (w.north) {$S\subset\partial W$};
+\end{tikzpicture}
+\caption{Dual tree of $\T_Y$. Vertices represent pieces and edges represent
+tori. The pieces in each box glue to one knot exterior $Q_j$, with
+$W\cap Q_j=\partial Q_j=F_j$. Internal edges give no additional factors
+in Theorem~\ref{thm:links}.}\label{fig:root}
+\end{figure}
+
+\begin{lem}\label{lem:root}
+Leaving the frontier tori free, we have
+\[
+               \pi_0\Diff(W\rel S)=1,\qquad \pi_1\Diff(W\rel S)=0.
+\]
+\end{lem}
+\begin{proof}
+The root is an original piece of the undoubled system, with the cut
+annular faces now part of the fixed surface. A Seifert fibered piece
+cannot have $S$ as a boundary component. Thus $W$ is simple or an
+interval bundle, and $S=B_W\cup A_W$ with $B_W\ne\varnothing$.
+Every $f\in\Diff(W\rel S)$ lies in $\Diff(W,A_W\rel B_W)$. By
+\eqref{eq:side} it is isotopic there to the identity. In particular
+this isotopy preserves $S$ setwise.
+
+Restrict to the \emph{whole closed surface} $S$. The fibration
+\[
+       \Diff(W\rel S)\longrightarrow\Diff(W,S)
+                     \longrightarrow\Diff(S)
+\]
+over the extendible components is injective on $\pi_0$ at the first
+arrow, since $\pi_1\Diff_0(S)=0$ for $g(S)\geq2$ \cite{Gramain}.
+The preceding isotopy gives the first assertion. This argument avoids
+extending arbitrary boundary jets across the seams of $A_W$ and $B_W$.
+
+The manifold $W$ is irreducible by cutting along incompressible tori,
+and every boundary component other than $S$ is incompressible in $W$.
+Equation~\eqref{eq:HM} with $R=S$ gives the second assertion.
+\end{proof}
+
+\begin{prop}[Extension across the root]\label{prop:root}
+The $Q_j$ are exteriors of nontrivial knots, and gluing is an isomorphism
+\begin{equation}\label{eq:root}
+        \prod_{j=1}^r\mc(Q_j\rel F_j)
+                      \xrightarrow{\ \cong\ }\mc(Y\rel S).
+\end{equation}
+\end{prop}
+\begin{proof}
+Put $F=\bigcup_j F_j$. By \eqref{eq:keeptori} every relative mapping class
+has a representative preserving $\T_Y$, hence preserving $W$ and $F$.
+Thus $\mc(Y,F\rel S)\to\mc(Y\rel S)$ is onto. It is injective by
+\cite[Lemma~1.3(ii)]{HM} applied to $F$. Indeed $Y$ has nonempty
+boundary and cannot fiber over a circle with closed fiber $F$. For
+$F=\varnothing$ the conclusion is immediate.
+
+Every element of $\Diff(Y,F\rel S)$ preserves the component on the
+$S$ side of the cut. Restriction to that component gives a fibration
+\[
+ \mathcal N \longrightarrow \Diff(Y,F\rel S)
+                  \xrightarrow{\ \rho\ } \Diff(W\rel S),
+\]
+where $\mathcal N$ fixes $W$ pointwise. The image contains the identity
+component by isotopy extension, so $\rho$ is onto by
+Lemma~\ref{lem:root}. The relevant exact sequence is
+\[
+ \pi_1\Diff(W\rel S)\longrightarrow \pi_0\mathcal N
+ \longrightarrow \mc(Y,F\rel S)\longrightarrow \pi_0\Diff(W\rel S).
+\]
+The right-hand vanishing allows every representative to be made
+stationary on $W$. The left-hand vanishing ensures that no loop on
+$W$ kills a relative class on the other side. As $\mathcal N$ restricts
+to independent maps with identity jets on the $Q_j$, this proves
+\eqref{eq:root}.
+
+Finally the connected exterior of $Y$ in $S^3$ lies on the $S$ side
+of each $F_j$. Thus $Q_j$ is the entire closed side of $F_j$ opposite
+$S$ in $S^3$. At least one side of $F_j$ in $S^3$ is a solid torus by Alexander's
+torus theorem \cite[Chapter~1]{Hatcher3}. Indeed, if both sides were
+incompressible, van Kampen's theorem would embed $\Z^2$ in
+$\pi_1(S^3)$. A compressing disk on one side cuts that side to a ball
+by Schoenflies, and reversing the cut adds one handle. It cannot be $Q_j$, since a meridian
+disk would compress $F_j$ in $Y$. The core of the other solid torus
+is the required knot. Its exterior has incompressible boundary, so the
+knot is nontrivial.
+\end{proof}
+
+\subsection{Extracting the list of knots}
+The following prescription includes all low-genus cases. If the boundary
+of a piece is a sphere or a torus, apply step~\textup{(iii)} directly.
+\begin{enumerate}
+\item Cut $X$ along a complete compressing disk system. In each resulting
+piece with boundary of genus at least two choose a minimal undoubled
+torus--annulus system as in Section~\ref{sec:annuli}.
+\item Cut along the annuli. For each resulting piece of boundary genus
+at least two, record the knot for each \emph{entire} region $Q_j$ of
+Proposition~\ref{prop:root}. Stop at the first torus in each direction
+from the root, as in Figure~\ref{fig:root}.
+\item A piece with sphere boundary is a ball. Discard it, and also discard
+solid tori. For any other piece with torus boundary, record the core
+of its complementary solid torus in $S^3$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorems~\ref{thm:support} and~\ref{thm:links}]
+The sphere and torus alternatives follow from Schoenflies and Alexander's
+torus theorem. A ball has trivial relative mapping class group, and so
+does a solid torus by cutting along a meridian disk. For all other
+pieces compose the gluing maps of Lemma~\ref{lem:disks} and
+Propositions~\ref{prop:annuli} and~\ref{prop:root}. They give an
+isomorphism on components induced by extension from the recorded
+regions.
+
+When a recorded region has a face on a cut or on $\partial X$, push its
+boundary slightly inward along a collar. The resulting copies are
+disjoint in $\Int X$. Extension from such a smaller copy induces the
+same isomorphism on components. Indeed, conjugate a representative
+stationary on a collar by a family of collar shrinkings and extend by
+the identity along the way. This gives an isotopy from the original
+extension to the new one. Equation~\eqref{eq:HM} on source and target
+now proves \eqref{eq:support}.
+
+Apply this result to $X_L$ and pass to classifying spaces.
+Proposition~\ref{prop:model} identifies the resulting equivalence with
+\eqref{eq:product}, up to the choices of models. This proves both
+theorems. The prescription computes a homotopy type for any allowed
+choices. It does not require a uniqueness assertion for factorizations
+of spaces into products.
+\end{proof}
+
+\subsection{Tori outside the chosen system}
+Part of the argument works for arbitrary incompressible tori. It gives
+a way of detecting subgroups without finding the characteristic system.
+
+\begin{prop}\label{prop:arbitrary}
+Let $X$ be as in Theorem~\ref{thm:support}, with $S=\partial X$.
+Suppose $F_1,\ldots,F_r$ are disjoint incompressible tori in $\Int X$
+such that the closed sides $Q_j$ away from $S$ are pairwise disjoint.
+Extension by the identity induces an injection
+\[
+               \prod_j\mc(Q_j\rel F_j)\lhook\joinrel\longrightarrow
+                                         \mc(X\rel S).
+\]
+\end{prop}
+\begin{proof}
+Put $F=\bigcup_j F_j$ and $W=X\setminus\bigcup_j\Int Q_j$.
+The component on the $S$ side is $W$, since the $Q_j$ are disjoint.
+It is irreducible, and the $F_j$ are incompressible in it.
+Hence $\pi_1\Diff(W\rel S)=0$ by \eqref{eq:HM}. Apply the restriction
+sequence in the proof of Proposition~\ref{prop:root}, now to
+$\Diff(X,F\rel S)$ over the extendible components of $\Diff(W\rel S)$.
+The vanishing gives injectivity into $\mc(X,F\rel S)$. Forgetting
+$F$ is injective by \cite[Lemma~1.3(ii)]{HM}. Neither step requires
+that every mapping class of $X$ preserve $F$ up to isotopy.
+\end{proof}
+
+\section{Realization by changing one strand}\label{sec:real}
+
+We prove Theorem~\ref{thm:realization}. The construction separates two
+tasks. We place the desired knot exteriors in balls disjoint from the
+given link, then change one strand so that an isotopy of the resulting
+exterior must respect those regions.
+
+\subsection{An excellent complement}
+We use the full conclusion of Myers' theorem \cite[Theorem~1.1,
+pp.~116--117]{Myers}. In particular, if a compact connected orientable
+three-manifold has no sphere boundary component, any properly embedded
+arc is homotopic relative to its ends to infinitely many arcs with
+pairwise nonhomeomorphic excellent exteriors. Each new arc can be taken
+ribbon concordant to the given one, with the new arc at the top. In our
+setting excellence implies irreducibility, boundary incompressibility,
+atoroidality and acylindricity.
+
+Omit unknot factors in $P$. Take pairwise disjoint closed balls
+$B_1,\ldots,B_s$ in $\Int B^3$ disjoint from $C$. In $\Int B_j$ embed
+a copy $Q_j$ of $E(J_j)$. Such an embedding is obtained by removing
+from $S^3$ a small open ball with closure inside $\Int\nu J_j$ and
+identifying the remaining ball with $B_j$. Choose the tubes about $U$
+disjoint from the balls and the moving strand. Set
+\[
+       V=\overline{B^3\setminus\nu U},\qquad
+       N=V\setminus\bigcup_{j=1}^{s}\Int Q_j,\qquad
+       F_j=\partial Q_j .
+\]
+The complement of $Q_j$ in $B_j$ is a solid torus with an open ball
+removed. Thus $N$ is connected. Its boundary consists of the genus
+$m-1$ surface $\partial V$ and the $s$ tori $F_j$. This is where
+$m\geq2$ matters. The manifold $N$ has no sphere boundary component, even when
+$m=2$ and every component of $\partial N$ is a torus.
+
+Apply Myers' theorem to the \emph{single} arc $C_i$ in $N$. Write $a_n$
+for the resulting arcs and put
+\[
+ W_n=\overline{N\setminus\nu a_n},\qquad
+ L_n=U\cup a_n,\qquad
+ X_n=X_{L_n}= W_n\cup_{\bigsqcup F_j}\bigsqcup_{j=1}^{s}Q_j .
+\]
+Straightening at the ends gives the prescribed long-link collars. The
+arc homotopy takes place in the complement of $U$, so it gives a
+link homotopy after adjoining the stationary strands. The concordance
+in $N\times[0,1]$ is disjoint from $U\times[0,1]$. Adjoining the latter
+gives the asserted ribbon concordance. The boundary of $W_n$ consists
+of the genus $m$ surface $S_n=\partial X_n$ together with the $F_j$.
+
+\begin{lem}\label{lem:excellent}
+The tori $F_j$ are precisely the frontier tori of the piece meeting
+$S_n$ in the minimal torus decomposition of $X_n$. This piece is $W_n$.
+Extension induces a weak equivalence
+\[
+                  \prod_j\D(Q_j)\weak \D(X_n).
+\]
+\end{lem}
+\begin{proof}
+We first check simplicity in the sense used in Section~\ref{sec:annuli}.
+The interior cusp ends of $W_n$ correspond to the $F_j$. More precisely,
+by hyperbolization for excellent manifolds, $W_n\setminus\bigcup_j F_j$
+has a complete finite-volume hyperbolic metric with totally geodesic
+boundary $S_n$ \cite{KS}. The cusp subgroups account for
+every rank-two free abelian subgroup. Consider a $\pi_1$-injective
+annulus map with both boundary circles on $S_n$. Lift its universal
+strip to the convex universal cover. The element represented by the
+core stabilizes the boundary planes containing the two lifted edges.
+It is loxodromic since the boundary surface is closed and hyperbolic.
+Its axis would lie in both planes. Distinct boundary planes are disjoint,
+so the planes coincide. Equivariant projection to that plane homotopes
+the annulus into $S_n$ relative to its boundary. This verifies the
+condition on annulus \emph{maps} in \cite[Section~3]{HM}. The boundary
+is incompressible and the genus of $S_n$ rules out a torus product.
+
+The $Q_j$ are nontrivial knot exteriors and have incompressible boundary.
+Gluing along the $F_j$ preserves irreducibility and the incompressibility
+of the gluing tori and of $S_n$. For incompressibility one can also use
+the normal form theorem for the resulting amalgamated products.
+Adjoin the minimal JSJ systems inside the $Q_j$ to the $F_j$. This is
+a torus--annulus system of the required types, with no annuli.
+
+For clarity, no $F_j$ can disappear on passing to a minimal subsystem.
+If it did, the enlarged piece meeting $S_n$ would contain $F_j$ as an
+incompressible torus. It could not be parallel to a boundary torus.
+The side toward $S_n$ has a higher-genus boundary, and the side inside
+$Q_j$ cannot be a torus product. It is either all of $Q_j$ or reaches
+a retained torus essential in $Q_j$. In the latter case a product would
+make that torus parallel to $\partial Q_j$ in $Q_j$. The enlarged
+piece is thus not simple. Its boundary excludes a Seifert fibration.
+An interval bundle with boundary over a surface of negative Euler
+characteristic cannot contain this $\Z^2$ in its fundamental group.
+This contradicts the required piece types. Minimality inside each
+$Q_j$ finishes the check.
+
+By uniqueness of the minimal system \cite[Section~4]{HM}, the piece
+incident to $S_n$ is intrinsically determined up to isotopy.
+Proposition~\ref{prop:root} and \eqref{eq:HM} give the weak equivalence.
+When $s=0$, $W_n=X_n$ is itself simple and the same argument has empty
+frontier.
+\end{proof}
+
+A homeomorphism between two of the $X_n$ would carry the piece meeting
+the unique boundary component to its counterpart up to isotopy.
+It would give a homeomorphism between the corresponding $W_n$, contrary
+to Myers' theorem. This proves the required distinction even for
+unmarked exteriors. Lemma~\ref{lem:excellent} and
+Proposition~\ref{prop:model} give $\E_{L_n}\simeq P$.
+
+\subsection{A family supported in balls}
+Fix one of the resulting links $L=L_n$. It is important that the
+balls were chosen to miss $U$. They need not miss the new strand.
+The next proposition realizes the product equivalence inside a single
+fiber of the deletion map.
+
+\begin{prop}\label{prop:local}
+There is a space $Z\simeq P$ and a homotopy equivalence
+$\Phi\colon Z\to\E_L$ such that every link in its image agrees with
+$L$ off $\bigcup_j B_j$ and on $U$.
+\end{prop}
+\begin{proof}
+Use the same ambient group $G=\D(B^3)$ as in Proposition~\ref{prop:model}
+and take a zero-framed thickening of $L$ disjoint
+from the $Q_j$ and with the tubes on $U$ disjoint from the $B_j$.
+Write $H\subset G$ for its pointwise stabilizer and put
+\[
+        G_0=\prod_j\D(B_j),\qquad H_0=\prod_j\D(Q_j).
+\]
+All maps in the diagram below are extensions by the identity.
+\[
+ \begin{tikzpicture}[baseline=(current bounding box.center),x=2.15cm,y=.88cm]
+  \node (a) at (0,1) {$H_0$};
+  \node (b) at (1,1) {$G_0$};
+  \node (c) at (0,0) {$H$};
+  \node (d) at (1,0) {$G$};
+  \draw[->] (a)--(b); \draw[->] (c)--(d);
+  \draw[->] (a)--node[left] {$\scriptstyle\simeq_w$}(c);
+  \draw[->] (b)--node[right] {$\scriptstyle\simeq_w$}(d);
+ \end{tikzpicture}
+\]
+The left arrow is a weak equivalence by Lemma~\ref{lem:excellent}
+and the stabilizer description in Proposition~\ref{prop:model}. Both
+groups on the right are weakly contractible by the ball theorem.
+
+Take the homotopy quotients for right multiplication. The resulting
+map
+\[
+          Z=G_0\mathbin{/\mkern-6mu/}H_0
+              \longrightarrow G\mathbin{/\mkern-6mu/}H
+              \longrightarrow G/H
+\]
+is a weak equivalence. Indeed, compare the fibrations over $BH_0$
+and $BH$ with fibers $G_0$ and $G$. For the last arrow use the
+principal $H$-bundle given by the thick-link orbit map. The composite
+to the core space sends a representative with group coordinate $g$
+to $gL$. It factors through this orbit of $G_0$ since $H_0$ fixes
+the thickening. There is no need to identify $H_0$ with the full
+stabilizer in $G_0$. The support condition follows at once. Replacing
+the source by a CW approximation if necessary gives the claimed
+homotopy equivalence, with $Z\simeq BH_0\simeq P$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:realization}]
+The composite $p_i\Phi$ is constant, so $p_i$ is nullhomotopic.
+Isotopy extension makes deletion a fibration. Restricting to the source
+component retains the lifting property and maps onto $\E_U$ by path
+lifting. Its strict fiber $F$ over $U$ is the space of embeddings of
+the remaining interval in the complement of $U$ that give links in
+$\E_L$. Its components have CW type by the same embedding charts as
+above. The exact sequence of the fibration gives a transitive action
+of $\pi_1(\E_U,U)$ on $\pi_0 F$ with stabilizer $\im(p_i)_*=1$ at $L$.
+For each component $F'$ it also gives an isomorphism
+$\pi_1 F'\to\pi_1\E_L$, since $\pi_2\E_U=0$, and all higher groups of
+$F'$ vanish. Whitehead's theorem proves the claim. Equivalently,
+noncanonically,
+\[
+                  F\simeq \coprod_{\pi_1(\E_U,U)} P .
+\]
+This formula concerns the fiber in the specified link component.
+\end{proof}
+
+\section{Reading the factors}\label{sec:read}
+
+\subsection{The one-strand recursion}
+Here are the rules needed to turn \eqref{eq:product} into a description
+in standard spaces. We state them to specify exactly where permutation
+actions enter. These are Budney's results \cite[Theorems~1.1, 2.3,
+2.4 and 3.8, and Section~4]{Budney}. Write $G_J=\pi_1\K_J$.
+
+The unknot contributes a point, a nontrivial torus knot contributes
+$S^1$, and a hyperbolic knot contributes $S^1\times S^1$. A nontrivial
+cabling of a companion $K$ contributes $S^1\times\K_K$.
+
+For $J=K_1\mathbin{\#}\cdots\mathbin{\#}K_d$ a sum of $d\geq2$ prime
+knots, let $\Sigma_J\leq\Sigma_d$ permute summands of the same long-knot
+type. Let $B_{\Sigma_J}$ be its inverse image under the natural map from
+the braid group $B_d$ to $\Sigma_d$. With ordered configurations in
+the plane one has
+\begin{equation}\label{eq:sum}
+ \K_J\simeq
+ \left(\Conf_d(\R^2)\times\prod_{\ell=1}^d\K_{K_\ell}\right)
+ \big/\Sigma_J,\qquad
+ G_J\cong\left(\prod_{\ell=1}^d G_{K_\ell}\right)\rtimes B_{\Sigma_J}.
+\end{equation}
+The action on the space is diagonal. The group description follows by
+projecting to $\Conf_d(\R^2)/\Sigma_J$ and choosing equal basepoints for
+equal factors to obtain a section. The braid action factors through
+$\Sigma_J$.
+
+For a hyperbolic splice, write $(P_0,\ldots,P_d)$ for the knot-generating
+link with distinguished component $P_0$ and children $K_\ell$. Consider
+the isometries of its hyperbolic exterior extending to orientation-preserving
+diffeomorphisms of the link pair preserving $P_0$ and its orientation.
+Let $A_J$ be the subgroup whose signed permutation action preserves the
+product of the specified child components. A negative sign uses long-knot
+inversion. The group $A_J$ is cyclic and acts faithfully on $\SO(2)$
+by translations. In this case
+\[
+ \K_J\simeq S^1\times
+ \left(\SO(2)\times\prod_{\ell=1}^d\K_{K_\ell}\right)\big/A_J,\qquad
+ G_J\cong\Z\times
+ \left(\left(\prod_{\ell=1}^dG_{K_\ell}\right)\rtimes_\varphi\Z\right).
+\]
+Here the quotient acts on the parenthesized product only. The monodromy
+$\varphi$ comes from lifting a circuit of $\SO(2)/A_J$ and choosing
+a path back to the basepoint in the fiber. A different path changes
+the automorphism by an inner automorphism. The extension splits because
+the base circle has infinite cyclic fundamental group. Each recursion
+passes to shorter companionship trees.
+
+\begin{ex}[Two copies of one knot]\label{ex:copies}
+Let $T$ be a trefoil. Two copies recorded on different branches at the
+root give $\K_T\times\K_T\simeq S^1\times S^1$. A single recorded
+exterior $E(T\mathbin{\#}T)$ gives a different answer. In
+\eqref{eq:sum}, $B_{\Sigma_J}=B_2\cong\Z$ and its generator exchanges
+the two copies of $\Z$. The resulting group
+$\Z^2\rtimes\Z$ is nonabelian. The difference can be detected while
+keeping the second strand of the trivial two-string link fixed.
+Theorem~\ref{thm:realization} realizes both choices in that way, with
+the same initial link.
+\end{ex}
+
+\begin{cor}[A sharp lower bound]\label{cor:tori}
+If $X_L$ contains $r$ incompressible tori as in
+Proposition~\ref{prop:arbitrary}, then $\pi_1\E_L$ contains $\Z^r$.
+In particular its integral cohomological dimension is at least $r$.
+For every $r\geq0$, every initial link $C$ with $m\geq2$ and every
+choice of $i$, equality holds for infinitely many realizations in
+Theorem~\ref{thm:realization}.
+\end{cor}
+\begin{proof}
+Each $Q_j$ is a nontrivial knot exterior by the last paragraph of
+the proof of Proposition~\ref{prop:root}. Each corresponding group
+contains an infinite cyclic subgroup by the one-strand formulas.
+Apply Proposition~\ref{prop:arbitrary} and monotonicity of cohomological
+dimension under passage to subgroups. For equality take $r$ trefoils
+as separate factors in Theorem~\ref{thm:realization}. The gluing tori
+satisfy the hypotheses, and $\E_L$ is homotopy equivalent to the $r$-torus.
+\end{proof}
+
+For $m\geq2$ this recovers the contractibility criterion for long links
+from \cite[Corollary~2.4]{CK} and Proposition~\ref{prop:model}.
+Indeed, an incompressible torus gives a nontrivial group by the corollary.
+Conversely, the frontier of every recorded knot exterior, pushed slightly
+inside if necessary, is incompressible in $X_L$. It is incompressible
+in its annulus-cut piece, and gluing back along incompressible annuli
+and disks injects each vertex group by the normal form theorem.
+Thus an atoroidal exterior gives the empty product.
+
+\begin{ex}[A disconnected fiber]
+Start with a split pair consisting of a trefoil and a straight strand.
+Keep the trefoil fixed and apply Theorem~\ref{thm:realization} with
+the empty product. The new link component is contractible, whereas
+deletion maps it onto a space homotopy equivalent to $S^1$. The fiber
+has a $\Z$-family of contractible components. In particular, requiring
+the trefoil to stay fixed during an isotopy distinguishes infinitely
+many classes of the other strand inside a single long-link component.
+\end{ex}
+
+\subsection{A based group description}
+The relative group also has a formulation using only the fundamental
+group and its marked boundary image. The marking matters when the
+boundary is compressible.
+
+\begin{cor}\label{cor:based}
+For $b\in\partial X_L$ put $G=\pi_1(X_L,b)$ and
+$P=\im(\pi_1(\partial X_L,b)\to G)$. Then
+\[
+ \{\alpha\in\Aut(G)\mid \alpha|_P=\id_P\}
+   \ \cong\ \mc(X_L\rel\partial X_L)
+   \ \cong\ \pi_1(\E_L,L)
+   \ \cong\ \prod_jG_{J_j}.
+\]
+\end{cor}
+\begin{proof}
+Write $X=X_L$ and $S=\partial X$. The manifold $X$ is irreducible,
+with connected boundary of positive genus. Its first Betti number is
+$m$, by Alexander duality for the complementary handlebody. In
+particular $X$ is sufficiently large and aspherical
+\cite[Section~1.1]{Waldhausen}. One can see sufficient largeness
+directly by compressing an oriented proper surface representing a
+nonzero class in $H_2(X,S;\Z)$ and discarding spheres and
+boundary-parallel components. An essential disk is allowed.
+
+For any connected based CW complex $Z$, the components of
+$\Map_*(Z,X)$ correspond to homomorphisms $\pi_1Z\to G$, and each
+component is weakly contractible. Indeed, after fixing the image of
+one lift of the basepoint the corresponding equivariant maps of
+universal covers extend over cells, also for families parametrized by
+a disk relative to its boundary, since the target cover is contractible.
+Apply this to the restriction fibration
+\[
+                  \Map_*(X,X)\longrightarrow\Map_*(S,X).
+\]
+The fiber over the inclusion consists of maps equal to the identity
+on $S$. Since $S$ is connected, the fundamental group of the base
+component is zero. Thus the components of the fiber correspond
+bijectively to endomorphisms fixing $P$ pointwise. This argument uses
+the image of the boundary homomorphism and does not require its
+injectivity. Taking units gives homotopy equivalences relative to $S$.
+
+For completeness, one can pass to the PL category with the boundary
+fixed. By using a collar, push the image of the interior off the boundary
+and make the map the identity on a smaller collar. Relative simplicial
+approximation then gives a proper PL homotopy equivalence with the
+prescribed boundary values. Hamilton's relative formulation of the
+realization theorem \cite[Lemma~3]{Hamilton} gives a PL homeomorphism
+in its relative homotopy class. Two such homeomorphisms which are
+homotopic relative to the boundary are isotopic relative to it by
+\cite[Theorem~7.1(a)]{Waldhausen}, applied to their difference.
+The relative form of \cite[Theorem~2.2 and Section~3]{Hamilton}
+allows a boundary-fixing homeomorphism straightened on a collar to be
+represented by a PL one. The comparison of relative homeomorphism
+and diffeomorphism groups follows from \cite[Section~3.4,
+Corollary~1]{Cerf} and \cite{Smale}. This proves the first isomorphism.
+The rest follows from Proposition~\ref{prop:model} and
+Theorem~\ref{thm:links}.
+\end{proof}
+
+For the straight link the boundary group surjects onto the free
+group $\pi_1 X$, and the relative automorphism group is trivial.
+At the other extreme, for a hyperbolic knot the peripheral $\Z^2$
+acts by inner automorphisms fixing itself pointwise. This action is
+faithful since a hyperbolic knot group has trivial center. Passing to
+outer automorphisms would lose these motions.
+
+\par\medskip
+\noindent\textbf{Version and AI disclosure.}
+This signed edition retains the mathematical text of
+\href{https://hexagonmath.org/2612.03843v1}{Hexagon 2612.03843v1}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+The text was primarily generated with AI. Human verification is pending.
+
+\begin{thebibliography}{99}
+
+\bibitem{BD}
+E.~Batelier and J.~Ducoulombier,
+\doi{10.2140/agt.2023.23.833}{Operadic actions on long knots and
+$2$--string links},
+\emph{Algebr. Geom. Topol.} \textbf{23} (2023), 833--882.
+
+\bibitem{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Math. Surveys Monogr. \textbf{295}, Amer. Math. Soc., 2026.
+Problem~1.89 by R.~Koytcheff.
+
+\bibitem{Budney}
+R.~Budney,
+\doi{10.1112/plms/pdp058}{Topology of knot spaces in dimension $3$},
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{101} (2010), 477--496.
+
+\bibitem{BK}
+J.~Burke and R.~Koytcheff,
+\doi{10.2140/agt.2015.15.3371}{A colored operad for string link infection},
+\emph{Algebr. Geom. Topol.} \textbf{15} (2015), 3371--3408.
+
+\bibitem{Cerf}
+J.~Cerf,
+\href{https://www.numdam.org/item/BSMF_1959__87__319_0/}{Groupes
+d'automorphismes et groupes de diff\'eomorphismes des vari\'et\'es
+compactes de dimension $3$},
+\emph{Bull. Soc. Math. France} \textbf{87} (1959), 319--329.
+
+\bibitem{CK}
+S.~Cho and Y.~Koda,
+\href{https://arxiv.org/abs/1111.2668}{Topological symmetry groups and
+mapping class groups for spatial graphs},
+\emph{Michigan Math. J.} \textbf{62} (2013), 131--142.
+
+\bibitem{Gramain}
+A.~Gramain,
+\href{https://www.numdam.org/item/ASENS_1973_4_6_1_53_0/}{Le type
+d'homotopie du groupe des diff\'eomorphismes d'une surface compacte},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{6} (1973), 53--66.
+
+\bibitem{Hamilton}
+A.~J.~S.~Hamilton,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hamiltontri.pdf}{The
+triangulation of $3$-manifolds},
+\emph{Quart. J. Math. Oxford Ser.} (2) \textbf{27} (1976), 63--70.
+
+\bibitem{Smale}
+A.~E.~Hatcher,
+\doi{10.2307/2007035}{A proof of the Smale conjecture,
+$\Diff(S^3)\simeq O(4)$},
+\emph{Ann. of Math.} (2) \textbf{117} (1983), 553--607.
+
+\bibitem{Hatcher3}
+A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{\emph{Notes
+on Basic $3$-Manifold Topology}}, Chapter~1, online lecture notes.
+
+\bibitem{HM}
+A.~Hatcher and D.~McCullough,
+\doi{10.2140/gt.1997.1.91}{Finiteness of classifying spaces of relative
+diffeomorphism groups of $3$-manifolds},
+\emph{Geom. Topol.} \textbf{1} (1997), 91--109.
+
+\bibitem{HK}
+A.~Havens and R.~Koytcheff,
+\doi{10.1007/s10711-021-00633-y}{Spaces of knots in the solid torus, knots
+in the thickened torus, and links in the $3$-sphere},
+\emph{Geom. Dedicata} \textbf{214} (2021), 671--737.
+
+\bibitem{KM}
+J.~Kalliongis and D.~McCullough,
+Fiber-preserving diffeomorphisms and imbeddings,
+\arxiv{math/9802003} (1998).
+
+\bibitem{KS}
+R.~P.~Kent IV and J.~Souto,
+\doi{10.1007/s00209-011-0877-8}{Geometric limits of knot complements, II:
+graphs determined by their complements},
+\emph{Math. Z.} \textbf{271} (2012), 565--575.
+
+\bibitem{Myers}
+R.~Myers,
+\doi{10.1016/0166-8641(93)90038-F}{Excellent $1$-manifolds in compact
+$3$-manifolds},
+\emph{Topology Appl.} \textbf{49} (1993), 115--127.
+
+\bibitem{Palais}
+R.~S.~Palais,
+\href{https://eudml.org/doc/139198}{Local triviality of the restriction map for embeddings},
+\emph{Comment. Math. Helv.} \textbf{34} (1960), 305--312.
+
+\bibitem{Waldhausen}
+F.~Waldhausen,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/haken.pdf}{On
+irreducible $3$-manifolds which are sufficiently large},
+\emph{Ann. of Math.} (2) \textbf{87} (1968), 56--88.
+
+\end{thebibliography}
+\end{document}

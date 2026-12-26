@@ -1,0 +1,603 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.7in,centering,headsep=16pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdfauthor={Wenbiao Liu},pdftitle={A uniform area gap for incompressible surfaces in hyperbolic three-manifolds}]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\string:#1}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[A uniform area gap for incompressible surfaces]{A uniform area gap for incompressible surfaces\\ in hyperbolic three-manifolds}
+\begin{document}
+\author{Wenbiao Liu}
+\address[Wenbiao Liu]{School of Mathematical Sciences, East China Normal University}
+\email{52300155012@stu.ecnu.edu.cn}
+\begin{abstract}
+Every complete, two-sided stable minimal surface of finite area without boundary in a complete hyperbolic three-manifold has area greater than \(196\pi/195\) times the absolute Euler characteristic. The same bound holds for smooth \(\pi_1\)-injective maps of closed surfaces of negative Euler characteristic. We combine a test function for stability with a divergence involving the trace-free Hessian of the logarithm of the principal curvature. A polynomial inequality in two variables gives the constant. In orientable targets the infimum at fixed genus is unchanged by requiring stable embeddings in closed manifolds. A reflection construction puts the unrestricted infimum below \(6.868\). We also obtain a uniform improvement in the comparison between the Thurston and harmonic norms, answering a question of Han.
+\end{abstract}
+\maketitle
+\section{Introduction}
+How small can the area of a surface be if its fundamental group injects into that of a hyperbolic three-manifold? Hass asks for the infimum over closed orientable surfaces in closed hyperbolic three-manifolds, and for the effect of fixing the genus, requiring an embedding, or allowing an open ambient manifold \cite[Problem 3.12, p.~140]{K3}. We use curvature \(-1\) throughout. Area counts multiplicity, and incompressibility of maps means injectivity on fundamental groups. We take the source to be connected and exclude spheres and peripheral tori, as suggested by the bounds in the question. Small spheres and tori far out a cusp explain these exclusions.
+
+For a stable minimal surface, testing the second variation on constants and using Gauss--Bonnet gives the classical lower bound \(\pi|\chi|\), due to Uhlenbeck and recorded by Hass \cite[Lemma 6]{Hass}. Equality would force the principal curvatures to be constantly \(1\) and \(-1\), contrary to the Gauss and Codazzi equations. See Mazet and Rosenberg \cite[Lemma 22 and the ensuing discussion]{MR} and, for properly embedded surfaces in finite volume, de Paiva, Liu, Nardulli, Piccione and Ripoll \cite[Proposition 3.9]{PLNPR}. Excluding equality leaves open the possibility of approaching it along surfaces with no control on genus or injectivity radius.
+
+\begin{theorem}\label{main}
+Let \(\Sigma\) be a complete two-sided stable minimal immersion without boundary, of finite area, in a complete hyperbolic three-manifold. Then \(\Sigma\) has finite topology, \(\chi(\Sigma)<0\), and
+\[
+ \Area(\Sigma)>\Lambda\pi|\chi(\Sigma)|,\qquad
+ \Lambda=1+\delta,\qquad
+ \delta=\frac{10257}{2000000}>\frac1{195}.
+\]
+Stability is required only for compactly supported variations. No properness or ambient volume hypothesis is needed.
+\end{theorem}
+
+\newpage
+For \(g\ge2\), let \(J_g\) denote the infimum of the areas of smooth \(\pi_1\)-injective maps from the closed oriented surface \(S_g\) into complete orientable hyperbolic three-manifolds.
+
+\begin{theorem}\label{maps}
+For every \(g\ge2\),
+\begin{equation}\label{bracket}
+ 2\pi\Lambda\ \le\ \frac{J_g}{g-1}\ \le\ J_2\ <\ 6.868 .
+\end{equation}
+The value of \(J_g\) is unchanged under either of the following restrictions.
+\begin{enumerate}
+\item The map is a stable minimal embedding and a homotopy equivalence into a quasi-Fuchsian manifold.
+\item The map is a stable minimal embedding into a closed manifold and its image subgroup is quasi-Fuchsian.
+\end{enumerate}
+For any smooth \(\pi_1\)-injective map \(f\) of a closed surface \(S\) of negative Euler characteristic into a complete hyperbolic three-manifold, even without orientability assumptions,
+\(\Area(f)\ge\Lambda\pi|\chi(S)|\).
+\end{theorem}
+
+Here quasi-Fuchsian includes Fuchsian. In the orientable ambient category, parts (a), (c), (d) and the genus-two case of (b) of Hass's problem therefore have the same infimum. Indeed, every higher genus costs at least \(4\pi\Lambda\). In (d) we use essential in the sense of nonperipheral and \(\pi_1\)-injective. The approximation changes the target. Neither attainment in a closed manifold nor the exact value of \(J_2\) follows from \eqref{bracket}.
+
+There is a second setting in which the sharpness of the classical constant has been an explicit question. Let \(M\) be an oriented complete hyperbolic three-manifold of finite volume. Write \(x\) for the Thurston norm on \(H^1(M;\RR)\), defined using relative surfaces in a compact core. Put
+\[
+ N_1(\alpha)=\inf_{[\omega]=\alpha}\int_M|\omega|\dd V ,
+\]
+using smooth closed forms, and put \(V_M=\operatorname{im}(H_c^1(M;\RR)\to H^1(M;\RR))\). On \(V_M\) let \(\norm{\alpha}_2\) be the norm of the \(L^2\) harmonic representative.
+
+\begin{theorem}\label{normth}
+For every \(\alpha\in H^1(M;\RR)\),
+\begin{equation}\label{comparison}
+ \Lambda\pi x(\alpha)\ \le\ N_1(\alpha)\ \le\ 2\pi x(\alpha).
+\end{equation}
+For \(\alpha\in V_M\) the infimum defining \(N_1\) can also be taken over compactly supported representatives. For \(0\ne\alpha\in V_M\),
+\begin{equation}\label{D}
+ D(\alpha)=\frac{\pi x(\alpha)}
+ {\sqrt{\Vol(M)}\,\norm{\alpha}_2}
+ \le\frac{2000000}{2010257}<\frac{195}{196}.
+\end{equation}
+\end{theorem}
+
+Brock and Dunfield \cite[Section 3]{BD} proved the comparison with lower constant \(\pi\) in the closed case. Han \cite[Sections 3.2 and 5.3]{Han} studied the cusped case on \(V_M\) and proved strictness for a fixed manifold. In ordinary cohomology \eqref{comparison} includes classes with nonzero restriction to a cusp. Such classes need not admit \(L^2\) representatives.
+
+For \(V_M\ne0\), let \(D_i(M)\) and \(D_s(M)\) be the infimum and supremum of \(D\) over nonzero classes in \(V_M\). Even \(D_s\) stays uniformly below one. This answers the sequence part of \cite[Question 5.3.2, v3]{Han} in the negative and disproves the corresponding assertion of Conjecture 5.9 in versions 1 and 2. It leaves the geometric classification question open. The numerical lower estimate \(0.994\) for the universal supremum reported in \cite[p.~28, v3]{Han} is compatible with \eqref{D}. The informal figure of \(99.6\%\) in the introduction there would exceed \eqref{D} if read as a value of \(D\). We have no certified data for that interpretation. The proof uses neither estimate.
+
+\subsection*{Idea of the proof}
+Write \(s\) for the absolute principal curvature. Near equality in the constant test forces the average of \(s^2\) close to one. To detect variation about that average, we let the test function depend on both \(s\) and \(r=|\nabla\log s|\). Its energy then involves the Hessian of \(\log s\). Codazzi prescribes the trace, and a divergence supplies a positive quadratic term in the two remaining entries. Completing the square eliminates both entries. After compactifying \(s\) and \(r\), a small table of rational coefficients proves the required inequality on the entire parameter square. This local argument pays no cost in the thin part.
+
+Sections~\ref{loc} and \ref{ends} prove \cref{main}. Sections~\ref{change} and \ref{upper} compare the different classes of competitors and construct a genus-two example. Section~\ref{norms} proves \cref{normth} and gives a genus estimate for globally least-area Seifert surfaces. The two finite calculations are specified in full, with separate verification scripts.
+
+\section{A divergence inequality for the curvature}\label{loc}
+
+Work first on an oriented two-sided minimal surface. We use
+\(\Delta=\dv\nabla\) and write \(g\) for the induced metric. The principal curvatures are \(s,-s\) with \(s\ge0\). Put \(q=1+s^2\). The Gauss equation and stability take the form
+\begin{equation}\label{stable}
+ K=-q,\qquad Q(\phi)=\int_\Sigma \bigl(|\nabla\phi|^2+2(1-s^2)\phi^2\bigr)\dd A\ge0 .
+\end{equation}
+The desired improvement on the test \(\phi=1\) is
+\begin{equation}\label{target}
+ \int_\Sigma(1-s^2)\dd A>\delta\int_\Sigma q\dd A .
+\end{equation}
+Indeed, twice the area is the sum of the two integrals before multiplication by \(\delta\).
+
+Let \(B\) be the quadratic differential with real part the second fundamental form. In an isothermal coordinate with \(g=e^{2\lambda}|d\zeta|^2\), our norm convention is \(|b\dd\zeta^2|=e^{-2\lambda}|b|\). Then \(|B|=s\). Codazzi gives holomorphicity, so unless \(B\) vanishes identically, its zeros are isolated. Off the zeros, the variables
+\[
+ u=\log s,\qquad r=|\nabla u|,\qquad T=\nabla^2u+qg
+\]
+satisfy
+\begin{equation}\label{codazzi}
+ \Delta u=2K=-2q,\qquad \operatorname{tr} T=0,\qquad
+ \dv T=-(q_u-K)\nabla u .
+\end{equation}
+The first identity follows by applying \(\Delta\) to \(\log|b|-2\lambda\). The last follows by commuting the derivatives of \(u\), with \(q_u=2s^2\).
+
+\subsection{Eliminating the Hessian}
+For scalar functions \(S>0,f,h\) of \((u,r)\) set
+\[
+ \phi=\sqrt S,\quad X=fT\nabla u+h\nabla u,\quad
+ E=(1-s^2)(1-S)-\delta q+\dv X-\frac{|\nabla S|^2}{8S}.
+\]
+We identify symmetric forms and endomorphisms by \(g\). The integral of \(E\), when the flux vanishes, is the difference in \eqref{target} less \(Q(\phi)/2\). The use of \(S\) makes the gradient term a quadratic divided by a positive linear variable.
+
+Where \(r>0\) take \(e=\nabla u/r\) and a positive orthonormal frame \(e,Je\). Write
+\[
+ T=\begin{pmatrix}a&b\\ b&-a\end{pmatrix},\qquad
+ \nabla r=(a-q,b),\qquad
+ \nabla S=(g_0+ag_1,bg_1),\quad
+ g_0=rS_u-qS_r,\quad g_1=S_r .
+\]
+Since \(\langle T,\nabla^2u\rangle=2(a^2+b^2)\), the product rule and \eqref{codazzi} give \(E=e_2(a^2+b^2)+e_1a+e_0\), where
+\begin{equation}\label{coeff}
+\begin{aligned}
+ e_2&=2f+rf_r-\frac{g_1^2}{8S},\\
+ e_1&=r^2 f_u-qr f_r+rh_r-\frac{g_0g_1}{4S},\\
+ e_0&=r^2\bigl(h_u-(q_u-K)f\bigr)-q(rh_r+2h)\\
+    &\hspace{12mm}+(1-s^2)(1-S)-\delta q-\frac{g_0^2}{8S}.
+\end{aligned}
+\end{equation}
+Thus \(E>0\) follows from \(e_2>0\) and \(e_2e_0-e_1^2/4>0\). The two conditions involve only \(u,r\). There is a simple obstruction to doing this with a first-order divergence alone. If \(f=0\) and \(h,S\) depend only on \(u\), positivity for arbitrarily large \(r\) requires \(h_u\ge S_u^2/(8S)\). Requiring \(h\to0\) as \(u\to-\infty\) to remove the logarithmic flux at a zero would then give \(h(0)\ge0\). Yet at \(s=1\) and \(r\to0\) the inequality requires \(h(0)\le-\delta/2\). The Hessian term in \(X\) lets us escape this obstruction.
+
+\subsection{Choosing the functions}
+Near a zero of \(B\), both \(r\) and the Hessian can be large. The term \(-du\otimes du\) in \(\nabla^2u=s^{-1}\nabla^2s-du\otimes du\) suggests putting \(r^2 f\) into \(h\). The remaining Hessian term in \(X\) then has coefficient \(rf/s\), which we want bounded. Put
+\[
+ L=1+s,\quad t=s/L,\quad w=1-t,\quad
+ y=r/L,\quad v=y/(1+y),\quad z=1-v .
+\]
+We achieve the cancellation and the bound by setting
+\begin{equation}\label{choice}
+\begin{aligned}
+ p&=cz+z^2 F,\qquad f=tp,\qquad h=r^2f+sLH,\\
+ B_*&=b_0+tW,\qquad S=B_*/w^2 .
+\end{aligned}
+\end{equation}
+Indeed \(rf/s=yp\), and \(S\) has a prescribed limit at \(s=0\), uniformly in \(r\). The factor \(t\) in \(B_*-b_0\) will also control the derivative of the test across the zeros. The search for coefficients can be organized by convexity. At fixed \(u,r,a,b\), every term of \(E\) is affine in the coefficients except the negative of the quadratic-over-linear function \(|\nabla S|^2/(8S)\), which is concave after negation. One can impose the inequalities on a finite set and then test a rational candidate on the full square. The proof below uses only the rational candidate.
+
+\begin{lemma}\label[lemma]{cert}
+Use \(10^6 c=2088\), \(10^6 b_0=862478\) and the following coefficient matrices for \(10^6 F,10^6 H,10^6 W\), respectively, in the tensor product Bernstein basis of bidegree \((2,2)\), with rows indexed by \(t\) and columns by \(v\), starting at zero.
+\[
+\begin{pmatrix}118164&32537&3324\\-101940&-42450&-14303\\80893&36823&22389\end{pmatrix},
+\qquad
+\begin{pmatrix}21629&-20144&54\\-70559&-24231&3647\\104679&55469&41007\end{pmatrix},
+\]
+\[
+\begin{pmatrix}
+-1845060&-1971983&-1688218\\
+-1252527&-1142356&-1151109\\
+-612929&-715535&-703357
+\end{pmatrix}.
+\]
+Then \(B_*\ge1373/50000\) throughout the square, and \(E>0\) whenever \(s,r>0\).
+\end{lemma}
+
+\begin{proof}
+We give a finite rational calculation, including the subdivision rule and its stopping depth. In \(\mathbb Q(t,v)\) substitute
+\[
+ s=t/w,\quad r=v/(wz),\quad K=-q,\qquad
+ \partial_u=tw\partial_t-tv z\partial_v,\quad
+ \partial_r=wz^2\partial_v
+\]
+in \eqref{coeff} and \eqref{choice}. Cancel common factors in
+\begin{equation}\label{poly}
+ A=\frac{8B_*}{tz}e_2,\qquad
+ D=\frac{8B_*w^4z}{t}\left(e_2e_0-\frac14 e_1^2\right).
+\end{equation}
+The denominators are constant. The following table records the bidegrees and the recursive calculation described below.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Polynomial & Bidegree & Terminal squares & Maximum depth\\
+\midrule
+\(B_*\) & \((3,2)\)&1&0\\
+\(A\) & \((5,6)\)&28&6\\
+\(D\) & \((12,13)\)&352&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Specifically, if \(P=\sum p_{hk}t^h v^k\) has bidegree \((m,n)\), initialize an array by
+\[
+ C_{ij}=\sum_{h\le i,\ k\le j}p_{hk}
+ \frac{\binom{i}{h}\binom{j}{k}}{\binom{m}{h}\binom{n}{k}} .
+\]
+The binomial theorem gives
+\(P=\sum C_{ij}\binom mi t^iw^{m-i}\binom nj v^jz^{n-j}\).
+For \(B_*\) the smallest entry is \(1373/50000\).
+
+For reproducibility, the following is pseudocode for the entire sign check after initialization. Each split acts on every row or every column, as specified. It returns two arrays, for the first and second halves in that variable.
+\begin{quote}\small
+\begin{verbatim}
+split_vector(V):
+    L, R = [], []
+    while length(V) > 0:
+        append first(V) to L and last(V) to R
+        V = [(V[j]+V[j+1])/2 for 0 <= j < length(V)-1]
+    return L, reverse(R)
+
+check(C,d):
+    if min(C) >= 0 and C[0,0] > 0 and C[m,0] > 0:
+        return (1,d)
+    require d < 8
+    children = []
+    for U in split_rows(C):
+        for V in split_columns(U):
+            append check(V,d+1) to children
+    return (sum of first entries, maximum of second entries)
+\end{verbatim}
+\end{quote}
+The last two columns in the table are \(\mathrm{check}(C,0)\). Repeated averaging gives the coefficients after the affine substitutions \(x/2\) and \((1+x)/2\), by the binomial theorem. On a terminal square both lower corners have positive coefficients. At every point below the top edge at least one of their basis functions is positive. This proves strict positivity for \(v<1\), including subdivision boundaries. All factors multiplying the principal minors in \eqref{poly} are positive in the open square. Completing the square proves the lemma. The script \texttt{verify\_gap.py} performs the substitutions and the check over the rationals.
+\end{proof}
+
+\section{Integration at umbilics and at infinity}\label{ends}
+
+We now pass from \cref{cert} to \eqref{target}. We may assume the surface is oriented. If necessary pass to its orientation cover. Stability for a two-sided immersion lifts under this cover, since the square root of the sum of squares of a compactly supported test over a fiber has Dirichlet energy at most that of the test upstairs, by Cauchy--Schwarz. Approximation permits this Lipschitz test. Area and Euler characteristic scale by degree, and finite topological type descends under a finite covering of surfaces.
+
+By the curvature estimate of Rosenberg, Souam and Toubiana \cite[Corollary 1.1]{RST}, \(s\) is bounded on a complete noncompact stable immersion. For a closed surface this is automatic. Hence the surface has finite absolute total curvature. By Hulin and Troyanov \cite[Theorem 2.9 and Section 2.2, p.~286]{HT}, it has finite conformal type, and each puncture has order \(-1\) by completeness, local finite area and bounded curvature. Their Gauss--Bonnet formula gives
+\begin{equation}\label{gb}
+ \int_\Sigma q\dd A=-2\pi\chi(\Sigma)>0 .
+\end{equation}
+If \(B\equiv0\), the area is \(2\pi|\chi(\Sigma)|\). Assume henceforth \(B\not\equiv0\).
+
+\begin{lemma}\label[lemma]{energy}
+We have \(\nabla B,\nabla^2 B\in L^2\). Where \(s,r>0\) one has
+\begin{equation}\label{slot}
+ |\nabla^2 s(e,\cdot)|\le|\nabla^2 B|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The rough Laplacian with the sign of \(\Delta\) satisfies \(\Delta B=2KB\). Indeed in an oriented orthonormal frame \(e,Je\), holomorphicity gives \(\nabla_{Je}B=i\nabla_e B\). At a point where the frame is parallel, commuting the derivatives gives \(\Delta B=-i[\nabla_e,\nabla_{Je}]B=2KB\), since the curvature of the squared canonical bundle on this frame acts by \(2iK\). Commuting once more gives
+\[
+ |\Delta\nabla B|\le C\bigl(|K||\nabla B|+|\nabla K||B|\bigr)
+ \le C'|\nabla B|
+\]
+by \(|\nabla K|\le2s|\nabla B|\). For any tensor \(U\) with \(|\Delta U|\le C'|U|\), integration by parts against \(\eta^2 U\) gives
+\[
+ \int\eta^2|\nabla U|^2\le
+ 2C'\int\eta^2|U|^2+4\int|\nabla\eta|^2|U|^2
+\]
+for compactly supported Lipschitz \(\eta\). Apply this first to the bounded \(L^2\) tensor \(B\), then to \(\nabla B\), using distance cutoffs tending to one with bounded gradient.
+
+Now take \(e=\nabla u/r\). Since \(ds(Je)=0\) and \(\nabla_{Je}B=i\nabla_eB\), the derivative \(\nabla_eB\) is a real multiple of \(B\) in its complex line. Thus \(\nabla_e(B/s)=0\). Differentiating \(ds=\operatorname{Re}\langle\nabla B,B/s\rangle\) along \(e\) gives \eqref{slot}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{flux}
+The field \(X\) is \(C^1\) off the zeros of \(B\), locally bounded near each zero and integrable. The test \(\phi\) extends to a bounded locally Lipschitz function of finite Dirichlet energy.
+\end{lemma}
+\begin{proof}
+Off the zeros the only regularity issue is \(r=0\). A smooth function of \((u,|\xi|)\) is locally Lipschitz there and its product with \(\xi\) is \(C^1\). Apply this with \(\xi=\nabla u\). The critical set of \(u\) has measure zero, since at each such point some derivative of a gradient component is nonzero by \(\Delta u<0\).
+
+Using the cancellation in \eqref{choice} gives
+\[
+ X=\frac{fr}{s}\nabla^2s(e,\cdot)^\sharp+r(fq+sLH)e .
+\]
+Since \(yp\) is bounded and \(rs=|\nabla s|\), \cref{energy} gives
+\[
+ |X|\le C\bigl(|\nabla^2B|+s q+L|\nabla s|\bigr).
+\]
+This bound is locally bounded near every zero and is in \(L^1\) by finite area. For the test \(\phi=L\sqrt{B_*}\), the derivatives of \(v=r/(L+r)\) give
+\[
+ |\nabla\phi|\le C\bigl(|\nabla s|+s z^2|\nabla r|\bigr),\qquad
+ s z^2|\nabla r|\le |\nabla^2B|+s L^2 .
+\]
+Indeed \(\nabla r=\nabla^2u(e,\cdot)^\sharp\) and \(rz\le L\). Here constants may depend on the bound for \(s\). The locally bounded gradient and the limit \(\sqrt{b_0}\) across isolated zeros give the claimed extension. The same estimates give the global energy bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}]
+The flux across small circles about any zero tends to zero by \cref{flux}. Against a nonnegative compactly supported cutoff \(\eta\), delete these disks, integrate by parts and let their radii decrease to zero. Since \(E\) is positive almost everywhere by \cref{cert}, monotone convergence gives
+\[
+ \int\eta E=\int\eta\bigl((1-s^2)(1-S)-\delta q-\tfrac12|\nabla\phi|^2\bigr)
+ -\int\langle\nabla\eta,X\rangle .
+\]
+Use distance cutoffs equal to one on the ball of radius \(R\), vanishing outside the ball of radius \(2R\), with \(|\nabla\eta|\le2/R\). The flux term vanishes in the limit. Also \(\eta\phi\to\phi\) in \(H^1\), so \eqref{stable} applies by approximation. By Fatou's lemma,
+\[
+ 0<\int E\le\int(1-s^2-\delta q)-\tfrac12 Q(\phi)
+ \le\int(1-s^2-\delta q).
+\]
+This is \eqref{target}. Equation~\eqref{gb} finishes the proof.
+\end{proof}
+
+\section{Changing the ambient manifold}\label{change}
+
+The infimum problem has a useful flexibility. We can remove self-intersections without increasing area by more than an arbitrarily small amount, provided we are free to change the ambient manifold. We keep the marking throughout the first step.
+
+\begin{proposition}\label[proposition]{approx}
+Let \(f:S_g\to M\) be a competitor for \(J_g\). For each \(\epsilon>0\) there is a competitor of each of the two kinds listed in \cref{maps} with area at most \(\Area(f)+\epsilon\).
+\end{proposition}
+
+\begin{proof}
+\emph{Algebraic approximation.}
+Choose a lift \(F:\widetilde S_g\to\HH^3\) equivariant for the induced discrete faithful representation \(\rho\) of \(\Gamma=\pi_1 S_g\). The density theorem for surface groups \cite[p.~4]{BCM} gives quasi-Fuchsian representations \(\rho_i\to\rho\) algebraically. In the hyperboloid model put
+\[
+ U_i(x)=\sum_{\gamma\in\Gamma}\lambda(\gamma^{-1}x)\rho_i(\gamma)F(\gamma^{-1}x),
+ \qquad F_i(x)=\frac{U_i(x)}{\sqrt{-\langle U_i(x),U_i(x)\rangle}} .
+\]
+Here \(\lambda\) is nonnegative, smooth and compactly supported, and its translates sum to one. It is obtained by dividing a bump function positive on a compact fundamental set by the sum of its translates. The sums are locally finite and the future timelike cone is convex. The maps \(F_i\) are \(\rho_i\)-equivariant and converge smoothly on compact sets to \(F\). Thus their descents \(f_i:S_g\to N_i=\HH^3/\rho_i(\Gamma)\) have areas tending to \(\Area(f)\), even at points of rank loss. They induce isomorphisms on fundamental groups and hence are homotopy equivalences.
+
+\emph{Minimization in a product.}
+Fix \(i\) with area error less than \(\epsilon/2\) and write \(N=N_i\). In \(N\) take a compact product \(K\cong S_g\times[-1,1]\), carrying the fundamental group, with smooth strictly convex boundary and \(f_i(S_g)\subset\operatorname{int}K\). This follows by cutting the ends along leaves of Labourie's foliation \cite[Théorème 2]{Lab}, see also \cite[Theorem 2.1]{Maz}. For a Fuchsian group take equidistant surfaces.
+
+For any metric on \(K\) with strictly convex boundary, there is a least-area immersion in the homotopy class of \(f_i\) by the existence theorem and its boundary version in Freedman--Hass--Scott \cite[Theorem 1.1 and Section 7]{FHS}. Here the compact product is orientable and irreducible and the map is incompressible. The maximum principle keeps the immersion in the interior. There it is still a least-area homotopy equivalence, so \cite[Theorem 2.1]{FHS} gives an embedding. It is two-sided and stable in any ambient extension of the metric, since its image is compactly contained in the interior. Applied in the original metric this proves the first assertion.
+
+\emph{Closed targets.}
+By Fuchs, Purcell and Stewart \cite[Lemma 3.16 and Corollary 3.17]{FPS}, \(N\) is a geometric limit of orientable finite-volume hyperbolic link complements. Here one uses the link version, allowing both boundary components of the compact core. Long hyperbolic Dehn fillings on all cusps approximate each such manifold by closed orientable ones \cite[pp.~1302--1303]{Liu}. Taking a diagonal sequence and using smooth convergence on compact sets \cite[p.~42]{BB}, we obtain embeddings \(\iota_j\) of a neighborhood of \(K\) into closed hyperbolic manifolds \(M_j\) whose pulled-back metrics converge to the given metric smoothly on \(K\).
+
+We explain why the inclusion of \(K_j=\iota_j(K)\) is incompressible. The boundary remains strictly convex for large \(j\), hence \(K_j\) is locally convex. Any nontrivial free homotopy class in this compact length space has a shortest loop. Indeed, equicontinuity gives a limit of a constant-speed minimizing sequence and sufficiently close loops are homotopic by local short segments. The minimizer is an ambient local geodesic by local convexity. It cannot lift to a closed geodesic in \(\HH^3\). Moreover, a component of the inverse image of \(K_j\) in \(\HH^3\) is convex. Its intrinsic metric is complete and locally compact, and a shortest path between two points is an ambient geodesic. The stabilizer acts cocompactly on this convex set, so the image group is a convex cocompact closed surface group, hence quasi-Fuchsian.
+
+Minimize again in the pulled-back metrics on \(K\). The resulting embeddings in \(M_j\) have area at most that of \(\iota_j f_i\), which tends to \(\Area(f_i)\). This proves the second assertion.
+\end{proof}
+
+In particular \cref{main} proves \(J_g\ge 2\pi\Lambda(g-1)\). For a nonorientable source or target, pass to the connected finite cover of the source corresponding to the intersection of the kernels of its orientation character and the pullback of the target orientation character. The lifted map to the oriented target cover is still \(\pi_1\)-injective. Dividing by the degree proves the general lower bound. Such a covering may change the genus. This is why the fixed-genus equalities in \cref{maps} specify orientable targets.
+
+The same approximation bounds apply to Lipschitz maps with parametric area. On a compact source they admit smooth approximations converging uniformly and strongly in \(W^{1,2}\), by local smoothing in a Euclidean embedding of an image neighborhood followed by tubular projection. The maps are homotopic for sufficiently close approximation, and the exterior squares of the differentials converge in \(L^1\) by Cauchy--Schwarz. For continuous maps one can likewise use the lower semicontinuous relaxation of smooth area under uniform convergence.
+
+\section{An upper bound from a reflection group}\label{upper}
+
+We construct a marked surface group with a low-area piecewise geodesic competitor. The image group contains parabolics. \Cref{approx} is what makes the example useful in closed manifolds.
+
+\subsection{A quadrilateral group}
+Use Klein coordinates in which the hyperboloid point associated to \((x,y,z)\) is
+\[
+ \frac{(1,x,\sqrt3\,y,\sqrt5\,z)}{\sqrt{1-x^2-3y^2-5z^2}},
+\]
+with time coordinate first. Take the four half-spaces with outward unit normals
+\begin{align*}
+ A&=(0,0,-1,0),&B&=(0,-\sqrt3/2,1/2,0),\\
+ C&=(\sqrt3/2,1/\sqrt3,1,-\sqrt{5/12}),&
+ D&=(\sqrt3/2,2/\sqrt3,0,\sqrt{5/12}).
+\end{align*}
+Their intersection is given by
+\[
+ y\ge0,\quad x\ge y,\quad 2x+6y-5z\le3,\quad 4x+5z\le3 .
+\]
+It has interior point \((1/4,1/24,0)\). The adjacent inner products in cyclic order are \(-1/2,0,-1/2,0\). The two opposite pairs have inner product \(-1\) and are asymptotic. The points
+\[
+ O=(0,0,0),\quad V=(3/4,1/4,0),\quad P=(2/3,0,1/15)
+\]
+lie on the edges \(AB,CD,AD\), respectively, away from the other faces. The half-turn
+\[
+ R(x,y,z)=((x+3y)/2,(x-y)/2,-z)
+\]
+fixes \(OV\), exchanges \(A,B\) and \(C,D\), and takes \(P\) to the fourth edge.
+
+The hyperbolic Coxeter polyhedron theorem \cite[Theorem 3.1]{LM} identifies the reflection group \(W\) with the abstract group on four involutions whose adjacent products have orders \(3,2,3,2\), with no other defining relations. This part of the theorem allows infinite volume. In \(\HH^2\) the same group acts by reflections in a compact quadrilateral obtained by doubling a triangle of angles \(\pi/6,\pi/2,\pi/6\) along the side joining its acute angles.
+
+The even subgroup \(W^+\) has quotient orbifold a sphere with cone orders \(3,2,3,2\). Send the four adjacent products \(AB,BC,CD,DA\) to \(2,3,-2,3\) in \(\ZZ/6\). Their sum is zero, they generate and each has the required order. The kernel \(G<W^+\) is torsion free since point stabilizers in the plane for \(W^+\) are conjugate into the cone groups. It has index \(12\) in \(W\) and Euler characteristic
+\[
+ 6\bigl(2-2(1-1/3)-2(1-1/2)\bigr)=-2 .
+\]
+Its three-dimensional action is discrete, faithful and orientation preserving. For example, a nonzero power of the product of the reflections in \(A,C\) lies in \(G\) and is parabolic.
+
+\subsection{The map}
+It suffices to map a half-quadrilateral into the Klein ball. Map the three vertices to \(O,P',V\), where \(P'\) is allowed to move along \(AD\). Send the three sides into \(A,D,OV\), respectively. Use the half-turn \(R\) on the reflected half. The maps agree along the diagonal. Reflections then extend the map equivariantly across the plane, since the stabilizers of edges and vertices fix their assigned images. The quotient map
+\(\HH^2/G\to\HH^3/G\) induces the identity marking. Its area is \(24\) times the area of the half-quadrilateral, with all overlaps counted.
+
+We give the numerical details to certify the upper endpoint in \eqref{bracket}. Subdivide the half-quadrilateral as a Euclidean triangular grid in a fixed bi-Lipschitz parametrization. Label its vertices by \((i,j)\), \(i,j\ge0\), \(k=12-i-j\ge0\). Use all triples
+\[
+ ((i,j),(i+1,j),(i,j+1)),\quad
+ ((i+1,j+1),(i+1,j),(i,j+1))
+\]
+for which all entries exist, and affine interpolation in Klein coordinates. Put
+\[
+ a_i=\frac{13416407865}{10^{10}}\,i,\qquad d=k+a_i+2j,
+\]
+\[
+ y=\frac{j}{2d},\quad z=\frac{h_{ij}}{10^9},\quad
+ x=\begin{cases}
+ (2a_i/3+3j/2)/d& k>0,\\
+ (3-5z)/4 & k=0 .
+ \end{cases}
+\]
+Here \(h_{0j}=0\). The following triangular array gives the other heights, one row for each \(i=1,\ldots,12\), in increasing order of \(j\) starting with zero.
+\begin{center}
+\begingroup\fontsize{8.2}{10}\selectfont\ttfamily
+\begin{tabular}{@{}l@{}}
+11207 585822 1426743 2397602 3427817 4482626 5543524 6594931 7610672 8535884 9258970 8149502\\
+414776 1889286 3758460 5813093 7949259 10116090 12282658 14411159 16424856 18159351 16324332\\
+1449198 4057367 7094417 10326329 13641116 16982877 20307384 23538093 26503567 24262980\\
+3302821 7213566 11530107 16027222 20601207 25196227 29747244 34108976 31792543\\
+6129144 11471025 17168591 23027592 28963000 34920804 40801829 38808729\\
+10061890 16946029 24134223 31477942 38920294 46413253 45241731\\
+15230503 23773606 32591516 41595004 50774862 51029368\\
+21777869 32128795 42774796 53713007 56099721\\
+29883770 42259604 55040251 60358022\\
+39803676 54541566 63673699\\
+51949249 65867324\\
+66697240
+\end{tabular}
+\endgroup
+\end{center}
+
+Direct substitution gives \(x^2+3y^2+5z^2<1\) and the four half-space inequalities at each of the \(91\) vertices. On \(j=0,k=0,i=0\) the points lie on \(A,D,OV\), respectively, with the prescribed endpoints. The corner \(P'\) has height \(66697240/10^9\).
+
+\subsection{Certifying the area}
+For two vertices put
+\(l(p,q)=1-x_px_q-3y_py_q-5z_pz_q\).
+For a triangle with vertices \(p,q,r\) let \(a,b,c\) be the diagonal values of \(l\), and \(d,e,f\) its values on \(pq,qr,rp\). Its area \(E_\triangle\) satisfies
+\[
+ \tan(E_\triangle/2)=
+ \frac{\sqrt{abc+2def-ae^2-bf^2-cd^2}}
+ {\sqrt{abc}+d\sqrt c+e\sqrt a+f\sqrt b}.
+\]
+Indeed place \(p\) at the origin of the Poincaré disk of the triangle, with incident lengths \(L_1,L_2\) and angle \(\theta\). For \(t_j=\tanh(L_j/2)\) the half-area tangent is \(t_1t_2\sin\theta/(1-t_1t_2\cos\theta)\). This follows by integrating \(2\operatorname{Im}(\bar w\dd w)/(1-|w|^2)\) along the boundary. The radial contributions vanish, and under \(w\mapsto(w-t_1)/(1-t_1w)\) the primitive changes by \(2\dd\arg(1-t_1 w)\), making the third side radial. The cosine law and \(\cosh L_1=d/\sqrt{ab}\), \(\cosh L_2=f/\sqrt{ca}\) now give the formula.
+
+For \(D_0=10^{16}\) replace every denominator radical \(\sqrt b\) by
+\(\lfloor\sqrt{\lfloor D_0^2 b\rfloor}\rfloor/D_0\), and the numerator radical by the same rule plus \(1/D_0\). For each face let \(m\) be the ceiling of \(2D_0\) times this upper quotient. The \(144\) determinants under the numerator radical are positive, and integer arithmetic gives
+\[
+ 24\sum m=68677996547907912 .
+\]
+The script \texttt{verify\_triangles.py} checks the vertices, determinants and sum. Since \(E_\triangle\le2\tan(E_\triangle/2)\), smoothing the Lipschitz competitor as in Section~\ref{change} gives \(J_2\le68677996547907912/D_0<6.868\). Precomposing genus-two competitors with a connected cover of degree \(g-1\) gives \(J_g\le(g-1)J_2\), completing the proof of \cref{maps}.
+
+\section{Ordinary cohomology and area in finite volume}\label{norms}
+
+Write \(M=\operatorname{int}X\) for the interior of a compact core with torus boundary, allowing empty boundary. Poincaré--Lefschetz duality identifies \(H^1(M;\ZZ)\) with \(H_2(X,\partial X;\ZZ)\). The Thurston norm \cite{Th} of an integral class is the minimum sum of negative Euler characteristics of the negative-Euler-characteristic components of an embedded oriented representative of its dual. In a finite-volume hyperbolic manifold this is a norm. Indeed irreducibility, boundary incompressibility, atoroidality and acylindricity imply that components of nonnegative Euler characteristic represent zero, compressing them first if necessary.
+
+Every real class has an integrable smooth closed representative. On each cusp \((T^2\times[0,\infty),dt^2+e^{-2t}g_0)\) its restriction differs from a parallel form for \(g_0\) by an exact differential. Subtract the differential of a cutoff times the primitive to make the representative parallel in the torus coordinates at large \(t\). The norm grows at most as \(e^t\), while volume decays as \(e^{-2t}\).
+
+\subsection{The least mass of a relative class}
+Fix compactly supported smooth closed two-forms \(\eta_j\) representing a basis of \(H_c^2(M;\RR)\). For an integral \(\alpha\) and a closed representative \(\omega\), let \(m(\alpha)\) be the infimum of masses of finite-mass locally integral two-cycles \(T\) with
+\begin{equation}\label{periods}
+ T(\eta_j)=\int_M\omega\wedge\eta_j\quad\text{for every }j .
+\end{equation}
+For cycles given by proper oriented surfaces, these periods fix the entire locally finite homology class by duality and torsion-freeness of \(H^1(M;\ZZ)\). They remain fixed under local weak convergence. We use the compactly supported period method of \cite[Section 2.3]{PLNPR}, here prescribing all periods.
+
+\begin{proposition}\label[proposition]{mass}
+For integral \(\alpha\) the infimum is attained and \(m(\alpha)=N_1(\alpha)\). If \(\alpha\in V_M\), every minimizer has compact support and the same equality holds with compactly supported representatives.
+\end{proposition}
+\begin{proof}
+For a smooth integrable representative \(\omega\), integrate modulo \(\ZZ\) to get a map to \(\RR/\ZZ\). Almost every fiber is a proper smooth surface of finite area by Sard's theorem and coarea. Its oriented intersection with any transverse compact loop equals the period of \(\omega\) along that loop, so the fiber satisfies \eqref{periods}. Coarea gives \(m(\alpha)\le N_1(\alpha)\).
+
+Apply local Federer--Fleming compactness on an exhaustion and lower semicontinuity to a minimizing sequence. The masses are uniformly bounded and the boundaries vanish. The diagonal limit satisfies \eqref{periods} and is a minimizer. Since compactly supported boundaries preserve the periods, codimension-one regularity gives
+\[
+ T=\sum_\nu n_\nu[\Sigma_\nu],
+\]
+where the \(\Sigma_\nu\) are disjoint, properly embedded, oriented, two-sided stable minimal surfaces, with positive integer multiplicities. See \cite[Propositions 2.10 and 2.11]{PLNPR} for the local regularity and compactness argument. Each component is complete with finite area. By \cref{main} it costs at least \(\Lambda\pi\) in mass, so the sum is finite.
+
+To prove the reverse inequality, thicken each component with a variable normal radius. Given \(\epsilon>0\) small, choose a smooth positive radius \(\rho\) on a component \(\Sigma\) such that the normal exponential map is an embedding on \(|t|\le\rho(p)\), the metric there lies between \(1\pm\epsilon\) times \(g_\Sigma+dt^2\), and \(\rho,|\nabla\rho|\le\epsilon\). The tubular neighborhood theorem and continuity first give a positive continuous upper bound for the radius. For a countable locally finite partition of unity with compact supports choose positive coefficients smaller than this bound on each support, and small enough that the \(j\)-th summand has \(C^1\) norm at most \(2^{-j}\epsilon\). This gives the required \(\rho\).
+
+Take a nonnegative smooth function \(\psi\) compactly supported in \((-1,1)\) with integral one. With the normal orientation chosen by duality, the form \(\psi(t/\rho)\,d(t/\rho)\) extended by zero is smooth and closed. Its periods count signed intersections with \(\Sigma\), by integration along transverse loops. By coarea its \(L^1\) norm is the \(\psi\)-weighted average of the areas of \(t=c\rho(p)\), \(-1<c<1\). The graph metric estimate bounds these by
+\((1+\epsilon)\sqrt{1+\epsilon^2}\Area(\Sigma)\).
+Sum with multiplicities and let \(\epsilon\) decrease to zero. This proves the equality, with compact support whenever the minimizer is compact.
+
+Finally assume \(\alpha\) restricts to zero in the cusps, equivalently \(\alpha\in V_M\). We include the cutting argument for this period constraint, following \cite[Lemmas 3.12 and 3.13]{PLNPR}. In one cusp let \(F(t)\) be the mass above height \(t\). At regular heights the slice is a weighted union of disjoint circles of total length \(\ell(t)\) in the flat torus. Its homology class is dual, up to sign, to the restriction of \(\alpha\), hence zero. The slice bounds an integral two-chain in that torus of mass at most \(C\ell(t)^2\), uniformly in \(t\). Indeed contractible circles bound disks with the Euclidean isoperimetric estimate. Essential circles are parallel and pair with opposite orientations, repeating according to multiplicity. Each pair bounds an annulus of area at most the torus area, which is a constant times the squared systole, hence at most a constant times the squared length of the pair. Sum these bounds.
+
+Above the supports of the test forms, replacing the tail by this chain gives \(F(t)\le C\ell(t)^2\). Coarea and \(|\nabla_\Sigma t|\le1\) give \(-F'(t)\ge\ell(t)\) almost everywhere. While \(F>0\), the nonincreasing function \(\sqrt F\) has derivative at most \(-1/(2\sqrt C)\) almost everywhere. Its total decrease dominates the integral of the negative derivative, so \(F\) must vanish at finite height. This holds in every cusp.
+\end{proof}
+
+\subsection{Euler characteristic and truncation}
+For a component \(\Sigma\) of a minimizer, \cref{main} gives finite topology. We claim
+\begin{equation}\label{trunc}
+ x(\PD^{-1}[\Sigma])\le-\chi(\Sigma).
+\end{equation}
+For a noncompact component take a compact subsurface carrying its genus, with one complementary annulus for each end. By properness we may take these annuli entirely inside the cusps. Truncate at a common regular height above the compact subsurface. Keep the component containing it. All discarded components lie in cusp collars and have trivial relative class, as is seen by projecting them to the truncation tori. The retained surface has genus at most that of \(\Sigma\). In each end at most one boundary circle of the retained surface can be essential in the annulus, since two such circles would be nested and the inner one would separate the outer one from the compact subsurface. Every circle contractible in the annulus is contractible on its torus by cusp incompressibility. In an added torus collar, cap the circles contractible on the torus by disks, innermost first, continuing the other circles vertically to the next level at each step. This preserves embeddedness and relative homology. At most one boundary component per end remains, proving \eqref{trunc}. Closed components need no modification.
+
+For \(\alpha\ne0\) integral, subadditivity, \cref{mass} and \cref{main} now give
+\[
+ \Lambda\pi x(\alpha)\le\Lambda\pi\sum_\nu n_\nu|\chi(\Sigma_\nu)|
+ <\sum_\nu n_\nu\Area(\Sigma_\nu)=N_1(\alpha).
+\]
+This argument also bounds the mass of any finite-mass locally integral cycle in the given class.
+
+\subsection{The upper comparison}
+Fix an integral class \(\alpha\) and take the boundary of the core beyond the supports of all test forms. Choose a norm-minimizing embedded representative of the dual of \(\alpha\) and discard components of nonnegative Euler characteristic. For each remaining connected component \(S\) with \(b\) boundary circles and every sufficiently large odd prime \(p\), there is a connected degree \(p\) cover with exactly \(b\) boundary circles. For \(b=0\) use a cyclic cover. For \(b\ge2\) send the oriented boundary loops to \(1,\ldots,1,1-b\) modulo \(p\), sending the handle generators to zero. For \(b=1\) there is a handle. On \(\mathbb F_p\) let its two generators act by translation by one and multiplication by two, with all other handles acting trivially. Their commutator is a nonzero translation, so the peripheral permutation is a single cycle.
+
+Triangulate the cover with one vertex on each boundary component and no other vertices, or one vertex in the closed case, allowing edge and vertex identifications. Such triangulations follow by cutting to a polygon along arcs between marked vertices and triangulating the polygon. Euler's formula gives \(-2p\chi(S)+b\) triangles for \(b>0\), and \(-2p\chi(S)+2\) otherwise. Compose with the map into \(X\), extend the boundary across the cusp collars to a very large height and absorb the extra collars by reparametrization, keeping the triangle count unchanged. Straighten equivariantly in \(\HH^3\) by normalizing the barycentric combination of the three lifted hyperboloid vertices on each face. This agrees on shared edges, even for self-identifications. Boundary edges in a lift have endpoints on the same horosphere. Their chord lengths tend to zero for fixed \(p\) as the height increases, and the chords stay inside the horoball.
+
+Continue each such edge out the cusp by the vertical flow. Its swept area is at most its length, since the horizontal component of velocity along the edge contracts by \(e^{-t}\) after flow time \(t\). Choose height so the total extra area is less than one. These pieces give a locally integral cycle satisfying \eqref{periods} for \(p\alpha\). Indeed the straightening homotopy on the compact part moves the boundary only within the deep cusps, outside the test forms, and the tails there give no periods. Each geodesic triangle has area at most \(\pi\). Consequently,
+\[
+ pN_1(\alpha)=N_1(p\alpha)=m(p\alpha)
+ \le 2p\pi x(\alpha)+O(1)
+\]
+with the error bounded independently of \(p\). Divide by \(p\) and let \(p\to\infty\).
+
+Both inequalities extend to rational classes by homogeneity and to real classes by continuity of finite seminorms on finite-dimensional spaces. The compact support assertion extends in the same way on the rational subspace \(V_M\), the kernel of restriction to the boundary. Finally the \(L^2\) harmonic representative of a class in \(V_M\) exists by the identification discussed in \cite[Lemma 2.2.1]{Han} for cusped manifolds and by Hodge theory in the closed case. It is integrable by Cauchy--Schwarz, hence
+\(N_1(\alpha)\le\sqrt{\Vol(M)}\norm{\alpha}_2\).
+This proves \cref{normth}.
+
+\subsection{A genus estimate}
+\begin{corollary}
+Let \(K\) be a null-homologous oriented knot in a closed connected orientable three-manifold \(Y\) with complete finite-volume hyperbolic complement. In the setting of \cite[Theorem 1.1]{PLNPR}, write \(g_0\) for the Seifert genus and \(g_*\) for the genus of any globally least-area ideal Seifert surface. Then
+\[
+ g_0\le g_*\le 2g_0-1-\left\lfloor\frac{2g_0+97}{196}\right\rfloor .
+\]
+\end{corollary}
+\begin{proof}
+Use the affine filling convention and the ideal Seifert surfaces of \cite[Section 1]{PLNPR}. By Theorems 1.1 and 1.4 there, the minimizer is a stable smooth surface with one end, compactifying to a Seifert surface, and has area at most \(2\pi(2g_0-1)\). Thus \(g_*\ge g_0\) and \cref{main} gives
+\(196(2g_*-1)<390(2g_0-1)\).
+Taking integer parts gives the result. This improves the bound \(2g_0-1\) of \cite[Proposition 6.2]{PLNPR} for every \(g_0\ge50\).
+\end{proof}
+
+\par\medskip
+\noindent\textbf{Version and AI disclosure.}
+This signed edition retains the mathematical text of
+\href{https://hexagonmath.org/2612.04717v1}{Hexagon 2612.04717v1}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+The text was primarily generated with AI. Human verification is pending.
+
+\begin{thebibliography}{PLNPR}
+\bibitem[K3]{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{\emph{K3 --- A new problem list in low-dimensional topology}},
+preliminary version, Chapter~3, Problem~3.12 (J.~Hass).
+
+\bibitem[BB]{BB}
+J.~F.~Brock and K.~W.~Bromberg,
+\href{https://www.math.utah.edu/~bromberg/papers/density.pdf}{\emph{On the density of geometrically finite Kleinian groups}},
+Acta Math. \textbf{192} (2004), 33--93.
+
+\bibitem[BCM]{BCM}
+J.~F.~Brock, R.~D.~Canary and Y.~N.~Minsky,
+\href{https://doi.org/10.4007/annals.2012.176.1.1}{\emph{The classification of Kleinian surface groups, II. The Ending Lamination Conjecture}},
+Ann. of Math. (2) \textbf{176} (2012), 1--149.
+
+\bibitem[BD]{BD}
+J.~F.~Brock and N.~M.~Dunfield,
+\emph{Norms on the cohomology of hyperbolic \(3\)-manifolds},
+Invent. Math. \textbf{210} (2017), 531--558. \arx{1510.06292v5}.
+
+\bibitem[PLNPR]{PLNPR}
+T.~de Paiva, Y.~Liu, S.~Nardulli, P.~Piccione and J.~Ripoll,
+\emph{Globally least-area Seifert surfaces for hyperbolic links},
+\arx{2612.09825v1} (2026).
+
+\bibitem[FHS]{FHS}
+M.~Freedman, J.~Hass and P.~Scott,
+\href{https://www.math.ucdavis.edu/~hass/Research/Papers/Minimal/FreedmanHassScott82.pdf}{\emph{Least area incompressible surfaces in \(3\)-manifolds}},
+Invent. Math. \textbf{71} (1983), 609--642.
+
+\bibitem[FPS]{FPS}
+U.~Fuchs, J.~S.~Purcell and J.~Stewart,
+\emph{Constructing knots with specified geometric limits},
+Pacific J. Math. \textbf{324} (2023), 111--142. \arx{2202.01377v2}.
+
+\bibitem[Han]{Han}
+X.~Han, \emph{Harmonic forms, minimal surfaces and norms on cohomology of hyperbolic \(3\)-manifolds},
+Int. Math. Res. Not. IMRN \textbf{2024} (2024), 515--553. Numbering as in \arx{2011.14457v3}. See also
+\arx{2011.14457v1} and \arx{2011.14457v2}.
+
+\bibitem[Has]{Hass}
+J.~Hass,
+\href{https://doi.org/10.1307/mmj/1029005233}{\emph{Acylindrical surfaces in \(3\)-manifolds}},
+Michigan Math. J. \textbf{42} (1995), 357--365.
+
+\bibitem[HT]{HT}
+D.~Hulin and M.~Troyanov,
+\href{https://sma.epfl.ch/~troyanov/Papers/MathAnnalen92.pdf}{\emph{Prescribing curvature on open surfaces}},
+Math. Ann. \textbf{293} (1992), 277--315.
+
+\bibitem[Lab]{Lab}
+F.~Labourie,
+\href{https://www.numdam.org/item/BSMF_1991__119_3_307_0.pdf}{\emph{Problème de Minkowski et surfaces à courbure constante dans les variétés hyperboliques}},
+Bull. Soc. Math. France \textbf{119} (1991), 307--325.
+
+\bibitem[LM]{LM}
+G.-S.~Lee and L.~Marquis, \emph{Discrete Coxeter groups},
+\href{https://marquis.pages.math.cnrs.fr/ludo-marquis/pdf/Survey_Discrete_Cox_Gp.pdf}{authors' version}, \arx{2109.06758}.
+
+\bibitem[Liu]{Liu}
+Y.~Liu, \href{https://doi.org/10.2140/agt.2012.12.1301}{\emph{A Jørgensen--Thurston theorem for homomorphisms}},
+Algebr. Geom. Topol. \textbf{12} (2012), 1301--1311.
+
+\bibitem[MR]{MR}
+L.~Mazet and H.~Rosenberg, \emph{Minimal hypersurfaces of least area},
+J. Differential Geom. \textbf{106} (2017), 283--316. \arx{1503.02938v2}.
+
+\bibitem[Maz]{Maz}
+F.~Mazzoli, \emph{Constant Gaussian curvature foliations and Schläfli formulae of hyperbolic \(3\)-manifolds},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{25} (2024), 1225--1266. \arx{1910.06203}.
+
+\bibitem[RST]{RST}
+H.~Rosenberg, R.~Souam and E.~Toubiana,
+\emph{General curvature estimates for stable \(H\)-surfaces in \(3\)-manifolds and applications},
+J. Differential Geom. \textbf{84} (2010), 623--648. \arx{0902.3572v2}.
+
+\bibitem[Th]{Th}
+W.~P.~Thurston, \emph{A norm for the homology of \(3\)-manifolds},
+Mem. Amer. Math. Soc. \textbf{59} (1986), no.~339, 99--130.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,529 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.55in,top=1.04in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{enumitem,tikz,fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{184A64}
+\definecolor{rust}{HTML}{8B3C22}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered=true,
+ pdfauthor={Wenbiao Liu},pdftitle={A nine-vertex obstruction to preserving loxodromics in mapping class groups}]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Preserving loxodromics in mapping class groups}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\SL}{SL}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\Gamma_{\!9}}
+\newcommand{\X}{S^\circ}
+\newcommand{\crs}{\mathcal R}
+\newcommand{\pair}[2]{\iota(#1,#2)}
+\newcommand{\refdoi}[1]{\href{https://doi.org/#1}{\textup{doi:\nolinkurl{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A nine-vertex obstruction to preserving\\[3pt]
+loxodromics in mapping class groups\par}
+\medskip
+{\large Wenbiao Liu\par}
+\end{center}
+\begin{abstract}
+We give a negative answer to Problem 2.28 of the K3 list. We construct a connected graph on nine vertices with connected complement such that every embedding of its right-angled Artin group into any finite-type mapping class group sends a loxodromic element to a reducible mapping class. For each target surface, three loxodromic words suffice to detect failure for every homomorphism. For embeddings we also obtain a positive word of length at most \(2\lfloor 10|\chi(S)|/3\rfloor+1\). The obstruction comes from two inequalities for a weighted Euler characteristic. To apply them to arbitrary representations we associate multicurves to pure mapping classes in a way that detects the absence of a common fixed curve.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple graph \(\Gamma\), let
+\[
+ A(\Gamma)=\langle V(\Gamma)\mid [u,v]=1 \text{ for } uv\in E(\Gamma)\rangle,
+ \qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+Every such group embeds in the mapping class group of some surface
+\cite[Corollary~1.2]{CLM}. The dynamics of the two groups suggest a further requirement. For a connected graph with connected complement, the extension graph singles out the loxodromic elements of \(A(\Gamma)\). On a hyperbolic surface of positive complexity the analogous elements for the curve graph action are the pseudo-Anosov mapping classes. Problem~2.28 of the K3 list, recorded by T.~Koberda \cite[pp.~108--109]{K3}, asks whether, for every graph that is not a nontrivial join, one can choose an embedding sending every loxodromic element to a pseudo-Anosov on the whole surface. In accordance with Remark~(1) there, an embedding means an injective group homomorphism.
+
+We use the conventions of \cite[p.~84]{K3}. A surface is connected, oriented and of finite type. Mapping classes preserve orientation, fix the boundary pointwise and preserve the marked set. We count marked points as punctures when computing Euler characteristic. Write \(\X\) for the surface obtained by replacing each boundary component of \(S\) by a puncture. A curve is the isotopy class of an essential nonperipheral unoriented simple closed curve. Fixing a curve means fixing its class.
+
+Let \(\G\) have vertices \(a_i,b_i,c_i\) for \(i\in\Z/3\Z\). Its edges are
+\begin{equation}\label{eq:edges}
+ a_i c_i\quad\text{and all four edges between }\quad
+ \{b_i,c_i\}\ \text{and}\ \{a_{i+1},b_{i+1}\}.
+\end{equation}
+The \(b_i\) span a triangle. Each of the other six vertices has a neighbor on this triangle. In the complementary graph the triple \(T_i=(a_i,b_i,c_i)\) spans a path, and every vertex outside this path is adjacent to one of its endpoints. Thus both graphs are connected, and \(\G\) is not a join.
+
+\begin{theorem}\label{thm:main}
+For every surface \(S\) and every embedding \(A(\G)\hookrightarrow\Mod(S)\), some loxodromic element has reducible image. In particular, Problem~2.28 has a negative answer.
+\end{theorem}
+
+The difficulty is to extract information about the whole surface from the abstract commutation relations. A generator may act on several complementary components of a reduction system. Two commuting generators may even act on the same component. Our proof retains just enough of this information to compare the parts of the surface occupied by different pairs of generators.
+
+\clearpage
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.93,every node/.style={font=\small}]
+\foreach \i in {0,1,2}{
+ \coordinate (b\i) at ({90+120*\i}:1.12);
+ \coordinate (a\i) at ({64+120*\i}:2.30);
+ \coordinate (c\i) at ({116+120*\i}:2.30);
+}
+\foreach \i/\j in {0/1,1/2,2/0}{
+ \draw[rust,line width=1.05pt,densely dashed] (a\i)--(c\i);
+ \draw[ink,line width=.9pt] (c\i)--(a\j) (b\i)--(b\j) (b\i)--(a\j);
+ \draw[ink,line width=.9pt,preaction={draw=white,line width=3.6pt}] (c\i)--(b\j);
+}
+\foreach \i in {0,1,2}{
+ \foreach \s in {a,b,c}{\fill (\s\i) circle (2.1pt);}
+ \node at ({90+120*\i}:.60) {$b_{\i}$};
+ \node at ({64+120*\i}:2.67) {$a_{\i}$};
+ \node at ({116+120*\i}:2.67) {$c_{\i}$};
+}
+\begin{scope}[xshift=7cm]
+\foreach \i in {0,1,2}{
+ \coordinate (u\i) at ({60+120*\i}:1.96);
+ \coordinate (v\i) at ({120+120*\i}:1.96);
+}
+\foreach \i/\j in {0/1,1/2,2/0}{
+ \draw[rust,very thick] (u\i)--(v\i);
+ \draw[ink,very thick,dashed] (v\i)--(u\j);
+}
+\foreach \i in {0,1,2}{
+ \node[fill=white,inner sep=2pt] at (u\i) {$a_{\i}b_{\i}$};
+ \node[fill=white,inner sep=2pt] at (v\i) {$b_{\i}c_{\i}$};
+}
+\node[align=center] at (0,0) {\textcolor{rust}{solid}\quad sum $>N$\\[3pt]\textcolor{ink}{dashed}\quad sum $\le N$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the commutation graph \(\G\). Dashed edges join the ends of the triples. Right, six edges of the complementary graph. In the reducible case each carries a number. If no powered triple fixes a curve, the two pairings give incompatible bounds on the total.}\label{fig:graph}
+\end{figure}
+
+We give two forms of control over the witness. The first fixes the words before the homomorphism is chosen. The second bounds the length of a positive witness for each embedding.
+
+\begin{theorem}\label{thm:uniform}
+For each \(S\) there is an integer \(M=M(S)\ge1\) such that, for every homomorphism \(\rho\colon A(\G)\to\Mod(S)\), at least one of the three loxodromic words
+\[
+ w_i(M)=[[a_i^M,b_i^M],c_i^M]\qquad(i\in\Z/3\Z)
+\]
+has image equal to the identity or fixing a curve. If \(\rho\) is injective, then for some \(i\) the entire subgroup
+\(\rho(\langle a_i^M,b_i^M,c_i^M\rangle)\) fixes a curve.
+\end{theorem}
+
+For each of the three indices we specify a purely loxodromic free group of countably infinite rank. For at least one index, the entire free group is killed or its image fixes a curve. We describe these subgroups in \cref{sec:words}. The subgroup generated by the three powers need not have finite index in the subgroup generated by the original triple.
+
+\begin{theorem}\label{thm:length}
+Given an embedding as in \cref{thm:main}, there are an index \(i\) and positive integers \(x,y,z\) such that \(a_i^x c_i^y b_i^z\) is loxodromic, its image fixes a curve, and
+\[
+ x+y+z\le 2\left\lfloor\frac{10|\chi(S)|}{3}\right\rfloor+1.
+\]
+\end{theorem}
+
+The exponent \(M\) in \cref{thm:uniform} is allowed to depend on the target. In \cref{thm:length} we use two finite orbits of a single curve. The two commuting end generators can return the curve by a short product even when neither factor in that product fixes it.
+
+\subsection*{Relation to previous work}
+
+Clay, Leininger and Mangahas \cite[Theorems~2.2 and~6.1]{CLM} obtain embeddings by placing mapping classes on subsurfaces. For a suitable representative of a conjugacy class, the subsurfaces associated to its support determine where the image is pseudo-Anosov. This leads to the sufficient condition in Remark~(4) of Problem~2.28. Runnels \cite[\S5.4, Theorem~11]{Run} announced positive results for trees of diameter at least three, complements of trees and complements of cycles.
+
+Ferudun \cite[Theorems~1.1--1.6]{Fer} gives constructions for several families, including chordal graphs and complements of cycles, and obtains the desired embeddings for all non-join graphs on at most six vertices. His criterion \cite[Proposition~3.2]{Fer} concerns a specified class of subsurface constructions. As he points out in \cite[\S1.4]{Fer}, a negative answer has to control arbitrary embeddings.
+
+Two earlier obstructions have different quantifiers. Kim and Koberda \cite[Proposition~40]{KKgeo} give a particular embedding of the group of a four-vertex path that takes a loxodromic to a reducible element. Their obstruction to ordinary embeddings \cite[Theorem~1.2]{KKobs} fixes the target surface and produces a graph depending on that surface. See also Oh and Park \cite[Theorem~6.1 and Corollary~6.6]{OP}. Here one graph works for every target, and the obstruction concerns the dynamics of the images.
+
+For our graph, any homomorphism preserving all loxodromics in the required sense would already be injective. Indeed, every nontrivial normal subgroup contains a loxodromic by Koberda, Mangahas and Taylor \cite[Theorem~2.4]{KMT}. The additional content for homomorphisms in \cref{thm:uniform} is the uniform choice of three words.
+
+\subsection*{The obstruction}
+
+For a family of pure reducible mapping classes we choose one multicurve per element. Commuting elements receive multicurves of zero geometric intersection. Moreover, a subfamily with no common fixed curve receives a filling collection. The second property requires coordinating the choices on overlapping subsurfaces.
+
+To two multicurves we assign a number \(r\) measuring the Euler characteristic of their union after filling in disks and once-punctured disks, with a correction for punctures. Write \(N\) for the corresponding quantity for the whole surface. If a triple fills and its ends are disjoint, the numbers for the two consecutive pairs have sum strictly greater than \(N\). If two pairs are disjoint across pairs, their numbers have sum at most \(N\). In \cref{fig:graph} these comparisons run around a hexagon. The strict inequality is the key point, even on a closed surface. In \cref{sec:classification} we classify the smallest graphs giving a contradiction by these comparisons.
+
+\section{Loxodromic words on three vertices}\label{sec:words}
+
+Suppose throughout that \(\Gamma\) and its complement \(H\) are connected and that \(\Gamma\) has at least two vertices. The extension graph has the conjugates of the standard generators as vertices and records commutation between distinct vertices. We use the action by conjugation. An element is loxodromic for this action precisely when it is not conjugate into the standard subgroup on a nontrivial join \cite[Theorems~2.1(6) and~2.2]{KMT}. Here a join has a partition into two nonempty sets with every edge present between the sets. Every induced subgraph gives a retract of the group by deleting the other generators.
+
+A subset of vertices is \emph{dominating} in \(H\) if each outside vertex has a neighbor in the subset. A connected dominating subset of \(H\) cannot lie in a join in \(\Gamma\). Indeed, connectedness puts it on one side of the join and domination excludes the other side. See also \cite[Lemma~3.1]{Fer}.
+
+Let \(T=(a,b,c)\) be an induced path in \(H\) whose vertices dominate \(H\). For any integer \(m\ge1\), put
+\[
+ L_T(m)=\langle a^m,b^m,c^m\rangle
+       =\langle a^m,c^m\rangle *\langle b^m\rangle
+       \cong\Z^2*\Z.
+\]
+The free product description follows by the normal form theorem inside the retract on \(T\). Let \(K_T(m)\) be the intersection of the kernels of the three retractions of \(L_T(m)\) that delete one of its three displayed generators.
+
+\begin{lemma}\label[lemma]{lem:words}
+The group \(K_T(m)\) is free of countably infinite rank and every nonidentity element is loxodromic in \(A(\Gamma)\). It contains the nontrivial words \([[a^r,b^s],c^t]\) whenever \(r,s,t\) are nonzero multiples of \(m\). Also \(a^x c^y b^z\) is loxodromic whenever \(xyz\ne0\).
+\end{lemma}
+
+\begin{proof}
+The inner commutator contains a \(b\)-syllable in its reduced form and lies outside the first factor of \(\langle a,c\rangle *\langle b\rangle\). By malnormality of that factor it cannot commute with \(c^t\). Deleting any of the three letters kills the double commutator.
+
+If \(k\in K_T(m)\) is conjugate into a join, retract the conjugacy into the subgroup on \(T\). The resulting conjugate of \(k\) omits some letter of \(T\). Deleting this letter fixes that conjugate and kills \(k\), so \(k=1\). For the last assertion the abelianization already forces all three letters to occur in the support of every conjugate.
+
+The normal subgroup \(K_T(m)\) meets every conjugate of either free factor of \(L_T(m)\) trivially, by the deletion maps. It therefore acts freely on the Bass--Serre tree of the free product and is free. The quotient has infinitely many edges since the edge stabilizers are trivial and \(L_T(m)/K_T(m)\) maps onto \(\Z^2\). If \(K_T(m)\) were finitely generated, the translates under \(K_T(m)\) of the segments from a base vertex to its images under a finite generating set would give an invariant subtree with finite quotient. This subtree contains every axis of a nonidentity element of \(K_T(m)\). By normality it thus contains all \(L_T(m)\)-translates of one such axis. Edge transitivity forces the subtree to be the whole tree, a contradiction. Countability gives the claim.
+\end{proof}
+
+
+\section{From pure mapping classes to multicurves}\label{sec:multicurves}
+
+In this section \(X\) has no boundary, has \(p\) punctures, and satisfies
+\(\chi(X)<0\) and positive complexity \(\xi(X)=3g(X)-3+p\). Write \(\pair{A}{B}\) for total geometric intersection number. Multicurves have no parallel components. Different multicurves may have components in common. A collection \emph{fills} \(X\) if every curve has positive intersection with some member of the collection.
+
+\subsection*{Reduction systems}
+
+We recall the facts about pure mapping classes used below. One can take a torsion-free finite-index subgroup \(P(X)\) of pure mapping classes fixing the punctures individually, by intersecting the level-three subgroup with the kernel of the puncture permutation action \cite[Theorem~3.6]{JT}. The centralizer in \(P(X)\) of a pseudo-Anosov in \(P(X)\) is cyclic by McCarthy's centralizer theorem, in the punctured formulation of \cite[Theorem~4.10 and the paragraph following it]{JT}.
+
+Write \(\crs(f)\) for the canonical reduction system. It is natural under conjugation and unchanged by nonzero powers. Its components have finite orbit under \(f\), and a curve meeting one of them essentially has infinite orbit. For \(f\in P(X)\), the curves of \(\crs(f)\), their sides and the complementary components are preserved individually. On each complementary component, with its boundary circles treated as punctures, the restriction is the identity or pseudo-Anosov. We call the latter components \emph{active} for \(f\). Twists about the cutting curves do not enter these restrictions. We use the canonical reduction theorem of Birman, Lubotzky and McCarthy \cite[Lemmas~2.6 and~3.1]{BLM} and the pure decomposition as in \cite[\S2.4]{Man} and \cite[\S3]{JT}.
+
+Fix a complete finite-area hyperbolic metric and use geodesic representatives of all cutting curves. Complementary components will be open subsets of \(X\). In their cut-open completions, two copies of one cutting curve are separate boundary circles. A curve \(\eta\) with finite \(f\)-orbit cannot enter an active component \(U\) essentially. Indeed, it misses \(\crs(f)\) in geometric intersection number, so it is either a cutting curve or lies inside a component. In \(U\) a finite orbit of an interior essential curve is impossible. Here and below interior essential curves are required to be nonperipheral in the component. Isotopy of such curves in \(X\) agrees with isotopy in the component, as is seen by straightening to geodesics.
+
+\begin{proposition}\label[proposition]{prop:extract}
+Let \(f_v\), \(v\in V\), be a finite family of nonidentity reducible elements of \(P(X)\). There are nonempty multicurves \(P_v\) on \(X\) with the following properties.
+\begin{enumerate}
+\item If \(f_v\) and \(f_w\) commute, then \(\pair{P_v}{P_w}=0\).
+\item For any \(I\subseteq V\), if the \(f_v\) for \(v\in I\) have no common fixed curve, then the \(P_v\) for \(v\in I\) fill \(X\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set \(R_v=\crs(f_v)\), which is nonempty by the hypotheses. For each distinct active component \(U\) in the family we will choose a single pants decomposition \(D_U\) by interior curves. We require every cuff of \(D_U\) to intersect every component of every \(R_w\) that enters the interior of \(U\). This requirement includes cutting curves lying entirely inside \(U\).
+
+To make the choice, associate an interior essential curve of \(U\) to each cutting curve \(d\) entering \(U\). If \(d\) lies in \(U\), use \(d\). Otherwise take an arc of \(d\) in the cut-open component. It is essential by minimal position. Thicken the arc together with the boundary circles on which it ends and take an essential interior boundary curve of this neighborhood. Such a curve exists since \(U\) has positive complexity. Indeed, an arc joining distinct boundary circles cuts off a pair of pants, and a returning arc gives two candidate boundary curves. If none is essential, the arc is boundary-parallel or \(U\) has complexity zero. In either construction an interior curve disjoint from \(d\) in \(X\) has zero intersection with the chosen curve in \(U\). This follows by using geodesic representatives and taking the neighborhood sufficiently thin.
+
+There are only finitely many chosen curves. If \(\xi(U)\ge2\), apply a large power of the pseudo-Anosov restriction on \(U\) to any pants decomposition. By the positive translation length theorem of Masur and Minsky \cite[Proposition~4.6]{MM}, also stated in \cite[Theorem~2.1]{CLM}, each cuff escapes every bounded set in the curve graph. All cuffs can therefore be put simultaneously at distance at least two from every chosen curve. If \(\xi(U)=1\), take a slope different from the finitely many chosen slopes. This proves the requirement. Put
+\[
+ P_v=R_v\ \cup\!\!\!\bigcup_{U\ \mathrm{active\ for}\ f_v}\!\!\!D_U .
+\]
+The cuts are essential, so these are multicurves in \(X\).
+
+Suppose that \(f_v\) and \(f_w\) commute. Each permutes the other's canonical reduction system, so the two systems have zero intersection and neither enters any active component of the other. If two active components, one for each element, meet, each lies in the complementary component of the other system that it meets. They coincide. We used the same \(D_U\) there, proving (i).
+
+For (ii), suppose a curve \(\eta\) has zero intersection with every \(P_v\) for \(v\in I\). If it is moved by some \(f_v\), it must be interior to an active component. Among all active components for the subfamily containing \(\eta\) in their interior, choose one, \(U\), maximal under inclusion. Since \(\eta\) misses \(D_U\), it is a cuff of \(D_U\). By construction no \(R_w\), \(w\in I\), enters \(U\).
+
+For each such \(w\), the set \(U\) is therefore contained in one component \(V_w\) of \(X\setminus R_w\). If this component is active, maximality gives \(V_w=U\). Otherwise \(f_w\) acts trivially on \(V_w\) with its boundary treated as punctures. In both cases every cutting curve along the boundary of \(U\) is fixed by \(f_w\). In the second case each such curve is either in \(R_w\) or internal to \(V_w\). There is at least one such boundary curve because \(U\) came from a nonempty reduction system. It gives a common fixed curve, possibly different from \(\eta\).
+\end{proof}
+
+\section{Two Euler characteristic inequalities}\label{sec:euler}
+
+Continue with \(X\) as above. For any subsurface \(Y\) obtained by cutting, let \(p(Y)\) count its original punctures, excluding all new boundary circles. Define
+\[
+ \chi_*(Y)=3\chi(Y)+p(Y),\qquad N=-\chi_*(X).
+\]
+This quantity \(\chi_*\) is additive under gluing along circles. A connected surface with nonempty boundary has positive \(\chi_*\) only if it is a disk or a once-punctured disk. We call these two types of pieces \emph{small}. Their weights are respectively \(3\) and \(1\).
+
+For multicurves \(A,B\) use geodesic representatives, separating coincident components by a small parallel displacement. Let \(d(A,B)\) and \(q(A,B)\) count the disks and once-punctured disks in the complement of a thin regular neighborhood of \(A\cup B\). Put
+\begin{equation}\label{eq:r}
+ r(A,B)=3\pair{A}{B}-3d(A,B)-q(A,B).
+\end{equation}
+The neighborhood retracts onto a graph of Euler characteristic \(-\pair{A}{B}\), with possible isolated circles. Thus \(r\) is minus \(\chi_*\) of the neighborhood with the small complementary pieces adjoined. Parallel copies of isolated circles only add annuli between them.
+
+\begin{lemma}\label[lemma]{lem:upper}
+If each of \(A,B\) has zero intersection with each of \(C,D\), then
+\[
+ r(A,B)+r(C,D)\le N.
+\]
+\end{lemma}
+\begin{proof}
+A component common to the two pairs is isolated in each pair. Separate parallel copies to take disjoint regular neighborhoods \(Y,Z\) for the two pairs. Every small component of the complement of \(Y\cup Z\) has just one boundary circle, so is a complementary component of \(Y\) alone or of \(Z\) alone. The other complementary components contribute nonpositively to \(\chi_*(X)\). Adding the contributions gives
+\(\chi_*(X)\le-r(A,B)-r(C,D)\).
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:lower}
+Suppose \(A,B,C\) are nonempty, \(\pair{A}{C}=0\), and the three multicurves fill \(X\). Then
+\[
+ r(A,B)+r(B,C)\ge N+1.
+\]
+\end{lemma}
+
+\begin{proof}
+Each component of \(A\) or \(C\) meets \(B\), and every component of \(B\) meets \(A\) or \(C\). Otherwise the component itself would have zero intersection with the collection. Use parallel copies for components common to the ends \(A,C\). They can be taken in minimal position with \(B\). The full collection cuts \(X\) into small pieces. Indeed, any essential nonperipheral boundary of a thin neighborhood would contradict filling. Each remaining boundary bounds a small piece on the side away from the neighborhood, since every component of the neighborhood contains an essential curve and none can lie inside a small piece.
+
+Cut \(X\) first along \(B\). In each resulting connected surface \(R\), we have disjoint systems of essential proper arcs of colors \(A,C\), numbering \(m_A,m_C\). All \(R\) have negative Euler characteristic. Write \(d,q\) for the numbers of disks and once-punctured disks after both cuts in \(R\), and \(d_A,q_A,d_C,q_C\) for the corresponding counts after cutting in just one color. Since each arc increases Euler characteristic by one,
+\[
+ d=\chi(R)+m_A+m_C,\qquad q=p(R).
+\]
+The sum of \(m_A\) over \(R\) equals \(\pair{A}{B}\), and likewise for \(C\). Consequently \(r(A,B)+r(B,C)-N\) is the sum over \(R\) of
+\begin{equation}\label{eq:delta}
+ \Delta_R=3d+q-(3d_A+q_A)-(3d_C+q_C).
+\end{equation}
+A piece with just one color contributes zero, since the empty cut leaves \(R\) itself, of negative Euler characteristic. At least one piece has both colors. Otherwise the two sides of each component of \(B\) would have the same color, as seen at an intersection point on it. Connectedness would force the same color throughout, contrary to nonemptiness of both ends.
+
+Fix a piece with both colors. Suppose first that cutting along \(A\) alone gives only small pieces. Then \(q=q_A\) and \(d=d_A+m_C\). In the separate process of cutting the original \(R\) along \(C\) alone, the first arc produces no disk. A separating arc cutting off a disk would be boundary-parallel, and a nonseparating arc producing a disk would require \(\chi(R)=0\). Thus the first cut produces weight at most two. Each later cut increases the weight of the small pieces by at most three. In a small piece the increase is exactly three. In any other piece a larger increase would require two disks or a disk and a once-punctured disk, which glue back along the arc to a small piece. Hence
+\[
+ 3d_C+q_C\le 3m_C-1,\qquad \Delta_R\ge1.
+\]
+The same argument applies with the colors interchanged.
+
+It remains to treat the case in which each one-color cut leaves at least one piece that is not small. Form a bipartite multigraph whose two vertex sets consist of the components after the two respective one-color cuts. Each face of the full cut gives an edge between the two components containing its interior. This graph is connected. A path in \(R\) transverse to the arcs passes between consecutive faces that belong to the same component for one of the two cuts, so the corresponding edges share a vertex. There are at least two vertices in addition to those representing small pieces. Counting edges gives
+\[
+ d+q\ge d_A+q_A+d_C+q_C+1.
+\]
+Root a spanning tree at a vertex representing a piece that is not small. Each disk vertex has a distinct parent edge, and the face for this edge is a disk, since it lies in a disk. Hence \(d\ge d_A+d_C\). Adding twice this last inequality to the preceding one gives \(\Delta_R\ge1\). Summation proves the lemma.
+\end{proof}
+
+\begin{remark}
+The puncture correction matters even in genus zero. If the weight of a disk is normalized to one and that of a once-punctured disk is \(\lambda\), take a four-punctured sphere, let \(B\) split the punctures into pairs, and let \(A=C\) intersect \(B\) twice. On either side the single cut gives two once-punctured disks. The double cut gives the same two pieces and one additional disk. The local difference is \(1-2\lambda\), which would vanish at \(\lambda=1/2\).
+
+Conversely, let \(B\) split six punctures into two triples on a sphere. On one side take disjoint returning arcs cutting off the first and third punctures separately and double them by reflection across \(B\) to obtain \(A,C\). The full cut yields three once-punctured disks on each side, whereas each single cut yields just one small piece, a once-punctured disk. The difference is \(\lambda\). Thus the normalized weight \(1/3\) used above maximizes the guaranteed local gain for a mixed piece among these choices of weights.
+\end{remark}
+
+
+\section{The obstruction for arbitrary homomorphisms}\label{sec:proof}
+
+We state the argument for a cyclic sequence of triples. This makes explicit which relations are used, and allows repeated vertices in different triples. Continue to write \(H\) for the complement of \(\Gamma\), with both graphs connected.
+
+\begin{definition}\label[definition]{def:sequence}
+Consider a nonempty cyclic sequence of triples \(T_i=(a_i,b_i,c_i)\), with \(i\in\Z/k\Z\), satisfying two conditions in \(H\).
+\begin{enumerate}
+\item Each triple induces a path in the indicated order and dominates \(H\).
+\item The four vertices \(b_i,c_i,a_{i+1},b_{i+1}\) induce two disjoint edges \(b_i c_i\) and \(a_{i+1} b_{i+1}\).
+\end{enumerate}
+\end{definition}
+
+By \eqref{eq:edges} the three triples of \(\G\) satisfy these conditions. The same holds after adjoining to \(\G\) any number of new vertices adjacent only to \(b_0\). Each triple still dominates the complementary graph. This gives examples in every order at least nine.
+
+\begin{theorem}\label{thm:general}
+Given such a sequence, for each \(S\) there exists \(M\ge1\) depending only on \(S\) such that every homomorphism \(\rho\colon A(\Gamma)\to\Mod(S)\) satisfies at least one of the following conclusions for some index \(i\).
+\begin{enumerate}
+\item \(\rho(K_{T_i}(M))=1\).
+\item \(\rho(L_{T_i}(M))\) fixes a curve on \(S\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \(\pi\colon\Mod(S)\to\Mod(\X)\) cap the boundary components by once-marked disks. It preserves the action on curves under the natural identification, and its kernel is central, generated by twists about boundary components \cite[Proposition~2.1]{BP}. For a disk with at most one marked point or an unmarked annulus the original group is trivial or cyclic, and the first conclusion is immediate.
+
+For an exponent \(M\) to be specified, write \(f_v=\pi\rho(v^M)\). We first dispose of a possible loss of commutation information under \(\pi\). Suppose that for some triple, written \((a,b,c)\), either \(f_a,f_b\) or \(f_b,f_c\) commute. Exchanging the ends if necessary, let \(A,B,C\) denote the three powered images before capping, with \([A,B]\) central and \([A,C]=1\). Every word \(W\) in these letters can be collected as
+\[
+ W(A,B,C)=[A,B]^r A^s W(1,B,C).
+\]
+Here \(r,s\) are unchanged if \(C\) is deleted, since moving \(A\) past \(C\) has no cost. For a word in \(K_T(M)\), deletion of \(A\) gives \(W(1,B,C)=1\). Deleting \(C\) in the same equality gives \([A,B]^r A^s=1\), since \(W(A,B,1)=W(1,B,1)=1\). This proves (i) in the original group.
+
+If \(\X\) is a sphere with at most three punctures, \(M=6\) kills the puncture permutation and the pure mapping class group of this sphere is trivial. For the closed torus choose \(M\) to be the order of \(\SL_2(\Z/3\Z)\). In \(\SL_2(\Z)\) a nonidentity matrix congruent to the identity modulo three is nonscalar. Its rational commutant is the commutative algebra generated by the matrix, as follows by choosing a cyclic vector. If no consecutive pair in any triple commutes after powering, every \(f_v\) occurring in the triples is nonidentity. But each centralizes both members of a noncommuting pair by condition (ii) of \cref{def:sequence}. This is impossible on the torus.
+
+In the remaining cases \(X=\X\) satisfies the assumptions of \cref{sec:multicurves}. Choose \(M\) to be the factorial of the index of \(P(X)\) in \(\Mod(X)\). The action on cosets shows that all \(f_v\) belong to \(P(X)\), independently of \(\rho\). Suppose (i) fails for every \(i\). Then \(f_{a_i},f_{b_i}\) do not commute and neither do \(f_{b_i},f_{c_i}\). Each of the maps occurring in these triples is nonidentity. Since each centralizes a noncommuting pair in \(P(X)\), the centralizer theorem excludes pseudo-Anosov maps. They are therefore reducible.
+
+Apply \cref{prop:extract} to these maps. If (ii) also fails for every \(i\), the three multicurves assigned to each triple fill \(X\). Set
+\[
+ u_i=r(P_{a_i},P_{b_i}),\qquad v_i=r(P_{b_i},P_{c_i}).
+\]
+The two ends of \(T_i\) commute, so \cref{lem:lower} gives \(u_i+v_i\ge N+1\). The cross commutations between \(\{b_i,c_i\}\) and \(\{a_{i+1},b_{i+1}\}\) give \(v_i+u_{i+1}\le N\) by \cref{lem:upper}. Consequently \(u_i\ge u_{i+1}+1\) for every \(i\), which is impossible around the sequence.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:uniform,thm:main}]
+Apply \cref{thm:general} to \(\G\). In the first case the whole group \(K_{T_i}(M)\) is killed. In the second it fixes a curve, as does \(L_{T_i}(M)\). By \cref{lem:words} each \(w_i(M)\) is a nonidentity loxodromic in the corresponding kernel intersection. An embedding excludes the first case and takes the selected word to an infinite-order element fixing a curve. This proves both theorems.
+\end{proof}
+
+In particular one index works simultaneously for all the words \([[a_i^r,b_i^s],c_i^t]\) with \(r,s,t\) nonzero multiples of \(M\). If the capped images already belong to \(P(X)\) in the positive-complexity hyperbolic case, the proof takes \(M=1\).
+
+\begin{corollary}\label[corollary]{cor:territory}
+The graph \(\G\) has no territory system in the sense of Ferudun \cite[Definition~5.1]{Fer}. This answers the second question in \cite[Problem~10.1]{Fer} negatively.
+\end{corollary}
+\begin{proof}
+A territory system assigns connected essential subsurfaces of genus at least two in a closed surface, with disjoint interiors for adjacent vertices and with filling required for every nonempty set outside all joins. In particular the territories for each \(T_i\) must fill. All territories are proper since \(\G\) has no isolated vertex. On each territory take a pseudo-Anosov fixing the boundary and extend it by the identity. After taking powers in \(P(X)\), these are nonidentity reducible maps. They commute across every edge. A curve fixed by such a map has empty projection to its territory. Indeed, for a curve cutting the territory, taking all the projections in the proof of \cref{prop:extract} gives a nonempty finite set of interior curves \cite[\S2.4]{Fer}. Naturality of projection would make this set invariant under a pseudo-Anosov. Hence each fixed curve can be isotoped off the territory, including when parallel to a boundary component. By filling, no triple has a common fixed curve. Applying \cref{prop:extract} and the last two inequalities in the proof of \cref{thm:general} gives a contradiction.
+\end{proof}
+
+This argument uses only the disjointness and filling requirements. Alternatively, Ferudun's territory lemma and embedding criterion \cite[Lemma~5.2 and Proposition~3.2]{Fer} would give an embedding excluded by \cref{thm:main}.
+
+\section{Short positive witnesses}\label{sec:short}
+
+The pure powers used above may have large exponents. For embeddings it suffices to estimate finite curve orbits of two abelian subgroups. Again \(X\) is a punctured or closed surface without boundary, with \(\chi(X)<0\) and \(\xi(X)>0\). Write \(n=-\chi(X)\).
+
+\begin{lemma}\label[lemma]{lem:orbits}
+Suppose that \(D<\Mod(X)\) is an infinite finitely generated abelian group and \(\alpha\) has finite \(D\)-orbit. Then
+\[
+ |D\alpha|\le4n.
+ \qquad\text{If \(D\) is cyclic,}\qquad |D\alpha|\le\lfloor 10n/3\rfloor.
+\]
+\end{lemma}
+
+\begin{proof}
+Take a finite generating set of \(D\) and raise its elements to a common positive power so that they lie in \(P(X)\) and fix \(\alpha\). They generate a finite-index subgroup since \(D\) is abelian. The union \(R\) of their canonical reduction systems is a multicurve invariant under \(D\). It is nonempty, since the subgroup of powers is infinite and none of the chosen powers is pseudo-Anosov. The curve \(\alpha\) has zero intersection with \(R\). If it belongs to \(R\), its orbit has size at most \(\xi(X)\le3n/2\).
+
+Otherwise \(\alpha\) lies in the interior of a component \(U\) of \(X\setminus R\). Regard all boundary circles of \(U\) as punctures. Each chosen power acts trivially there. Indeed, the component containing \(\alpha\) for its own reduction system is inactive, and any further cuts in that component preserve the identity restriction. One may take a representative equal to the identity off the active pieces and collars of the reduction curves. The other cutting curves avoid the active pieces by commutation. Thus the stabilizer \(D_U\) has finite abelian image \(F\) on \(U\), cyclic when \(D\) is cyclic. If \(t\) is the orbit size of \(U\), then
+\[
+ |D\alpha|=t\,|F\alpha|,\qquad t\,|\chi(U)|\le n.
+\]
+It remains to bound \(|F\alpha|\). The surface \(U\) has at least one cusp from \(R\).
+
+Realize \(F\) by hyperbolic isometries using Nielsen realization \cite[\S IV and Theorem~5]{Ker}. Let \(h,s\) be the genus and number of cusps of the quotient orbifold \(O=U/F\), and let \(m_j\) be its cone orders. Then
+\[
+ \frac{|\chi(U)|}{|F|}=-\chi_{\rm orb}(O)
+     =2h-2+s+\sum_j(1-1/m_j)>0,\qquad s\ge1 .
+\]
+A value below \(3/10\) is possible only for a sphere with one cusp and two cone points of orders \((2,3)\) or \((2,4)\). Indeed, positive genus gives at least one, two or more cusps give at least \(1/2\) in the hyperbolic case, and with one cusp three or more cone points give at least \(1/2\). With two cone points the value is \(1-1/m_1-1/m_2\).
+
+In type \((2,3)\), the group \(F\) is generated by the images of the two cone generators, of exact orders two and three since the covering surface is smooth. As \(F\) is abelian it is cyclic of order six. In type \((2,4)\) the general bound \(|F|\le4|\chi(U)|\) already holds. If \(F\) is cyclic in this type, the same generation argument gives order four. In both cyclic exceptions \(\chi(U)=-1\), and the cusp loop, the inverse product of the cone generators, has full order in \(F\). Thus \(U\) has exactly one cusp and is a once-punctured torus. The involution of \(F\) acts by \(-I\) on homology and fixes every unoriented slope \cite[\S2.2]{FM}. Therefore \(|F\alpha|\le |F|/2\) in these exceptions. This proves both bounds.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:length}]
+Write \(X=\X\). The low-complexity cases in the proof of \cref{thm:general} allow no embedding. Fix the triple and common curve \(\alpha\) from \cref{thm:uniform}, and denote the capped images of \(a_i,c_i,b_i\) by \(A,C,B\), respectively, without taking powers. Each has infinite order. Otherwise a nonzero power of a generator would have central image before capping, although it fails to commute with a neighboring letter of the path in \(H\). This contradicts injectivity.
+
+Both \(\langle B\rangle\) and \(D=\langle A,C\rangle\) have finite orbits of \(\alpha\), since the powers fixing \(\alpha\) generate finite-index subgroups in these abelian groups. Put \(J=\lfloor10n/3\rfloor\). By \cref{lem:orbits}, \(B^z\) fixes \(\alpha\) for some \(1\le z\le J\).
+
+The permutation image of \(D\) on \(D\alpha\) is an abelian transitive group acting faithfully, hence regularly. Its order is \(L=|D\alpha|\le4n\). Let \(k\) be the order of the permutation induced by \(A\). Modulo the cyclic subgroup generated by that permutation, the image of \(C\) generates a group of order \(y=L/k\). We can therefore choose \(1\le x\le k\) such that \(A^x C^y\) fixes \(\alpha\).
+
+If \(k=1\), then \(L=|\langle C\rangle\alpha|\le J\). If \(y=1\), then \(k=|\langle A\rangle\alpha|\le J\). Otherwise \(k,y\ge2\), so
+\[
+ k+y\le ky/2+2=L/2+2\le2n+2\le J+1.
+\]
+In all cases \(x+y\le J+1\). The product \(A^x C^y B^z\) fixes \(\alpha\), and capping preserves the action on curves. The claim follows from \cref{lem:words}.
+\end{proof}
+
+
+\section{The smallest graphs detected by the inequalities}\label{sec:classification}
+
+We determine exactly when the two kinds of comparison used in \cref{thm:general} are inconsistent over the reals. This gives a minimality statement for the method. It does not settle whether a smaller counterexample to Problem~2.28 exists.
+
+On the set \(E(H)\), color a pair of edges red if together they form an induced dominating path on three vertices. Color a pair blue if their endpoints induce two disjoint edges. Consider the system in real variables \(s_e\), \(e\in E(H)\),
+\begin{equation}\label{eq:system}
+ s_e+s_f>1\quad\text{for red pairs},\qquad
+ s_e+s_f\le1\quad\text{for blue pairs}.
+\end{equation}
+These are the comparisons of \cref{sec:euler} after division by \(N>0\).
+
+\begin{proposition}\label[proposition]{prop:walk}
+The system \eqref{eq:system} is inconsistent if and only if there is a sequence as in \cref{def:sequence}.
+\end{proposition}
+\begin{proof}
+A sequence is precisely a closed walk alternating red and blue pairs, including at the closing vertex. Summing the red and the blue inequalities along it gives a contradiction, with multiplicities allowed.
+
+Conversely, successively delete any variable that lacks a neighbor of one color among the remaining variables. If a nonempty set remains, start anywhere in it and walk alternately along red and blue pairs. Eventually the same variable occurs twice with the same next color, producing the required closed walk. If every variable was deleted, write \(m=|E(H)|\). Give the \(j\)-th deleted variable the value
+\[
+ \frac12\ \pm\frac{m-j+1}{2m},
+\]
+using the plus sign if it still had a red neighbor at deletion and the minus sign otherwise. The earlier deletion in any pair determines the sign of the sum minus one. All inequalities hold. The empty system is vacuously consistent.
+\end{proof}
+
+\begin{theorem}\label{thm:nine}
+Any graph \(H\) admitting a sequence as in \cref{def:sequence} has at least nine vertices. Up to isomorphism there are exactly four such graphs on nine vertices. Their complements are obtained from \(\G\) by adding any subset of the three edges \(a_i c_{i+1}\).
+\end{theorem}
+
+\begin{proof}
+Repeat the sequence periodically and write three consecutive triples as
+\[
+ T_{-1}=(z,x,y),\qquad T_0=(a,b,c),\qquad T_1=(v,u,w).
+\]
+All adjacencies in this proof refer to \(H\). The blue pair \(xy,ab\) forces \(x,y\) to miss both \(a,b\). Neither can be \(c\), since \(c\) is adjacent to \(b\). Hence both are adjacent to \(c\) by domination. Similarly \(u,v\) miss \(b,c\) and are adjacent to \(a\). The seven vertices \(x,y,a,b,c,u,v\) are distinct.
+
+Since \(z\) is adjacent to \(x\), it cannot be \(a\) or \(b\). The path \(T_{-1}\) dominates \(a,b\), so \(z\) is adjacent to both. In particular \(z\ne c\), and \(z\) lies outside the seven vertices. Similarly \(w\) is outside them and adjacent to \(b,c\). If \(z=w\), a vertex missing both \(x,z\) can only be \(v\) or a vertex outside the eight displayed vertices. The edge \(xz\) needs a blue partner, so at least nine vertices are required in this case as well.
+
+Now suppose there are exactly nine vertices. First assume some three consecutive triples use nine distinct vertices, and use the notation above for them. Any blue partner of \(xz\) has both endpoints among \(u,v,w\), so it is \(uv\) or \(uw\). Similarly a partner of \(uw\) is \(xy\) or \(xz\). If \(xz,uw\) are not blue partners, we obtain the blue pairs \(xz,uv\) and \(uw,xy\). Then \(u\) misses all of \(T_{-1}\), a contradiction. Thus these three triples themselves give a cyclic sequence of length three.
+
+It remains to exclude the possibility that every three consecutive triples repeat a vertex. The only possible repetition proved above is \(a_i=c_{i+2}\) for each \(i\). Write \(z=w\), and let \(t\) be the unique unused vertex. The blue partner of \(xz\) must be \(vt\), so \(x\) misses \(v\). Likewise the blue partner of \(uz\) must be \(yt\). Thus \(T_2\) starts with \(y,t\) in some order and ends with \(a\). Since \(y\) misses \(a\), we have \(T_2=(y,t,a)\). Shift this argument one place. The unused vertex for \(T_0,T_1,T_2\) is \(x\), so \(T_3=(c,x,v)\), contradicting the absence of \(xv\).
+
+For a closed sequence of three disjoint triples, the blue pairs forbid four edges between \(T_i\) and \(T_{i+1}\). Domination forces the four edges from \(a_i\) to \(a_{i+1},b_{i+1}\) and from \(b_i,c_i\) to \(c_{i+1}\). Only \(a_i c_{i+1}\) is optional. Each choice works, cyclic rotation identifies choices of the same size, and different sizes have different edge counts. Taking complements proves the stated list.
+\end{proof}
+
+All four complementary graphs are connected since they contain \(\G\), and the paths dominating \(H\) ensure that \(H\) is connected. Thus \cref{thm:general} applies to all four. For graphs with fewer vertices, a solution of \eqref{eq:system} supplies only numerical data. Whether one can realize the required dynamics for all the remaining seven- and eight-vertex graphs is a separate question.
+
+\par\medskip
+\noindent\textbf{Version and AI disclosure.}
+This signed edition retains the mathematical text of
+\href{https://hexagonmath.org/2612.04709v1}{Hexagon 2612.04709v1}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+The text was primarily generated with AI. Human verification is pending.
+
+\begin{thebibliography}{KMT17}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem[BKR26]{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3: A new problem list in low-dimensional topology},
+Mathematical Surveys and Monographs \textbf{295}, American Mathematical Society, 2026.
+\refdoi{10.1090/surv/295}.
+
+\bibitem[BLM83]{BLM}
+J.~S.~Birman, A.~Lubotzky and J.~McCarthy,
+Abelian and solvable subgroups of the mapping class group,
+\emph{Duke Math. J.} \textbf{50} (1983), 1107--1120.
+\refdoi{10.1215/S0012-7094-83-05046-9}.
+
+\bibitem[BP09]{BP}
+C.~Bonatti and L.~Paris, Roots in the mapping class groups,
+\emph{Proc. London Math. Soc.} (3) \textbf{98} (2009), 471--503.
+\refdoi{10.1112/plms/pdn036}. Numbering as in \arx{math/0607278v1}.
+
+\bibitem[CLM12]{CLM}
+M.~T.~Clay, C.~J.~Leininger and J.~Mangahas,
+The geometry of right-angled Artin subgroups of mapping class groups,
+\emph{Groups Geom. Dyn.} \textbf{6} (2012), 249--278.
+\refdoi{10.4171/GGD/157}.
+
+\bibitem[Fer26]{Fer}
+A.~Ferudun, Sending loxodromic elements of right-angled Artin groups to pseudo-Anosov mapping classes: A partial answer to Problem 2.28 of the K3 list,
+preprint, version 1.0, 9 October 2026.
+\refdoi{10.5281/zenodo.23248883}.
+
+\bibitem[FM12]{FM}
+B.~Farb and D.~Margalit, \emph{A primer on mapping class groups},
+Princeton Mathematical Series \textbf{49}, Princeton University Press, 2012.
+
+\bibitem[JT16]{JT}
+D.~Juan-Pineda and A.~Trujillo-Negrete,
+On classifying spaces for the family of virtually cyclic subgroups in mapping class groups,
+\emph{Pure Appl. Math. Q.} \textbf{12} (2016), 261--292.
+\refdoi{10.4310/PAMQ.2016.v12.n2.a4}. Numbering as in \arx{1606.00306v3}.
+
+\bibitem[Ker83]{Ker}
+S.~P.~Kerckhoff, The Nielsen realization problem,
+\emph{Ann. of Math.} (2) \textbf{117} (1983), 235--265.
+\refdoi{10.2307/2007076}.
+
+\bibitem[KK14a]{KKgeo}
+S.-H.~Kim and T.~Koberda,
+The geometry of the curve graph of a right-angled Artin group,
+\emph{Internat. J. Algebra Comput.} \textbf{24} (2014), 121--169.
+\refdoi{10.1142/S021819671450009X}. Numbering as in \arx{1305.4363v2}.
+
+\bibitem[KK14b]{KKobs}
+S.-H.~Kim and T.~Koberda,
+An obstruction to embedding right-angled Artin groups in mapping class groups,
+\emph{Int. Math. Res. Not. IMRN} (2014), 3912--3918.
+\refdoi{10.1093/imrn/rnt064}. Numbering as in \arx{1207.5498v2}.
+
+\bibitem[KMT17]{KMT}
+T.~Koberda, J.~Mangahas and S.~J.~Taylor,
+The geometry of purely loxodromic subgroups of right-angled Artin groups,
+\emph{Trans. Amer. Math. Soc.} \textbf{369} (2017), 8179--8208.
+\refdoi{10.1090/tran/6933}.
+
+\bibitem[Man13]{Man}
+J.~Mangahas, A recipe for short-word pseudo-Anosovs,
+\emph{Amer. J. Math.} \textbf{135} (2013), 1087--1116.
+\refdoi{10.1353/ajm.2013.0037}.
+
+\bibitem[MM99]{MM}
+H.~A.~Masur and Y.~N.~Minsky,
+Geometry of the complex of curves I: Hyperbolicity,
+\emph{Invent. Math.} \textbf{138} (1999), 103--149.
+\refdoi{10.1007/s002220050343}. Proposition~4.6 is Proposition~3.6 in \arx{math/9804098v2}.
+
+\bibitem[OP26]{OP}
+S.~Oh and J.~Park, From algebraic orthogonality to RAAG embedding obstructions in hierarchically hyperbolic groups,
+preprint, \arx{2608.09535v3} (2026).
+
+\bibitem[Run21]{Run}
+I.~Runnels, \emph{Right-angled Artin groups in mapping class groups},
+Ph.D. thesis, University of Virginia, 2021.
+\refdoi{10.18130/jy3m-gq27}.
+\end{thebibliography}
+\par\bigskip
+\noindent\begin{minipage}{\linewidth}\small
+\textsc{Wenbiao Liu}\\
+School of Mathematical Sciences, East China Normal University\\
+\textit{Email address:} \href{mailto:52300155012@stu.ecnu.edu.cn}{\nolinkurl{52300155012@stu.ecnu.edu.cn}}
+\end{minipage}
+\end{document}

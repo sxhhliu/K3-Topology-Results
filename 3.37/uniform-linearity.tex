@@ -1,0 +1,1775 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.85in,centering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,57,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Uniform linearity of graph manifold groups},pdfauthor={Wenbiao Liu},
+ pdfsubject={Faithful representations of graph manifold groups}}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\crefname{mainthm}{Theorem}{Theorems}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\Hp}{H^1_{\mathrm{par}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bn}{\boldsymbol}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title[Uniform linearity of graph manifold groups]{Uniform linearity of graph manifold groups}
+\date{}
+\subjclass[2020]{Primary 57K30, 20H20. Secondary 20E08, 20J06, 57K35}
+\keywords{Graph manifolds, faithful representations, Seifert fiber spaces,
+parabolic cohomology, unipotent elements}
+\begin{document}
+\author{Wenbiao Liu}
+\address[Wenbiao Liu]{School of Mathematical Sciences, East China Normal University}
+\email{52300155012@stu.ecnu.edu.cn}
+\begin{abstract}
+The fundamental group of every compact orientable irreducible graph
+manifold with empty or toroidal boundary embeds in the real general
+linear group of degree \(1372\). We prescribe peripheral translations
+on Seifert pieces by a relative cup product and match the resulting
+representations using all characters of the boundary lattice modulo
+seven. Over a field of characteristic zero and positive transcendence
+degree, a uniform bound exists exactly when adjoining all roots of
+unity gives a finite extension. The obstruction already occurs in
+nonpositively curved integral homology spheres with one JSJ torus.
+For these examples, a random walk on joint eigenspaces gives exponential
+lower bounds in triangulation complexity for the least faithful unitary
+dimension, the least faithful dimension in every positive characteristic,
+and the minimum degree of a fibered cover.
+\end{abstract}
+\maketitle
+\markboth{Uniform linearity of graph manifold groups}{Uniform linearity of graph manifold groups}
+
+\section{Introduction}
+
+How large a matrix group is needed to contain the fundamental group of a
+three-manifold? The question has two distinct aspects. A representation of
+a finite-index subgroup can always be induced to the whole group, but its
+dimension is then multiplied by the index. In a graph manifold, even one
+Seifert piece can have exceptional fibers of arbitrarily large order. The
+standard passage to a product of a surface and a circle can therefore lose
+all control of the dimension.
+
+For a field \(K\) write \(m_K(G)\) for the least \(d\) such that
+\(G\) embeds in \(\GL_d(K)\), with value infinity if there is no such \(d\).
+We use graph manifold to mean a compact connected orientable irreducible
+three-manifold with empty or toroidal boundary which splits along
+incompressible tori into Seifert fiber spaces. We allow the splitting to
+be empty. All representations here are of abstract groups.
+
+\begin{mainthm}\label{main}
+For every graph manifold \(M\),
+\[
+                    m_{\R}(\pi_1 M)\le 1372 .
+\]
+The bound is \(686\) if \(M\) is obtained by gluing Seifert pieces with
+orientable base orbifolds of negative Euler characteristic and nonempty
+boundary, with distinct fiber slopes at every gluing torus.
+\end{mainthm}
+
+The smaller bound allows self-gluings, arbitrary nonzero fiber intersection
+numbers and unpaired boundary tori. In the general case a single character
+with values in \(\Z/2\) suffices to reduce the nongeometric case to this
+setting. In particular, the bound concerns the original group.
+
+The linearity question and the uniform dimension question form the two
+parts of Problem~3.37 in the Kirby list \(K3\) \cite{Kthree}. Button \cite[Theorem~5.4 in the revised manuscript]{Button}
+exhibited a closed graph manifold group with no faithful
+four-dimensional representation over any field.
+Aschenbrenner, Friedl and Wilton \cite[Question~7.3.1(2)]{AFW}
+ask for a uniform real bound and point out the difficulty already for
+Seifert fiber spaces. Wise
+\cite[Theorem~1 and Section~5]{Wise} constructs five-dimensional
+representations on a finite cover in the closed nongeometric case.
+The pieces of the cover are products of the circle with orientable
+surfaces of positive genus having a positive even number of boundary
+circles, with distinct fiber slopes across the cutting tori. Wu and Ye
+\cite[Theorem~0.1]{WY} obtain a bound of \(73\) on a finite cover of
+a closed nongeometric graph manifold. These results settle the remaining
+linearity case for compact three-manifolds. The index issue for dimension
+bounds is noted explicitly in \cite[Remark~0.3]{WY}. \Cref{main}
+answers the uniform dimension question for graph manifolds. It leaves
+open the general case of decompositions with hyperbolic pieces.
+
+The behavior changes when one rules out unipotent elements of infinite
+order. Put \(m_{\rm u}(G)=\min\{d:G\hookrightarrow {\rm U}(d)\}\)
+and let \(m^{(\ell)}(G)\) be the least dimension over all fields of prime
+characteristic \(\ell\), using the same convention for empty minima.
+
+Write \(v(M)\) for the least degree of a connected finite cover
+of \(M\) fibering over the circle with connected fiber, again allowing infinity.
+
+\begin{mainthm}\label{separation}
+For every coprime pair \(a,b\ge2\) there is a closed nonpositively
+curved graph manifold \(M=M(a,b)\) which is an integral homology
+sphere with one JSJ torus. Set \(G=\pi_1 M\) and \(n=ab\). Then
+\(m_{\R}(G)\le686\), whereas
+\[
+  \min\{m_{\rm u}(G),\,m^{(\ell)}(G),\,v(M)\}
+        \ \ge\ \frac{\pi}{\arcsin(1/n)}>3n
+              \qquad\text{for every prime }\ell .
+\]
+All three quantities are finite. In every representation of dimension
+less than \(\pi/\arcsin(1/n)\) over any field, both regular
+fibers have only roots of unity as eigenvalues.
+\end{mainthm}
+
+We glue two copies of the same torus knot exterior by a meridional
+twist, with opposite orientations on the two copies. For comparison,
+Ni and Zhang \cite[Lemma~5.1]{NZ} studied representations into
+\(\SL_2(\C)\) for gluings interchanging meridians and regular fibers.
+We use the joint eigenspace method of Douba \cite{DoubaCurves}, who
+found virtually unipotent elements in certain graph manifolds that
+admit no metric of nonpositive curvature. Here the issue is quantitative.
+The joint multiplicities define a bipartite multigraph. A nontorsion
+eigenvalue would force a random walk eigenvalue so close to one that
+the multigraph must have many edges. Each edge costs one dimension.
+Thus when \(3n>686\), any faithful representation realizing our real
+bound contains nontrivial unipotents, even though the group embeds
+in a unitary group.
+
+The same examples detect a constraint on the coefficient field.
+Let \(\mu_\infty\) denote the roots of unity in an algebraic closure.
+
+\begin{mainthm}\label{fields}
+Let \(K\) have characteristic zero and positive transcendence degree
+over \(\Q\). The following are equivalent:
+\begin{enumerate}
+\item The numbers \(m_K(\pi_1 M)\) are bounded over all graph manifolds.
+\item They are bounded over the homology spheres \(M(a,b)\) of
+\cref{separation}.
+\item \(e=[K(\mu_\infty):K]\) is finite.
+\end{enumerate}
+When these hold, \(1372e\) is a uniform bound in the first assertion.
+The implication from the second to the third holds for every
+characteristic-zero field.
+\end{mainthm}
+
+More precisely, a single indeterminate over the cyclotomic field
+suffices for all the constructions. In the opposite direction,
+\cref{exponential} gives a sequence of the homology spheres for which
+the three lower bounds in \cref{separation} and the least faithful
+dimension over each fixed finitely generated field of characteristic
+zero admit exponential lower bounds in the number of tetrahedra.
+In particular, this gives a limitation on quantitative virtual
+fibering for nonpositively curved three-manifolds, a question recorded
+by Futer \cite[p.~493]{Futer} in the context of work with Bering.
+
+\subsection*{The peripheral problem}
+Write \(z\) for a regular fiber and \(c\) for a lift of a base boundary
+circle. If the other fiber is \(c^p z^q\), the two additive coordinates
+one wants on the boundary are
+\[
+       c^s z^t\longmapsto s/p,\qquad c^s z^t\longmapsto t-qs/p .
+\]
+Here \(p\ne0\), and the first coordinate comes from a cusp of a
+Fuchsian group. Producing the second
+requires independent control of the translation attached to each boundary.
+Already on a disk with two cone points there is a difficulty. If
+\(x^\alpha=z^a,\ y^\beta=z^{a'},\ xyc=z^h\) and both \(c,z\) act by
+central translations in the same one-parameter group, then \(xy\) is
+central in the image. Consequently \(x\) and \(y\) commute there, so
+\((xy)^{\alpha\beta}=z^{a\beta+a'\alpha}\).
+This forces the translation of \(c\) once that of \(z\) is fixed.
+
+We overcome this restriction by prescribing the translation on a
+two-dimensional summand \emph{at the boundary}. The complementary
+summand has nontrivial monodromy. A relative cup product controls the
+error in the product relation when the boundary summands are split
+individually. The following sharp version concerns a wholly unipotent
+peripheral restriction. Put \(N=e_+e_-^*\) on
+\(\R e_+\oplus V\oplus\R e_-\) and \(T(r)=I+rN\).
+
+\begin{mainthm}\label{sharp}
+Let \(G\) be the group of an oriented Seifert piece with orientable
+base of negative orbifold Euler characteristic and nonempty boundary.
+Fix an oriented fiber \(z\) and boundary lifts \(c_i\). Given any
+\(r_i\in\R\), there is a faithful representation in \(\SL_8(\R)\)
+with \(z\mapsto T(1)\) such that, in a basis for each boundary
+preserving \(N\),
+\[
+            c_i\longmapsto \diag(1,J_6(1),1)\,T(r_i),
+\]
+where \(J_d(1)\) is a unipotent Jordan block of size \(d\).
+For the disk with cone orders \(2,3\), arbitrary prescription is
+impossible in any dimension if the middle block is unipotent and
+all its Jordan blocks have size at most five.
+\end{mainthm}
+
+Thus eight is the least uniform dimension for this marked peripheral
+problem. The long block in \cref{sharp} presents a problem for gluing. We show
+in \cref{sec:sharp} that at equality the fixed rows and columns needed for
+the usual rank-one argument can pair to zero for \emph{every} vertex
+element. This is one reason to allow a finite semisimple part.
+
+\subsection*{How the uniform bound is obtained}
+For the proof of \cref{main} we allow seventh roots of unity on each
+boundary. The number seven enters twice. The smallest hyperbolic disk with two
+cones has orders two and three. The inequality
+\(\pi/2+\pi/3+\pi/7<\pi\) makes the real two-dimensional companion
+construction work even for this disk. At a
+different step the three nonzero residues \(1,2,4\) sum to zero modulo
+seven, allowing a three-dimensional coefficient system with no fixed
+vector at a distinguished boundary. The resulting translation
+representation has dimension five over \(\C\).
+
+Finite parts create a new problem. Two fiber slopes can span a proper
+sublattice, even one of index divisible by seven. We construct a real
+representation of dimension \(49\) of \emph{each piece} whose restriction
+on every boundary lattice \(E\) is the regular representation of \(E/7E\).
+Tensoring with it gives the same unipotent module on every character
+space. The main algebraic point is to construct this representation
+when an exceptional multiplicity is divisible by seven. A rank-two
+interpolation argument accommodates a repeated eigenvalue forced by
+the determinant.
+
+We give the combination criterion first, following the polynomial
+shear of Wise \cite{Wise}. Sections~\ref{sec:cup}--\ref{sec:assemble}
+construct its input and prove \cref{main}. Section~\ref{sec:sharp} proves \cref{sharp} independently of the
+interpolation argument. Sections~\ref{sec:separation} and \ref{sec:field}
+prove \cref{separation,fields} and relate the bounds to triangulations.
+
+
+\section{A peripheral criterion for a graph of groups}\label{sec:criterion}
+
+Consider a finite connected graph of countable groups with at least one edge and edge groups
+\(E\simeq\Z^2\). At the two ends of an edge choose independent elements
+\(z_v,z_w\in E\), and write \(\lambda_v,\lambda_w:E\to\R\) for the
+restrictions of the dual basis of \((E\otimes\R)^*\). Subscripts
+distinguish the two ends also for a loop. Put
+\[
+ J(\lambda)(h)=I+\lambda(h)\mat{0}{1}{0}{0},\qquad
+ \cT_E=\Hom(E/7E,\C^\times).
+\]
+We regard a representation at a vertex as an \(E\)-module by means of
+the relevant edge inclusion. The word \emph{end} will always include
+this inclusion. Write \(P_i\) for its image at an end \(i\).
+
+\begin{proposition}\label[proposition]{combine}
+Suppose the vertex groups have faithful real representations \(\rho_v\)
+of the same dimension. At every edge suppose that their complexified
+restrictions at both ends are isomorphic to
+\begin{equation}\label{standard}
+ \bigoplus_{\theta\in\cT_E}\theta\otimes
+ \left(J(\lambda_v)^{\oplus2}\oplus
+       J(\lambda_w)^{\oplus2}\oplus\one^{\oplus6}\right).
+\end{equation}
+Use real bases for the trivial-character summand. At the end at \(v\)
+call the \(\lambda_w\)-chains geometric and the \(\lambda_v\)-chains
+auxiliary. In each pair of chains write \(u_1,u_2\) for the first vectors
+and \(l_1,l_2\) for the covectors reading the last coordinates, extended
+by zero on all other summands.
+
+Suppose at each vertex and for all ends \(i,j\) there, the matrix
+\[
+    \big(l_{i,\alpha}\rho_v(g)u_{j,\beta}\big)_{\alpha,\beta=1,2}
+\]
+for the geometric pair is nonzero whenever \(i\ne j\) or
+\(g\notin P_i\). Suppose all such pairings involving an auxiliary row
+or column vanish identically. Then the fundamental group of the graph
+of groups embeds in \(\GL_{686}(\R)\).
+\end{proposition}
+
+\begin{proof}
+The dimension in \eqref{standard} is \(49\cdot14\).
+For an oriented edge \(e\) from \(v\) to \(w\), choose an intertwiner
+\(C_e\) from the space at \(w\) to the space at \(v\). On the trivial
+character match the two pairs of chains in order, interchanging geometric
+and auxiliary roles. The other characters occur in conjugate pairs.
+Use an arbitrary intertwiner on one member and its conjugate on the other.
+This gives a real map. Put \(C_{\bar e}=C_e^{-1}\).
+These intertwiners are defined on the full edge group, including when the
+sublattice generated by \(z_v,z_w\) has index divisible by seven.
+
+Choose a real number \(t\) transcendental over the countable field of all
+matrix and basis entries used so far. For each pair take the column
+\(u_1+t u_2\) and the row \(l_1+t^2 l_2\). At end \(i\) let \(x_i,\phi_i\)
+be the respective sums over the two pairs. Both are fixed by the edge
+group and \(\phi_i x_i=0\). If \(i,j\) are opposite ends of \(e\), then
+\(C_e x_j=x_i\) and \(\phi_i C_e=\phi_j\). At a vertex the scalar
+\(\phi_i\rho_v(g)x_j\) is
+\[
+                   m_{11}+t m_{12}+t^2m_{21}+t^3m_{22},
+\]
+where \(m\) is the geometric pairing matrix. It is nonzero for every
+transition allowed in a reduced path. Using different exponents for the
+row and column keeps the two off-diagonal entries separate even at the
+same end.
+
+Choose signs \(\epsilon_{\bar e}=-\epsilon_e\in\{1,-1\}\). For a new
+indeterminate \(s\), use the edge maps
+\[
+                    X_e=(I+\epsilon_e s x_i\phi_i)C_e .
+\]
+They still intertwine the edge actions and \(X_{\bar e}=X_e^{-1}\).
+Thus they define the transport maps of the path groupoid with the
+convention that the matrix of a path takes the terminal space to the
+initial one. Restrict to loops at a vertex. By the normal form theorem
+for graphs of groups \cite[I.5.2, Theorem~11 and Corollary~3]{Serre}, it suffices to consider reduced
+paths. In a product
+\[
+       \rho(g_0)X_{e_1}\rho(g_1)\cdots X_{e_k}\rho(g_k),\qquad k>0,
+\]
+the coefficient of \(s^k\) is a product of rank-one maps with exactly
+\(k-1\) intervening scalar pairings. They are all nonzero by reducedness.
+The outside factors are invertible, so the coefficient is nonzero. For
+\(k=0\) use vertex faithfulness. Specializing \(s\) to a real number
+transcendental over the coefficient field enlarged by \(t\) proves the
+claim.
+\end{proof}
+
+\section{Prescribing the translation of a boundary lift}\label{sec:cup}
+
+We use the following convention for a Seifert group over an orientable
+base of genus \(g\) with \(m\) cone points and \(b\) boundary circles.
+The oriented fiber \(z\) is central and the other relations are
+\begin{equation}\label{presentation}
+ x_j^{\alpha_j}=z^{a_j},\qquad
+ \prod_{\nu=1}^g[A_\nu,B_\nu]\prod_{j=1}^m x_j
+                   \prod_{i=1}^b c_i=z^h ,
+\end{equation}
+where \(\alpha_j\ge2\), \(\gcd(a_j,\alpha_j)=1\), and \(c_i\) lifts
+the oriented boundary circle. Write \(\Gamma=G/\langle z\rangle\).
+With boundary, each peripheral group has integral basis \(c_i,z\).
+Unless otherwise indicated \(b>0\) and the orbifold Euler characteristic
+is negative.
+
+\subsection{Relative classes}
+Remove an open disk about each cone point from the underlying surface.
+The resulting surface \(S\) has \(n=m+b\) boundary circles with generators
+\((p_1,\ldots,p_n)=(x_1,\ldots,x_m,c_1,\ldots,c_b)\) in this order.
+Write \(\Pi=\pi_1 S\). For a finite-dimensional \(\Gamma\)-module \(V\)
+over a field of characteristic zero with action \(B\), pulled back to
+\(\Pi\), put
+\[
+ \Hp(V)=\ker\big(H^1(S;V)\longrightarrow H^1(\partial S;V)\big).
+\]
+We use linear duals over the coefficient field. The spaces \(S\) and
+its boundary circles are aspherical. Choosing paths to the boundary
+components identifies the restriction maps with those for the
+corresponding group homomorphisms. A cocycle in this kernel
+restricts to \(a_p=(B_p-I)v_j\) on the \(j\)-th cyclic subgroup. It
+therefore vanishes on \(x_j^{\alpha_j}\) and descends to \(\Gamma\).
+Conversely every cocycle on \(\Gamma\) satisfies the cone conditions by
+averaging over the finite cyclic groups.
+
+Let \(i(V)=\dim V^\Pi\) and \(f_j(V)=\dim\ker(B_{p_j}-I)\). The exact
+sequence of the pair and Poincar\'e--Lefschetz duality give
+\begin{equation}\label{dimension}
+ \dim\Hp(V)=(2g-2+n)\dim V-\sum_{j=1}^n f_j(V)+i(V)+i(V^*).
+\end{equation}
+Indeed, \(H^2(S;V)=0\), the dimension of the first cohomology of a
+circle is its fixed-space dimension, and the cokernel of restriction is
+\(H^2(S,\partial S;V)=H^0(S;V^*)^*\). We will also use the perfect
+pairing of \(H^1(S,\partial S;V^*)\) with \(H^1(S;V)\). By naturality, the transpose of the forgetful map for \(V^*\)
+is, up to sign, the forgetful map for \(V\). Thus its kernel is the
+annihilator of \(\Hp(V)\), and the induced pairing between
+\(\Hp(V^*)\) and \(\Hp(V)\) is perfect. This uses no semisimplicity.
+For the real case with an invariant nondegenerate symmetric form, see
+\cite[Section~3]{GHJW}. One can apply that construction to
+\(V\oplus V^*\) with the symmetric form given by evaluation in the
+two cross terms.
+
+For comparison, Stover and Toledo \cite[Theorem~2.16 in the preprint]{ST}
+consider the central extension associated to a complex line bundle
+on a closed aspherical manifold. The central \(\Z\) injects into
+a quotient of nilpotency class at most two precisely when the rational
+first Chern class lies in the image of the ordinary cup product
+\(\bigwedge^2 H^1\to H^2\).
+Here the pairing has local coefficients, and the relative class
+keeps track of the prescribed splittings at the boundary.
+
+\begin{lemma}[Translation lemma]\label[lemma]{translate}
+Suppose \(\Hp(V)\ne0\). For arbitrary scalars \(k,r_1,\ldots,r_b\)
+there is a representation on \(\langle e_+\rangle\oplus V\oplus
+\langle e_-\rangle\) by upper block triangular matrices with diagonal
+\(1,B,1\), sending \(z\) to \(T(k)\). For each \(i\) a separate block unitriangular
+change of basis gives, simultaneously for all \(s,t\in\Z\),
+\begin{equation}\label{normal}
+       c_i^s z^t\longmapsto
+            \diag(1,B_{c_i}^s,1)\,T(sr_i+tk).
+\end{equation}
+If \(\Hp(V)=0\), any representation of this form satisfies
+\begin{equation}\label{forced}
+                \sum_i r_i=k\left(h-\sum_j a_j/\alpha_j\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a column cocycle \(a\) representing a nonzero parabolic class and
+a relative dual class pairing nontrivially with it. Write the latter as
+a row cocycle \(b'\) with primitives \(\beta_j\) on the boundary. Our
+left action on rows is \(\beta\mapsto\beta B_g^{-1}\). Thus on the
+\(j\)-th cyclic subgroup
+\[
+ a_p=(B_p-I)v_j,\qquad b'_p=\beta_j B_p^{-1}-\beta_j .
+\]
+The cup cochain is \(\omega(g,h')=b'_g B_g a_{h'}\). Use relative
+cochains with differential
+\(d(f,l)=(\delta f,\operatorname{res}f-\delta l)\).
+The relative cup product is represented by
+\((\omega,(\beta_j a|_j)_j)\), as one can also see from
+\(\delta(\beta_j a)(p,q)=\beta_j(I-B_p)a_q\).
+
+Since \(\Pi\) is free, there is a scalar cochain \(w\) with
+\(\delta w=-\omega\). The matrices
+\[
+ L_g=\begin{pmatrix}1&b'_g B_g&w_g\\0&B_g&a_g\\0&0&1\end{pmatrix},
+ \qquad
+ K_j=\begin{pmatrix}1&\beta_j&0\\0&I&v_j\\0&0&1\end{pmatrix}
+\]
+satisfy \(L_gL_{h'}=L_{gh'}\) and
+\[
+           K_jL_pK_j^{-1}=\diag(1,B_p,1)T(t_j(p)),
+              \qquad t_j(p)=w_p+\beta_j a_p .
+\]
+Adding \(d(w,0)\) to the relative cup cochain gives
+\((0,(t_j)_j)\). Consequently \(\Delta=\sum_j t_j(p_j)\ne0\).
+Indeed the image of \(H^1(S)\) on the oriented boundary circles consists
+of the tuples of sum zero. This is the point at which the relative
+class, including its boundary primitives, is essential.
+
+Set \(u_j=ka_j/\alpha_j\) for a cone and \(u_{m+i}=r_i\).
+Multiply \(b',\beta_j,w\) by the common scalar
+\(\lambda=(\sum_j u_j-kh)/\Delta\), leaving \(a,B,v_j\) fixed.
+Denote the new matrices by \(L^{(\lambda)},K_j^{(\lambda)}\).
+Use \(L^{(\lambda)}\) on the handles and assign
+\[
+            p_j\longmapsto L^{(\lambda)}_{p_j}
+                           T(u_j-\lambda t_j(p_j)).
+\]
+All the added translations are central. At a cone the local splitting gives the matrix
+\(\diag(1,B_{x_j},1)T(u_j)\), whose \(\alpha_j\)-th power is
+\(T(ka_j)\). The product in \eqref{presentation} is
+\(T(\sum_j u_j-\lambda\Delta)=T(kh)\), which proves existence.
+
+Conversely the middle-to-last column of any such representation gives
+a cocycle on the base. Its class is parabolic by the prescribed splitting.
+If the class vanishes, one global unitriangular conjugation kills the
+column. The upper right entry is now additive. On a boundary circle it is
+the prescribed translation, by the formula \(t_j=w+\beta_j a\) with
+\(a=0\). Applying this character to \eqref{presentation} proves
+\eqref{forced}.
+\end{proof}
+
+
+\subsection{A finite part of order seven}
+Let \(\zeta=\exp(2\pi i/7)\). The following small coefficient system
+is used only to supply translations. We will obtain faithfulness on
+the base from a different summand.
+
+\begin{lemma}\label[lemma]{five}
+For every piece as above there is a complex representation
+\(B:\Gamma\to\SL_3(\C)\) with \(B_{c_i}^7=I\) for every \(i\) and
+\(\Hp(B)\ne0\). In particular \cref{translate} supplies a
+five-dimensional representation \(P(k,\mathbf r)\) with these middle
+blocks.
+\end{lemma}
+
+\begin{proof}
+For \(g>0\) take the trivial three-dimensional module. Assume \(g=0\).
+Regard the allowed order of an original boundary circle as seven and
+distinguish one such circle. We may put the circles in any convenient
+order by changing the arcs to the basepoint. Interchanging consecutive
+circles replaces \((x,y)\) by \((y,y^{-1}xy)\), preserving the product
+and the marked conjugacy classes.
+
+We will use a rank-one interpolation. If \(D=\diag(d_1,\ldots,d_l)\)
+has distinct nonzero entries, \(s\ne0\), and \({\bf e}\) is the column
+of ones, then
+\begin{equation}\label{rankone}
+ \det(tI-(sI+{\bf e}v^t)D)=
+ \prod_i(t-sd_i)-\sum_i v_i d_i\prod_{j\ne i}(t-sd_j).
+\end{equation}
+Evaluation at \(sd_i\) realizes every monic polynomial of degree \(l\).
+
+Choose two further circles of which at least one has allowed order
+\(l\ge3\), if possible. When one order is odd, use that order for
+\(l\). All unused circles act trivially. If the other order is even, take \(Y=\diag(1,\eta,\eta^{-1})\) for a primitive
+\(l\)-th root \(\eta\), and \(X=-I+{\bf e}v^t\). Use \eqref{rankone}
+to give \(XY\) eigenvalues \(\zeta,\zeta^2,\zeta^4\).
+Then \(\det X=1\), so \(v^t{\bf e}=2\) and \(X^2=I\). Assign \(X,Y\)
+to the chosen circles and \((XY)^{-1}\) to the distinguished one.
+Their fixed dimensions are \(1,1,0\), giving \(\dim\Hp(B)\ge1\).
+
+If both orders are odd, use \(Y=\diag(\eta,\eta^{-1})\) and
+\(X=\xi I+{\bf e}v^t\) in dimension two, where \(\xi\) is a primitive
+root of the other order. Prescribe the eigenvalues \(\zeta,\zeta^{-1}\)
+of \(XY\). Then \(X\) has distinct eigenvalues \(\xi,\xi^{-1}\).
+All three fixed spaces vanish. Add a trivial line to this module.
+
+The only remaining case is one boundary and at least three cones, all
+of order two. Use the first construction with \(l=3\), expressing \(Y\)
+as \(J(JY)\), where \(J\) negates the first coordinate and exchanges
+the other two. Both factors are involutions of fixed dimension one.
+For these four circles \eqref{dimension} gives a lower bound \(6-3=3\).
+Each additional identity circle contributes zero net change to the
+dimension formula.
+\end{proof}
+
+\section{A full set of peripheral characters}\label{sec:regular}
+
+The purpose of this section is to produce a representation \(Q\) of \(G\)
+whose restriction to every peripheral group \(E\) is \(\R[E/7E]\).
+We also need control of the subspace on which the fiber acts trivially.
+We make that choice first.
+
+\subsection{A real companion to the holonomy}
+Let \(j:\Gamma\to\PSL_2(\R)\) be the holonomy of the complete
+finite-area hyperbolic orbifold obtained by replacing the boundary
+circles by cusps. Its pullback to the free group \(\Pi\) lifts to
+\(F:\Pi\to\SL_2(\R)\). Choose signs on the free generators so that
+each cone generator has trace \(2\cos(\pi/\alpha_j)\) and all but the
+last cusp have trace two. Write \(2\epsilon_i=\tr F_{c_i}\).
+
+\begin{lemma}\label[lemma]{companion}
+There is a representation \(D:\Pi\to\SL_2(\R)\) for which
+\[
+ \tr D_{x_j}=\tr F_{x_j},\qquad
+ \operatorname{spec}D_{c_i}=\{\epsilon_i\zeta^{a_i'},
+                                \epsilon_i\zeta^{-a_i'}\},
+ \qquad a_i'\in\{1,3\}.
+\]
+Consequently \(U=F\otimes D\) and \(Q_0=\Sym^6 D\) descend to real
+representations of \(\Gamma\). The representation \(U\) is projectively faithful.
+At a cusp the complexification of \(U\) has two blocks
+\(\zeta^{\pm a_i'}J_2(1)\), and \(Q_0\) has each seventh root once.
+\end{lemma}
+
+\begin{proof}
+Set \(a_i'=1\) except possibly at the last cusp. We need real matrices
+of prescribed elliptic traces whose product can be canceled by the
+handle commutators. For two rotations of angles \(\theta,\phi\in(0,\pi)\)
+we can realize all product traces in
+\begin{equation}\label{rot}
+ (-\infty,2\cos(\theta+\phi)]\ \cup\
+              [2\cos(\theta-\phi),\infty).
+\end{equation}
+Indeed conjugate the second rotation by \(\diag(t,t^{-1})\) and allow
+either sign for its angle. The product trace is
+\(2\cos\theta\cos\phi\pm(t^2+t^{-2})\sin\theta\sin\phi\).
+
+Suppose first that \(g=0\) and \(n=3\). When neither of the first two
+circles is a cone of order two, both angles are at most \(\pi/3\).
+The first interval in \eqref{rot} contains every number at most \(-1\).
+For the last trace choose \(a_b'=1\) if \(\epsilon_b=-1\), and
+\(a_b'=3\) otherwise. In either case the trace is at most \(-1\).
+If one angle is \(\pi/2\), the other is at most \(\pi/3\), since
+the disk with two order-two cones has Euler characteristic zero.
+Both signs of every trace of absolute value at least \(\sqrt3\)
+are available. Now \(a_b'=3\) works since
+\(2\cos(\pi/7)>\sqrt3\). In each case take the last matrix to be the
+inverse product.
+
+For \(g=0\) and \(n\ge4\), make the product of the first \(n-2\)
+matrices hyperbolic. The first pair can be treated by \eqref{rot}.
+Given a hyperbolic partial product, diagonalize it over \(\R\). The
+trace after multiplying by
+\[
+                 \mat{a}{1}{a(s-a)-1}{s-a}
+\]
+is a nonconstant affine function of \(a\), for any prescribed trace
+\(s\) of the new factor. The final two matrices can have product of
+the required hyperbolic trace by \eqref{rot}. A simultaneous real
+conjugation gives the required inverse product.
+
+For \(g>0\) choose all circle matrices to be rotations about the same
+point. Choosing the sign of the last angle makes the product strictly
+elliptic, since the two choices differ by an angle outside \(\pi\Z\).
+Every such matrix is a commutator in \(\SL_2(\R)\). In fact
+\[
+ \tr\left[\diag(2,1/2),\mat{1}{1}{u}{1+u}\right]=2-\tfrac94u .
+\]
+Strictly elliptic matrices of the same trace are conjugate by
+\(\GL_2(\R)\). Conjugate both factors of the commutator, and set the
+remaining handles equal to the identity.
+
+On each cone, \(F_{x_j}^{\alpha_j}=D_{x_j}^{\alpha_j}=-I\),
+since both matrices have eigenvalues \(\exp(\pm\pi i/\alpha_j)\).
+This proves descent. If a tensor product of two invertible matrices
+is scalar, each factor is scalar, so projective faithfulness follows
+from \(j\). The assertions at the cusps follow from the weights
+\(6,4,2,0,-2,-4,-6\) of the sixth symmetric power and
+\(\epsilon_i^2=1\).
+\end{proof}
+
+\subsection{Interpolation with a repeated root}
+In a nontrivial fiber character, one cannot always assign a cone of
+order seven all seven roots of its scalar power while keeping determinant
+one. We accommodate one repeated eigenvalue by replacing the rank-one
+perturbation of \eqref{rankone} by a rank-two perturbation.
+
+\begin{lemma}\label[lemma]{interpolation}
+Let \(D_*=\diag(d_0,d_0,d_1,\ldots,d_5)\) have determinant one,
+with the six displayed values distinct and nonzero. If
+\(\lambda^7r^2=1\) and \(r\ne1\), there is a rank-two idempotent
+\(P_*\) over \(\C\) for which
+\[
+       \det\big(tI-\lambda(I+(r-1)P_*)D_*\big)=t^7-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(P_*=AB\) with \(A\) of size \(7\times2\), \(B\) of size
+\(2\times7\), and \(BA=I_2\). For the six eigenspaces put
+\(M_i=B_i A_i\), taking the corresponding groups of columns of \(B\)
+and rows of \(A\). Choose
+\[
+ M_i=\binom{a_i}{b_i}e_1^t\ (1\le i\le4),\qquad
+ M_5=e_1e_2^t,\qquad M_0=I_2-\sum_{i=1}^5M_i .
+\]
+The five factorizations for \(1\le i\le5\) use one coordinate each. The double
+eigenspace allows \(B_0=M_0,\ A_0=I_2\). Thus \(BA=I_2\) for all
+values of the eight parameters.
+
+Put \(x_i=\lambda d_i,\ h_i=(t-rx_i)/(t-x_i)\) and
+\(L=\prod_{i=1}^4(t-x_i)\). By the matrix determinant lemma the
+characteristic polynomial is
+\[
+ (t-x_0)^2(t-x_5)L\,\det\left(\sum_{i=0}^5 h_i M_i\right).
+\]
+Indeed the small determinant is that of
+\(I_2-(r-1)B\lambda D_*(tI-\lambda D_*)^{-1}A\).
+Expanding it gives
+\[
+ h_0^2+h_0\sum_{i=1}^4a_i(h_i-h_0)
+          -(h_5-h_0)\sum_{i=1}^4b_i(h_i-h_0).
+\]
+The differences satisfy
+\(
+ h_i-h_0=(1-r)(x_i-x_0)t/((t-x_i)(t-x_0)).
+\)
+The four polynomials \(L/(t-x_i)\), \(1\le i\le4\), span the
+polynomials of degree at most three. With \(H=(t-rx_0)(t-x_5)\),
+the possible changes to the characteristic polynomial therefore span
+\[
+          tH\C[t]_{\le3}+t^2\C[t]_{\le3}=t\C[t]_{\le5}.
+\]
+For the equality, given \(R\) of degree at most five, choose a cubic
+\(P\) with constant term \(R(0)/H(0)\) and cubic coefficient equal
+to the coefficient of \(t^5\) in \(R\). Then \((R-HP)/t\) has degree
+at most three. The leading and constant coefficients are already
+\(1,-1\) by the determinant hypothesis. This proves the lemma.
+\end{proof}
+
+\subsection{Realizing all fiber characters}
+\begin{proposition}\label[proposition]{regular}
+There is a real representation \(Q\) of \(G\) of dimension \(49\)
+whose restriction to each boundary group \(E\) is the regular module
+of \(E/7E\), and whose \(z\)-fixed subspace is \(Q_0\) of
+\cref{companion}.
+\end{proposition}
+
+\begin{proof}
+We construct complex modules \(Q_k\) of dimension seven for
+\(k=1,2,3\) with \(z=\zeta^k I\) and characteristic polynomial
+\(t^7-1\) on each \(c_i\). Use their conjugates for \(-k\).
+Together with \(Q_0\) these give a real module with the asserted
+restriction, since the two commuting boundary matrices are semisimple
+and every joint character occurs once.
+
+If \(g>0\) or \(b\ge2\), represent a cone by
+\(\diag(s,s,s,s,s,s,s^{-6})\), where \(s^{\alpha_j}=\zeta^{ka_j}\).
+This has determinant one and the correct power. For \(g>0\) take
+each boundary matrix diagonal with the seven required eigenvalues.
+The diagonal correction to the product has determinant one. It is a
+commutator \([H,P]\) for \(P\) a seven-cycle permutation matrix and
+\(H\) diagonal, by solving successively for the ratios of neighboring
+entries. For genus zero use the same diagonal assignment on all
+boundary circles except the last two. If the remaining product
+required on those circles is \(D_1\), assign \(D_1P,P^{-1}\) there.
+Both have the required characteristic polynomial because the product
+of the seven weights around the cycle is one.
+
+We are left with a disk with \(m\ge2\) cones. If every \(\alpha_j\)
+is prime to seven, twist \(Q_0\) by the character sending \(z\) to
+\(\zeta^k\), \(x_j\) to \(\zeta^{ka_j/\alpha_j}\), with division
+modulo seven, and \(c\) to the value forced by \eqref{presentation}.
+The twist merely permutes the boundary eigenvalues.
+
+Suppose now that some cone order is divisible by seven. We separate
+the cones into two nonempty collections. The first will have product
+\(D_*\) as in \cref{interpolation}, and the second will have product
+\(\lambda(I+(r-1)P_*)\). We describe the choices explicitly.
+
+\smallskip
+\noindent\emph{First collection.}
+If the orders are not all seven, select one cone of order \(\alpha\)
+divisible by seven so that some other cone has order different from
+seven. This is possible even if there is just one order different
+from seven, by selecting one of the other cones in that case.
+Write \(a\) for its Seifert exponent. We need \(D_*^\alpha=\zeta^{ka}I\).
+
+If \(\alpha=7\), the product of all seven roots is
+\(\zeta^{ka}\ne1\). Omit one root and repeat the root obtained from it
+by multiplication by \(\zeta^{-ka}\). This gives determinant one and
+the required multiplicities. If \(\alpha>7\), label the roots by a
+fixed root times successive powers of a primitive \(\alpha\)-th root
+of unity. Use index zero twice and five distinct indices from
+\(1,\ldots,\alpha-1\). Their sums realize all integers from \(15\) to
+\(5\alpha-15\), by increasing the indices from the rightmost to the
+leftmost, one unit at a time. This interval meets every residue class
+modulo \(\alpha\). The seventh power of the fixed root is an
+\(\alpha\)-th root of unity, so we can obtain determinant one.
+
+If all orders are seven, separate the cones into two nonempty
+collections with both exponent sums nonzero modulo seven. Indeed, if
+every singleton has complement of sum zero, all exponents are the
+same nonzero residue \(a\) and \(m\equiv1\bmod7\). Take two cones
+for the first collection, giving sums \(2a,-a\). Construct \(D_*\)
+using the sum of the first collection in place of \(a\).
+Use scalar seventh roots of the prescribed powers for all but one
+cone of this collection, and divide \(D_*\) by the product of these
+scalars for the remaining cone. Only the product of this collection
+needs determinant one.
+
+\smallskip
+\noindent\emph{Second collection.}
+For each remaining cone choose \(t_j^{\alpha_j}=\zeta^{4ka_j}\)
+and put
+\[
+ Y_j=t_j^2\big(I+(t_j^{-7}-1)P_*\big),\qquad
+       \lambda=\prod_j t_j^2,\qquad r=\prod_j t_j^{-7}.
+\]
+On \(\ker P_*\) and \(\im P_*\), of dimensions five and two,
+the actions are by \(t_j^2\) and \(t_j^{-5}\), respectively.
+The two scalars coincide if \(t_j^7=1\), a possibility that
+does not affect the calculation.
+Since \(8\equiv-20\equiv1\bmod7\), the prescribed powers hold, and
+\(\det Y_j=1\). We have \(\lambda^7r^2=1\). If any of these orders
+differs from seven, varying that root allows \(r\ne1\), since its
+order parameter \(\alpha_j\ge2\) does not divide seven. If all orders
+in the original list are seven, the second exponent sum ensures
+\(r\ne1\).
+
+Now choose \(P_*\) by \cref{interpolation}. The \(Y_j\) commute.
+After moving the scalar factors and cyclically permuting, the product
+of the cone matrices is conjugate to the matrix of that lemma.
+The boundary matrix is its inverse times \(\zeta^{kh}\), and thus
+has the full set of seventh roots as its spectrum. This finishes the
+last case.
+\end{proof}
+
+
+\section{The vertex representation and the topological reduction}\label{sec:assemble}
+
+\subsection{Real peripheral modules}
+Fix an end \(i\) of a piece \(v\), and write the other fiber as
+\(z_w=c_i^{p_i}z_v^{q_i}\). Let \(r_i=-q_i/p_i\), using zero on
+unpaired boundaries. Take \(P=P(1,\mathbf r)\) from \cref{five}
+and write \(P_{\R}\) for its underlying real representation, of
+dimension ten. Define a real representation of the original vertex group by
+\begin{equation}\label{vertex}
+                   \cL=(U\oplus P_{\R})\otimes_{\R} Q .
+\end{equation}
+It has dimension \(14\cdot49=686\). If \(\cL(g)=I\), then \(U(g)\)
+is scalar, so \(g=z^n\) by \cref{companion}. Now \(U(g)=I\), whence
+\(Q(g)=I\) and \(P(g)=I\). Since \(P(z^n)=T(n)\), we have \(n=0\).
+
+Here is the reason for using the regular module of the entire boundary
+lattice. Over \(\C\), let \(L_\chi\) be the simultaneous generalized
+character spaces of \(L=U\oplus P_{\R}\) on \(E\). All characters
+belong to \(\cT_E\). In the total character \(\theta\), the tensor
+product has space
+\[
+             \bigoplus_{\chi\in\cT_E}
+                        L_\chi\otimes Q_{\theta\chi^{-1}} .
+\]
+Each second factor is a line. After removing \(\theta\) the resulting
+unipotent module is therefore the sum of the unipotent parts of
+\emph{all} \(L_\chi\). By \cref{companion} the geometric summand gives
+two chains with parameter \(s\) on \(c_i^s z_v^t\). The complexification
+of \(P_{\R}\) is \(P\oplus\overline P\). By \eqref{normal} it contributes
+two chains with parameter \(t+r_i s\), and six trivial dimensions.
+In the dual fiber coordinates these parameters are \(p_i\lambda_w\)
+and \(\lambda_v\). Rescale each geometric chain to use the logarithm
+of \(z_w\) on its unipotent part. This gives \eqref{standard}. The
+trivial-character part is real and its chains may be chosen over \(\R\).
+In particular, after removing the common character \(\theta\), the
+two descriptions of the same fourteen-dimensional space are
+\[
+ \begin{array}{c|ccc}
+   & J(\lambda_v)^{\oplus 2}&J(\lambda_w)^{\oplus 2}&\one^{\oplus 6}\\ \hline
+   \text{end at }v & \text{auxiliary} & \text{geometric}& \text{auxiliary}\\
+   \text{end at }w & \text{geometric} & \text{auxiliary}& \text{auxiliary}
+ \end{array}
+\]
+Here the last column records the middle spaces of the two copies of
+the translation module. The shear in \cref{combine} uses only the first
+two columns and only for \(\theta=1\).
+
+\subsection{The transition matrices}
+We verify the marking required in \cref{combine}. On the geometric
+summand the fiber acts trivially in \(U\), so the trivial-character
+part is contained in \(U\otimes Q_0\). Work temporarily over \(\C\).
+For each cusp let \(\ell_i\) span the unique eigenline
+of \(F_{c_i}\), with eigenvalue \(\epsilon_i\). Choose eigenvectors \(d_i^+,d_i^-\) of \(D_{c_i}\),
+with dual basis \(\delta_i^+,\delta_i^-\). The two lines in
+\(D\otimes\Sym^6D\) that cancel the sign of \(F_{c_i}\) are
+\[
+        d_i^\sigma\otimes(d_i^\sigma)^6,\qquad \sigma\in\{+,-\}.
+\]
+Indeed the sums of a weight \(\pm1\) with a weight of \(\Sym^6\)
+are odd and the only multiples of seven among them are \(\pm7\),
+each occurring once. The corresponding dual functionals are
+\(\delta_i^\sigma\otimes(\delta_i^\sigma)^6\).
+On the first factor the chain operator is
+\(p_i(\epsilon_i F_{c_i}-I)\). Its first vector is proportional to
+\(\ell_i\), and its last-coordinate row is proportional to
+\(\det(\ell_i,\cdot)\).
+
+For a vertex element \(g\), choose a lift \(\gamma\in\Pi\) of its
+base projection. Up to multiplication on the two sides by nonsingular
+diagonal matrices, the geometric matrix of \cref{combine} is
+\begin{equation}\label{detection}
+ \det(\ell_i,F_\gamma\ell_j)
+ \left((\delta_i^\sigma D_\gamma d_j^\tau)^7\right)_{\sigma,\tau=\pm}.
+\end{equation}
+The expression uses the same lift in both factors, and the tensor
+product descends to the base. The matrix inside the entrywise seventh
+power is invertible, so the displayed matrix factor is nonzero.
+Different cusps lie in distinct orbits of parabolic fixed points.
+The stabilizer of a chosen lift is the full peripheral cyclic subgroup,
+whose inverse image in \(G\) is \(P_i\). Hence the first factor vanishes
+exactly for \(i=j,\ g\in P_i\).
+
+The nonvanishing just proved is independent of the choice of real
+chain bases. More explicitly, the first vectors span the image of the
+nilpotent operator on the two geometric chains, and the rows span the
+annihilator of that image in the dual of those chains. Both spaces
+are defined over \(\R\). A zero real pairing matrix would remain zero
+after complexification. For the auxiliary chains the corresponding
+columns lie in the realification of the fixed first line of \(P\)
+tensored with \(Q\), and the rows have first factor in the realification
+of the fixed last-coordinate row. This follows from the unitriangular
+changes of basis in \cref{translate}, which fix both. Their pairing
+through any vertex element is zero, even with distinct ends.
+Mixed pairings vanish by the global direct sum in \eqref{vertex}.
+This proves all the assertions required by \cref{combine}, and hence
+the bound \(686\) in \cref{main}. For a graph with a single vertex
+and no edges, the faithful vertex representation alone suffices.
+
+\subsection{A single Seifert manifold}\label{sec:single}
+We include a uniform argument for the case of an empty splitting to
+avoid any dependence on the index of a surface subgroup of an orbifold
+group. We use the standard descriptions of Seifert fibrations and
+two-orbifolds in \cite[Sections~2--4, especially Theorem~2.3 and
+Lemma~3.2]{Scott}. Passing to the orientation cover of the
+base costs at most a factor of two and makes the fiber central. We can
+double a piece with boundary by the identity, preserving its Seifert
+fibration. Folding is a retraction, so it is enough to consider a closed
+orientable base orbifold.
+
+If the underlying surface has genus at least one, use the usual
+three-dimensional Heisenberg matrices. Map \(z\) to \(I+E_{13}\),
+each \(x_j\) to \(I+(a_j/\alpha_j)E_{13}\), and the first two handle
+generators to \(I+dE_{12},I+E_{23}\), with
+\(d=h-\sum a_j/\alpha_j\). The other handles act trivially. A direct
+sum with a faithful representation of the base group detects the
+whole group. The base is hyperbolic, with its three-dimensional
+holonomy, or a torus, with a translation representation.
+
+For a hyperbolic cone sphere remove disks about the cone points.
+The proof of \cref{translate} applies unchanged: the punctured
+surface still has boundary, and the only prescribed translations
+are the cone translations \(a_j/\alpha_j\), with \(k=1\).
+For \(s\ge1\) let \(W_s=\Sym^{2s}j\) for the uniformizing holonomy.
+This module is faithful and has no invariant vectors or covectors
+by Zariski density. An elliptic of order \(\alpha\) has fixed
+dimension \(1+2\lfloor s/\alpha\rfloor\), by counting the weights
+divisible by \(\alpha\) in \(-s,\ldots,s\). For at least four cones
+take \(s=1\) in \eqref{dimension}. For a triple with ordered
+multiplicities, the possibilities dominate one of
+\((2,3,7),(2,4,5),(3,3,4)\) coordinatewise. Take respectively
+\(s=5,3,5\). In each case \(\dim\Hp(W_s)\ge2\), so dimension at
+most thirteen suffices.
+
+For a Euclidean base take the preimage of the translation lattice,
+of index at most six, and apply the torus argument. For a spherical
+base the rotation group has a cyclic subgroup of index at most twelve
+by the classification of finite rotation groups. Bad orientable
+two-orbifolds have cyclic orbifold group. In either case the preimage of
+the cyclic group is abelian, generated by a lift and the central fiber.
+A two-generator finitely generated abelian group embeds in
+\((\C^\times)^2\), hence in \(\GL_4(\R)\). These bounds are all
+within \cref{main}, including the indices. Here and below we use that
+induction of a faithful representation from a subgroup of index \(d\)
+is faithful and multiplies dimension by \(d\). An element in the kernel
+must fix all cosets and act trivially on the identity coset summand.
+
+\subsection{Removing the exceptional pieces}
+Choose a Seifert splitting with the fewest cutting tori. If the splitting
+is nonempty, each piece has boundary. The only orientable pieces with
+nonnegative base Euler characteristic are a solid torus, a product
+\(T^2\times I\), and the orientable twisted interval bundle over a
+Klein bottle. See \cite[Section~4 and Appendices~B--D]{Neumann}
+for its two Seifert fibrations and the double-cover reduction.
+We give the version needed here, which allows self-gluings and
+requires no sign condition on fiber intersections. A solid torus cannot meet an incompressible
+cutting torus. A product can be suppressed unless it closes up into a
+torus bundle. Two twisted bundles joined to one another give a manifold
+double covered by a torus bundle. For a torus bundle use the embedding
+\[
+       \Z^2\rtimes_A\Z\longrightarrow \GL_4(\R),\qquad
+       (v,n)\longmapsto \mat{A^n}{v}{0}{1}\oplus (2^n).
+\]
+
+Suppose there is a piece with negative base Euler characteristic.
+Call these pieces ordinary. Two incident ordinary pieces have distinct
+fiber slopes, since a fiber-preserving gluing would reduce the number of
+cuts. The same argument applies to a self-gluing. Each remaining twisted
+bundle is a leaf. Write it as
+\[
+ \big((\R/\Z)^2\times[-1,1]\big)/
+       \big((x,y,t)\sim(x+1/2,-y,-t)\big).
+\]
+The product double cover identifies the two ends, in the original
+boundary coordinates, by a map with linear part \(A_*=\diag(1,-1)\).
+Both eigenlines are possible Seifert fiber slopes of the twisted bundle.
+The \(y\)-circles give base a M\"obius band, while the \(x\)-circles
+give a disk with two cone points of order two. By minimality the
+neighboring ordinary fiber is on neither eigenline. Here we use that a
+torus map matching fiber slopes can be isotoped to a fiber-preserving
+affine map.
+
+Take the base orientation character on every ordinary piece and the
+character of the product double cover on each twisted bundle. All are
+zero on the incident tori. Assigning zero to the stable letters thus
+gives a single homomorphism to \(\Z/2\). In the cover corresponding to
+its kernel, the ordinary pieces have orientable base and oriented fiber.
+Suppress each lifted product. The two resulting slopes have directions
+\(v,A_*v\), which are distinct by the eigenline observation. The
+previous ordinary gluings lift with degree one on each torus and retain
+distinct slopes. Applying the bound \(686\) and inducing back proves
+\cref{main}.
+
+
+\section{Sharpness for a unipotent boundary}\label{sec:sharp}
+
+We now return to the marked problem in \cref{sharp}. The underlying
+cohomology accounts for two different thresholds. For algebraic
+representations of the uniformizing \(\PSL_2\) the first useful
+symmetric power in the worst case has dimension eleven. Allowing an
+extension of two smaller systems lowers that dimension to six.
+
+\subsection{From two short chains to one long chain}
+For \(W_s=\Sym^{2s}j\), \(s\ge1\), the fixed dimension at each cusp
+is one. The non-elementary holonomy is Zariski dense in
+\(\PSL_2\), so each \(W_s\) is absolutely irreducible and has no
+invariant vectors or covectors. Thus
+\begin{equation}\label{symdim}
+ \dim\Hp(W_s)=(2g-2+m+b)(2s+1)-b-
+                       \sum_j(1+2\lfloor s/\alpha_j\rfloor).
+\end{equation}
+In particular \(s=5\) works uniformly. For positive genus the
+right side is at least ten. For a sphere with at least three boundary
+components it is at least eight, and for two boundary components
+there is at least one cone, giving at least four. For a disk with
+at least three cones the bound is six. With two cones their orders
+dominate \(2,3\), giving at least \(11-5-3-1=2\).
+For the disk with orders \(2,3\), formula \eqref{symdim} becomes
+\[
+              2(s-1-\lfloor s/2\rfloor-\lfloor s/3\rfloor).
+\]
+It vanishes for \(1\le s\le4\). The first nonzero case is the familiar
+two-dimensional space of cuspidal classes for the modular group
+with coefficients in \(\Sym^{10}\), for which Brown gives an explicit
+rational basis \cite[Section~8.2]{Brown}. Complete reducibility and
+the classification of finite-dimensional \(\mathfrak{sl}_2\)-modules
+show that adjoining smaller algebraic summands cannot help. Indeed the
+trivial module also has zero parabolic cohomology on the three-holed
+sphere, and the kernel defining \(\Hp\) commutes with direct sums.
+
+Set \(W=W_1\), with matrices \(P_g\), and give \(\End_0(W)\) the
+conjugation action. Its dual has no fixed vector by the trace pairing
+and absolute irreducibility of \(W\). Hence restriction of
+\(H^1(S;\End_0(W))\) to the boundary is surjective. Prescribe zero
+on the cone circles. At each cusp use a basis with
+\(P_c=I+E_{12}+E_{23}\) and prescribe the class of \(E_{31}\) in the
+coinvariants. Choose a cocycle \(u\) with these restrictions and set
+\[
+            B_g=\mat{P_g}{u(g)P_g}{0}{P_g}.
+\]
+This is a representation. A local coboundary change amounts to
+conjugating by an upper block unitriangular matrix. Thus the cone
+matrices are conjugate to two copies of \(P_x\), giving descent to
+\(\Gamma\). At each cusp we can take the upper right block to be
+\(E_{31}P_c\). Writing \(M=P_c-I\), we have
+\[
+          (B_c-I)^5=\mat{0}{M^2E_{31}P_c M^2}{0}{0}
+                    =\mat{0}{E_{13}}{0}{0},\qquad (B_c-I)^6=0.
+\]
+In particular the middle module \(V\) is a nonsplit self-extension
+of \(W\). Both \(V\) and \(V^*\) have zero invariant space. Since
+each cone has fixed dimension two and each cusp fixed dimension one,
+\[
+        \dim\Hp(V)=12g-12+4m+5b=2\dim\Hp(W)+b>0.
+\]
+Apply \cref{translate} with \(k=1\). The middle module is faithful on
+the base because its submodule \(W\) is. The fiber translation detects
+the kernel of projection to the base, proving the existence assertion of
+\cref{sharp}. For the modular group the parabolic space here is a line.
+The pairing used in the translation lemma is with the \emph{dual}
+module, so this causes no degeneracy.
+
+\subsection{Relative splitting for the modular group}
+The bound on Jordan length is independent of dimension.
+Deloro \cite[Theorem~1]{Deloro} shows that if \((u-I)^5=0\) for
+every unipotent \(u\in\SL_2(\Z)\) acting on a rational module,
+then the module admits a filtration whose successive quotients are
+direct sums of symmetric powers of degrees at most four. We need a splitting statement for extensions that split on a
+parabolic subgroup. A direct averaging identity gives the required
+statement without assumptions on the composition factors.
+
+\begin{lemma}\label[lemma]{vanish}
+Let \(V\) be a finite-dimensional vector space over a field of
+characteristic zero with an action of
+\(\langle X,Y\mid X^2=Y^3=1\rangle\), with cusp \((XY)^{-1}\).
+If \((XY-I)^5=0\) on \(V\), then \(\Hp(V)=0\).
+\end{lemma}
+
+\begin{proof}
+A parabolic cocycle determines an extension of the trivial line by
+\(V\) with matrices \(\left(\begin{smallmatrix}B_g&a_g\\0&1\end{smallmatrix}\right)\).
+Work on this extension, writing \(X,Y\) for the operators, \(R=XY\),
+and \(\pi\) for the projection to the trivial line. Since the extension
+splits on the cusp, \((R-I)^5=0\) still holds and there is \(v\) with
+\(Rv=v,\ \pi(v)=1\). We construct a global invariant lift of 1.
+
+Put \(u_j=R^jXv,\ d_j=R^jXu_2\) for \(j\in\Z\), and set
+\[
+ A=u_1+u_{-1},\quad B=u_2+u_{-2},\quad
+ Q=d_{-1}+d_2,\quad H=d_{-2}+d_3.
+\]
+To find an \(X\)-fixed lift we apply \(I+X\) to the five vectors
+\(v,A,B,Q,H\). Their defects under \(R\) lie in the span of four
+differences. More precisely, with
+\[
+ \mathcal D=(u_1-u_0,\ u_2-u_{-1},\ d_2-d_0,\ d_3-d_{-1})
+\]
+as a row of vectors, we have
+\begin{equation}\label{avg}
+ (R-I)(I+X)(v,A,B,Q,H)=\mathcal D
+ \begin{pmatrix}
+ 1&-2&-10&30&430\\
+ 0&2&4&-20&-260\\
+ 0&0&1&3&35\\
+ 0&0&0&2&8
+ \end{pmatrix}.
+\end{equation}
+The matrix annihilates \((-268,136,-23,-4,1)^t\). Hence
+\[
+              e=(I+X)(-268v+136A-23B-4Q+H)
+\]
+is fixed by \(R,X\), and thus by \(Y\). Since \(\pi(e)=-96\), the
+vector \(-e/96\) splits the extension.
+
+For completeness we give the reductions for \eqref{avg}. We have
+\(XR^{\pm1}X=R^{\mp1}XR^{\mp1}\), since \((XR)^3=I\). Thus
+\[
+ \begin{gathered}
+ Xu_0=v,\quad Xu_{\pm1}=u_{\mp1},\quad Xu_2=d_0,\quad
+ Xu_{-2}=d_1,\quad Xd_0=u_2,\quad Xd_1=u_{-2}.
+ \end{gathered}
+\]
+Both sequences \(s=u,d\) satisfy
+\[
+ s_{j+5}=5s_{j+4}-10s_{j+3}+10s_{j+2}-5s_{j+1}+s_j .
+\]
+In particular
+\[
+ \begin{aligned}
+ Xd_{-1}&=RXu_3=5d_1+d_2-10u_0+10v-5u_2,\\
+ Xd_2&=R^{-1}Xu_{-3}=5d_0+d_{-1}-10u_0+10v-5u_{-2}.
+ \end{aligned}
+\]
+These identities give the first four columns. For the last one use
+\[
+ \begin{aligned}
+ (R-I)Xd_3&=X(R^{-1}Xd_2-d_3)\\
+   &=X(5d_{-1}+d_{-2}-10u_{-1}+10v-5u_{-3}-d_3).
+ \end{aligned}
+\]
+Substitute \(d_{-2}-d_3=-5d_2+10d_1-10d_0+5d_{-1}\) and the
+recurrence for \(u_{-3}\). This gives
+\[
+ (R-I)Xd_3=35u_{-2}+25u_{-1}-40u_0+40u_1-60u_2
+             -5d_{-1}-30d_0+25d_1+10d_2 .
+\]
+Using \(H=2d_3-5d_2+10d_1-10d_0+5d_{-1}\) gives the last
+column as stated. The identities require no independence of the
+vectors in \(\mathcal D\).
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{sharp}]
+Write \(x^2=z^a,\ y^3=z^{a'},\ xyc=z^h\).
+Suppose only that \(z\) acts by \(T(1)\) and, in the same basis,
+\(c\) acts by \(\diag(1,C,1)T(r)\) for a unipotent \(C\).
+The centralizer of \(N\) consists of upper block triangular matrices
+with identical first and last diagonal entries. These entries give a
+character \(\chi\) with \(\chi(z)=\chi(c)=1\). Since
+\(\chi(x)^2=\chi(y)^3=\chi(x)\chi(y)=1\), it is trivial. The middle
+action factors through the modular group. If \((C-I)^5=0\),
+\cref{vanish,translate} force \(r=h-a/2-a'/3\). In particular no
+representation of dimension at most seven realizes any other value.
+\end{proof}
+
+\subsection{Why the smallest marked module does not detect a crossing}
+Consider an eight-dimensional representation as in the preceding proof
+with \(r\ne h-a/2-a'/3\). Its middle module has one cusp block of
+size six. We claim that for any peripheral fixed row \(\phi\) and
+column \(x_0\),
+\begin{equation}\label{silent}
+                      \phi\rho(g)x_0=0\qquad(g\in G).
+\end{equation}
+It is enough to work over \(\C\). First, the middle module \(V\)
+must be reducible. Otherwise \eqref{dimension} applied to \(\End V\)
+bounds the sum of the three centralizer dimensions by \(36+2\).
+The determinants of \(X,Y\) are both one because their orders divide
+two and three and the product is unipotent. The multiplicity of
+\(-1\) in \(X\) is even. Thus the three dimensions are at least
+\(20,12,6\), respectively, and equality holds throughout. The
+multiplicity partitions at \(X,Y\) are \((4,2)\) and \((2,2,2)\).
+
+On \(\Sym^2 V\) the fixed dimensions of \(X,Y\) are then \(13,7\).
+The cusp fixes at least two vectors. Indeed for the first three vectors
+of a chain for \(\log C\), with \((\log C)v_i=v_{i-1}\) and \(v_0=0\),
+these are \(v_1^2\) and \(2v_1v_3-v_2^2\).
+Their total fixed dimension count exceeds \(21\), so \eqref{dimension}
+forces an invariant symmetric tensor in \(\Sym^2 V\) or its dual.
+Irreducibility gives a nondegenerate invariant symmetric form, taking
+the inverse if necessary. But \(L=\log C\) is skew-adjoint for this
+form, since \(\exp(tL)\) preserves it for all integers \(t\) and hence
+identically. For a cyclic vector \(v\), \(L^5v\) is orthogonal to
+\(v,Lv,\ldots,L^5v\), a contradiction.
+
+Every nonzero proper submodule \(V'\) now satisfies
+\(\ker(C-I)\subset V'\subset\im(C-I)\), by the single Jordan block.
+The fixed column has zero last coordinate and middle component in \(V'\).
+The fixed row has zero first coordinate and kills \(V'\). This proves
+\eqref{silent}. In contrast, the thirteen-dimensional construction with
+\(W_5\) has geometric pairing proportional to
+\(\det(\ell_i,F_\gamma\ell_j)^{10}\). A local unitriangular splitting
+only adds a first coordinate to the column and a last coordinate to
+the row. The difference between the two constructions is therefore
+visible in the precise matrix entry used in \cref{combine}.
+
+
+\section{A spectral obstruction in homology spheres}\label{sec:separation}
+
+\subsection{The gluing and its metric}
+Let \(a,b\ge2\) be coprime and put \(n=ab\). We describe the piece
+\(X=X(a,b)\) with its marking, keeping track of the cost of a
+triangulation for later use. Choose \(c,d\in\Z\) with \(ad-bc=1\).
+Start with a pair of pants times a circle, write \(q_1,q_2,\mu\) for
+the oriented boundary curves of a section, and \(f\) for the circle
+factor. Using additive notation on tori, fill along
+\[
+                       a q_1-cf,\qquad b q_2+df .
+\]
+This gives a Seifert space over the disk with cone orders \(a,b\).
+The unfilled torus has basis \(\mu,f\). In the group one has
+\[
+       \pi_1 X=\langle x,y\mid x^a=y^b\rangle,\quad f=x^a=y^b,\quad
+       q_1=x^c,\quad q_2=y^{-d},\quad \mu=y^d x^{-c}.
+\]
+Indeed the slope relations in the two peripheral lattices are
+primitive, giving the displayed generators \(x,y\) of the two cyclic
+quotients. Thus \(H_1(X;\Z)\) is infinite cyclic, generated by
+\([\mu]\), with \([f]=n[\mu]\). This is the usual torus knot exterior
+description. Filling along \(\mu\) gives a Seifert fibration over the
+sphere with two exceptional fibers, hence a union of two solid tori.
+It has trivial first homology, so is \(S^3\), and the filling core
+is a regular fiber on the Heegaard torus of multiplicities \(a,b\).
+Only the marked description above will be used.
+
+Take two copies and reverse the orientation of the second, retaining
+the markings. Set \(\lambda_i=f_i-n\mu_i\). Form \(M(a,b)\) by
+\begin{equation}\label{splice}
+ \mu_1=\mu_2,\qquad \lambda_1=\lambda_2+\mu_2,\qquad
+ \text{or equivalently}\qquad f_2=f_1-\mu_1,\quad f_1=f_2+\mu_2.
+\end{equation}
+The matrix has determinant one in the original markings, giving the
+required orientation reversal. The Mayer--Vietoris sequence kills
+both meridians, so this is an integral homology sphere.
+The two pieces, being nontrivial knot exteriors, are irreducible
+with incompressible boundary. Gluing along this boundary preserves
+irreducibility and the gluing torus is incompressible. Neither piece
+is a solid torus, a torus product or the twisted interval bundle over
+the Klein bottle: its group surjects onto the non-virtually-abelian
+group \(C_a*C_b\). The fiber slope is therefore unique on each side.
+The slopes in \eqref{splice} intersect once, so this is precisely the
+JSJ torus by \cite[Theorem~1.5.2 and Proposition~1.6.2]{AFW}.
+In particular \(f_1,f_2\) have infinite order. The construction in
+\cref{main} gives \(m_{\R}(\pi_1 M(a,b))\le686\).
+
+\begin{lemma}\label[lemma]{metric}
+The manifold \(M(a,b)\) admits a smooth metric of nonpositive
+sectional curvature.
+\end{lemma}
+
+\begin{proof}
+Write \(m_1=f_1-\mu_1,\ m_2=f_2+\mu_2\), so the gluing interchanges
+the \(m\)- and \(f\)-directions. Put
+\[
+  \delta_1=1-1/n,\quad \delta_2=1+1/n,\quad
+  L_i=\delta_i^{-1/2},\quad
+  h_i=\sqrt{L_{3-i}^2-\delta_i^2 L_i^2}.
+\]
+Both radicands are positive since \(\delta_1\delta_2<1\).
+
+Give the base of the \(i\)-th piece a nonpositively curved metric
+with geodesic boundary of length \(h_i\) and a flat product collar.
+Start with a hyperbolic disk with two cones and geodesic boundary,
+obtained by doubling a quadrilateral with angles
+\(\pi/a,\pi/b,\pi/2,\pi/2\) along the three sides other than the
+side joining the right angles. In a collar replace the derivative of
+the warping function \(\cosh t\) by \(\chi(t)\sinh t\), where \(t\)
+is inward distance and \(\chi\) increases smoothly from zero to one,
+constant near the endpoints. Integrating back from the interior edge
+gives a positive convex function, constant near the boundary. Rescale.
+
+Use the product of the orbifold universal cover of this base with
+\(\R\). Let \(\pi_1 X_i\) act by the base action and by translation
+through the real character \(\mu_i\mapsto L_i/n\). The kernel of the
+base action translates by \(L_i\Z\). Over a cone of order \(a\) or
+\(b\) its stabilizer downstairs lifts to a cyclic group acting by
+translations of step \(L_i/a\) or \(L_i/b\), respectively. The action
+is therefore free and proper. This gives precisely the marked piece:
+over the pair of pants the bundle is trivial, and the indicated lifts of
+\(q_1,q_2,\mu\) are represented by a section. Indeed, their differences
+from the boundary classes of any section are integral multiples of
+\(f\) whose coefficients sum to zero, by the product relation and the
+infinite order of \(f\). A map from the pair of pants to the circle
+with these boundary degrees changes the section as required.
+In this marking the meridians of the two filled tori are exactly the
+two primitive slopes above, as is seen by taking the cone powers.
+
+On the flat boundary the vectors for \(m_i,f_i\) are
+\((\pm h_i,\delta_i L_i)\) and \((0,L_i)\). Their lengths are
+\(L_{3-i},L_i\), and their inner product is one. The Gram matrices
+match under the interchange, so the affine gluing is an isometry.
+The product collars give a smooth metric across the seam.
+\end{proof}
+
+\subsection{A random walk on joint eigenspaces}
+For simple graphs the next estimate is the normalized spectral gap
+bound in Kurasov \cite[Theorem~24.13, (24.56)]{Kurasov}, since the
+normalized Laplacian is similar to \(I-P\). We give the Euler circuit
+proof allowing parallel edges. This matters here because an eigenspace
+of dimension \(w\) contributes \(w\) edges.
+
+\begin{lemma}\label[lemma]{walk}
+Let \(P\) be the transition matrix of simple random walk on a
+connected loopless undirected multigraph with \(D\ge1\) edges,
+counting multiplicity. Every eigenvalue \(\eta\ne1\) satisfies
+\(\eta\le\cos(\pi/D)\).
+\end{lemma}
+
+\begin{proof}
+Take a real eigenfunction \(u\) for \(\eta\), orthogonal to constants
+in the degree measure. Replace each edge by its two opposite arcs
+and take an Euler circuit. The values \(v_0,\ldots,v_{2D-1}\) of
+\(u\) along this circuit have sum zero, since each vertex occurs
+as a departure point as many times as its degree. With cyclic indices,
+\[
+ \frac{\sum_j v_jv_{j+1}}{\sum_j v_j^2}
+   =\frac{\sum_x\deg(x)u(x)(Pu)(x)}{\sum_x\deg(x)u(x)^2}=\eta .
+\]
+The Fourier modes on \(\Z/(2D)\) diagonalize the average of the two
+shifts with eigenvalues \(\cos(\pi k/D)\). The constant mode is
+absent, which proves the estimate.
+\end{proof}
+
+\begin{proposition}\label[proposition]{spectral}
+Put \(D(n)=\pi/\arcsin(1/n)\). In any representation of
+\(\pi_1 M(a,b)\) of dimension less than \(D(n)\) over any field,
+both \(f_1,f_2\) are quasi-unipotent.
+\end{proposition}
+
+\begin{proof}
+Pass to an algebraic closure. The commuting fiber matrices admit
+simultaneous generalized eigenspaces of dimensions \(w_{ij}\), with
+distinct eigenvalues \(\alpha_i\) for \(f_1\) indexing the rows and
+\(\beta_j\) for \(f_2\) indexing the columns. Put
+\(r_i=\sum_j w_{ij}\) and \(s_j=\sum_i w_{ij}\).
+The whole \(i\)-th row is invariant under the first piece group since
+\(f_1\) is central in it. The determinant on this row is a character.
+In \(H_1(X_1;\Z)\) one has \((n-1)[f_1]=n[f_2]\), and in the
+second piece \((n+1)[f_2]=n[f_1]\). Taking row and column determinants
+as in \cite[proof of Theorem~3.2]{DoubaCurves} gives
+\[
+ \alpha_i^{(n-1)r_i}=\prod_j\beta_j^{nw_{ij}},\qquad
+ \beta_j^{(n+1)s_j}=\prod_i\alpha_i^{nw_{ij}} .
+\]
+If one of the eigenvalues has infinite order, their finitely generated
+multiplicative group admits a nonzero homomorphism to \(\Z\).
+Writing \(X_i,Y_j\) for the respective images gives
+\begin{equation}\label{spectraleq}
+ \frac1{r_i}\sum_jw_{ij}Y_j=(1-1/n)X_i,\qquad
+ \frac1{s_j}\sum_iw_{ij}X_i=(1+1/n)Y_j .
+\end{equation}
+Make a bipartite multigraph with these rows and columns as vertices
+and \(w_{ij}\) edges between \(i\) and \(j\). The function with values
+\[
+            \sqrt{n-1}\,X_i,\qquad \sqrt{n+1}\,Y_j
+\]
+is a random walk eigenfunction with eigenvalue
+\(\sqrt{1-n^{-2}}\). On a component where it is nonzero,
+\cref{walk} shows that the number of edges is at least
+\(\pi/\arccos\sqrt{1-n^{-2}}=D(n)\). But the number of edges in the
+entire graph is the dimension. This contradiction proves that all
+eigenvalues are roots of unity, as required.
+\end{proof}
+
+\subsection{Faithful representations and fibered covers}
+A quasi-unipotent matrix has finite order in positive characteristic
+by taking a sufficiently large power of the characteristic after
+killing the eigenvalues. A quasi-unipotent unitary matrix has finite
+order by diagonalization. Thus \cref{spectral} gives both representation
+bounds of \cref{separation}.
+
+These dimensions are finite. By \cref{metric} and the Cartan--Hadamard
+theorem, \(M(a,b)\) is aspherical. By Liu \cite[Theorem~1.1]{Liu},
+the group
+virtually embeds in a finitely generated right-angled Artin group.
+By Davis and Januszkiewicz \cite[p.~230]{DJ} such an Artin group embeds
+in a right-angled Coxeter group. The faithful geometric representation
+of the latter is integral, since the off-diagonal entries of its
+standard bilinear form are zero or \(-1\). The right-angled Artin group is also linear in every prime
+characteristic \(\ell\). Start with the embeddings of the cyclic vertex groups using the
+indeterminate in \(\F_\ell(t)^\times\), apply the graph product
+theorem of Berlai and de la Nuez \cite[Theorem~A]{Berlai},
+and pass to a fraction field. Induction gives the assertions for the
+original group. For the unitary case use Douba
+\cite[Corollary~1.4(i)--(ii) in the author's version]{DoubaProper}, which gives an embedding into a
+compact Lie group for these closed aspherical nonpositively curved
+three-manifolds. Compact Lie groups have faithful finite-dimensional
+unitary representations.
+
+Let \(\widehat M\) be a connected cover of degree \(d<D(n)\).
+Every closed lift of a power of a regular fiber is torsion in
+\(H_1(\widehat M;\Z)\). Otherwise a character of
+\(\pi_1\widehat M\) into the unit circle takes that lift to an element
+of infinite order. In the induced \(d\)-dimensional representation,
+the corresponding power of the fiber preserves a coset line and acts
+on it by this scalar, contradicting \cref{spectral}.
+
+Suppose the cover fibers over the circle with connected fiber.
+The base group \(C_a*C_b\) of each piece has a nonabelian free
+subgroup of finite index: the kernel of the map to \(C_a\times C_b\)
+acts freely on the Bass--Serre tree and has rank \((a-1)(b-1)\ge2\).
+Free generators can be lifted to the piece group, and intersecting
+with the covering subgroup preserves a nonabelian free subgroup.
+Thus the closed orientable surface fiber must have genus at least
+two, since sphere and torus bundles have virtually solvable groups.
+If the fibration character kills a lifted Seifert fiber, it kills
+a copy of \(\Z^2\): in the lifted piece choose a commuting element
+with infinite-order base projection in the kernel of the character.
+For example take the commutator of two lifts of free generators of
+a nonabelian free subgroup in the base. This contradicts the absence
+of \(\Z^2\) in the surface kernel. Thus no such cover fibers.
+Existence of a finite fibered cover follows from Svetlov
+\cite[Theorem~A]{Svetlov}. Finally \(D(n)>3n\) for \(n\ge6\),
+since \(\arcsin x/x\) increases strictly on \((0,1)\) and takes
+the value \(\pi/3\) at \(1/2\). This proves \cref{separation}.
+
+
+\section{The field of definition}\label{sec:field}
+
+\subsection{The arithmetic cost of a cone}
+The obstruction of \cref{spectral} persists in characteristic zero
+even when unipotent elements are allowed. Write \(\mu_\infty\) for
+the group of roots of unity in an algebraic closure.
+
+\begin{lemma}\label[lemma]{arith}
+Let \(K\) have characteristic zero. If \(\pi_1 M(a,b)\) has a
+faithful representation over \(K\) of dimension \(d<D(ab)\), then
+\[
+               [K(\zeta_a):K]\le 3^{d/3},
+\]
+where \(\zeta_a\) is a primitive \(a\)-th root of unity. If \(a\) is
+a prime power, the right side can be replaced by \(d\).
+\end{lemma}
+
+\begin{proof}
+Use \(x^a=f_1\) in the first piece. By \cref{spectral} all
+eigenvalues of the matrix for \(x\) are roots of unity. Let \(h\)
+be the least common multiple of their orders. The matrix for \(x^h\)
+is unipotent, and is the unique unipotent \(a\)-th root of the matrix
+for \(f_1^h\), by the finite logarithm and exponential series.
+Thus \(x^h\) centralizes the first piece in the representation.
+Faithfulness implies that its projection is central in \(C_a*C_b\).
+The center of this free product is trivial and the projection of \(x\)
+has order \(a\), so \(a\mid h\).
+
+Take one eigenvalue \(\xi_j\) from each \(K\)-conjugacy class and put
+\(s_j=[K(\xi_j):K]\). Each \(K(\xi_j)\) contains all conjugates of
+\(\xi_j\), since they are powers of it. Their compositum contains a
+primitive \(h\)-th root of unity. Hence
+\[
+       [K(\zeta_a):K]\le\prod_j s_j\le 3^{\sum_j s_j/3}\le3^{d/3},
+\]
+using \(s\le3^{s/3}\) for every positive integer \(s\). If \(a\)
+is a prime power, one eigenvalue already has order divisible by \(a\).
+\end{proof}
+
+If \(m_K(\pi_1 M(a,b))\le d\) uniformly, fix \(a\) and choose \(b\)
+coprime to it and sufficiently large. The lemma bounds all the
+degrees \([K(\zeta_a):K]\) by \(3^{d/3}\). These extensions form a
+directed system, by taking common multiples, so
+\([K(\mu_\infty):K]\le3^{d/3}\). This proves necessity in
+\cref{fields} without any assumption on the transcendence degree.
+The use of homology spheres here ensures that the obstruction is
+already present for torsion-free groups with trivial abelianization.
+
+\subsection{Holonomy over the cyclotomic field}
+Write \(L=\Q(\mu_\infty)\subset\C\) and \(L^+=L\cap\R\).
+We need to choose the hyperbolic structures used above with some care.
+Arbitrary Fenchel--Nielsen parameters would introduce extra
+transcendental elements.
+
+\begin{lemma}\label[lemma]{pants}
+Let the base be an orientable surface of finite type without
+boundary, with finitely many cone points, all punctures regarded as
+cusps, and negative orbifold Euler characteristic.
+It admits a complete hyperbolic structure of finite area with
+holonomy in \(\PSL_2(L)\), up to conjugacy in \(\PSL_2(\C)\).
+\end{lemma}
+
+\begin{proof}
+Replace each disjoint pair of order-two cone points by a geodesic
+boundary circle, leaving at most one such cone point. This operation
+on the signature preserves orbifold Euler characteristic. The
+inverse geometric operation is to fold the circle by an
+orientation-reversing isometric involution. Away from the fixed points
+two half disks join to form a disk, and the two fixed points have angle
+\(\pi\). Cut the resulting surface into pants, counting cones and
+cusps as ends. Such a decomposition exists since the number of ends
+plus twice the genus is greater than two. No pair of pants has two
+order-two cones. Use length \(2\log 2\) on every geodesic cuff,
+including those to be folded. The existence of hyperbolic pants with
+these data follows by the generalized triangle construction
+\cite[Section~13.3]{Thurston}; cusps correspond to ideal vertices.
+In the case of a sphere with three ends and no geodesic cuff use
+the double of the hyperbolic triangle.
+
+Consider first pants with a geodesic cuff. Take lifts \(A,B\) of
+the first two boundary elements to \(\SL_2(\R)\), with \(A\) the
+geodesic element. The traces of \(A,B,AB\) lie in \(L^+\), since
+the eigenvalues, up to sign, are \(2,1/2\), roots of unity or \(1,1\).
+Take \(A=\diag(2,1/2)\). The diagonal entries of \(B\) are determined
+by the last two traces. Its off-diagonal entries are nonzero by
+non-elementarity. Positive diagonal conjugation makes the upper one
+\(1\) or \(-1\), and the determinant gives the other. This realizes
+the pants holonomy over \(L^+\) in the original orientation.
+
+Every cuff can now be diagonalized by a matrix in \(\SL_2(L^+)\):
+choose eigenvectors and scale one to make the determinant one.
+Match two oriented cuff elements as inverses, interchanging the
+eigenlines with
+\(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\)
+if necessary. This is an orientation-preserving plane isometry
+carrying the boundary axes with opposite orientations, hence glues
+the two half collars on opposite sides with some real twist.
+It provides either a conjugation along a tree edge or the stable
+letter for an additional gluing. For a fold, in the diagonal coordinate
+use the two half turns represented by \(J,J^{-1}A\). Both square to
+\(-I\) and their product is \(A\). The first reverses the axis and
+induces the required involution on the quotient circle. This realizes
+all the identifications over \(L^+\).
+
+For an isolated triangle with a cone, diagonalize its lift over
+\(\C\) with the two distinct eigenvalues in \(L\). The same trace
+calculation, setting the upper entry of the second matrix to one,
+puts the pair over \(L\). For three cusps one may use the generators
+\(\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\) and
+\(\left(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\right)\).
+These are the only cases without a geodesic cuff. In every case the
+assembled metric is complete with finite area, so its holonomy is
+faithful.
+\end{proof}
+
+\subsection{One parameter suffices}
+We show that the bound of \cref{main} holds over \(L(s)\) for one
+indeterminate \(s\). Use the holonomy in \cref{pants}. On the free
+group of a punctured base choose lifts as before. The companion
+\(D\) can now be constructed over \(L\) by a simpler argument than the
+real one. Use the traces in \cref{companion} with \(a_i'=1\) throughout.
+For genus zero start with a diagonal first matrix. As long as the
+current product is split with distinct eigenvalues, diagonalize it and
+use the matrix in the proof of \cref{companion} with variable upper
+left entry to prescribe the trace of the next product. For each \(2\le j\le n-2\), set the trace of the product of the
+first \(j\) matrices to \(5/2\), with eigenvalues \(2,1/2\).
+There is no such step if \(n=3\). Prescribe the trace of the
+last matrix for the product of the first \(n-1\), and take the inverse
+product for the last. For positive genus take all circle matrices
+diagonal. The inverse of their product is \(\diag(u,u^{-1})\) with
+\(u\) a root of unity, hence equals
+\([\diag(v,v^{-1}),J]\) with \(v^2=u\) in \(L\).
+
+The cohomological argument works over \(L\) by the same duality, or
+by solving the defining linear systems over \(L\). In
+\cref{five,interpolation,regular} only roots of unity and field
+operations are needed. Use two copies of \(P\) in place of \(P_{\R}\)
+and all seven \(Q_k\) over \(L\). The chain bases and the edge
+intertwiners can be chosen over \(L\), since the characters split.
+The calculation \eqref{detection} uses eigenvectors over \(L\) and is
+unchanged by the possible change of complex coordinates in
+\cref{pants}. Thus the nonzero transition matrices exist over \(L\).
+
+All vertex generator matrices, edge maps and chosen bases together
+use only finitely many entries, lying in a number field \(L_0\subset L\).
+In \cref{combine} choose \(t\in L\) of degree greater than three over
+\(L_0\), for instance a root of unity of sufficiently large prime order.
+Every transition polynomial has degree at most three with coefficients
+in \(L_0\), even though there are infinitely many vertex elements.
+Thus the same \(t\) works for every reduced word. Keep \(s\)
+indeterminate. This proves the asserted bound over \(L(s)\) for the
+pieces with boundary and their gluings. In the single Seifert case
+of \cref{sec:single} the same argument for the closed base uses
+\cref{pants} and the even symmetric powers. The abelian embeddings
+there can use roots of unity and multiplicatively independent positive
+rational primes. All other operations in the reduction are rational
+or induction.
+
+If \(K\) contains a transcendental element and
+\(e=[K(\mu_\infty):K]<\infty\), send \(s\) to such an element and
+embed \(L(s)\) into \(K(\mu_\infty)\), since \(L\) is algebraic over
+\(\Q\). Restriction of scalars gives the bound \(1372e\).
+This completes the proof of \cref{fields}. For algebraic extensions
+of \(\Q\), the necessity argument still applies. Specializing the final
+shear at an algebraic value would have to preserve infinitely many
+conditions of unbounded degree, and is not justified by this proof.
+
+\subsection{Triangulation complexity}
+Let \(\tau(M)\) be the minimum number of tetrahedra in a triangulation
+of \(M\). We conclude with a family in which the quantitative
+obstructions hold simultaneously.
+
+\begin{corollary}\label[corollary]{exponential}
+There is a sequence of closed nonpositively curved graph manifolds
+\(M_k\), each an integral homology sphere with one JSJ torus, with
+\(\tau(M_k)\to\infty\), such that the following quantities grow at
+least exponentially in \(\tau(M_k)\):
+\begin{enumerate}
+\item the least degree of a finite fibered cover,
+\item the least faithful unitary dimension and the least faithful
+dimension in every prime characteristic, uniformly in the prime,
+\item the least faithful dimension over each fixed finitely generated
+field of characteristic zero.
+\end{enumerate}
+All of them are finite, while \(m_{\R}(\pi_1M_k)\le686\).
+\end{corollary}
+
+\begin{proof}
+Consider the unimodular matrices
+\[
+ H_0=\mat{2}{1}{1}{1},\qquad
+ H_{k+1}=H_k\mat{1}{1}{0}{1}H_k^{-1}\mat{0}{-1}{1}{0}.
+\]
+If the first column of \(H_k\) is \((a,b)^t\), then
+\[
+               H_{k+1}=\mat{a^2}{ab-1}{ab+1}{b^2}.
+\]
+Thus \(a=2^{2^k}\) and \(a/2\le b<a\) (the latter inequality also
+follows from \(ab+1<a^2\)). For \(k\ge1\) put \(M_k=M(a,b)\).
+The word length of \(H_k\) in a fixed finite generating set is
+\(O(2^k)=O(\log a)\), by the recursion.
+
+Write the second column as \((c,d)^t\). The two filling slopes in
+the construction of \(X(a,b)\) are columns of \(H_k^t\), up to a
+sign change of a coordinate. Thus the boundary maps taking a meridian
+to these slopes can be written with \(O(\log a)\) letters as well,
+allowing a fixed interchange or reflection. Fix triangulations
+of the product piece and solid tori, and a common marked triangulation
+of the model torus. Each of the finitely many generator maps can be
+implemented by a triangulated torus cylinder with the two prescribed
+boundary markings, using a common subdivision between the ends.
+Concatenate these cylinders, with fixed collars for the initial
+markings. The last gluing \eqref{splice} has a fixed matrix in the
+\((\mu_i,f_i)\) bases. The construction uses \(O(\log a)\) tetrahedra,
+also after a bounded number of subdivisions to obtain a simplicial
+triangulation.
+
+The first two assertions follow from \(D(ab)>3ab\). For the last,
+let \(K_0\) be the algebraic closure of \(\Q\) in \(K\). This is a
+number field, since \(K\) is finite over a purely transcendental
+extension of \(\Q\). By \cref{arith}, using that \(a\) is a power of two,
+every faithful dimension is at least
+\[
+       \min\{D(ab),[K(\zeta_a):K]\}
+                         \ \ge\ \frac{a}{2[K_0:\Q]} .
+\]
+Indeed the cyclotomic extension is Galois and
+\([K(\zeta_a):K]=[\Q(\zeta_a):K\cap\Q(\zeta_a)]\).
+Finiteness follows from the integral representations above.
+Finally only finitely many manifolds have bounded \(\tau\), whereas
+the finite minimum fibered degrees tend to infinity. Hence
+\(\tau(M_k)\to\infty\).
+\end{proof}
+
+
+\par\medskip
+\noindent\textbf{Version and AI disclosure.}
+This signed edition retains the mathematical text of
+\href{https://hexagonmath.org/2612.04159v1}{Hexagon 2612.04159v1}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+The text was primarily generated with AI. Human verification is pending.
+
+\begin{thebibliography}{99}
+
+\bibitem{AFW}
+M.~Aschenbrenner, S.~Friedl and H.~Wilton,
+\emph{3-Manifold Groups}, EMS Series of Lectures in Mathematics,
+European Mathematical Society, Z\"urich (2015).
+\href{https://www.maths.gla.ac.uk/~mpowell/Aschenbrenner-Friedl-Wilton-3-manifold-groups-final-version-031115.pdf}{Authors' manuscript}.
+
+\bibitem{Kthree}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (editors),
+\emph{K3---A New Problem List in Low-Dimensional Topology},
+Mathematical Surveys and Monographs \textbf{295},
+American Mathematical Society, Providence, RI (2026).
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{Preliminary version}.
+
+\bibitem{Berlai}
+F.~Berlai and J.~de la Nuez,
+\emph{Linearity of graph products}, Proc.\ Lond.\ Math.\ Soc.\ (3)
+\textbf{124} (2022), 587--600.
+
+\bibitem{Brown}
+F.~Brown, \emph{A class of non-holomorphic modular forms III:
+real analytic cusp forms for \(\SL_2(\Z)\)}, Res.\ Math.\ Sci.\
+\textbf{5} (2018), Paper No.~34.
+
+\bibitem{Button}
+J.~O.~Button, \emph{A 3-manifold group which is not four dimensional
+linear}, J.~Pure Appl.\ Algebra \textbf{218} (2014), 1604--1619.
+\href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/99e23e8f-f5dd-4d6e-a6aa-b73440ec5175/content}{Revised manuscript}.
+
+\bibitem{DJ}
+M.~W.~Davis and T.~Januszkiewicz,
+\emph{Right-angled Artin groups are commensurable with right-angled
+Coxeter groups}, J.~Pure Appl.\ Algebra \textbf{153} (2000), 229--235.
+
+\bibitem{Deloro}
+A.~Deloro, \emph{Symmetric powers of \(\mathrm{Nat}\,\SL(2,K)\)},
+J.~Group Theory \textbf{19} (2016), 661--692.
+
+\bibitem{DoubaCurves}
+S.~Douba, \emph{Virtually unipotent curves in some non-NPC graph
+manifolds}, Internat.\ J.~Algebra Comput.\ \textbf{33} (2023),
+1037--1054.
+\href{https://www.math.uni-bonn.de/people/douba/VirtuallyUnipotentCurves.pdf}{Author's version}.
+
+\bibitem{DoubaProper}
+S.~Douba, \emph{Proper \(\mathrm{CAT}(0)\) actions of unipotent-free
+linear groups}, J.~Inst.\ Math.\ Jussieu \textbf{24} (2025), 587--601.
+\href{https://www.math.uni-bonn.de/people/douba/ProperCAT0Actions.pdf}{Author's version}.
+
+\bibitem{Futer}
+D.~Futer, \emph{Special covers of alternating links} (joint work with
+E.~A.~Bering IV), in \emph{Low-dimensional Topology},
+Oberwolfach Rep.\ \textbf{17} (2020), 493--496,
+\href{https://doi.org/10.4171/OWR/2020/8}{Report 8/2020}.
+
+\bibitem{GHJW}
+K.~Guruprasad, J.~Huebschmann, L.~Jeffrey and A.~Weinstein,
+\emph{Group systems, groupoids, and moduli spaces of parabolic
+bundles}, Duke Math.~J. \textbf{89} (1997), 377--412.
+\arxiv{dg-ga/9510006}.
+
+\bibitem{Kurasov}
+P.~Kurasov, \emph{Discrete graphs}, in \emph{Spectral Geometry of
+Graphs}, Operator Theory: Advances and Applications \textbf{293},
+Birkh\"auser, Berlin (2024), 577--603,
+\href{https://doi.org/10.1007/978-3-662-67872-5_24}{Chapter~24}.
+
+\bibitem{Liu}
+Y.~Liu, \emph{Virtual cubulation of nonpositively curved graph
+manifolds}, J.~Topol.\ \textbf{6} (2013), 793--822.
+\arxiv{1110.1940v2}.
+
+\bibitem{Neumann}
+W.~D.~Neumann, \emph{Graph 3-manifolds, splice diagrams, singularities},
+in \emph{Singularity Theory}, World Scientific, Hackensack, NJ (2007),
+787--817.
+\href{https://www.math.columbia.edu/department/neumann/preprints/graphmans.pdf}{Author's version}.
+
+\bibitem{NZ}
+Y.~Ni and X.~Zhang, \emph{Detection of knots and a cabling formula
+for \(A\)-polynomials}, Algebr.\ Geom.\ Topol.\ \textbf{17} (2017),
+65--109.
+
+\bibitem{Scott}
+P.~Scott, \emph{The geometries of 3-manifolds}, Bull.\ London
+Math.\ Soc.\ \textbf{15} (1983), 401--487.
+
+\bibitem{Serre}
+J.-P.~Serre, \emph{Trees}, translated by J.~Stillwell, Springer,
+Berlin (1980).
+
+\bibitem{ST}
+M.~Stover and D.~Toledo, \emph{Residual finiteness for central
+extensions of lattices in \(\mathrm{PU}(n,1)\) and negatively curved
+projective varieties}, Pure Appl.\ Math.\ Q. \textbf{18} (2022),
+1771--1797. \arxiv{2108.12404v2}.
+
+\bibitem{Svetlov}
+P.~V.~Svetlov, \emph{Graph-manifolds of nonpositive curvature are
+virtually fibered over a circle}, St.~Petersburg Math.~J.
+\textbf{14} (2003), 847--856.
+\arxiv{math/0108010}.
+
+\bibitem{Thurston}
+W.~P.~Thurston, \emph{The Geometry and Topology of Three-Manifolds},
+Princeton University lecture notes (1980), electronic edition 1.1 (2002),
+\href{https://library.slmath.org/nonmsri/gt3m/PDF/13.pdf}{Chapter~13}.
+
+\bibitem{Wise}
+D.~T.~Wise, \emph{Linearity of graph manifold groups},
+\arxiv{2610.13801} (2026).
+
+\bibitem{WY}
+X.~Wu and S.~Ye, \emph{3-manifold groups are linear},
+\arxiv{2610.17608} (2026).
+
+\end{thebibliography}
+\end{document}

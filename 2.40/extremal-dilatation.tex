@@ -1,0 +1,1138 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=15pt,centering]{geometry}
+\usepackage{microtype,enumitem,tikz}
+\usepackage[colorlinks=true,allcolors=blue!44!black,pdfauthor={Wenbiao Liu},pdftitle={Extremal dilatation and nonattainment on surfaces of infinite type}]{hyperref}
+\usepackage{bookmark}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dT}{d_{\mathrm T}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pin}{\mathcal P_{\rm fix}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\Modu}{\operatorname{mod}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\lam}{\lambda}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=4000
+\raggedbottom
+\title[Extremal dilatation on surfaces of infinite type]{Extremal dilatation and nonattainment\\ on surfaces of infinite type}
+\subjclass[2020]{Primary 30F60. Secondary 30C62, 57K20}
+\keywords{Teichm\"uller space, quasiconformal mapping, mapping class, infinite-type surface, systole}
+\begin{document}
+\author{Wenbiao Liu}
+\address[Wenbiao Liu]{School of Mathematical Sciences, East China Normal University}
+\email{52300155012@stu.ecnu.edu.cn}
+\begin{abstract}
+We study the least dilatation of a mapping class on a quasiconformal component of Teichm\"uller space. We characterize attainment by the growth of the iterates of one representative. Every nonempty dilatation sublevel set admits nearest points, and we give sharp distance bounds at every threshold. A single shift on a ladder has both an attained and an unattained infimum at each prescribed value greater than one. At one minimizing point it admits a continuum of pairwise nonconjugate minimizers. Nonattainment forces every minimizing sequence to leave bounded sets, but need not produce short curves. We construct a pure mapping class with unattained infimum $(9+4\sqrt5)^2$ for which each dilatation sublevel set is uniformly thick. When first intersection times are bounded, they and the corresponding intersection numbers determine the exact leading term of the infimal systole on large sublevel sets.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+How can a sequence of conformal structures minimize the dilatation of a mapping class without converging to a minimizer? In the finite-type extremal problem of Bers \cite{Bers}, reduction along disjoint curves accounts for nonattainment. On a surface of infinite type there is room for a different phenomenon. In an example below, every minimizing sequence goes to infinity in Teichm\"uller distance, yet the lengths of \emph{all} essential curves stay uniformly bounded away from zero. Two independent systems of periods obstruct equality in the dilatation estimate.
+
+We study this question together with two others posed by Calegari and Patel in Problem 2.40 of \cite{K3}. Can a minimizing structure carry more than one minimizing map? Can a single mapping class attain its infimum on one component of Teichm\"uller space and fail to attain it on another? We answer both questions affirmatively, even with the same prescribed positive translation length in the second question. An estimate for the cost of changing conformal structure will explain what forces a minimizing sequence to go to infinity.
+
+Fix a connected orientable surface $S$ of infinite type without boundary and an orientation-preserving mapping class $\ph$.
+We work with isotopy classes and marked structures up to conformal equivalence respecting the marking up to isotopy. We use the extended Teichm\"uller distance
+\[
+  2\dT(X,Y)=\inf_h\log K(h)
+\]
+over quasiconformal maps in the marking class, with empty infimum $+\infty$. Here $K$ is the essential supremum of the ratio of the two singular values. A \emph{component} $\TT$ is a finite-distance class. These classes are open and path connected in the extended metric, by interpolation of Beltrami coefficients. We assume $\ph$ has a quasiconformal representative at one point of $\TT$, equivalently at all its points. Put
+\[
+ K_X(\ph)=\min_{f\in\ph}K_X(f),\qquad
+ L=\inf_{X\in\TT}\log K_X(\ph),\qquad
+ \cS_a=\{X\in\TT:\log K_X(\ph)\le a\}.
+\]
+The notation $f\in\ph$ always requires a quasiconformal representative on the indicated surface. All our Riemann surfaces carry their complete hyperbolic metric of curvature $-1$. All changes of marking used to compare points at finite distance are orientation-preserving quasiconformal maps in the prescribed isotopy class. We use the action by inverse precomposition, so $2\dT(X,\ph X)=\log K_X(\ph)$.
+
+There are two optimizations here. The first minimum exists by compactness of normalized quasiconformal maps (Lemma~\ref{normal}). For the second, following Remark (1) of Problem 2.40, the type is \emph{elliptic} when $L=0$ is attained, \emph{hyperbolic} when $L>0$ is attained, and \emph{parabolic} whenever the infimum is unattained. In particular, the last case includes positive infima of log dilatation. We use this convention throughout. The additional restriction $L=0$ changes the scope of the pinching question.
+
+\subsection{Attainment and escape}
+Fix $X\in\TT$. For $a\ge0$ define
+\begin{equation}\label{defC}
+ C_f(a)=\sup_{n\ge0}\big(\log K_X(f^n)-na\big),\qquad
+ C_\ph(a)=\inf_{f\in\ph} C_f(a).
+\end{equation}
+Thus the same map must work for every iterate. In particular the expression inside the supremum involves the actual dilatation of $f^n$.
+
+\begin{theorem}\label{main}
+For $a\ge0$ the sublevel set $\cS_a$ is nonempty if and only if $c=C_\ph(a)$ is finite. When $c$ is finite, the infimum defining $C_\ph(a)$ is attained, there is a point of $\cS_a$ nearest to $X$, and
+\begin{equation}\label{radius}
+ \frac c4\ \le\ \dT(X,\cS_a)\ \le\ \frac12
+ \begin{cases}
+ \arcosh(e^{c/2}) & a>0,\\[2pt]
+ \arsinh\big(2\sinh(c/2)/\sqrt3\big) & a=0 .
+ \end{cases}
+\end{equation}
+Both endpoints occur for every prescribed pair $a,c\ge0$ of finite numbers. A particular $f$ can be conjugated by a marking change of finite dilatation to a map of dilatation at most $e^a$ exactly when $C_f(a)<\infty$.
+\end{theorem}
+
+In particular, attainment is equivalent to $C_\ph(L)<\infty$. Moreover,
+\begin{equation}\label{stable}
+ L=\inf_{f\in\ph}\lim_{n\to\infty}\frac1n\log K_X(f^n).
+\end{equation}
+If $L$ is unattained, then $C_\ph(a)\to\infty$ as $a\downarrow L$, and \emph{every} minimizing sequence leaves every bounded set. The estimate at a positive threshold determines the distance up to an additive error of at most $(\log 2)/2$.
+
+The distance itself is a limit of finite problems (Theorem~\ref{finite}). In each one, a representative acts between a succession of conformal structures, with the freedom to choose a new structure at each step. An equivariant barycenter converts these into a single structure with an optimal error estimate. Normal families then give exact attainment, even though a bounded ball in the component need not be compact.
+
+The estimates come from the hyperbolic plane of conformal structures at each point. The iterated pullbacks form a sequence with distances bounded by $a|i-j|+c$. Hyperbolic extension removes $c$ at cost $\arcosh(e^{c/2})$. The examples proving sharpness require a second use of the hyperbolic plane. We recover pointwise distance bounds for a sequence of torus metrics from periods on subsurfaces with shrinking boundary.
+
+\subsection{A shift with prescribed infima}
+A ladder is obtained by joining copies of a compact surface of positive genus with two boundary circles in a bi-infinite chain. Let $\sigma$ be translation by one block. Insert in each block a Euclidean cylinder of circumference one and height $e^{u_i}$ along a nonseparating curve, keeping the complement fixed. Normalize the vertical coordinate for the markings and call the resulting point $X_u$. The inserted height may be arbitrarily small. The two fixed collars at its ends then matter.
+
+\begin{theorem}\label{shift}
+Let $u,v$ be arbitrary real sequences indexed by $\Z$. Write $u_i^+=\max(u_i,0)$ and $A_n=\sup_i|u^+_{i+n}-u_i^+|$. Then $X_u$ and $X_v$ are in the same component if and only if $u^+-v^+$ is bounded. The shift admits a quasiconformal representative on $X_u$ if and only if $A_1<\infty$. In that case, on the component of $X_u$,
+\[
+  L=\lim_{n\to\infty} A_n/n,\qquad
+  \cS_L\ne\varnothing\ \Longleftrightarrow\
+  \sup_{n\ge0}(A_n-nL)<\infty .
+\]
+A single topological shift has the following properties.
+\begin{enumerate}
+\item For every $a>0$ it has components with $L=a$ of both hyperbolic and parabolic type. One may take $u_i=a|i|$ and $u_i=a|i|+\sqrt{|i|}$, respectively.
+\item For each $a>0$ it has a point with $\log K_X(\sigma)=L=a$ supporting continuum many minimizing representatives, pairwise nonconjugate even on neighborhoods of the ends.
+\item For each $a>0$ some minimum set with $L=a$ contains an isometric copy of $\ell^\infty(\N)\oplus_1\R$. The shift acts there as translation by $a/2$ in the real coordinate.
+\end{enumerate}
+\end{theorem}
+
+In (ii) conjugacies may reverse orientation and interchange ends. We also give necessary conditions on minimizers. Every minimizing map has maximal dilatation $e^{nL}$ on its $n$th iterate. On the long contracting cylinders of the first example in (i), the derivatives of \emph{all} minimizers satisfy an averaged rigidity estimate. These conclusions allow substantial flexibility on the complement.
+
+\subsection{Thickness}
+A curve means an essential nonperipheral simple closed curve up to free homotopy. Write $\ell_X(\gamma)$ for geodesic length and $\sys(X)=\inf_\gamma\ell_X(\gamma)$. Pinching along curves allowed to vary with the index means exactly $\sys(X_j)\to0$.
+
+\begin{theorem}\label{thick}
+There is a pure mapping class $\ph$ on an open cylinder punctured in two rows and a component $\TT$ such that
+\[
+ \inf_{X\in\TT}K_X(\ph)=(9+4\sqrt5)^2
+ \quad\text{and this infimum is unattained.}
+\]
+On every marked structure admitting $\ph$ one has
+\[
+  K_X(\ph)\le D\quad\Longrightarrow\quad
+  \sys(X)\ge \frac{6\pi}{\sqrt D+6}.
+\]
+In fact on every component $\TT'$ admitting $\ph$ we have
+\[
+ \lim_{D\to\infty}\sqrt D\inf\{\sys(X):X\in\TT',\ K_X(\ph)\le D\}=6\pi.
+\]
+\end{theorem}
+
+Consequently even choosing a minimizing sequence and then passing to a subsequence cannot produce pinching in this example. The upper bound on the infimum comes from a periodic construction. Its strictness at every point requires an argument that allows the conformal structure and the representative to break all periodicity. For a related use of infinite multitwists to study actions on a loop graph see Morales and Valdez \cite{MV}. Here two truncated homology classes on a double cover yield harmonic forms with independent periods. Equality in the dilatation bound would force their limits on one connected region to have the same direction.
+
+The large-$D$ asymptotic admits an exact topological description. Write $i$ for geometric intersection number and define
+\[
+ n_\gamma=\min\{n\ge1:i(\gamma,\ph^n\gamma)>0\},\qquad
+ m=\sup_\gamma n_\gamma .
+\]
+A missing first intersection has time $\infty$. Put
+\[
+ b_\TT(D)=\inf\{\sys(X):X\in\TT,\ K_X(\ph)\le D\}.
+\]
+\begin{theorem}\label{power}
+If $m<\infty$, put $p_*=\min_{n_\gamma=m}i(\gamma,\ph^m\gamma)$. Then
+\begin{equation}\label{systole}
+ \lim_{D\to\infty}D^{m/2}b_\TT(D)=\pi p_* .
+\end{equation}
+If $m=\infty$, then $D^q b_\TT(D)\to0$ for every $q>0$. If a curve has a finite orbit of pairwise disjoint classes, then $b_\TT(D)=0$ for all large $D$.
+\end{theorem}
+In particular the leading coefficient in \eqref{systole} is independent of the component. The lower bound comes from two intersecting annuli. To match it we make these annuli occupy almost all of each other and distribute the change of modulus along the intervening orbit. In Section~\ref{doublerow} we also prove a lower bound for the dilatation of every positive power on all components admitting that power. The infimum in Theorem~\ref{thick} concerns the lower end of the dilatation spectrum, whereas Theorem~\ref{power} measures thickness far up that spectrum.
+
+For the finer questions about systems of curves we distinguish the set pinched on a given sequence from the intersection of these sets over all minimizing sequences. Section~\ref{systems} constructs, in a single parabolic component with $L=0$, both a uniformly thick minimizing sequence and sequences pinching topologically different systems. For a fixed mapping class the intersection can depend on the component. We leave open whether every parabolic component with $L=0$ admits at least one minimizing sequence with systole tending to zero.
+
+\subsection{Precedents and conventions}
+Basmajian and Chandran study the permutation of quasiconformal deformation spaces and the topology of a larger space of marked hyperbolic structures \cite[Theorems 4.7 and 7.6]{BC}. The connectedness results in their Fenchel--Nielsen topology are compatible with there being many finite-distance classes here. Matsuzaki also uses the term hyperbolic for positive infimal displacement without an attainment requirement \cite[Section 2]{M07}.
+
+Fujikawa and Matsuzaki \cite[Section 3]{FM} introduced a bilateral translation with variable cuff lengths. Their Proposition 3.1 and Remarks 3.4--3.5 include exponential, reciprocal and constant lengths. In particular a change of type in the weaker sense already follows from their estimates. For reciprocal lengths one can replace the lengths by $1/(N+|i|)$. For each $N$ the changes of log length are bounded and can be subdivided into finitely many uniformly small changes. Their Lemma 3.2 gives a marking of finite dilatation, and applied between adjacent blocks it gives dilatations tending to one as $N\to\infty$. The original lengths tend to zero along a shift orbit, precluding a fixed point by length comparison. Constant lengths give a conformal shift. See also \cite[Example 7]{M07} and the infinitely discrete, nondivergent orbit in \cite{FM13}. Simultaneous grafting and affine stretching of shifted annuli occur in \cite[Lemma 3.5 and its following remark, and the proof of Theorem 12.2 after Proposition 12.6]{M18}. The distinction in Theorem~\ref{shift} is attainment at the \emph{same prescribed positive} infimal displacement, with a criterion over the entire deformation space.
+
+Nonuniqueness between prescribed points of infinite-dimensional Teichm\"uller space is classical. Tanigawa \cite[Theorem 3.5]{Tan} uses a nonzero extremal Beltrami differential vanishing on a disc to obtain families of geodesic discs. Li \cite[Theorem 3.2]{Li} proves nonuniqueness of geodesics when an open set has uniform slack. For a criterion for Teichm\"uller-type extremals between prescribed points on surfaces of the first kind see \v Sari\'c \cite[Theorem 1.1]{Sar}. Our conjugacy question concerns self-maps realizing the minimum over all base points as well.
+
+For a fixed map, approximation of the asymptotic rate by conjugacy is a consequence of the theorem of Bochi and Navas on almost minimizing sections \cite[Theorem A]{BN}. We spell out the passage to the compact spectrum of $L^\infty$ in Section~\ref{bn}. There is also a qualitative precedent for removing the additive error from a finite chain, in Petrovi\'c's theorem on power-bounded matrix-weighted shifts \cite[Theorem 1.2]{Pet}. We give the precise connection in Section~\ref{weights}. Our focus is the optimal cost, its attainment after varying the representative and its realization on marked surfaces.
+
+At zero, Tukia \cite[pp.~75, 77--78]{Tuk} uses invariant circumcenters. His Appendix 2 bounds the distance from a base point in the set to its center by $\arcosh\sqrt{\cosh c}$ when the set lies in the ball of radius $c$ about that point. Here the whole orbit has diameter at most $c$, so the hyperbolic Jung inequality applies. The Jung radius occurs in the target-affine problem of Wang and Zhong \cite[Theorem 1.3]{WZ}. We prove sharpness for the distance in the marked surface problem, allowing competing structures anywhere in the component.
+
+\section{One representative and all its iterates}\label{iterates}
+
+\subsection{Compactness}
+We use the measurable Riemann mapping theorem, the boundary correspondence and compactness for normalized quasiconformal maps, and the almost everywhere chain rule and change of variables \cite{Ahl,LV}. A conformal structure specified measurably in a smooth atlas, with locally bounded distortion, is interpreted by local integration. When the distortion relative to $X$ is globally bounded this gives a point of its component.
+
+\begin{lemma}\label{normal}
+On a fixed $X$ every sequence of representatives of $\ph$ with uniformly bounded maximal dilatation admits a subsequence converging locally uniformly, together with inverses, to a representative of $\ph$. The maximal dilatation of the limit is at most the lower limit along the subsequence.
+\end{lemma}
+\begin{proof}
+Lift to the disc and choose lifts inducing one fixed automorphism of the deck group. This is possible since the outer automorphism is fixed. The group is nonelementary. Choose three distinct fixed points of hyperbolic elements, specifying attracting or repelling for each. The lifts have prescribed images there, by equivariance and boundary extension. Normalized compactness gives a limiting quasiconformal homeomorphism with the same equivariance and the asserted lower semicontinuity. The resulting map on $X$ acts in the prescribed way on free homotopy classes. Faithfulness of the action on curves for orientable infinite-type surfaces without boundary \cite[Corollary 1.2]{HMV} identifies its isotopy class.
+\end{proof}
+
+This proves the existence of the minimum defining $K_X(\ph)$. If $C_\ph(a)<\infty$, a sequence approaching it has uniformly bounded dilatation by the term $n=1$. Every fixed power converges along the subsequence in Lemma~\ref{normal}. Applying lower semicontinuity separately for each $n$ proves that one map realizes $C_\ph(a)$.
+
+\subsection{Removing an additive error}
+In the next lemma all hyperbolic spaces have curvature $-1$.
+
+\begin{lemma}\label{chain}
+If $x_0,\ldots,x_N\in\HH^2$ satisfy
+$d(x_i,x_j)\le a|i-j|+c$ with $a,c\ge0$, there are points $y_i$ satisfying
+\[
+ d(y_i,y_j)\le a|i-j|,\qquad d(x_i,y_i)\le\arcosh(e^{c/2}).
+\]
+If $a=0$ one can replace the last bound by $\arsinh(2\sinh(c/2)/\sqrt3)$.
+\end{lemma}
+\begin{proof}
+We recall the finite hyperbolic extension argument, a special case of the Kirszbraun theorem of Lang and Schroeder as stated in \cite[10.14]{AKP}. A distance-nonincreasing map $s_i\mapsto t_i$ from a finite subset of a hyperbolic space to $\HH^2$ extends to one more point $q$. To see this, minimize over $y\in\HH^2$ the proper function
+\[
+ \max_i \frac{\cosh d(y,t_i)}{\cosh d(q,s_i)}
+\]
+and denote the minimum by $b$. At a minimum the convex hull of the active gradients contains zero, since otherwise there is a common direction of strict decrease. In the hyperboloid model, projection to the tangent plane and absorption of the denominators into the coefficients therefore give
+\[
+ \sum_i\alpha_i t_i=\left(\sum_i\alpha_i\cosh d(y,t_i)\right)y
+\]
+with nonnegative coefficients, not all zero, supported on active indices. Taking negative Lorentz squares gives
+\[
+ \left(b\sum_i\alpha_i\cosh d(q,s_i)\right)^2
+ \le \sum_{i,j}\alpha_i\alpha_j\cosh d(s_i,s_j)
+ \le \left(\sum_i\alpha_i\cosh d(q,s_i)\right)^2 .
+\]
+The last inequality discards the spacelike component orthogonal to $q$. Thus $b\le1$.
+
+In a hyperboloid of sufficiently high dimension take a unit speed geodesic $g$ and orthonormal spacelike vectors $e_i$ perpendicular to its Lorentz plane. For $R=\arcosh(e^{c/2})$ put
+\[
+ p_i=\cosh R\,g(ia)+\sinh R\,e_i .
+\]
+Then $d(p_i,g(ia))=R$, and for $i\ne j$,
+\[
+ \cosh d(p_i,p_j)=e^c\cosh(a|i-j|)\ge\cosh(a|i-j|+c).
+\]
+Extend $p_i\mapsto x_i$ successively to the axis points $g(ia)$ and use their images as $y_i$. Coincident points prescribe the same value.
+
+For $a=0$ use the smallest enclosing disc. If its radius $r$ is positive, the unit directions to the contact points have zero in their convex hull. At most three directions suffice, so two have angle at least $2\pi/3$. The hyperbolic cosine law gives $\sinh(c/2)\ge(\sqrt3/2)\sinh r$. An equilateral triangle realizes equality.
+\end{proof}
+
+\subsection{Realizing a measurable structure}
+Write $\PP$ for the positive symmetric real $2\times2$ matrices of determinant one. The metric
+\begin{equation}\label{order}
+ d(P,Q)=\arcosh\big(\tfrac12\tr(P^{-1}Q)\big)
+ =\min\{b:e^{-b}P\le Q\le e^bP\}
+\end{equation}
+makes $\PP$ the hyperbolic plane. Indeed $\bmat{t+x&y\\y&t-x}$ corresponds to the point $t^2-x^2-y^2=1$, $t>0$. The inequalities are in the order of quadratic forms. If two arbitrary positive matrices satisfy the inequalities with exponent $b$, their determinant-one normalizations have distance at most $b$, since the ratio of the relative eigenvalues is at most $e^{2b}$.
+
+Use a measurable orthonormal frame on $X$. The distance \eqref{order} is the log dilatation of the identity between the corresponding metrics. For a fixed $f\in\ph$ let $T$ act on symmetric matrix fields by
+\[
+ (TB)(z)=\frac{Df_z^{\mathsf t}\,B(fz)\,Df_z}{J_f(z)},
+\]
+where $J_f$ is the positive Jacobian in these frames. This is a linear order isomorphism preserving determinants under transport and acting isometrically on the fibers $\PP$. We discard one null set invariant under $f$ to make the chain rule available for all integer powers.
+
+\subsection{The finite problems}\label{finiteSec}
+For a chain $x=(x_0,\ldots,x_N)$ in $\PP$ let
+\[
+ \rho_{N,a}(x)=
+ \min_{d(y_i,y_{i+1})\le a}\ \max_{0\le i\le N} d(x_i,y_i).
+\]
+The minimum exists by properness. This is distance in the maximum metric to a closed set and is therefore continuous in $x$. For $N\ge1$ put
+\begin{equation}\label{radii}
+ r_N(f,a)=\esssup_{z\in X}\rho_{N,a}\big(((T^i I)(z))_{i=0}^N\big),
+ \qquad R_N(a)=\inf_{f\in\ph}r_N(f,a).
+\end{equation}
+Here the argument of $\rho_{N,a}$ is the entire tuple at $z$, and $T$ is the transport for $f$. A change of frame applies the same isometry to the tuple. Taking the constant chain $I$ gives $r_N(f,a)\le N\log K_X(f)$. For example, moving two points towards each other gives
+\[
+ R_1(a)=\tfrac12\max\{\log K_X(\ph)-a,0\}.
+\]
+
+\begin{theorem}\label{finite}
+Each $R_N(a)$ is attained. With distance to the empty set interpreted as infinity,
+\begin{equation}\label{window}
+ 2\dT(X,\cS_a)=\sup_{N\ge1} R_N(a)
+    =\inf_{f\in\ph}\sup_{N\ge1}r_N(f,a).
+\end{equation}
+If the common value is finite, the last infimum and the distance are attained. For fixed $f$ the quantity $\sup_N r_N(f,a)$, when finite, is the least $\log K(h)$ over markings $h$ such that $K(hfh^{-1})\le e^a$. Moreover, if $R=R_N(a)$, then
+\begin{equation}\label{effective}
+  2\dT(X,\cS_{a+2R/N})\le R\le 2\dT(X,\cS_a).
+\end{equation}
+For each $N,a,R$ the loss $2R/N$ is optimal. The distance in \eqref{window} is right continuous in $a$, and
+\begin{equation}\label{slope}
+ \lim_{N\to\infty}2R_N(a)/N=\max\{L-a,0\}.
+\end{equation}
+\end{theorem}
+
+We first record a compactness observation for changes of the target. Suppose $f_j$ are representatives on $X$ and $h_{ij}:X\to Y_{ij}$ are markings, for finitely many $i$. Assume uniform bounds on all these dilatations. By Lemma~\ref{normal}, take lifts $F_j\to F$ of the representatives. Lift the markings to the disc, normalizing each lift $H_{ij}$ separately to fix the same three boundary points by changing the uniformization of $Y_{ij}$. After passage to a common subsequence, $H_{ij}\to H_i$ together with their inverses. If $\Gamma$ is the deck group of $X$, then $H_i\Gamma H_i^{-1}$ consists of M\"obius maps, by taking the limit for each element. It acts freely and properly discontinuously by conjugacy. Thus $H_i$ defines a marking $h_i$ to a new quotient. Since
+\[
+ H_{kj} F_j H_{ij}^{-1}\longrightarrow H_k F H_i^{-1},
+\]
+any upper bounds on the dilatations of the markings and of these compositions pass to the limit by lower semicontinuity. This argument includes the case of a fixed $f_j=f$.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+We claim that $r_N(f,a)$ is the minimum of $\max_i\log K(h_i)$ over markings $h_i:X\to Y_i$, $0\le i\le N$, with
+\begin{equation}\label{bridges}
+  \log K(h_{i+1} f h_i^{-1})\le a\qquad(0\le i<N).
+\end{equation}
+In particular, it is essential that the \emph{same} $f$ occur at every step. Let $B_i$ be the determinant-one fields of the marked structures pulled back by $h_i$. Put $Y'_i=T^i B_i$. Since $f$ and its inverse preserve null sets, we have
+\begin{align*}
+ \|d(T^i I,Y'_i)\|_\infty&=\|d(I,B_i)\|_\infty=\log K(h_i),\\
+ \|d(Y'_i,Y'_{i+1})\|_\infty&=\|d(B_i,T B_{i+1})\|_\infty
+       =\log K(h_{i+1} f h_i^{-1}).
+\end{align*}
+Conversely choose $Y'_i(z)$ with step bound $a$ and error at most $r_N(f,a)+\eps$. For measurability take the first successful tuple from a countable dense subset of the closed set of admissible chains. This preserves the step bound exactly, even at $a=0$. The fields $B_i=T^{-i}Y'_i$ are uniformly bounded and integrate to the required markings. The compactness observation gives the claim upon letting $\eps$ decrease to zero. It also gives attainment of $R_N(a)$, since \eqref{bridges} bounds $\log K_X(f)$ by $a+2\max_i\log K(h_i)$.
+
+We next replace the $N+1$ markings by one. We use the isometry-equivariant barycenter of \cite[Theorem 2.2]{BN} on $\PP$. For tuples of the same size its distance estimate is
+\[
+ d\big(\operatorname{bar}(u_1,\ldots,u_N),\operatorname{bar}(v_1,\ldots,v_N)\big)
+ \le \frac1N\sum_{i=1}^N d(u_i,v_i).
+\]
+The entries can be matched in any order. In particular the barycenter depends continuously on its entries and a constant tuple has its common value as barycenter.
+
+If the log dilatations of the markings are at most $R$, the fields brought back to time zero satisfy
+\begin{equation}\label{linear}
+ d(I,B_i)\le R\quad(0\le i\le N),\qquad
+ d(B_i,T B_{i+1})\le a\quad(0\le i<N).
+\end{equation}
+Form the two measurable fields
+\[
+ M=\operatorname{bar}(B_0,\ldots,B_{N-1}),\qquad
+ M'=\operatorname{bar}(B_1,\ldots,B_N).
+\]
+By pairing the first tuple with a constant tuple and then with the transported second tuple, we obtain $d(I,M)\le R$ and $d(M,TM')\le a$. Matching the common $N-1$ terms gives $d(M,M')\le d(B_0,B_N)/N\le 2R/N$. Transport preserves the latter uniform bound. Hence $d(M,TM)\le a+2R/N$ almost everywhere. Integrate $M$ to get one marking $h$ with
+\[
+ \log K(h)\le R,\qquad \log K(hfh^{-1})\le a+2R/N .
+\]
+Conversely any single feasible marking may be used at all times. For $Y\in\cS_a$ take any quasiconformal marking $h:X\to Y$ and pull a minimizing representative on $Y$ back by $h$. This proves \eqref{effective}.
+
+For fixed $f$, if $\sup_N r_N(f,a)<\infty$, the error $2r_N(f,a)/N$ in this argument tends to zero. Apply compactness to the single markings obtained as $N\to\infty$. This proves the fixed-map assertion. To allow $f$ to vary, abbreviate $R_*=\sup_N R_N(a)$. Repeating a marking as above gives
+\[
+ R_*\le \inf_{f\in\ph}\sup_N r_N(f,a)\le 2\dT(X,\cS_a).
+\]
+If $R_*<\infty$, apply the averaging argument to the minimizing choices at each $N$. Both the resulting $h_N$ and the corresponding $f_N$ have uniformly bounded dilatation. Their limits along a subsequence satisfy
+\[
+ \log K(h)\le R_*,\qquad \log K(hfh^{-1})\le a .
+\]
+This proves all the equalities and attainment assertions.
+
+Finally $R_N(a)$ is nonincreasing and $N/2$-Lipschitz. To decrease the step bound from $a>0$ to $b\in[0,a]$, interpolate an admissible chain by geodesics parametrized on $[0,N]$. Contract each vertex towards the point at time $N/2$ by the factor $b/a$. Convexity of distance gives the desired step bound, and no vertex moves more than $N(a-b)/2$. The supremum of these continuous functions is lower semicontinuous, hence right continuous by monotonicity. For \eqref{slope}, the left inequality of \eqref{effective} implies $a+2R_N(a)/N\ge L$. For $b>L$ the Lipschitz bound gives
+\[
+ R_N(a)\le2\dT(X,\cS_b)+\tfrac N2\max\{b-a,0\}.
+\]
+Divide by $N$, pass to the limit superior and let $b\downarrow L$. The example showing optimality in \eqref{effective} is given after \eqref{readout}.
+\end{proof}
+
+\begin{remark}\label{markcost}
+The cost for fixed $f$ is constrained by the marking. For instance, let $s$ be a conformal shift on a periodic ladder and let $k$ be a nonconformal quasiconformal map supported on a disc disjoint from its translate, isotopic to the identity. For $f=k^{-1}sk$ the marking $k$ makes $f$ conformal without changing the Teichm\"uller point. But $f$ agrees with $sk$ on that disc, so any such marking costs at least $\tfrac12\log K_X(f)>0$. The outer infimum over representatives in \eqref{window} removes this distinction.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{main}, except for sharpness]
+For every $f$ and every change of marking $h$ making $\log K(hfh^{-1})\le a$,
+\[
+  \log K_X(f^n)\le 2\log K(h)+na\qquad(n\ge0).
+\]
+This gives necessity and the lower bound in \eqref{radius}. Conversely, if $C_f(a)=c<\infty$, the tuple in \eqref{radii} satisfies the hypotheses of Lemma~\ref{chain} almost everywhere, for every $N$. Indeed the distance between the $i$th and $j$th pullbacks for $j\ge i$ is the pointwise log dilatation of $f^{j-i}$ at $f^iz$. Thus every $r_N(f,a)$ is bounded by the corresponding radius in that lemma. Theorem~\ref{finite} now gives a single marking. Take $f$ realizing $C_\ph(a)$ as in the proof of compactness above to obtain the upper bound.
+\end{proof}
+
+\begin{corollary}\label{escape}
+Formula \eqref{stable} holds. If $L$ is unattained, then $C_\ph(a)\to\infty$ as $a\downarrow L$ and $\dT(X,Y_j)\to\infty$ for every minimizing sequence $Y_j$.
+\end{corollary}
+\begin{proof}
+Subadditivity gives the limit for each $f$. For any $a$ strictly above that limit, $C_f(a)$ is finite. The limit is unchanged under quasiconformal conjugacy, which proves \eqref{stable} by the theorem. If $a_j\downarrow L$ with $C_\ph(a_j)$ bounded, use Lemma~\ref{normal} on the optimizing maps. For each fixed $n$ the limiting representative satisfies the bound in \eqref{defC} at $L$ with the same uniform error. This gives attainment. The distance lower bound now proves the last assertion.
+\end{proof}
+
+\subsection{Approximation and the critical exponent}\label{bn}
+We detail why the stable-rate identity \eqref{stable} alone follows from Bochi and Navas \cite[Theorem A]{BN}. In our frames put $B=Df/\sqrt{J_f}$. Its entries and those of its inverse are in $L^\infty(X)$. Let $\Omega$ be the compact Hausdorff spectrum of the complex algebra $L^\infty(X)$ and write hats for the Gelfand transform. Composition with $f$ is a $*$-automorphism because $f$ and its inverse preserve null sets. It induces a homeomorphism $F$ of $\Omega$ with $\widehat{g\circ f}=\widehat g\circ F$. The isometric cocycle we need is
+\[
+ A(\omega)P=\widehat B(\omega)^{-\mathsf t}P\,\widehat B(\omega)^{-1}.
+\]
+Indeed $\widehat B$ is continuous with values in $\mathrm{SL}_2(\R)$. By continuous functional calculus, bounded fields in $\PP$ correspond exactly to continuous sections $\Omega\to\PP$. The latter have compact image. The forward cocycle is the inverse of the pullback in each fiber, so
+\begin{align*}
+ \max_\omega d(A^{(n)}(\omega) I,I)&=\log K_X(f^n),\\
+ \max_\omega d(A(\omega)\widehat Z(\omega),\widehat Z(F\omega))
+   &=\|d(Z,TZ)\|_\infty .
+\end{align*}
+The hyperbolic plane is a complete separable Busemann space. Their theorem gives sections of displacement arbitrarily close to the stable rate. Integration and taking the infimum over $f$ give \eqref{stable}.
+
+The distinction at the critical exponent can be seen directly in the barycenter construction of \cite[Section 2.3]{BN}. The equivariant barycenter of $I,TI,\ldots,T^{N-1}I$ has displacement at most $\log K_X(f^N)/N$ by matching all common terms. When $C_f(a)=c<\infty$, comparison with the constant tuple $I$ gives a radius bound
+\[
+ N^{-1}\sum_{j=0}^{N-1}\log K_X(f^j)
+ \le a(N-1)/2+c(1-1/N).
+\]
+For $a>0$ this estimate grows with $N$. In \eqref{linear} one first adjusts a whole finite chain and brings the corrected fields back to time zero \emph{before} averaging, at a cost bounded independently of $N$. At the stable rate for $f$ this yields a minimizing measurable structure whenever the excess is bounded. We make no assertion of continuity on the original surface.
+
+\subsection{Structure of minimizing pairs}
+For fixed $f$ define
+\[
+ \mathcal M_f=\{Y\in\TT:\text{some quasiconformal marking }h:X\to Y
+ \text{ satisfies } K_Y(hfh^{-1})=e^L\}.
+\]
+This set is precisely the image, under normalization and integration, of the fields
+\[
+ M,M^{-1}\in L^\infty,\quad M=M^{\mathsf t}>0,\qquad e^{-L}M\le TM\le e^L M .
+\]
+Indeed any minimizing pair pulls back to such a field of determinant one, and the converse follows from \eqref{order}. This description allows redundancy under simultaneous changes of marking. The admissible determinant-one fields are convex along pointwise hyperbolic geodesics, by convexity of distance between geodesics and isometry of transport. The endpoint fields are a bounded distance apart in the essential supremum metric, so the interpolation is continuous there. Hence their image in $\TT$ is path connected whenever nonempty. This statement concerns a fixed representative.
+
+If $K_Y(f)=e^L$, then for every $n\ge1$
+\begin{equation}\label{powers}
+  K_Y(f^n)=e^{nL}.
+\end{equation}
+Indeed \eqref{stable} and subadditivity force equality. For $L>0$ and every fixed $n$ and $\eta>0$, a set of starting points of positive area therefore has all $n$ successive log dilatations greater than $L-\eta$ and successive maximal output and input directions within angle $\eta$ as unoriented lines. To see this, divide each derivative by the square root of its determinant. The tuples of determinant-one matrices with operator norms at most $e^{L/2}$ form a compact set. Equality in the product bound requires every factor to attain the bound and the consecutive singular directions to agree. These directions are simple at equality. Compactness and the essential supremum in \eqref{powers} give the claim. We make no assertion here that $f^n$ minimizes in its own isotopy class.
+
+\section{Sharpness at every threshold}\label{sharp}
+
+We realize the geometry of sequences in $\PP$ using one surface and one shift. The crucial point is to test competing structures outside this family.
+
+\begin{lemma}\label{testing}
+There is a surface with a shift $s$ and marked points $J(P)$ indexed by sequences $P=(P_i)_{i\in\Z}$ in $\PP$ such that
+\begin{equation}\label{supmet}
+ 2\dT(J(P),J(P'))=\sup_i d(P_i,P_i').
+\end{equation}
+For each $n\ge1$ put $D_n=\sup_i d(P_i,P_{i+n})$. The class $[s]^n$ is realizable by a quasiconformal map on $J(P)$ if and only if $D_n<\infty$, in which case
+\[
+ \log K_{J(P)}(s^n)=\log K_{J(P)}([s]^n)=D_n.
+\]
+If $D_1<\infty$, then for every $Y$ in the component of $J(P)$ there are points $Q_i$ of $\PP$ with
+\begin{equation}\label{test}
+ d(P_i,Q_i)\le 2\dT(J(P),Y),\qquad d(Q_i,Q_{i+1})\le \log K_Y([s]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the plane replace disjoint small discs centered at $(i,k)\in\Z\times\N$, $k\ge1$, by unit square tori with round open discs of radius $\eps_k$ removed, $0<\eps_k<1/10$, $\eps_k\to0$. The gluing reverses the boundary orientations. Use periodic markings in the horizontal direction. On each torus in column $i$ put the constant metric $P_i^{-1}$. Off the tori take one horizontally periodic background metric. The piecewise metrics are locally uniformly elliptic in a smooth atlas, even for unbounded sequences. The local definition of dilatation gives the upper bounds in the lemma. Translation in the plane with the corresponding shift of the tori is the map $s$.
+
+For $v\in\R^2$ prescribe the periods $v_1,v_2$ on the two generators of the $(i,k)$ handle and zero periods on its complement. This defines a character $\chi_v$ of the fundamental group, since the separating boundary has zero period. For a marked structure $Y$ denote by $q_{ik,Y}(v)$ the infimum of the Dirichlet energy on $Y$ of $dF$, where $F$ ranges over locally $W^{1,2}$ real functions on the universal cover with
+\[
+ F(\gamma z)=F(z)+\chi_v(\gamma).
+\]
+These identities are understood almost everywhere. The differential descends and its squared norm has conformally invariant integral. Once finite-energy solutions for the two basis vectors are given, choose solutions linearly in $v$. All other differentials differ by gradients of single-valued finite-energy functions. Orthogonal projection off the closure of this latter subspace in $L^2$ shows that $q_{ik,Y}$ is a quadratic form. Pullback by a marking of dilatation $D$ multiplies energy by at most $D$, by the chain rule and area formula. The reverse inequality follows from the inverse. This argument applies to locally Sobolev potentials by local smooth approximation, or the quasiconformal invariance of the Dirichlet space.
+
+At $X=J(P)$ construct a smooth closed form $\beta_v$ equal to $v\cdot dp$ away from the missing disc on its torus and zero off that torus. In flat coordinates $p$ centered at the hole use $d(\eta\,v\cdot p)$, with $\eta$ zero up to $2\eps_k$, one beyond $3\eps_k$ and $|d\eta|\le 2/\eps_k$. The lifted form has a potential with the required periods. In the transition region $|p|\le3\eps_k$, so the Euclidean norm there is at most $7|v|$. Thus, for fixed $i$,
+\[
+ \|\beta_v\|_X^2\le (1+O_{P_i}(\eps_k^2))\,v^{\mathsf t}P_i v .
+\]
+For every competitor $\alpha=dF$ on $X$ we have
+\[
+ \int_X\alpha\wedge\beta_w=\det(v,w).
+\]
+Indeed the single-valued correction contributes zero by weak integration by parts against a compactly supported closed form. The remaining integral can be computed on the full torus by extending the cutoff forms by zero. Cauchy--Schwarz and
+\[
+ \sup_{w\ne0}\frac{\det(v,w)^2}{w^{\mathsf t}P_iw}=v^{\mathsf t}P_iv
+\]
+give the matching lower bound with reciprocal factor. Thus $q_{ik,X}$ is positive definite and tends to $P_i$ as $k\to\infty$.
+
+The two-way energy comparison carries positive definiteness to the whole component. Write $\nu(q)=q/\sqrt{\det q}$ in the marked basis. Equation \eqref{order} implies
+\[
+ d(\nu(q_{ik,Y}),\nu(q_{ik,Y'}))\le2\dT(Y,Y').
+\]
+Passing to the limit for two model points proves the lower bound in \eqref{supmet}, including the case of infinite distance by contradiction. A representative of the shift transports the period data to the next column and the same comparison holds with the log dilatation in place of $2\dT$. In particular, any representative of $[s]^n$ on $J(P)$ of finite dilatation $D$ forces $D_n\le\log D$. The coordinate shift by $n$ has exactly this cost $D_n$ in log dilatation whenever $D_n<\infty$, whether or not $D_1$ is finite. For general $Y$, the matrices $\nu(q_{ik,Y})$ lie for each fixed $i$ in a common compact ball. A diagonal subsequence in $k$ gives the desired $Q_i$ and proves \eqref{test}.
+\end{proof}
+
+The condition on the first step cannot be omitted in \eqref{test}. On one geodesic use parameters $p_{2j}=|j|$ and $p_{2j+1}=0$. Here $D_2=1$ but $D_1=\infty$.
+
+If $D_1<\infty$, the shift $s$ simultaneously realizes all the finite minima of Theorem~\ref{finite}. In fact at $X=J(P)$ we have
+\begin{equation}\label{readout}
+ R_N(a)=r_N(s,a)=\sup_{i\in\Z}\rho_{N,a}(P_i,\ldots,P_{i+N}).
+\end{equation}
+For the second equality, on a handle the pullbacks are the indicated matrices up to inversion and a common change of frame, both isometries of $\PP$. On the complement the chain is constant. For the first equality, take any markings satisfying \eqref{bridges} for a representative $f$ of $[s]$, of marking cost at most $R$. For fixed $i$ take a common subsequential limit in $k$ of $\nu(q_{i+j,k,Y_j})$ for $0\le j\le N$. Comparison by $h_j$ puts the $j$th limit within $R$ of $P_{i+j}$. Comparison by $h_{j+1} f h_j^{-1}$ gives step bound $a$. This proves the required lower bound for every $i$.
+
+\begin{proof}[Sharpness of \eqref{effective}]
+For given $N\ge1$, $a,R\ge0$ set $b=a+2R/N$ and take $P_i=g(ib)$ on a unit speed geodesic. In \eqref{readout} the endpoints of each chain are $Nb$ apart, so they must move by at least $N(b-a)/2$ in the maximum metric. The chain $g(ib+ja+R)$, $0\le j\le N$, realizes this error. Thus $R_N(a)=R$. Also $L=b$. Indeed the shift has log dilatation $b$ and every conjugated representative has log dilatation at least $b$ by the lower bound $nb$ for its $n$th power at $J(P)$, allowing the fixed cost of conjugating back. Hence any smaller nonnegative loss in \eqref{effective} would give the empty sublevel set.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For the lower endpoint take $P_i$ on a unit speed geodesic at parameter $ai+c\mathbf1_{\{i>0\}}$. For each $n\ge1$ the maximum $n$-step distance is $na+c$. Lemma~\ref{testing} gives $C_{[s]}(a)=c$, since $s$ simultaneously realizes the minimum for all powers. Replacing the parameters by $ai+c/2$ reaches $\cS_a$ at cost $c/4$.
+
+For $a>0$ use Fermi coordinates $(t,r)$ on $\HH^2$ about an oriented axis, with signed normal distance $r$. Take $P_i=(ia,r)$ for $r=\arcosh(e^{c/2})$. The common $n$-step distance $d_n$ satisfies
+\[
+ \sinh(d_n/2)=\cosh r\,\sinh(na/2).
+\]
+Consequently $d_n-na\le 2\log\cosh r$ with equality in the limit. This gives $C_{[s]}(a)=c$. Projection to the axis costs $r/2$ in the surface metric. If a competitor $Y\in\cS_a$ had $D=2\dT(J(P),Y)<r$, the $Q_i=(t_i,r_i)$ of \eqref{test} would satisfy
+\[
+ r_i\ge r-D=\delta>0,\qquad |t_i-ia|\le D .
+\]
+The cosine formula
+\[
+ \cosh d(Q_i,Q_{i+1})=\cosh(r_i-r_{i+1})
+ +\cosh r_i\cosh r_{i+1}\big(\cosh(t_{i+1}-t_i)-1\big)
+\]
+implies $|t_{i+1}-t_i|\le2\arsinh(\sinh(a/2)/\cosh\delta)<a$, a contradiction upon summing.
+
+For $a=0$ repeat the three vertices of an equilateral triangle of side $c$ periodically. Again $C_{[s]}(0)=c$. In \eqref{test} the sequence $Q_i$ for any fixed point must be constant. The least possible maximum distance to the vertices is the circumradius in Lemma~\ref{chain}, realized by the constant center sequence. This proves the last equality case, with the case $c=0$ immediate.
+\end{proof}
+
+In the positive-threshold example with $c>0$ the supremum in \eqref{window} is never a finite maximum. Indeed $d_n-na<c$ for each $n\ge1$, as is seen by comparing $\cosh r\,\sinh(na/2)$ with $\sinh(na/2+\log\cosh r)$. Applying Lemma~\ref{chain} with $c_N=\max_{1\le n\le N}(d_n-na)$ in \eqref{readout} gives $R_N(a)\le\arcosh(e^{c_N/2})<r$.
+
+\subsection{The relation with matrix-weighted shifts}\label{weights}
+We explain exactly which part of the chain estimate can be obtained from operator theory. Write $x_i=P_i^{\mathsf t}P_i$ with $P_i\in\mathrm{SL}_2(\R)$ and define a shift $W$ on $N+1$ copies of $\mathbb C^2$, with blocks from $i$ to $i+1$ given by
+\[
+ W_i=e^{-a/2}P_{i+1}P_i^{-1}\quad(0\le i<N)
+\]
+and zero on the last summand. The norm of the product from $i$ to $j$ is $\exp((d(x_i,x_j)-a(j-i))/2)$. Thus the chain hypothesis is precisely $\sup_n\|W^n\|\le M=e^{c/2}$. In fact
+\begin{equation}\label{similar}
+ e^{\rho_{N,a}(x)}=\min\{\|S\|\|S^{-1}\|:\|SWS^{-1}\|\le1\}.
+\end{equation}
+
+To see this, a similarity of condition number $\kappa$ supplies a positive form $H=S^*S$ with $W^*HW\le H$, scaled so that $\kappa^{-1}I\le H\le\kappa I$. Take real parts of the diagonal blocks $H_i$ to get real forms with the same bounds and $W_i^{\mathsf t}H_{i+1}W_i\le H_i$. Write $P_i^{\mathsf t}H_iP_i=e^{b_i}z_i$ with $z_i\in\PP$. By the reciprocal eigenvalues of determinant-one relative forms,
+\[
+ d(x_i,z_i)+|b_i|\le\log\kappa,\qquad
+ d(z_i,z_{i+1})\le a+b_i-b_{i+1}.
+\]
+A $1$-Lipschitz path can therefore pass through $z_i$ at the nondecreasing times $ia-b_i$. Join by geodesics and extend constantly at both ends. Its values at $ia$ give an admissible chain at distance at most $\log\kappa$. Conversely, for an admissible chain $y_i$ at distance $R$, the blocks $H_i=P_i^{-\mathsf t}y_iP_i^{-1}$ give a block diagonal form with $W^*HW\le H$ and $e^{-R}I\le H\le e^R I$. Take $S=H^{1/2}$.
+
+Petrovi\'c \cite[Theorem 1.2]{Pet} implies a uniform bound depending only on $M$. Otherwise concatenate a sequence of arbitrarily bad finite examples, separating them by zero weights. The resulting unilateral shift is power bounded by $M$, hence similar to a contraction by that theorem. Restricting the resulting form to each finite block contradicts the choice of the examples. For the real two-dimensional weights above, Lemma~\ref{chain} and \eqref{similar} give the exact uniform bound $M+\sqrt{M^2-1}$ for each $a>0$. Sharpness follows from \eqref{readout} and the positive-threshold example, by letting the length of the chain tend to infinity. At $a=0$ the sharp bound is the exponential of the Jung radius, witnessed by three vertices. These conclusions do not concern general matrix weights.
+
+\section{Translation on a ladder}\label{ladder}
+
+\subsection{Which part of a cylinder is detected by the marking?}
+Take a block as in the introduction and cut along the chosen nonseparating curve. Provide the two new circles with product collars of circumference one and total width $b>0$. The inserted cylinder $C_i$ has coordinates $(x,y)\in(\R/\Z)\times[0,H_i]$ with $H_i=e^{u_i}$. All heights are strictly positive. The two mouths match the angular coordinate of the cylinder without twist. Use $y/H_i$ for the markings and glue the outer boundaries periodically. The shift that is affine on the inserted cylinders and conformal elsewhere is called the affine shift below. Its log dilatation is $\sup_i |u_{i+1}-u_i|$, possibly infinite. It is only one representative.
+
+Let $\alpha_i$ be the oriented core. A smooth closed form $\omega_i$ supported in its block can be chosen equal to $dx$ on $C_i$ and both fixed collars. Indeed the two circle coordinates have opposite degrees in the induced boundary orientations of the cut block. Together with constant values near the outer boundaries, they extend to a circle-valued map. Cut the block along arcs to a polygon, prescribing matching values on paired sides. The degree around the resulting boundary is zero, so the map extends and can be smoothed relative to the collars. Pull back the unit period form. Its squared norm on the whole block is $H_i+C$ for a fixed $C\ge b$. The density $|\omega_i|$ and the parallel circles in the cylinder enlarged by the collars give
+\begin{equation}\label{ext}
+ \frac1{H_i+C}\le\Ext_{X_u}(\alpha_i)\le\frac1{H_i+b}.
+\end{equation}
+Here extremal length uses the full free homotopy class. The first inequality uses period one, and the second follows by integrating squared lengths across the enlarged cylinder. We use the two-sided quasiconformal distortion inequality for extremal length.
+
+For any real sequence $u$ set
+\[
+ w_i=w_i(u)=\log(1+H_i/b),\qquad E=\log(C/b).
+\]
+In particular $w_i>0$, and $-\log(b\Ext_{X_u}(\alpha_i))-w_i$ lies in $[0,E]$. For arbitrary $u,v$ we have
+\begin{equation}\label{pair}
+ \|w(u)-w(v)\|_\infty-E\le2\dT(X_u,X_v)\le\|w(u)-w(v)\|_\infty .
+\end{equation}
+The lower bound follows by comparison of the core classes. For the upper bound use the vertical affine map on the \emph{enlarged} cylinders and the identity elsewhere. This respects the marking. On each enlarged cylinder the given marking and this map are increasing piecewise linear maps in the vertical coordinate with the same endpoints. Linear interpolation gives the required isotopy simultaneously since the cylinders are locally finite.
+
+As $\|w(u)-u^+\|_\infty$ is bounded in terms of $b$ alone, \eqref{pair} proves the component assertion of Theorem~\ref{shift}. In particular $X_u$ and $X_{u^+}$ are at uniformly bounded distance. The distinction is necessary. The sequences $u_i=0$ and $v_i=-|i|$ have unbounded difference but lie in the same component. For $v_i=-i^2$ even the affine shift fails to be quasiconformal, although its class fixes the periodic point $X_0$ in the component.
+
+\subsection{Displacement and distance to sublevel sets}
+For a real sequence $w$ and $t\ge0$ put
+\[
+ A_n(w)=\sup_i|w_{i+n}-w_i|,\qquad
+ B_w(t)=\sup_{n\ge0}(A_n(w)-nt).
+\]
+We first use $w=w(u)$ above. Exactly as in \eqref{pair}, the class $\sigma^n$ is quasiconformally realizable at $X_u$ precisely when $A_n(w)<\infty$, in which case
+\[
+ A_n(w)-E\le\log K_{X_u}(\sigma^n)\le A_n(w).
+\]
+In particular the condition for the shift is $A_1(u^+)<\infty$. From now on we impose this condition whenever using the sublevel sets of the shift.
+
+\begin{proposition}\label{ladbound}
+With $w=w(u)$ and $E=\log(C/b)$ we have
+\[
+ \frac{B_w(t)-E}4\le \dT(X_u,\cS_t)\le\frac{B_w(t)}4.
+\]
+If $u_i\ge0$ for every $i$, the same estimates hold with $w=u$ and $E=\log(1+C)$.
+\end{proposition}
+\begin{proof}
+For any marking $h:X_u\to Y$ of dilatation $D$ and any shift representative $f$ on $Y$, apply the core estimate to $h^{-1} f^n h$. The logarithmic errors lie in a single interval of length $E$, so
+\begin{equation}\label{estshift}
+ A_n(w)\le n\log K_Y(f)+2\log D+E .
+\end{equation}
+This proves the lower bound even if every seam moves. If $B=B_w(t)<\infty$, set
+\[
+ z_i=\max\left\{B/2,\ \sup_j(w_j-t|i-j|)-B/2\right\}.
+\]
+The supremum before subtraction lies in $[w_i,w_i+B]$. Thus $\|w-z\|_\infty\le B/2$ and $z$ is $t$-Lipschitz. Also $z_i>0$, since if $B=0$ then $z=w$. Use heights $b(e^{z_i}-1)$ in \eqref{pair}. The affine shift on the enlarged cylinders has log dilatation at most $t$ on the new structure, proving the upper bound.
+
+For $u_i\ge0$ use just $C_i$. Then $\log\Ext(\alpha_i)+u_i$ lies in $[-\log(1+C),0]$ by \eqref{ext}. Apply the same argument to $w=u$, replacing the first entry $B/2$ of the maximum by zero and using heights $e^{z_i}$. This proves the second assertion directly at the original point.
+\end{proof}
+
+Subadditivity of $A_n(w)$ shows that $B_w(t)$ is finite above $\lim A_n(w)/n$ and infinite below it. Replacing $w(u)$ by $u^+$ changes every $A_n$ by at most $2\|w(u)-u^+\|_\infty$. Thus both the limit and finiteness of the excess at the limit are unchanged. This proves the formula and the attainment criterion of Theorem~\ref{shift}. We will use the original, nonnegative log heights in all remaining ladder constructions. The replacement by $u^+$ alone would give no identification of minimizing maps at a specified point.
+
+For $u_i=a|i|+q|i|^\gamma$ with $a,q\ge0$ and $0<\gamma<1$, we have $A_n=an+qn^\gamma$ by subadditivity of the power function and evaluation at $i=0$. This proves part (i), even with continuum many distinct nonattaining components for each $a$ by varying $\gamma$ when $q>0$. For $q=1$, $\gamma=1/2$, maximizing $\sqrt n-\eps n$ over integers gives
+\[
+ \dT(X_u,\cS_{a+\eps})=\frac{1}{16\eps}+O(1)
+ \quad(\eps\downarrow0).
+\]
+The additive error is bounded independently of $\eps$.
+
+\subsection{Minimizers distinguished at both ends}
+We detail how to arrange a wide band while keeping one fixed topological shift for all $a$. Start with blocks $[0,1]\times(\R/P\Z)$, remove two small discs away from the seams, and connect their boundaries by the inserted cylinder. Reserve a straight band $\R\times(-R,R)$ across the blocks. We may increase $P$ and $R$ for each $a$ by identical changes in all blocks. For each such change the periodic identification of complements is quasiconformal with finite dilatation and commutes with the shift. It does not affect the topological marking of the cylinders.
+
+Use $u_i=a|i|$. The affine shift has log dilatation $a$ and thus realizes the minimum. On the band replace it by
+\[
+ (x,y)\longmapsto (x+1-\psi(y),y),
+\]
+where $0\le\psi\le1$, $\psi=1$ precisely on $[-2,2]$, $\psi=0$ near the edges and $|\psi'|\le2\sinh(a/2)$. Take $R$ sufficiently large for this choice. A shear of size $s$ has log dilatation $2\arsinh(|s|/2)$, by its singular values. Interpolation of the shear gives an isotopy. In each unit disc centered at $(4j,0)$, $j\in\Z$, the map is now the identity. Replace it by a rotation through angle $\theta$ up to radius $1/2$, decreasing linearly to zero at radius one. Choose
+\[
+ 0<\theta<\min\{\pi,\sinh(a/2)\}.
+\]
+In orthonormal polar frames the shear has magnitude $|r\theta'(r)|\le2\theta$, where $\theta(r)$ denotes the rotation profile. The discs form a locally finite family, and scaling their angles gives an isotopy. The result still has log dilatation $a$.
+
+The centers are exactly the isolated fixed points, and both ends contain such points arbitrarily far out. A homeomorphism conjugating the maps near the ends must give a local conjugacy at one of these centers. Take a sufficiently small circle about that center whose image lies inside the constant-angle disc of the other map. An argument lift $A(t)$ of this image satisfies, for some integer $h$,
+\[
+ A(t+\theta)-A(t)=\theta'+2\pi h,\qquad A(t)-\epsilon t=O(1),\quad \epsilon\in\{-1,1\}.
+\]
+The second assertion follows from winding number. Iteration gives $\epsilon\theta=\theta'+2\pi h$, forcing $\theta=\theta'$. This proves Theorem~\ref{shift}(ii) without an irrationality restriction. Here a conjugacy near the ends means a homeomorphism between complements of compact sets intertwining the maps wherever defined sufficiently far out.
+
+\subsection{Axes in a minimum set}
+Fix $a>0$. On the positive half-line let $U_x(r)=ar$ for every $x\in\ell^\infty(\N)$. Subdivide the negative half-line starting at zero into consecutive intervals $I_j$ of length $4j$, $j\ge1$. Label them by $k_j\in\N$ so each label occurs infinitely often. On $I_j$ set
+\[
+ H=a\,\dist(r,\partial I_j),\qquad
+ U_x(r)=\min\{H,\max\{0,H-aj+2x_{k_j}\}\}.
+\]
+These nonnegative functions are $a$-Lipschitz. For $t\in\R$ let $X_{x,t}$ have log heights $U_x(i+t)$. The positive tail and \eqref{estshift} force minimum value $a$ for the log dilatation, achieved by the affine shift. We claim
+\begin{equation}\label{axes}
+ \dT(X_{x,t},X_{z,s})=\|x-z\|_\infty+\tfrac a2|t-s|.
+\end{equation}
+The upper bound follows from the two Lipschitz estimates in the label and real variables. For a fixed label $k$, take intervals with that label and $j\to\infty$. On each side of the midpoint choose integers at distance $3j/2+O(1)$ from the nearer endpoint. Both arguments lie on the untruncated slopes for large $j$, and both heights tend to infinity. The errors in \eqref{ext} tend to zero. Thus twice the distance is at least each of $|2(x_k-z_k)\pm a(t-s)|$. Take the maximum and then the supremum over $k$. This proves \eqref{axes}. Precomposing the marking with the inverse shift changes $t$ by $-1$. Rescaling and orienting the real coordinate proves part (iii).
+
+\subsection{Rigidity on long cylinders}
+The freedom in part (ii) is compatible with a uniform restriction on the cylinders. In the following assertion matrix norms are Hilbert--Schmidt norms, and areas are Euclidean in cylinder coordinates.
+\begin{proposition}\label{rigid}
+Use oriented cylinder coordinates with cores directed by $+x$. Let $F$ be an orientation-preserving $K$-quasiconformal self-map carrying the oriented class $\alpha_i$ to $\alpha_j$. Set $\Delta=K(H_j+C)-H_i$ and $E=C_i\cap F^{-1}C_j$. Then
+\begin{align*}
+ |C_i\setminus E|&\le 2(\Delta+KC),\qquad
+ \int_{C_i}(K-K_F(z))\le K\Delta,\\
+ \int_E\|DF-\diag(1,K^{-1})\|_{\HS}^2&\le (1+K^{-1})\Delta .
+\end{align*}
+Here $K_F(z)$ is pointwise dilatation and $C$ is from \eqref{ext}.
+\end{proposition}
+\begin{proof}
+Put $\eta=F^*\omega_j$. Absolute continuity on almost every horizontal circle gives period one. With compatible conformal area forms, write
+\[
+ I=\int_{C_i}|\eta-dx|^2,\qquad
+ J=\int_{C_i}\big(KJ_F|\omega_j|^2\circ F-|\eta|^2\big).
+\]
+Both are nonnegative. The period calculation gives $I=\int_{C_i}|\eta|^2-H_i$, so change of variables yields $I+J\le\Delta$. Off $E$ the integral of $|\eta|^2$ is at most $KC$, since the image lies outside $C_j$. Use $1\le2|\eta-dx|^2+2|\eta|^2$ for the area estimate. On $E$ write $p,q$ for the rows of $DF$ and $R$ for positive quarter turn. There $\eta=p$, and $\|DF\|_{\HS}^2\le(K+K^{-1})J_F$ implies
+\[
+ |q-K^{-1}Rp|^2\le (1-K^{-2})(KJ_F-|p|^2).
+\]
+Write $A=|p-(1,0)|$ and $B=(KJ_F-|p|^2)^{1/2}$. The squared matrix error is bounded by
+\[
+ A^2+\big(K^{-1}A+\sqrt{1-K^{-2}}\,B\big)^2
+ \le (1+K^{-1})(A^2+B^2),
+\]
+since the quadratic form on the left has eigenvalues $1\pm K^{-1}$. Integrating gives the derivative estimate. Finally the sum of the two integrands is at least
+$|\eta-dx|^2+(K/K_F-1)|\eta|^2\ge1-K_F/K$
+by completing the square.
+\end{proof}
+
+In the attaining example $u_i=a|i|$, take $K=e^a$ and $F$ any minimizing representative. For $i<0$ and $j=i+1$ we have $H_i=KH_j$, hence $\Delta=KC$. Each bound divided by $H_i$ tends to zero at the contracting end. The inverse gives the same conclusion at the other end. In particular the freedom to change a minimizer on the band coexists with a prescribed derivative in mean square on most of each long contracting cylinder.
+
+\section{First intersections and the systole}\label{first}
+
+We prove Theorem~\ref{power}. For any curve $\gamma$, the cyclic cover associated to $\gamma$ is a conformal cylinder of modulus $\pi/\ell_X(\gamma)$. This follows by taking a logarithm in the upper half-plane with the axis on the imaginary line. It gives both the bound $\ell_X(\gamma)\le\pi/M$ from an embedded annulus of modulus $M$ and the inequality
+\begin{equation}\label{length}
+ D^{-1}\ell_X(\gamma)\le\ell_Y(f\gamma)\le D\ell_X(\gamma)
+\end{equation}
+for a $D$-quasiconformal map $f:X\to Y$. We use the usual collar lemma, in the form of an embedded open collar of half-width $\arsinh(1/\sinh(\ell/2))$ about a simple closed geodesic of length $\ell$ \cite{Bus,M18}. The collar estimate is local to the lifts of the geodesic and also applies on complete surfaces of infinite type. Integrating in the metric $dr^2+\ell^2\cosh^2 r\,dx^2$, $x\in\R/\Z$, gives modulus
+\begin{equation}\label{collar}
+ M=\frac{2}{\ell}\arctan\!\left(\frac{1}{\sinh(\ell/2)}\right)
+ \ge\frac{\pi}{\ell}-1 .
+\end{equation}
+Indeed $\arctan(\sinh t)\le t$ for $t\ge0$.
+
+\begin{lemma}\label{crossing}
+If $n$ is a positive integer, $i(\gamma,\ph^n\gamma)=p>0$ and $K_X(\ph)\le D$, then
+\[
+ \ell_X(\gamma)\ge\frac{\pi p}{D^{n/2}+p}.
+\]
+\end{lemma}
+\begin{proof}
+For two embedded annuli of moduli $M,M'$ and core intersection $p$, one has $p^2MM'\le1$. Give the first cylinder circumference one and extend its flat density by zero. Each horizontal circle of the second annulus has length at least $pM$ for this density. Indeed it meets every level circle of the first in at least $p$ points, and integration of the variation of height gives the bound. Integrating Cauchy--Schwarz over the second cylinder gives $(pM)^2 M'\le M$. Use the collar in \eqref{collar} and its image by the $n$th power of a minimizing representative. Then $M'\ge M/D^n$, which proves the claim.
+\end{proof}
+
+\subsection{Prescribing the maps on finitely many cylinders}
+By a flat cylinder in $X$ we mean a conformally embedded product of a circle of circumference one and a closed interval. We require the coordinate chart to extend across both boundary circles.
+
+\begin{lemma}\label{straight}
+Let $(A_j)$ and $(A'_j)$ be two finite lists of flat cylinders of the same height in $X$. In each list the cylinders are disjoint with distinct essential core classes. Suppose $\ph$ carries the core class of $A_j$ to that of $A'_j$ for each $j$. Then some quasiconformal representative carries each $A_j$ isometrically to $A'_j$ in the prescribed flat coordinates. Intersections between the two lists are allowed.
+\end{lemma}
+\begin{proof}
+First we do this for concentric subcylinders of a sufficiently small common height. Start with a quasiconformal representative $f_0$. About each source core take a thin open product annulus $V_j$, keeping these annuli disjoint. Choose a smooth core in $f_0(V_j)$. A compactly supported smooth isotopy of the target carries this finite collection of cores to the corresponding target cores. We use here the elementary simultaneous isotopy fact for disjoint, pairwise nonisotopic curves \cite[Lemma 2.9]{FaM}. Take a compact subsurface containing the curves and their individual isotopies, large enough that all curves remain essential. The hypotheses on pairs and triples hold by disjointness within each family. Bigon removals and slides across annuli can be made smooth. Call the adjusted map $g$. Choose a common small height for the concentric subcylinders $C_j,C'_j$ of $A_j,A'_j$ so that $C_j\subset V_j$ and $C'_j\subset g(V_j)$.
+
+Inside each $V_j$ choose a larger closed cylinder $B_j$ with analytic boundary containing $C_j$ and $g^{-1}(C'_j)$ in its interior. On $C_j$ prescribe the flat identification with $C'_j$, using $(x,y)\mapsto(-x,-y)$ in centered coordinates if the sides are exchanged. Keep $g$ on $\partial B_j$. The two gaps are annuli and the prescribed boundary values extend quasiconformally across them. To see this, uniformize each of the two source gaps and each of the two target gaps by round annuli. The boundary maps are quasisymmetric in those coordinates. At the outer boundaries this follows by composing the collar chart with $g$ and reflecting across the round circle, using continuous boundary extension for Jordan domains. At the inner boundaries the charts are smooth. In flat cylinder coordinates a lifted boundary map has the form $H(x)=x+p(x)$ with $p$ periodic. The Beurling--Ahlfors extension \cite[formula (14), $r=2$]{BA} with coordinates
+\[
+ \frac1{2y}\int_{x-y}^{x+y} H(u)\dd u,\qquad
+ \frac1y\int_0^y\big(H(x+t)-H(x-t)\big)\dd t
+\]
+commutes with unit translation and at height one is $(x+\int_0^1 p,1)$. Thus each end can be joined to a translation and the two translations interpolated affinely in the middle. Linear rescaling in height allows arbitrary positive moduli.
+
+The resulting map on $B_j$ agrees on the boundary with $g$. Its relative discrepancy is an integer twist, since the boundary-relative mapping class group of an annulus is cyclic \cite[Proposition 2.4]{FaM}. Cancel it inside a gap. All modifications are finite, and gluing along smooth source boundaries preserves quasiconformality. Denote the resulting map by $f_1$.
+
+Finally compress the full source cylinders $A_j$ vertically to $C_j$ by one map $U$ isotopic to the identity. Use linear compression on each cylinder and interpolate linearly back to the identity in the extra collars. Independently make the corresponding map $V$ on the target list. Then $V^{-1} f_1 U$ has the required restrictions, since the vertical factors cancel. The two compressions are used on opposite sides of $f_1$, so their supports need not be disjoint.
+\end{proof}
+
+\subsection{Matching the intersection bound}
+We first give the exact asymptotic for one curve. For $n=n_\gamma<\infty$ put $p=i(\gamma,\ph^n\gamma)$. We claim
+\begin{equation}\label{onecurve}
+ \lim_{D\to\infty} D^{n/2}\inf_{\substack{X\in\TT\\K_X(\ph)\le D}}\ell_X(\gamma)=\pi p .
+\end{equation}
+The lower bound is Lemma~\ref{crossing}. To see why the coefficient in that bound can be approached, put $l=\lfloor n/2\rfloor$ and $\gamma_j=\ph^{j-l}\gamma$ for $0\le j\le n$. Thus the designated curve is in the middle of the list. These classes are distinct, since a repetition would give a period at most $n$ and contradict the first intersection. The only intersecting pair is $\gamma_0,\gamma_n$, with intersection $p$.
+
+\smallskip
+\noindent\emph{Making the cylinders.}
+Fix $0<h<h'<1/p$. In some structure $X\in\TT$ the classes $\gamma_j$ admit cylinders $A_j$ of height $h$ and circumference one, with the same disjointness relations. Here it is crucial that $h$ can be taken arbitrarily close to $1/p$. Start with geodesic representatives in any structure of the component. Build a regular neighborhood of the two end curves from $p$ Euclidean squares of side $h'$, one per crossing. The two cores follow the horizontal and vertical midlines. Along each core join consecutive squares by rectangles of width $h'$ and length $(1-ph')/p$. Attach the ends of the rectangles according to the cyclic order and sides of the original arcs, reversing the transverse coordinate where required. This realizes the original oriented regular neighborhood. Each core is two-sided, so its strip closes to an ordinary flat cylinder of circumference one. Restricting to height $h$ keeps both cylinders away from all corner points.
+
+Choose disjoint cylinders with extra collars around the intermediate curves in the complement of this neighborhood. All these local coordinates can be installed by a smooth identification of the regular neighborhoods. Indeed one may identify the crossing discs first and then identify the intervening strips in product coordinates, smoothing on collars. On the union of the narrower cylinders the metrics agree on overlaps, since both endpoint cylinders use the same Euclidean squares. Extend the metric from a slightly larger union by a smooth cutoff into the original metric. This changes the structure only on a compact set and keeps it in $\TT$.
+
+\smallskip
+\noindent\emph{Using the available dilatation.}
+The list $A_0,\ldots,A_{n-1}$ is disjoint, as is the list $A_1,\ldots,A_n$. By Lemma~\ref{straight} choose a representative $f$ mapping each $A_j$ isometrically to $A_{j+1}$ for $0\le j<n$. Write $K_0=K_X(f)$. Change the conformal structure by stretching $A_j$ vertically by $D^{r_j}$, where
+\begin{equation}\label{tent}
+ r_j=\frac n2-|j-l|\qquad(0\le j<n).
+\end{equation}
+This prescription uses only the source list, so it is unambiguous. It gives a point of the same component for each finite $D\ge1$. As Figure~\ref{tentfig} illustrates, the middle exponent is $n/2$, adjacent exponents differ by at most one, and
+\[
+ r_0\in\{0,1/2\},\qquad r_0+r_{n-1}=1 .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.73cm,y=.63cm,>=stealth,font=\small]
+ \foreach \a/\m/\mid in {0/4/2,8/5/2}{
+  \begin{scope}[shift={(\a,0)}]
+  \draw[->] (-.6,0)--(5.45,0) node[right] {$j$};
+  \draw[->] (0,-.11)--(0,3.15) node[above] {$r_j$};
+  \pgfmathtruncatemacro{\last}{\m-1}
+  \draw[thick,blue!50!black] (0,{\m/2-\mid})--(\mid,{\m/2})--(\last,{\m/2-\last+\mid});
+  \foreach \j in {0,...,\last}{
+   \draw[densely dotted] (\j,0)--(\j,{\m/2-abs(\j-\mid)});
+   \fill[blue!50!black] (\j,{\m/2-abs(\j-\mid)}) circle (2.3pt);
+   \node[below] at (\j,-.06) {$\j$};
+  }
+  \node[above right] at (2.13,{\m/2-.03}) {$n=\m$};
+  \node[above left] at (\mid,{\m/2}) {$\frac{\m}{2}$};
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{Vertical exponents for four and five steps. Only the source cylinders are stretched. In the odd case both endpoint exponents on this list are $1/2$.}\label{tentfig}
+\end{figure}
+
+On the first $n-1$ transitions the ratio of stretching factors costs at most $D$. On the last transition the image lies in $A_n$, which can meet the stretched region only in $A_0$. Thus the cost is at most $D^{r_{n-1}+r_0}=D$, also for $n=1$. Outside the source list the image avoids $A_1,\ldots,A_n$ by injectivity. The cost there is at most $K_0D^{r_0}\le D$ once $D\ge K_0^2$. The designated cylinder now has modulus $hD^{n/2}$. This gives a limit superior in \eqref{onecurve} of at most $\pi/h$. First let $D$ tend to infinity for fixed $h$, then let $h$ increase to $1/p$. No uniform bound on $K_0$ was used.
+
+\begin{proof}[Proof of Theorem~\ref{power}]
+For finite $m$ both integer extrema defining $m$ and $p_*$ are attained. Apply \eqref{onecurve} to a curve realizing both. For the reverse bound, curves with $n_\gamma=m$ have length at least $\pi p_* /(D^{m/2}+p_*)$. For $n_\gamma<m$ the uniform lower bound $\pi/(D^{(m-1)/2}+1)$ suffices. This proves \eqref{systole}.
+
+For a finite orbit of disjoint classes take disjoint cylinders of equal height and apply Lemma~\ref{straight} cyclically. Stretch them all by the same factor. The map remains conformal on their union and its dilatation elsewhere is unchanged. Their lengths go to zero for a fixed dilatation bound.
+
+Finally, if $m=\infty$ and there is no such orbit, then for every $n$ we can find $n+1$ distinct disjoint consecutive classes. Use disjoint cylinders of any sufficiently small common height and repeat \eqref{tent} and its proof. We obtain $b_\TT(D)=O_n(D^{-n/2})$ for each $n$, proving the assertion.
+\end{proof}
+
+\section{Nonattainment in uniformly thick sublevel sets}\label{doublerow}
+
+\subsection{Two rows of punctures}
+Double the strip $\R\times[-2,2]$ by gluing two copies pointwise along both boundary lines. Delete the points $(j,0)$ for all $j\in\Z$ in both copies. The surface $S$ is a punctured open cylinder. In each copy take circles $A_i,B_i$ of radius $3/5$ centered at $(2i+1/2,0)$ and $(2i+3/2,0)$, respectively. Each color is a locally finite disjoint multicurve. On each copy take the product of multitwists
+\[
+   \ph=T_A T_B^{-1}
+\]
+with right factor first. We measure twist signs in the original coordinates of each strip, so the two products are mirror images in the oriented double. Choose the sign for which the action along an oriented class $a$ on homology is $v\mapsto v+(a\cdot v)a$. The product fixes every end individually. The component $\TT$ is that of the periodic flat structure of the doubled strip. The quotient by translation by two is a finitely punctured torus and the twists admit periodic quasiconformal representatives.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1.04cm,>=stealth]
+\fill[blue!5] (-.5,-1.04) rectangle (1.5,1.04);
+\draw[gray] (-2.45,-1.04) -- (6.45,-1.04) (-2.45,1.04)--(6.45,1.04);
+\foreach \x in {-.5,1.5,3.5,5.5}
+  \draw[densely dotted,gray] (\x,-1.04)--(\x,1.04);
+\foreach \x in {-1.5,.5,2.5,4.5} \draw[thick,blue!55!black] (\x,0) circle (.6);
+\foreach \x in {-.5,1.5,3.5,5.5} \draw[thick,dashed,red!65!black] (\x,0) circle (.6);
+\foreach \x in {-2,...,6} {\fill[white] (\x,0) circle (.042);\draw (\x,0) circle (.042);}
+\node[font=\small] at (.5,.82) {$A_0$};
+\node[font=\small] at (1.75,-.81) {$B_0$};
+\node[font=\small] at (2.5,.82) {$A_1$};
+\draw[->] (3.85,.79)--(5.85,.79);
+\end{tikzpicture}
+\caption{One strip with punctures shown by open dots. The shading and arrow indicate one period. Each lens contains one puncture. The other strip carries the mirror product.}\label{fig}
+\end{figure}
+
+\subsection{Four retained ends}
+We first prove the systole estimate independently of the analytic nonattainment argument. The torus in the next proof is used only after forgetting ends. A different torus, built from a periodic quotient, will be used for the dilatation.
+
+\begin{lemma}\label{four}
+Set $s_0=0$, $s_1=1$ and $s_{r+1}=6s_r-s_{r-1}$. For every curve $\gamma$ on $S$ and every positive integer $r$,
+\[
+ i(\gamma,\ph^r\gamma)\ge4s_r .
+\]
+\end{lemma}
+\begin{proof}
+The end compactification is a sphere. We retain three consecutive punctures in one row and a fourth end which is not a neighbor of any of the three in that row. We can do this so that $\gamma$ separates the four points in pairs.
+
+Indeed, if the two limit ends are separated, there are consecutive punctures on opposite sides in one row. Add the next puncture in that row, then the limit end on the side containing just one member of the triple. Otherwise the side missing both limit ends contains a finite set $E$ of at least two punctures. Choose a row meeting $E$ and let $p$ be its leftmost member of $E$, writing $p+j$ for the puncture with offset $j$ in that row. If $p+1\in E$, use $p-1,p,p+1$ and the left limit end. If $p+1\notin E$, use $p-2,p-1,p$ and any other member of $E$. This proves the assertion.
+
+Forget all other ends. A twist bounding a disc containing at most one retained point becomes trivial. This works for the infinite products, since within each color the supporting discs are disjoint and their diameters tend to zero at either limit end. The isotopies on these discs extend continuously there. The remaining action on the four-pointed sphere is a product of two twists of opposite signs about adjacent circles. They meet twice, with one puncture in their common lens.
+
+Take the double cover branched at the four points. Each circle lifts to two parallel simple closed curves on the torus. Each component of one pair crosses each component of the other once, since traversing the boundary of the lens switches sheets. Choose one of each as a homology basis. Each twist lifts to two parallel twists, so the action on homology is, up to an overall sign and a choice of basis and order,
+\[
+ Q=\bmat{1&2\\0&1}\bmat{1&0\\2&1}=\bmat{5&2\\2&1}.
+\]
+Interchanging the order or changing both shear signs leaves the argument unchanged. A component of the lift of $\gamma$ gives a primitive vector $v$, since the preimage of either disc with two branch points is an annulus. The eigenvalues $3\pm2\sqrt2$ are irrational, and $Q$ is the identity modulo two. Thus $\det(v,Qv)$ is a nonzero even integer. Cayley--Hamilton gives $|\det(v,Q^rv)|\ge 2s_r$. There are four pairs of lifted components, each contributing at least this many intersections. Each crossing downstairs has two preimages, and forgetting points cannot increase intersection number. This proves the bound.
+\end{proof}
+
+In particular, on every structure admitting $\ph^r$,
+\begin{equation}\label{powerthick}
+ K_X(\ph^r)\le D\quad\Longrightarrow\quad
+ \sys(X)\ge\frac{4\pi s_r}{\sqrt D+4s_r}
+\end{equation}
+by Lemma~\ref{crossing} applied to the first iterate of that class. In Theorem~\ref{power} we have $m=1$ for each of these powers.
+
+\subsection{The minimum intersection for one step}
+The estimate for $r=1$ can be sharpened. This also determines the coefficient in Theorem~\ref{power} for our example.
+
+\begin{proposition}\label{six}
+For the two-row class $\min_\gamma i(\gamma,\ph\gamma)=6$. In particular every component admitting $\ph$ satisfies
+\[
+ K_X(\ph)\le D\ \Longrightarrow\ \sys(X)\ge\frac{6\pi}{\sqrt D+6},
+ \qquad \lim_{D\to\infty}\sqrt D\, b_\TT(D)=6\pi.
+\]
+\end{proposition}
+\begin{proof}
+The intersection is even on a punctured sphere. By Lemma~\ref{four} it suffices for the lower bound to rule out four. Suppose there are four crossings in minimal position. In each of the two discs bounded by $\gamma$ on the end compactification, the two arcs of $\ph\gamma$ cut off two bigons and a quadrilateral. Each bigon contains an end, since otherwise a pair of crossings could be removed. The two curves determine the same partition of the ends, by purity. Hence the quadrilateral contains no end, since it lies across $\ph\gamma$ from both bigons.
+
+Color the ends on each side of $\gamma$ with two colors according to their bigon. If we retain two ends on each side and the curves still intersect essentially after forgetting, the two retained ends on either side must have different colors. Indeed if both lay in the same bigon, a circle inside it surrounding both would be essential and disjoint from both curves on the four-pointed sphere, forcing the two classes to agree there.
+
+We will use this rule in three situations. For three consecutive punctures and a fourth isolated from them, the calculation in Lemma~\ref{four} applies. For four consecutive punctures, the two outer twists are about disjoint isotopic curves on the four-pointed sphere and have the same sign. Their product is a double twist. The middle twist has the opposite sign and its curve meets theirs twice. Cyclically permuting factors gives a conjugate product, whose torus matrix now has absolute trace ten. Again there is no invariant rational slope. Finally, if just one adjacent pair survives and it straddles the partition, the remaining twist does not fix the curve. Its core separates a different pair of marked points, and the twist changes every class crossing it.
+
+If the limit ends $P,Q$ are separated, choose adjacent punctures $e,q$ and $e',q'$ across the partition, one pair in each row, with $e,e'$ on the side of $P$. Retain $e,q,P,Q$ and then $e',q',P,Q$. In both cases a single twist survives, forcing $e$ and $e'$ each to differ in color from $P$. But retaining $e,q,e',Q$ gives a single twist as well, so $e,e'$ must differ from each other.
+
+Otherwise let $E$ be the finite side and $Q$ a limit end. A leftmost point $e$ of $E$ in any row has a different color from every other point $e'$ of $E$. To see this keep $e$, its left neighbor, $e'$ and $Q$. Either one twist survives or the punctures are three consecutive points. The same holds for the rightmost point. A row containing at least two members of $E$ thus precludes a third member anywhere. Since there are only two rows, in all cases $|E|=2$.
+
+If these two points are adjacent, take $q,r$ to be their two outside neighbors. Otherwise choose the two neighbors of a leftmost member of $E$ in its row. Keeping $E$ together with $q,Q$ and then with $r,Q$ shows that $q,r$ have the same color. But retaining $E$ together with $q,r$ leaves three consecutive punctures and an isolated fourth, or four consecutive punctures. They force different colors, the last contradiction.
+
+For the reverse inequality take the circle of radius $6/5$ about $(1,0)$ in one strip. Among the twist curves it meets only $a=A_1$ and $b=B_{-1}$, each twice. These are disjoint. Moving $T_A$ to the first argument gives
+\[
+ i(\gamma,\ph\gamma)=i(T_a^{-1}\gamma,T_b^{-1}\gamma)
+                  =i(\gamma,T_aT_b^{-1}\gamma).
+\]
+In disjoint annuli about $a,b$ straighten the two crossing arcs in each to radial segments. Push an oriented copy of $\gamma$ a little to its left and twist this copy. Each of the two pushed arcs in each annulus now meets both original arcs once, giving eight crossings.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small,x=.92cm,y=.92cm]
+ \draw[thick,dashed,red!65!black] (-.5,0) circle (.6);
+ \draw[thick,blue!55!black] (2.5,0) circle (.6);
+ \foreach \x in {-1,0,1,2,3} \draw[fill=white] (\x,0) circle (1.6pt);
+ \draw[thick] (1,0) circle (1.2);
+ \draw[thick,->] (1,0) ++(250:1.2) arc (250:290:1.2);
+ \node at (-.68,.92) {$b$};
+ \node at (2.68,.92) {$a$};
+ \node at (1,1.48) {$\gamma$};
+ \begin{scope}[shift={(4.47,-.1)}]
+ \fill[gray!14] (0,-.8) rectangle (1,.95);
+ \fill[gray!14] (4,-.8) rectangle (5,.95);
+ \fill[blue!14] (.52,0)--(1,.48)--(4,.48)--(4.48,0)--cycle;
+ \draw[gray,densely dashed] (1,-.8)--(1,.95) (4,-.8)--(4,.95);
+ \draw[thick,->] (-.25,0)--(5.25,0);
+ \draw[very thick,blue!55!black] (0,-.52)--(1,.48)--(4,.48)--(5,-.52);
+ \fill (.52,0) circle (1.6pt) (4.48,0) circle (1.6pt);
+ \node[above] at (.52,.95) {$-1$};
+ \node[above] at (4.48,.95) {$+1$};
+ \node at (2.5,-.35) {$\gamma$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left, the test curve and the two relevant twist circles. Right, the connecting segment opened out along the arrow, showing only the final part of the negative twist and the initial part of the positive twist. The pushed and twisted copy bounds a bigon with the original arc.}\label{bigfig}
+\end{figure}
+
+At least one bigon can be removed, as shown in Figure~\ref{bigfig}. Since both signs occur in cyclic order along $\gamma$, there is a segment from the exit of a negative twist to the entrance of a positive twist with no other twist in between. Follow this segment in the direction of $\gamma$. Choose oriented coordinates in each annulus with $x$ taken modulo one. Let the chosen arc be $x=0$ directed by increasing $y\in[0,1]$ and the other arc $x=1/2$ directed in reverse. Reversing both coordinates if needed preserves the sign of the shear. The pushed arcs have $x=-\epsilon$ and $x=1/2+\epsilon$, where $0<\epsilon<1/8$. The negative shear $x\mapsto x-y$ crosses the original arc at $y=1-\epsilon$ and the positive shear $x\mapsto x+y$ at $y=\epsilon$. Between these crossings the two arcs bound a thin disc along the connecting segment. On the two short pieces the chosen twisted copy has $x\in[-\epsilon,0]$, while the other twisted arc has $x\in[1/2+\epsilon,1/2+2\epsilon]$. The intervening band can be taken disjoint from all punctures and other arcs. Removing this bigon leaves at most six crossings, as required. The length conclusions now follow from Lemma~\ref{crossing} and Theorem~\ref{power}.
+\end{proof}
+
+\subsection{The periodic quotient and an explicit upper bound}
+Take the quotient of one strip by translation by two and cap the two boundary circles by marked discs. The result is a sphere with four marked points. The quotient circles $A,B$ intersect four times. In Lemma~\ref{four} we kept just one neighboring pair with two crossings. In the quotient both neighbors of $A_0$ contribute. Their graph has four bigons, each containing one marked point, and two empty quadrilaterals. Indeed the two lenses of a period contain the punctures, the regions above and below contain the cap points, and the two remaining regions are the parts inside just one of the circles. See Figure~\ref{fig}.
+
+In the double cover branched at the four points, the bigons lift to four quadrilaterals and the other two regions give four more. Give each face the metric of a unit square. The angles about every vertex add to $2\pi$, and we obtain a flat torus of area eight. The deck involution acts by half-turn, with origin at a lifted marked point. One can realize this metric by identifying paired squares isometrically and using a half-turn on each square over a bigon. The lifted curves follow straight horizontal and vertical lines. Each color has two components of length four since its underlying circle surrounds two branch points and has four vertices. The subgroup generated by $(4,0),(0,4)$ thus has index two in the period lattice, and neither vector has a half-period. It follows that the lattice is
+\[
+  \Lambda=\langle (4,0),(2,2)\rangle.
+\]
+Choose as origin the point above one puncture. Starting at the center of that bigon square and continuing the grid across edges, we see that the lifts are the lines at half-integer transverse coordinate. The half-turn fixes the four classes of integral points $(x,y)$ with $x\equiv y\bmod 2$. The two punctures lie on the same side of each of $A$ and $B$, so their lifts have the same parity in both coordinates. This identifies the marking shown in Figure~\ref{torusfig}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.25cm,font=\small,>=stealth]
+ \fill[blue!4] (-.25,-.25) rectangle (3.75,1.75);
+ \foreach \h in {.5,1.5}
+    \draw[blue!55!black,thick] (-.25,\h)--(3.75,\h);
+ \foreach \v in {.5,1.5,2.5,3.5}
+    \draw[red!65!black,dashed,thick] (\v,-.25)--(\v,1.75);
+ \draw (-.25,-.25) rectangle (3.75,1.75);
+ \foreach \v in {0,2} \draw[fill=white,thick] (\v,0) circle (2.3pt);
+ \foreach \v in {1,3} \fill (\v,1) circle (2.3pt);
+ \foreach \h in {-.25,3.75} \draw[->,thick] (\h,.65)--(\h,1.08);
+ \draw[->] (.4,-.46)--(2.4,-.46) node[midway,below] {$+2$};
+ \node[left] at (-.33,.5) {$A$};
+ \node[above] at (1.5,1.78) {$B$};
+ \node[anchor=west] at (4.26,1.11) {puncture};
+ \node[anchor=west] at (4.26,.48) {cap};
+ \draw[fill=white,thick] (4.13,1.11) circle (2.3pt);
+ \fill (4.13,.48) circle (2.3pt);
+\end{tikzpicture}
+\caption{The torus over the capped quotient. Identify the vertical edges by translation and the bottom to the top by a shift of two units to the right modulo four. The solid and dashed lines are the two families of lifts. The indicated points are the fixed points of the half-turn.}\label{torusfig}
+\end{figure}
+
+For $0<\eps<1/4$ define the odd piecewise linear function
+\[
+ g(t)=\frac4{1-2\eps}\int_0^t\mathbf1_{\{\dist(u,\Z)>\eps\}}\dd u .
+\]
+It satisfies $g(t+1)=g(t)+4$. The two shears
+\[
+ U(x,y)=(x+g(y),y),\qquad V(x,y)=(x,y+g(x))
+\]
+respect $\Lambda$ and commute with the involution. On the strip $j\le y\le j+1$, subtract the period $(4j,0)$ from the lift of $U$. The displacement is zero near the bottom edge and four near the top edge. This is exactly one twist about the horizontal lift of $A$, whose circumference is four. The vertical shear does the same for $B$ with the opposite sign. The two parallel annuli of each color are exchanged by the involution, so downstairs each shear gives a single twist. Both maps are the identity on the $\eps$-discs about the branch points. Remove the discs of radius $\eps/2$ about the cap points downstairs and puncture the other two marked points. This realizes the product relative to the boundary, with no boundary twists to choose.
+
+The resulting annulus is quasiconformally equivalent to the original two-punctured quotient annulus in the indicated marking. Use the cell identification of the capped spheres, smooth it within its isotopy class relative to the four points, and identify the boundary circles in collars. At the remaining punctures use the smooth structure of the quotient Riemann surface. Such a smooth identification on the compactifications has finite dilatation for each $\eps$. The support annuli of the twists represent the prescribed two curves after removing the cap discs. Indeed the isotopies of the cores off the marked points avoid sufficiently small discs, and shrinking the discs in collars preserves the core classes. Doubling the marking by reflection and lifting to the cyclic cover therefore gives a point of $\TT$. On that cover use the product of the lifts supported on all preimages of the annuli. This is the specified pure class, since each annulus lifts homeomorphically on each component and the relative twist numbers are fixed.
+
+Put $\lambda=9+4\sqrt5$. Each shear has dilatation at most
+\[
+ \exp\!\left(2\arsinh\frac{2}{1-2\eps}\right)\ \longrightarrow\ \lambda .
+\]
+The product gives the upper bound $\lambda^2$ in the limit. We next use the same square torus to choose a cover on which equality in the dilatation estimate would force two incompatible period conditions.
+
+\subsection{Two systems of compactly supported classes}
+Restrict the torus cover to the quotient annulus with the cap discs and the punctures removed, retaining the boundary circles. Pull back to the infinite strip and double by reflection. We obtain a connected unbranched double cover $\widehat S\to S$. A loop around a puncture exchanges the sheets. The cover has a preferred lift of translation by two from the pullback construction. Use the periodic smooth structure pulled back from the original double strip. Write $F_0$ for the lift of a smooth standard product supported on the lifts of the twist annuli. Every representative lifts by isotopy starting from $F_0$. In particular, its chosen lift $F$ acts on compact cycles as $F_0$ does, even if it moves the seams. For a structure pulled back from below, lifting preserves dilatation.
+
+Work in either row in its own strip orientation. Write $a_i$ for the sum of the two lifts of $A_i$ oriented by the positive horizontal direction on the torus, and $b_i$ for the analogous vertical sum. Each component above $B_i$ meets each component above $A_i$ and $A_{i+1}$ once, with the same sign in the order horizontal, vertical. Indeed the two crossings of a neighboring pair bound a lens containing one puncture, so following its boundary switches sheets. The torus grid fixes the signs. Other pairs of opposite colors are disjoint. Thus on these sums the lifted twists give
+\begin{equation}\label{ab}
+  T_A b_i=b_i+2(a_i+a_{i+1}),\qquad
+  T_B^{-1} a_i=a_i+2(b_{i-1}+b_i),
+\end{equation}
+each fixing its own color. Reversal of row orientation changes both the twist convention and intersection signs, leaving these formulas unchanged.
+
+For $a[N]=\sum_{i=1}^N a_i$ and $b[N]=\sum_{i=1}^N b_i$, the pushforward on the two sums, modulo terms supported near the ends of the index interval, is
+\[
+ M=\bmat{1&4\\0&1}\bmat{1&0\\4&1}=\bmat{17&4\\4&1}.
+\]
+Its eigenvalues are $\lambda,\lambda^{-1}$. Since $(1,-2-\sqrt5)^{\mathsf t}$ belongs to the smaller eigenvalue, the cycle
+\[
+ c_N=a[N]-(2+\sqrt5)b[N]\quad\text{satisfies}\quad
+ F_*^{-1} c_N=\lambda c_N+e_N.
+\]
+By \eqref{ab}, $e_N$ is a sum of boundedly many translates of the basic cycles with bounded coefficients. For each basic oriented circle fix a smooth Thom form in a narrow tube, choosing translates periodically. Such a form is the differential of a transverse cutoff increasing by one across the tube, extended by zero. For the two rows separately, take the indicated linear combinations for $c_N$ to obtain forms $\theta_N,\zeta_N$ in the two rows. Test $\theta_N,\zeta_N$ on one component of $b_j$ in each row for $1\le j<N$. Each test circle meets the two components over each of $A_j,A_{j+1}$ with the same sign and has zero intersection with all vertical circles. Orienting the tests suitably, the period matrix is therefore
+\begin{equation}\label{periods}
+ \bmat{4&0\\0&4}.
+\end{equation}
+Both rows of this matrix will have to survive in a single connected region.
+
+\subsection{Projection and saturation of energy}\label{saturate}
+Suppose some point of $\TT$ has $K_X(\ph)\le\lambda^2$. Pull its structure and a minimizing map back by a quasiconformal marking, then lift to $\widehat S$. Denote the measurable structure by $J$ and the lifted map by $F$. The structure $J$ is uniformly quasiconformally comparable with the periodic reference structure. It need not be periodic. All $L^2$ norms of forms below are for $J$ unless specified. They are equivalent to the reference norms, so bounded overlap of the tubes gives
+\[
+ \|\theta_N\|+\|\zeta_N\|=O(\sqrt N),\qquad
+ \|\text{the chosen dual forms for }e_N\|=O(1).
+\]
+
+In the real Hilbert space of square-integrable one-forms let
+$\cE=\overline{dC_c^\infty(\widehat S)}$ in reference smooth coordinates. Let $P$ be the orthogonal projection for $J$ onto $\cE^\perp$. The subspace $\cE$ is independent of the equivalent norm and $F^*\cE=\cE$. Indeed pullback of a compactly supported smooth potential is a compactly supported $W^{1,2}$ potential, approximable in that norm by smooth ones. The pullback on forms has norm at most $\sqrt{K_J(F)}$ by change of variables. We use the following facts to keep track of the support condition.
+
+\begin{lemma}\label{PD}
+For a smooth compactly supported closed form $\theta$, the form $P\theta$ is harmonic in $J$-coordinates and has the same periods as $\theta$. For a Thom representative of a compact cycle $c$, $F^*\theta$ differs from any smooth compactly supported Poincar\'e dual of $(F_0)_*^{-1}c$ by an element of $\cE$.
+\end{lemma}
+\begin{proof}
+On any relatively compact connected smooth region a limit of gradients in $\cE$ has a single-valued $W^{1,2}$ potential, by subtracting the means and applying the Poincar\'e inequality. Thus $P\theta$ is locally a weak differential. In a $J$-chart pull a smooth compactly supported test function back to the reference coordinates. Quasiconformality makes it a compactly supported $W^{1,2}$ function, approximable there by smooth compactly supported functions. Orthogonality to their gradients and conformal invariance of energy show that the potentials are weakly harmonic in the $J$-chart. They are therefore smooth there. On lifting a loop, periods may be computed by differences of local primitives continued along it. Equivalently, potentials on the universal cover of the region change by constants under deck transformations. Subtracting the single-valued potential preserves these constants. This avoids taking traces of a general $L^2$ form on a selected curve.
+
+For the second assertion it suffices to use one integral Thom form. Write it as the differential of a smooth map $u:\widehat S\to\R/\Z$ equal to zero outside its tube. Along an isotopy $F_t$ from the smooth standard lift $F_0$ to $F$, the difference $u\circ F_t-u\circ F_0$ has a real lift starting at zero. All these lifts vanish off a common compact set, because $(z,t)\mapsto(F_tz,t)$ is a homeomorphism of $\widehat S\times[0,1]$. The final lift is locally $W^{1,2}$ and compactly supported. Its differential is $F^*\theta-F_0^*\theta$, hence belongs to $\cE$. Smooth compactly supported duals of the same compact homology class differ by a compactly supported exact form by Poincar\'e duality. Linearity gives the assertion.
+\end{proof}
+
+Set $\omega_N=P\theta_N$, $\xi_N=P\zeta_N$. For either $h=\omega_N$ or $h=\xi_N$ the lemma and the cycle computation imply
+\begin{equation}\label{almost}
+ PF^*h=\lambda h+O_{L^2}(1),\qquad
+ 0\le\lambda^2\|h\|^2-\|F^*h\|^2=O(\sqrt N).
+\end{equation}
+Indeed $h-\theta_N\in\cE$ in the first case, and similarly for $\zeta_N$. Projecting the pullback therefore leaves only the dual of the inverse image of the cycle. Its error term has bounded norm. For the second estimate use $\|F^*h\|\ge\|PF^*h\|$, $\|h\|=O(\sqrt N)$ and the assumed dilatation bound. In target conformal coordinates the energy of the pullback is given by the matrix
+\[
+ (DF\,DF^{\mathsf t}/J_F)\circ F^{-1}
+\]
+with eigenvalues $s,s^{-1}$ for $1\le s\le\lambda^2$. On the smaller eigendirection the deficit coefficient is at least $\lambda^2-1$. More explicitly, for the two scalar components $h_+,h_-$ in this frame the deficit is the integral of
+\[
+ (\lambda^2-s)|h_+|^2+(\lambda^2-s^{-1})|h_-|^2.
+\]
+At a repeated eigenvalue choose the same measurable orthogonal frame for the two forms. By \eqref{almost} the smaller-direction component of each form has norm $O(N^{1/4})$. The other components have norm $O(\sqrt N)$. Cauchy--Schwarz gives
+\begin{equation}\label{wedge}
+ \int_{\widehat S}|\omega_N\wedge\xi_N|=O(N^{3/4})=o(N).
+\end{equation}
+
+\subsection{The two periods survive in a common limit}
+Fix a relatively compact connected smooth region $\Omega$ containing one test circle from each row at the same index and an arc joining them. Among the translates with test index $1\le j<N$, multiplicity of overlap is bounded independently of $N$. The total energy bound implies that at least half of these translates have joint energy bounded by a fixed constant, after enlarging that constant. Choose the translate among these with least integral of the absolute wedge. By \eqref{wedge} this integral tends to zero. Translate back to $\Omega$. The structures $J_N$ so obtained are uniformly comparable to the reference structure.
+
+Let $q:\D\to\Omega$ be the reference universal covering. Integrate $q^*J_N$ by quasiconformal maps $w_N:\D\to\D$ fixing three boundary points. A subsequence converges locally uniformly together with its inverses to a quasiconformal homeomorphism and its inverse. Pull the two translated forms to the disc by $q$ and then by $w_N^{-1}$. In other words we use the local conformal map $q\circ w_N^{-1}$ to the region with structure $J_N$. In these coordinates they are ordinary real harmonic one-forms. On every compact subdisc their energies are uniformly bounded and the integral of their absolute wedge tends to zero. Indeed the inverse images of the subdisc lie in one compact subset on which $q$ has bounded multiplicity. The bounds follow by conformal invariance and the area formula.
+
+Interior estimates and a diagonal subsequence give smooth local limits. For each test circle fix a lift under $q$ with endpoints $z,z'$. Integrating a disc form between $w_N(z)$ and $w_N(z')$ gives the corresponding period, using its primitive. These endpoints stay in a compact subdisc and converge. The two limiting period vectors therefore remain the two rows of \eqref{periods}. On the other hand the two limiting forms have wedge identically zero. Writing them as real parts of holomorphic differentials, their quotient wherever defined is real, hence constant. Unique continuation gives global real proportionality, contradicting the two periods. This proves Theorem~\ref{thick}.
+
+In particular Corollary~\ref{escape} gives a strictly positive gap above $\lambda^2$ on every bounded Teichm\"uller ball in this component. We have imposed no condition that competing maps preserve a row or descend to the periodic quotient. The role of the second row is to provide an independent period obstruction on the very same connected region.
+
+\subsection{Other components and powers}
+The lower spectral bound uses only the topology of the covering. This gives an additional distinction between a bound and its attainment.
+\begin{proposition}\label{allcomponents}
+For every integer $r\ge1$ and every marked structure $Y$ admitting $\ph^r$,
+\[
+ K_Y(\ph^r)\ge\lambda^{2r}.
+\]
+In the periodic component of Theorem~\ref{thick} the infimum is $\lambda^{2r}$ and is unattained. Every $Y$ in that component satisfies
+\[
+ \lim_{n\to\infty}\frac1n\log K_Y(\ph^n)=2\log\lambda .
+\]
+\end{proposition}
+\begin{proof}
+Regard \eqref{ab} as a calculation on formal basis symbols in one row. The product has a symmetric nonnegative matrix $B$. Indeed the two factors are transposes of each other. In particular
+\[
+ B a_i=a_i+2(b_{i-1}+b_i)+4(a_{i-1}+2a_i+a_{i+1}),\qquad
+ B b_i=b_i+2(a_i+a_{i+1}).
+\]
+Its principal truncation $B_j$ to $|i|\le j$ is irreducible with positive diagonal. Its Perron eigenvalue tends to $\lambda$. For the upper bound restrict the positive constant sequence of pairs given by the Perron vector of $M$. For the lower bound use the same truncated vector in the Rayleigh quotient. Only boundedly many boundary terms are lost, while its squared norm grows linearly in $j$. By positivity and the finite-dimensional Perron theorem,
+\[
+ \liminf_{n\to\infty}\big((B^{rn})_{a_0,a_0}\big)^{1/n}
+ \ge \rho(B_j)^r
+\]
+for each $j$, where $\rho$ denotes spectral radius.
+
+Lift any representative of $\ph^r$ by isotopy from $F_0^r$, and call the lift $G$. The absolute algebraic intersection of $G_*^n a_0$ with a single component $b$ of $b_0$ is
+\[
+ 2\big((B^{rn})_{a_0,a_0}+(B^{rn})_{a_1,a_0}\big)
+ \ge 2(B^{rn})_{a_0,a_0},
+\]
+since all contributing signs agree. This uses no independence of the formal generators in homology. In the actual conformal structure upstairs choose compactly supported smooth Thom representatives $\alpha,\beta$ dual to $a_0,b$ using smooth curves in the given classes. The same absolute intersection equals
+\[
+ \left|\int_{\widehat S}\alpha\wedge (G^n)^*\beta\right|
+ \le \|\alpha\|\,\|\beta\|\,K(G)^{n/2}.
+\]
+Indeed integrate on the tubes of $\alpha$ over almost every parallel circle, on which the pullback has the topological period by absolute continuity. This requires no uniform comparison of distant tubes. Taking roots and then $j\to\infty$ gives the bound.
+
+In the periodic component the upper bound on the infimum follows by taking powers of the approximating maps. For the strict inequality repeat \eqref{almost} with $\lambda^r$. Indeed the chosen lift satisfies
+\[
+ G_*^{-1}c_N=(F_0)_*^{-r}c_N
+   =\lambda^r c_N+\sum_{k=0}^{r-1}\lambda^{r-1-k}(F_0)_*^{-k}e_N .
+\]
+For fixed $r$, the finite-range inverse formulas give dual forms of norm $O_r(1)$ for the error. Lemma~\ref{PD} applies to $G$ with standard lift $F_0^r$. The two test periods and the common-region argument are unchanged. Finally, for any fixed $Y$ in this component a marking to an approximating point costs a fixed factor twice in estimating $K_Y(\ph^n)$. Divide its logarithm by $n$ before taking better approximations to obtain the asserted limit.
+\end{proof}
+
+\section{Which curves are pinched?}\label{systems}
+
+For a minimizing sequence $\mathbf Y=(Y_j)$ write
+\[
+ P(\mathbf Y)=\{\gamma:\ell_{Y_j}(\gamma)\to0\},\qquad
+ P_*(\TT)=\bigcap_{\mathbf Y}P(\mathbf Y),
+\]
+where the intersection ranges over all minimizing sequences for the given class. Each $P(\mathbf Y)$ is invariant by \eqref{length} and has pairwise zero intersection by the collar lemma. Its definition requires a fixed marked class. In contrast, $\sys(Y_j)\to0$ permits a new curve at each step.
+
+\begin{proposition}\label{thickzero}
+There is a ladder shift with a parabolic component of $L=0$ having a uniformly thick minimizing sequence. The same component admits minimizing sequences with $P(\mathbf Y)$ equal to a full shift orbit of nonseparating curves, or to a full shift orbit of separating curves. It also admits a minimizing sequence with $\sys(Y_j)\to0$ and $P(\mathbf Y)=\varnothing$.
+\end{proposition}
+\begin{proof}
+Use periodic blocks with three independent handles. In each block reserve disjoint cylinders about a nonseparating curve $\delta_i$ on the first handle, a nonseparating curve $\alpha_i$ on the second and a separating curve $\beta_i$ enclosing the third. Initially each has circumference and height one, with fixed external collars. The periodic surface covers a closed surface and hence has positive systole. On the $\delta_i$ cylinder change the metric to
+\[
+   (dx+t_i\,dy)^2+dy^2,\qquad t_i=\sqrt{|i|}.
+\]
+The marking uses the original coordinates. Denote this point by $X$ and use $t_i^{(N)}=\sqrt{N+|i|}$ for $X_N$. The difference in parameters is bounded for every fixed $N$. Thus the identity marking is quasiconformal, whereas the log dilatation of the shift on $X_N$ is at most
+\[
+  2\arsinh\big((\sqrt{N+1}-\sqrt N)/2\big)\longrightarrow0 .
+\]
+On each cylinder choose a nearest integer $m_i$ to the current parameter and map to the periodic structure by $(x,y)\mapsto(x+m_i y,y)$. These changes fix both circles pointwise and leave residual shears of size at most $1/2$. They give a uniform quasiconformal comparison without a marking constraint, proving uniform thickness.
+
+To exclude attainment, fix transverse curves $\eta_i$ crossing $\delta_i$ once on the first handles and transported by the shift. For $X$, the integer changes take their homology classes to $[\eta_i]\pm m_i[\delta_i]$. A compactly supported dual form to $\eta_i$ on the periodic surface has hyperbolic norm bounded independently of $i$ by translation. Integration therefore bounds the length of the changed curve from below by a fixed multiple of $|m_i|$. By \eqref{length}, $\ell_X(\eta_i)$ is unbounded. A conformal shift representative in the component would make all these lengths equal at that point, contradicting the fixed quasiconformal marking comparison with $X$.
+
+Starting from $X_N$, now replace the heights of the $\alpha_i$ cylinders by
+\[
+ \exp h_{N,i},\qquad h_{N,i}=\max\{0,N-|i-c_N|/N\}.
+\]
+There are finitely many changes for each $N$. The log dilatation on the changed cylinders is at most $1/N$. Globally it is at most
+\[
+ \max\{1/N,\,2\arsinh((\sqrt{N+1}-\sqrt N)/2)\}\to0 .
+\]
+Also $\ell(\alpha_i)\le\pi e^{-h_{N,i}}$. For $c_N=0$ every fixed $\alpha_i$ is pinched. One can instead do this on the $\beta_i$ cylinders. For $c_N=N^3$ the curve $\alpha_{c_N}$ becomes short but every fixed $\alpha_i$ eventually has the original cylinder.
+
+We check that these lists of fixed short curves are exact. Undo the integer shears as above, which preserves the designated family of cores. Use a periodic pants decomposition containing that family and the seams. Give each pants curve a transversal in the adjacent pants disjoint from the other pants curves. Each pants curve outside the designated family and its transversal have annular neighborhoods of uniformly positive modulus. Indeed they use only finitely many types of complementary pieces with bounded residual shear and can avoid the interiors of the enlarged cylinders. For the designated cores use their cylinders themselves. Hence all these test curves have uniformly bounded length. Every curve outside the designated family intersects a test curve, by the pants decomposition and the transversals. The collar lemma bounds its length away from zero. For a designated cylinder of unchanged height its own transversal is available as well. Integer untwisting fixes the designated classes and permutes their complement. This proves the assertions.
+\end{proof}
+
+\begin{proposition}\label{forced}
+A fixed mapping class can have two parabolic components with different sets $P_*$. In our example $P_*$ is nonempty on a component with $L=0$ and empty on another with $L>0$.
+\end{proposition}
+\begin{proof}
+In the plane replace small discs centered at $(i,3)$ by identical handles and provide each with a nonseparating cylinder as in Section~\ref{ladder}. In a compact region below $y=-1$ insert a handle with a cylinder about a nonseparating curve $c$ and two auxiliary handles. Translate by one above $y=1$, interpolate linearly to the identity across $[-1,1]$, and below this band make one twist about $c$. This defines our mapping class. Work with the Euclidean metric on the plane away from the handles, with matching collars.
+
+First give all cylinders height one. In the same component $\TT_0$ make the middle band of width $W$ and the cylinder at $c$ of height $W$, translating the remaining pieces as needed. The markings have finite dilatation for each $W$. The middle interpolation and the twist now both have shear $1/W$. Thus $L=0$.
+
+For any marked structure admitting this class let $f$ represent it with dilatation $K$. The annular cover for $c$ has height $M=\pi/\ell(c)$ and circumference one. In its universal strip a lift of $f$ commutes with unit translation and has increasing boundary maps. One of these maps fixes a point and the other translates a point by one unit up to sign. To verify the normalization, base the standard map on $c$, with the twist supported on one side. In the cut surface join each side of the base point to a loop in a respective auxiliary handle, keeping the paths off the support apart from crossing the twist collar on one side. This gives based elements $D_-,D_+$ fixed and conjugated by $C^{\pm1}$, respectively, where $C$ represents $c$. Both are hyperbolic and neither commutes with $C$. To locate their endpoints for an arbitrary marking, let $\widetilde c$ be the lift of the topological curve $c$ through the lifted base point. This properly embedded line is the union of the $C$-translates of a compact arc. Its two ends therefore converge to $C^+$ and $C^-$, and its sides determine the same two ideal intervals as the geodesic axis of $C$. Lift the paths for positive and negative powers of each based element, cancelling successive return and departure paths. Except at the starting point they stay on the corresponding side of $\widetilde c$. Thus their endpoints at infinity lie in the respective closed intervals. Noncommuting hyperbolic elements of a discrete surface group cannot share a single endpoint, so both endpoints of each auxiliary element lie in the corresponding open interval. Choose the lift inducing this same automorphism of the deck group. Its boundary values at the indicated endpoints give the assertion.
+
+For comparison, Matsuzaki's annulus estimate \cite[Theorem 4.1]{M13} already forces pinching. Identify the annulus with $1\le |z|\le R$, $\log R=2\pi M$, normalizing the fixed boundary point to $1$. The second iterate turns the other edge through at least $4\pi$ at one point. His estimate gives $K^2\ge1+1/M^2$. We give a more precise bound for this construction.
+
+If $H$ is an increasing lift of a circle homeomorphism with $H(t_0)=t_0+d$, periodicity and monotonicity give
+\[
+ \left|\int_0^1(H(t)-t)\dd t-d\right|\le\tfrac12 .
+\]
+Indeed integrate between $t_0$ and $t_0+1$ and bound $H$ by its endpoint values. For the strip lift $G$ of $f^n$ the distinguished displacements are zero and $\pm n$. The mean horizontal displacements on the two edges therefore differ by at least $n-1$ in absolute value.
+
+On a fundamental rectangle of area $M$, the mean horizontal derivative of the first coordinate and the mean vertical derivative of the second are both one. The integral of the vertical derivative of the first coordinate is the difference of the two boundary means. Apply Cauchy--Schwarz to these three entries and use the singular value bound to obtain
+\[
+ 2M+\frac{(n-1)^2}{M}\le\int\|DG\|_{\HS}^2
+       \le(K^n+K^{-n})M,\qquad n\ge2.
+\]
+The upper bound follows first by change of variables on the quotient annulus. It gives square integrability up to the edges, so absolute continuity on almost all coordinate lines and boundary continuity justify the integrations. This excludes $K=1$ and gives
+\[
+ \ell(c)\le \frac{2\pi\sinh(n\log K/2)}{n-1}.
+\]
+Taking $n\to\infty$ with $n\log K\to0$ as $K\downarrow1$ gives $\ell(c)\le(\pi+o(1))\log K$. Thus $c\in P_*(\TT_0)$.
+
+The coefficient is sharp here. In the structures $X_W$ above the fixed handle gives $\Ext(c)\ge1/(W+C)$ by the same form as in \eqref{ext}. The hyperbolic collar gives $\pi/\ell(c)-1\le1/\Ext(c)$. Hence
+\[
+ \frac{\pi}{W+C+1}\le\ell_{X_W}(c)\le\frac\pi W,\qquad
+ \log K_{X_W}(\ph)\le 2\arsinh(1/(2W)).
+\]
+Consequently $\ell_{X_W}(c)/\log K_{X_W}(\ph)\to\pi$.
+
+For the other component $\TT_+$ prescribe upper log heights $a|i|+\sqrt{|i|}$ with $a>0$. The forms used for \eqref{estshift} live in single handles, so the same calculation gives $L\ge a$ and rules out a representative of log dilatation $a$. Fix $W$ so large that $2\arsinh(1/(2W))<a$. Replace the upper log heights by
+\[
+ a|i|+\sqrt{N+|i|}-\sqrt N .
+\]
+The change is bounded for each $N$, and the log dilatations of the resulting representatives tend to $a$. On every fixed compact set the markings have a common dilatation bound, since each fixed height stays bounded above and below. For any fixed essential curve take a transverse simple closed curve of positive geometric intersection, with a compact annular neighborhood. Such a curve can be chosen in a finite-type subsurface by taking transverse arcs on the cut surface. The neighborhood has modulus bounded below throughout the sequence, so the transversal has bounded length. The collar lemma keeps the original curve away from zero. Thus $P_*(\TT_+)=\varnothing$. Omitting the subtraction of $\sqrt N$ would instead give a minimizing sequence pinching every fixed upper core.
+\end{proof}
+
+\subsection{Scope of the conclusions}
+Theorem~\ref{shift} answers the uniqueness question negatively at a single marked point and realizes the specified pair of types in Problem 2.40(c). The matrix description and Proposition~\ref{rigid} concern the structure of minimizing maps. The topology of the union of their minimizing loci remains to be determined. For part (b), Theorem~\ref{thick} rules out even the existence of a pinching minimizing sequence under the stated convention. Proposition~\ref{thickzero} rules out necessity for every sequence even when $L=0$, and distinguishes systems up to homeomorphism. Proposition~\ref{forced} concerns the curves forced on \emph{every} sequence. It does not require the two infima to be equal.
+
+Two related questions remain. If $L=0$ is unattained, must some minimizing sequence have systole tending to zero? And can the infimum over representatives in \eqref{stable} be replaced by the stable displacement $\lim_n n^{-1}\log K_X(\ph^n)$? The latter is at most $L$. The proof of Theorem~\ref{main} uses consistent iterates and gives no general interchange of the two optimizations.
+
+\par\medskip
+\noindent\textbf{Version and AI disclosure.}
+This signed edition retains the mathematical text of
+\href{https://hexagonmath.org/2612.04739v1}{Hexagon 2612.04739v1}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+The text was primarily generated with AI. Human verification is pending.
+
+\begin{thebibliography}{99}
+\bibitem{Ahl} L.~V. Ahlfors, \emph{Lectures on quasiconformal mappings}, second edition, University Lecture Series \textbf{38}, American Mathematical Society, 2006.
+\bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin, \emph{Alexandrov geometry: foundations}, \href{https://www.math.utoronto.ca/vtk/Alexandrov.pdf}{online text}, Chapter 10.
+\bibitem{BC} A. Basmajian and Y. Chandran, \emph{A Bers type classification of big mapping classes}, \href{https://arxiv.org/abs/2410.05606}{arXiv:2410.05606} (2024).
+\bibitem{K3} R.~\.I. Baykur, R.~C. Kirby and D. Ruberman (eds.), \emph{K3: A new problem list in low-dimensional topology}, Mathematical Surveys and Monographs \textbf{295}, American Mathematical Society, 2026. Problem 2.40 by D. Calegari and P. Patel.
+\bibitem{Bers} L. Bers, \emph{An extremal problem for quasiconformal mappings and a theorem by Thurston}, Acta Math. \textbf{141} (1978), 73--98.
+\bibitem{BA} A. Beurling and L. Ahlfors, \emph{The boundary correspondence under quasiconformal mappings}, Acta Math. \textbf{96} (1956), 125--142.
+\bibitem{BN} J. Bochi and A. Navas, \emph{A geometric path from zero Lyapunov exponents to rotation cocycles}, Ergodic Theory Dynam. Systems \textbf{35} (2015), 374--402.
+\bibitem{Bus} P. Buser, \emph{Geometry and spectra of compact Riemann surfaces}, Progress in Mathematics \textbf{106}, Birkh\"auser, 1992.
+\bibitem{FaM} B. Farb and D. Margalit, \emph{A primer on mapping class groups}, Princeton Mathematical Series \textbf{49}, Princeton University Press, 2012.
+\bibitem{FM} E. Fujikawa and K. Matsuzaki, \emph{Non-stationary and discontinuous quasiconformal mapping class groups}, Osaka J. Math. \textbf{44} (2007), 173--185.
+\bibitem{FM13} E. Fujikawa and K. Matsuzaki, \emph{Non-divergent infinitely discrete Teichm\"uller modular transformation}, in \emph{Topics in finite or infinite dimensional complex analysis}, Tohoku University Press, 2013, 97--102.
+\bibitem{HMV} J. Hern\'andez Hern\'andez, I. Morales and F. Valdez, \emph{The Alexander method for infinite-type surfaces}, Michigan Math. J. \textbf{68} (2019), 743--753.
+\bibitem{LV} O. Lehto and K.~I. Virtanen, \emph{Quasiconformal mappings in the plane}, second edition, Grundlehren der mathematischen Wissenschaften \textbf{126}, Springer, 1973.
+\bibitem{Li} Z. Li, \emph{Non-uniqueness of geodesics in infinite-dimensional Teichm\"uller spaces (II)}, Ann. Acad. Sci. Fenn. Ser. A I Math. \textbf{18} (1993), 355--367.
+\bibitem{M07} K. Matsuzaki, \emph{A classification of the modular transformations of infinite dimensional Teichm\"uller spaces}, in \emph{In the tradition of Ahlfors and Bers, IV}, Contemp. Math. \textbf{432}, American Mathematical Society, 2007, 167--178.
+\bibitem{M13} K. Matsuzaki, \emph{An estimate of the maximal dilatations of quasiconformal automorphisms of annuli}, Complex Var. Elliptic Equ. \textbf{58} (2013), 923--932.
+\bibitem{M18} K. Matsuzaki, \emph{Dynamics of Teichm\"uller modular groups and topology of moduli spaces of Riemann surfaces of infinite type}, Groups Geom. Dyn. \textbf{12} (2018), 1--64.
+\bibitem{MV} I. Morales and F. Valdez, \emph{Loxodromic elements in big mapping class groups via the Hooper--Thurston--Veech construction}, Algebr. Geom. Topol. \textbf{22} (2022), no.~8, 3809--3854.
+\bibitem{Pet} S. Petrovi\'c, \emph{On polynomially bounded weighted shifts. II}, J. Operator Theory \textbf{34} (1995), 217--238.
+\bibitem{Sar} D. \v Sari\'c, \emph{Teichm\"uller extremal maps on infinite Riemann surfaces}, Ann. Fenn. Math. \textbf{51} (2026), 3--16.
+\bibitem{Tan} H. Tanigawa, \emph{Holomorphic families of geodesic discs in infinite dimensional Teichm\"uller spaces}, Nagoya Math. J. \textbf{127} (1992), 117--128.
+\bibitem{Tuk} P. Tukia, \emph{On two-dimensional quasiconformal groups}, Ann. Acad. Sci. Fenn. Ser. A I Math. \textbf{5} (1980), 73--78.
+\bibitem{WZ} Z.-G. Wang and D. Zhong, \emph{Affine balancing of complex dilatations: affine invariants and optimal distortion of harmonic quasiconformal mappings}, \href{https://arxiv.org/abs/2609.37606v2}{arXiv:2609.37606v2} (2026).
+\end{thebibliography}
+\end{document}

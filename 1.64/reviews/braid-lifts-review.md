@@ -1,8 +1,8 @@
 # Positive factorizations of braid lifts and the covering degree
 
-**04 / 24 · K3 1.64 · Proof review / 证明审查**<br>
+**07 / 30 · K3 1.64 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-04)** · [PDF](../braid-lifts.pdf) · [LaTeX](../braid-lifts.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-07)** · [PDF](../braid-lifts.pdf) · [LaTeX](../braid-lifts.tex) · [中文审查](#zh) · [English review](#en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -113,4 +113,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 03](../../1.83/reviews/open-virtual-strings-review.md) · [Next · 下一篇 · 05](../../3.62/reviews/finite-dehn-fillings-review.md)
+[Previous · 上一篇 · 06](../../README.md#paper-06) · [Next · 下一篇 · 08](../../README.md#paper-08)

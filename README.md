@@ -8,12 +8,12 @@ School of Mathematical Sciences, East China Normal University · 华东师范大
 > **Please do not cite these manuscripts or their review reports at this stage.**<br>
 > **现阶段请勿引用这些论文及审查报告。**
 >
-> Each manuscript has had three checks by ChatGPT 6.3. Full human understanding and verification remain pending. Two papers have partial [Lean checks](./3.62/lean/). No paper has been verified in full.
+> The original 24 manuscripts have each had three checks by ChatGPT 6.3. Full human understanding and verification remain pending. Two papers have partial [Lean checks](./3.62/lean/). No paper has been verified in full.
 >
-> 每篇稿件均已由 ChatGPT 6.3 核查三遍。目前尚无人完整读懂并逐步核验这些证明。两篇论文已有[部分 Lean 验证](./3.62/lean/)，尚无全文形式化的论文。
+> 原有 24 篇稿件均已由 ChatGPT 6.3 核查三遍。目前尚无人完整读懂并逐步核验这些证明。两篇论文已有[部分 Lean 验证](./3.62/lean/)，尚无全文形式化的论文。
 
-**24 manuscripts · 19 problems · 348 pages · 24 bilingual reviews**<br>
-**24 篇论文 · 19 个题号 · 348 页 · 24 份双语审查报告**
+**30 manuscripts · 23 problems · 452 pages · 6 HexagonMath preprints · 24 bilingual reviews**<br>
+**30 篇论文 · 23 个题号 · 452 页 · 6 篇 HexagonMath 预印本 · 24 份双语审查报告**
 
 [English](#english) · [中文](#chinese) · [Reading guide / 核读指南](#guide) · [Topics / 按主题选读](#topics) · [Index / 论文目录](#index) · [Collaboration / 合作核读](#collaboration)
 
@@ -22,6 +22,8 @@ School of Mathematical Sciences, East China Normal University · 华东师范大
 ## About this collection
 
 These research drafts address questions in [*K3: A New Problem List in Low-Dimensional Topology*](https://doi.org/10.1090/surv/295), edited by R. İnanç Baykur, Robion C. Kirby and Daniel Ruberman. Some manuscripts propose an answer to a specific question. Others treat a restricted case or a related theorem. Each summary gives the scope of the result claimed in that manuscript.
+
+**Public versions.** Six entries link to the corresponding HexagonMath preprints. The copies here add author and contact details and a disclosure to the public mathematical text. The links identify the precise work and version, including when a different paper concerns the same problem.
 
 **Review status.** The accompanying AI-assisted reports identify steps to inspect, calculations to reproduce and points that still need human judgment. They do not certify correctness or constitute peer review. Each manuscript describes the use of AI in its preparation.
 
@@ -32,6 +34,8 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 ## 项目与核查说明
 
 本仓库收录围绕《K3 低维拓扑问题集》开展的研究。部分稿件提出针对原题的解答，部分讨论特定情形，另一些研究相关定理。目录逐篇说明结论范围，每个题号使用一个文件夹，同题的独立论文分别列出。
+
+**公开版本**　六篇预印本的条目附有对应的 HexagonMath 原文链接。仓库版保留公开稿的数学正文，补入署名、联系信息和版本及 AI 使用说明。平台链接只标注在对应论文名下，同题独立续篇分别列出。
 
 **审查进度**　随文的 AI 辅助审查报告列出了可复算的细节、证明中的关键环节和仍待人工判断之处。它们不能保证全文无误，也不代表已完成同行评审。论文中另有 AI 使用声明。
 
@@ -47,12 +51,12 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 
 | Lean 4 · K3 3.62 | Verified scope · 已核验范围 |
 |---|---|
-| [05 · Dehn fillings / Dehn 填充](./3.62/lean/README.md#fillings) | Recovering generic length multiplicities from rank data under the stated hypotheses.<br>在指定秩公式假设下恢复长度重数并证明算法终止。 |
-| [06 · Seifert degree bounds / Seifert 映射次数界](./3.62/lean/README.md#seifert) | Binary optimization, path window limits and sampling, with selected arithmetic estimates.<br>二元最优化、路径模型的窗口极限和抽样定理，以及部分算术估计。 |
+| [11 · Dehn fillings / Dehn 填充](./3.62/lean/README.md#fillings) | Recovering generic length multiplicities from rank data under the stated hypotheses.<br>在指定秩公式假设下恢复长度重数并证明算法终止。 |
+| [12 · Seifert degree bounds / Seifert 映射次数界](./3.62/lean/README.md#seifert) | Binary optimization, path window limits and sampling, with selected arithmetic estimates.<br>二元最优化、路径模型的窗口极限和抽样定理，以及部分算术估计。 |
 
-**Start with one theorem.** Choose a paper from the [ranked index](#index), then open its proof review. In each language the table links the statement and the main steps of the argument to the exact LaTeX lines. The page number gives the start of the statement in the PDF. The tables cover **76 numbered or lettered theorems**. Auxiliary lemmas, propositions and corollaries are additional dependencies.
+**Start with one theorem.** Choose one of the 24 papers with a proof review in the [ranked index](#index). In each language the table links the statement and the main steps of the argument to the exact LaTeX lines. The page number gives the start of the statement in the PDF. The tables cover **76 numbered or lettered theorems**. Auxiliary lemmas, propositions and corollaries are additional dependencies.
 
-**先选一条定理。** 从[按数学价值排列的目录](#index)打开一篇论文的审查报告。中英文部分各有一张表，定理编号和证明行号分别链接到受核 LaTeX 原文，页码指向定理在 PDF 中的起始页。表格共列出 **76 条以数字或字母编号的定理**。引用的引理、命题和推论仍需一并检查。
+**先选一条定理。** 从[按数学价值排列的目录](#index)选择一篇附有审查报告的论文。中英文部分各有一张表，定理编号和证明行号分别链接到受核 LaTeX 原文，页码指向定理在 PDF 中的起始页。表格共列出 **76 条以数字或字母编号的定理**。引用的引理、命题和推论仍需一并检查。
 
 | What to read | 阅读位置 | What it tells you · 可据此判断的内容 |
 |---|---|---|
@@ -61,9 +65,9 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 | Calculations and tests | 复算与补充核查 | Which signs, boundary cases or finite examples were actually checked. A finite test cannot prove a universal statement.<br>哪些符号、边界或有限算例已实际复算。有限例子不能证明全称命题。 |
 | Open checks and sources | 优先复查项与文献 | Which input still needs comparison with its original hypotheses. A bibliography link alone records where the manuscript cites it.<br>哪些外部输入仍需回到原文核准条件。单独的文献表链接只标记稿件的引用位置。 |
 
-**A first calculation.** In [paper 06](./3.62/reviews/seifert-degree-bounds-review.md#test-en), try the two-state recurrence with $D=c=2$. Compare the two residue subsequences with the original row. For a geometric example, [paper 23](./1.76/reviews/reidemeister-graphs-review.md#test-en) describes how to trace four strands and test a sign in the crossing table.
+**A first calculation.** In [paper 12](./3.62/reviews/seifert-degree-bounds-review.md#test-en), try the two-state recurrence with $D=c=2$. Compare the two residue subsequences with the original row. For a geometric example, [paper 29](./1.76/reviews/reidemeister-graphs-review.md#test-en) describes how to trace four strands and test a sign in the crossing table.
 
-**可以从一个小例子开始。** 在[第 06 篇](./3.62/reviews/seifert-degree-bounds-review.md#test-zh)取 $D=c=2$，按两状态递推复算两个剩余类的子行，再与源行比较。喜欢几何图形的读者可从[第 23 篇](./1.76/reviews/reidemeister-graphs-review.md#test-zh)入手，追踪四条股并核对交叉数表的符号。
+**可以从一个小例子开始。** 在[第 12 篇](./3.62/reviews/seifert-degree-bounds-review.md#test-zh)取 $D=c=2$，按两状态递推复算两个剩余类的子行，再与源行比较。喜欢几何图形的读者可从[第 29 篇](./1.76/reviews/reidemeister-graphs-review.md#test-zh)入手，追踪四条股并核对交叉数表的符号。
 
 <a id="topics"></a>
 
@@ -75,13 +79,13 @@ Numbers are links to the entries below. Several problems have multiple papers. P
 
 | Topic · 主题 | Papers in value order · 按数学价值选读 |
 |---|---|
-| Three-manifold groups and covers · 三维流形群与覆盖 | [01 Linear dimension · 线性维数](#paper-01) · [17 Abelian covers · 阿贝尔覆盖](#paper-17) · [19 Deck groups · 甲板变换群](#paper-19) |
-| Surfaces and mapping classes · 曲面与映射类 | [02 Simultaneous realization · 同时实现](#paper-02) · [07 Symmetric products · 对称积](#paper-07) · [08 Simple elevations · 简单提升](#paper-08) · [10 Normal cores · 正规核](#paper-10) · [18 Multitwists · 多重扭转](#paper-18) |
-| Floer homology and K3 3.62 · Floer 同调与 3.62 | [05 Dehn fillings · Dehn 填充](#paper-05) · [06 Mapping degree · 映射度](#paper-06) · [13 Torus pinches · 环面压缩](#paper-13) |
-| Concordance and K3 1.54 · 协和与 1.54 | [09 Intervals · 区间](#paper-09) · [11 Concordance genus · 协和亏格](#paper-11) · [12 Ribbon distance · 带状距离](#paper-12) |
-| Braids and factorizations · 辫子与分解 | [04 Braid lifts · 辫子提升](#paper-04) · [21 Mixed three-braids · 混合三股辫](#paper-21) · [22 Relations · 关系](#paper-22) |
-| Knots, characters and modules · 结、特征与模 | [14 Free periods · 自由周期](#paper-14) · [15 Rotation arcs · 旋转表示弧](#paper-15) · [16 Knot energies · 结能量](#paper-16) · [20 Alexander modules · Alexander 模](#paper-20) |
-| Diagrams and graph moves · 图示与图变换 | [03 Open virtual strings · 开虚弦](#paper-03) · [23 Reidemeister graphs · Reidemeister 图](#paper-23) · [24 Disk surgery · 盘手术](#paper-24) |
+| Three-manifolds and covers · 三维流形与覆盖 | [01 Graph manifold groups · 图流形群](#paper-01) · [02 Area gap · 面积间隙](#paper-02) · [03 Linear dimension · 线性维数](#paper-03) · [23 Abelian covers · 阿贝尔覆盖](#paper-23) · [25 Deck groups · 甲板变换群](#paper-25) |
+| Surfaces and mapping classes · 曲面与映射类 | [04 Simultaneous realization · 同时实现](#paper-04) · [06 Nine-vertex obstruction · 九顶点障碍](#paper-06) · [09 Extremal dilatation · 极小伸缩率](#paper-09) · [13 Symmetric products · 对称积](#paper-13) · [14 Simple elevations · 简单提升](#paper-14) · [16 Normal cores · 正规核](#paper-16) · [24 Multitwists · 多重扭转](#paper-24) |
+| Floer homology and K3 3.62 · Floer 同调与 3.62 | [11 Dehn fillings · Dehn 填充](#paper-11) · [12 Mapping degree · 映射度](#paper-12) · [19 Torus pinches · 环面压缩](#paper-19) |
+| Concordance and K3 1.54 · 协和与 1.54 | [15 Intervals · 区间](#paper-15) · [17 Concordance genus · 协和亏格](#paper-17) · [18 Ribbon distance · 带状距离](#paper-18) |
+| Braids and factorizations · 辫子与分解 | [07 Braid lifts · 辫子提升](#paper-07) · [27 Mixed three-braids · 混合三股辫](#paper-27) · [28 Relations · 关系](#paper-28) |
+| Knots, characters and modules · 结、特征与模 | [08 Long links · 长链环](#paper-08) · [10 Meridional subgroups · 子午线子群](#paper-10) · [20 Free periods · 自由周期](#paper-20) · [21 Rotation arcs · 旋转表示弧](#paper-21) · [22 Knot energies · 结能量](#paper-22) · [26 Alexander modules · Alexander 模](#paper-26) |
+| Diagrams and graph moves · 图示与图变换 | [05 Open virtual strings · 开虚弦](#paper-05) · [29 Reidemeister graphs · Reidemeister 图](#paper-29) · [30 Disk surgery · 盘手术](#paper-30) |
 
 <a id="collaboration"></a>
 
@@ -99,15 +103,35 @@ I welcome collaborators, including readers who would like to understand just one
 
 ## Manuscripts by mathematical value · 按数学价值排列的论文
 
-The order reflects my assessment of the scope of each result, the difficulty of the main step, the sharpness of the conclusions and the usefulness of the method elsewhere. It does not measure confidence in a proof. All summaries below describe claims in the [signed manuscripts](https://github.com/sxhhliu/K3-Topology-Results/commit/f4b9b9adf1691ac2ae187c5da923470a0bc5339b). Each review links to that revision.
+This index follows the relative order of the manuscripts in the 63rd project assessment. Only papers in this repository are numbered. The assessment weighs scope, difficulty, sharpness and reuse of the methods. The ranking expresses a judgment of mathematical value. Proof status is recorded separately.
 
-以下按结论范围、核心难点、结论的锐性和方法的可迁移性综合排序。名次仅表示本批论文之间的数学价值判断，与证明的可靠程度分开。以下摘要均转述稿件中的主张。审查报告中的行号链接固定到受核署名版本。
+本目录沿用项目第 63 版数学价值排序中各篇的相对次序，仅对本仓库收录的论文连续编号。排序综合考虑结论范围、核心难点、结论的锐性及方法的可迁移性。各条摘要介绍论文主张，证明核验进度单独说明。
 
-[01–06](#paper-01) · [07–12](#paper-07) · [13–18](#paper-13) · [19–24](#paper-19)
+[01–06](#paper-01) · [07–12](#paper-07) · [13–18](#paper-13) · [19–24](#paper-19) · [25–30](#paper-25)
 
 <a id="paper-01"></a>
 
-### 01 · K3 3.37 · Sharp linear dimensions of Seifert and geometric three-manifold groups
+### 01 · K3 3.37 · Uniform linearity of graph manifold groups
+
+For compact orientable irreducible graph manifolds with empty or toroidal boundary, the paper constructs faithful real representations of dimension 1372. It also examines which coefficient fields admit a uniform dimension bound.
+
+对边界为空或由环面组成的紧致可定向不可约图流形，文章构造其基本群的 1372 维忠实实表示，并研究哪些系数域允许统一的维数上界。
+
+[PDF · 20 pp.](./3.37/uniform-linearity.pdf) · [LaTeX](./3.37/uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [Folder / 题号](./3.37/)
+
+<a id="paper-02"></a>
+
+### 02 · K3 3.12 · A uniform area gap for incompressible surfaces in hyperbolic three-manifolds
+
+For a complete two-sided stable minimal surface of finite area without boundary in a complete hyperbolic three-manifold, the paper gives a strict area bound of $(196\pi/195)|\chi|$. It also treats smooth $\pi_1$-injective maps from closed surfaces of negative Euler characteristic.
+
+在完备双曲三维流形中，完备、双侧、无边界且面积有限的稳定极小曲面的面积严格大于 $(196\pi/195)|\chi|$。文章也处理负欧拉示性数闭曲面的光滑 $\pi_1$ 单射映射。
+
+[PDF · 14 pp.](./3.12/uniform-area-gap.pdf) · [LaTeX](./3.12/uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [Verification scripts / 验算脚本](./3.12/anc/) · [Folder / 题号](./3.12/)
+
+<a id="paper-03"></a>
+
+### 03 · K3 3.37 · Sharp linear dimensions of Seifert and geometric three-manifold groups
 
 The optimal uniform dimensions of faithful representations of compact Seifert and closed geometric three-manifold groups are ten over the reals and seven over the complex numbers. The real maximum occurs precisely for fibrations over $S^2(2,3,7)$, with a gap down to eight.
 
@@ -115,9 +139,9 @@ The optimal uniform dimensions of faithful representations of compact Seifert an
 
 [PDF · 18 pp.](./3.37/sharp-linear-dimensions.pdf) · [LaTeX](./3.37/sharp-linear-dimensions.tex) · [Proof review / 审查报告](./3.37/reviews/sharp-linear-dimensions-review.md) · [Theorem table](./3.37/reviews/sharp-linear-dimensions-review.md#map-en) · [定理核读表](./3.37/reviews/sharp-linear-dimensions-review.md#map-zh) · [Folder / 题号](./3.37/)
 
-<a id="paper-02"></a>
+<a id="paper-04"></a>
 
-### 02 · K3 2.28 · Simultaneous pseudo-Anosov realization for right-angled Artin groups
+### 04 · K3 2.28 · Simultaneous pseudo-Anosov realization for right-angled Artin groups
 
 One quasi-isometric embedding into a mapping class group makes any prescribed finite set of nonidentity elements of a right-angled Artin group pseudo-Anosov, provided none is conjugate into a nontrivial join subgroup. We also bound the required genus.
 
@@ -125,9 +149,9 @@ One quasi-isometric embedding into a mapping class group makes any prescribed fi
 
 [PDF · 21 pp.](./2.28/simultaneous-realization.pdf) · [LaTeX](./2.28/simultaneous-realization.tex) · [Proof review / 审查报告](./2.28/reviews/simultaneous-realization-review.md) · [Theorem table](./2.28/reviews/simultaneous-realization-review.md#map-en) · [定理核读表](./2.28/reviews/simultaneous-realization-review.md#map-zh) · [Folder / 题号](./2.28/)
 
-<a id="paper-03"></a>
+<a id="paper-05"></a>
 
-### 03 · K3 1.83 · Free subgroups and coverings of open virtual strings
+### 05 · K3 1.83 · Free subgroups and coverings of open virtual strings
 
 A free group of countably infinite rank lies in the common kernel of the $u$-polynomial and all coverings of degree at least two. It is a retract of the subgroup represented by diagrams with all arrow indices odd.
 
@@ -135,9 +159,19 @@ A free group of countably infinite rank lies in the common kernel of the $u$-pol
 
 [PDF · 7 pp.](./1.83/open-virtual-strings.pdf) · [LaTeX](./1.83/open-virtual-strings.tex) · [Proof review / 审查报告](./1.83/reviews/open-virtual-strings-review.md) · [Theorem table](./1.83/reviews/open-virtual-strings-review.md#map-en) · [定理核读表](./1.83/reviews/open-virtual-strings-review.md#map-zh) · [Folder / 题号](./1.83/)
 
-<a id="paper-04"></a>
+<a id="paper-06"></a>
 
-### 04 · K3 1.64 · Positive factorizations of braid lifts and the covering degree
+### 06 · K3 2.28 · A nine-vertex obstruction to preserving loxodromics in mapping class groups
+
+The paper constructs a nine-vertex graph for which every embedding of its right-angled Artin group into a finite-type mapping class group sends some loxodromic element to a reducible mapping class. Three test words suffice for each fixed target surface.
+
+文章构造一个九顶点图，使其直角 Artin 群到有限型曲面映射类群的每个嵌入都把某个 loxodromic 元送到可约映射类。目标曲面固定后，三个测试词就足以检测这一障碍。
+
+[PDF · 13 pp.](./2.28/nine-vertex-obstruction.pdf) · [LaTeX](./2.28/nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [Folder / 题号](./2.28/)
+
+<a id="paper-07"></a>
+
+### 07 · K3 1.64 · Positive factorizations of braid lifts and the covering degree
 
 For a finite set of covering degrees, every downward-closed failure pattern can be realized by pure braids on sufficiently many strands. A separate theorem gives the minimum strand count for nonquasipositive knot examples with arbitrarily long positive allowable factorizations in all prescribed covers.
 
@@ -145,9 +179,41 @@ For a finite set of covering degrees, every downward-closed failure pattern can 
 
 [PDF · 19 pp.](./1.64/braid-lifts.pdf) · [LaTeX](./1.64/braid-lifts.tex) · [Proof review / 审查报告](./1.64/reviews/braid-lifts-review.md) · [Theorem table](./1.64/reviews/braid-lifts-review.md#map-en) · [定理核读表](./1.64/reviews/braid-lifts-review.md#map-zh) · [Folder / 题号](./1.64/)
 
-<a id="paper-05"></a>
+<a id="paper-08"></a>
 
-### 05 · K3 3.62 · A finite set of Dehn fillings determines ungraded Heegaard Floer homology
+### 08 · K3 1.89 · Spaces of long links and knot exteriors
+
+Each path component of the space of parametrized long links in three-space has the homotopy type of a finite product of long-knot components. The paper identifies the factors using knot exteriors inside the link exterior.
+
+三维空间中参数化长链环空间的每个道路连通分支，都与有限个长结空间分支的乘积同伦等价。文章在链环外部中找出给出这些因子的结外部。
+
+[PDF · 14 pp.](./1.89/long-links.pdf) · [LaTeX](./1.89/long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [Folder / 题号](./1.89/)
+
+<a id="paper-09"></a>
+
+### 09 · K3 2.40 · Extremal dilatation and nonattainment on surfaces of infinite type
+
+For a mapping class acting on a quasiconformal component of Teichmüller space, the paper characterizes attainment of the infimal dilatation by the growth of iterates. It constructs an example with unattained infimum in which every dilatation sublevel set is uniformly thick.
+
+文章用迭代增长刻画映射类在 Teichmüller 空间拟共形分支上的伸缩率下确界何时取到，并构造下确界不取到、每个伸缩率次水平集却都一致厚的例子。
+
+[PDF · 29 pp.](./2.40/extremal-dilatation.pdf) · [LaTeX](./2.40/extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [Folder / 题号](./2.40/)
+
+*The second local draft was posted as HexagonMath v1. 本地第 2 版对应 HexagonMath 公开的 v1。*
+
+<a id="paper-10"></a>
+
+### 10 · K3 1.18 · Persistent meridional subgroups of Montesinos knot groups
+
+Intervals of two to $n-2$ tangles in a Montesinos knot presentation with $n\ge 4$ nonintegral rational tangles define subgroups that embed with infinite index after every nonmeridional filling. Containment up to conjugacy records the nesting of the intervals.
+
+对由 $n\ge 4$ 个非整有理缠结构成的 Montesinos 结表示，长度从 2 到 $n-2$ 的区间给出一族子群。每次非子午线填充后，这些子群都以无穷指数嵌入，其相差共轭的包含关系恰好反映区间的嵌套关系。
+
+[PDF · 14 pp.](./1.18/meridional-subgroups.pdf) · [LaTeX](./1.18/meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [Folder / 题号](./1.18/)
+
+<a id="paper-11"></a>
+
+### 11 · K3 3.62 · A finite set of Dehn fillings determines ungraded Heegaard Floer homology
 
 For a rational homology solid torus, finitely many fillings determine the ungraded $HF^-$ modules over $\mathbb F_2[U]$, summed over all spin-c structures, for every rational homology sphere filling. One finite fan controls all truncation orders.
 
@@ -155,9 +221,9 @@ For a rational homology solid torus, finitely many fillings determine the ungrad
 
 [PDF · 9 pp.](./3.62/finite-dehn-fillings.pdf) · [LaTeX](./3.62/finite-dehn-fillings.tex) · [Proof review / 审查报告](./3.62/reviews/finite-dehn-fillings-review.md) · [Theorem table](./3.62/reviews/finite-dehn-fillings-review.md#map-en) · [定理核读表](./3.62/reviews/finite-dehn-fillings-review.md#map-zh) · [Lean · 部分核验](./3.62/lean/README.md#fillings) · [Folder / 题号](./3.62/)
 
-<a id="paper-06"></a>
+<a id="paper-12"></a>
 
-### 06 · K3 3.62 · Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds
+### 12 · K3 3.62 · Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds
 
 For maps between Seifert rational homology spheres, we compare truncated reduced Floer ranks at orders $Dc$ and $c$, where $D$ is the absolute degree. The dilation by $D$ is sharp.
 
@@ -165,9 +231,9 @@ For maps between Seifert rational homology spheres, we compare truncated reduced
 
 [PDF · 12 pp.](./3.62/seifert-degree-bounds.pdf) · [LaTeX](./3.62/seifert-degree-bounds.tex) · [Proof review / 审查报告](./3.62/reviews/seifert-degree-bounds-review.md) · [Theorem table](./3.62/reviews/seifert-degree-bounds-review.md#map-en) · [定理核读表](./3.62/reviews/seifert-degree-bounds-review.md#map-zh) · [Lean · 部分核验](./3.62/lean/README.md#seifert) · [Folder / 题号](./3.62/)
 
-<a id="paper-07"></a>
+<a id="paper-13"></a>
 
-### 07 · K3 2.48 · Triple cup products and isotopy of product tori in symmetric products of surfaces
+### 13 · K3 2.48 · Triple cup products and isotopy of product tori in symmetric products of surfaces
 
 An integral triple cup form distinguishes homotopy and isotopy questions for product tori. For deficient rank at fixed homology span, smooth isotopy has a parity obstruction in genus four and rank three.
 
@@ -175,9 +241,9 @@ An integral triple cup form distinguishes homotopy and isotopy questions for pro
 
 [PDF · 25 pp.](./2.48/symmetric-product-tori.pdf) · [LaTeX](./2.48/symmetric-product-tori.tex) · [Proof review / 审查报告](./2.48/reviews/symmetric-product-tori-review.md) · [Theorem table](./2.48/reviews/symmetric-product-tori-review.md#map-en) · [定理核读表](./2.48/reviews/symmetric-product-tori-review.md#map-zh) · [Folder / 题号](./2.48/)
 
-<a id="paper-08"></a>
+<a id="paper-14"></a>
 
-### 08 · K3 2.11 · Simple elevations of closed curves: typical degree and prescribed winding
+### 14 · K3 2.11 · Simple elevations of closed curves: typical degree and prescribed winding
 
 For primitive closed geodesics sampled uniformly in length balls or fixed-width windows on a closed oriented negatively curved surface, the typical minimum cover degree for a simple elevation has order $T/\log T$. For each primitive class and each $m\ge2$, a finite regular cover realizes winding exactly $m$ with all elevations simple and nonseparating.
 
@@ -185,9 +251,9 @@ For primitive closed geodesics sampled uniformly in length balls or fixed-width 
 
 [PDF · 13 pp.](./2.11/simple-elevations.pdf) · [LaTeX](./2.11/simple-elevations.tex) · [Proof review / 审查报告](./2.11/reviews/simple-elevations-review.md) · [Theorem table](./2.11/reviews/simple-elevations-review.md#map-en) · [定理核读表](./2.11/reviews/simple-elevations-review.md#map-zh) · [Folder / 题号](./2.11/)
 
-<a id="paper-09"></a>
+<a id="paper-15"></a>
 
-### 09 · K3 1.54 · Intervals in the ribbon concordance order
+### 15 · K3 1.54 · Intervals in the ribbon concordance order
 
 The unreduced suspension of any finite simplicial complex with at least one vertex occurs up to homotopy as the order complex of an open ribbon concordance interval. All knots in the corresponding closed interval can be prime fibered ribbon knots.
 
@@ -195,9 +261,9 @@ The unreduced suspension of any finite simplicial complex with at least one vert
 
 [PDF · 16 pp.](./1.54/ribbon-intervals.pdf) · [LaTeX](./1.54/ribbon-intervals.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-intervals-review.md) · [Theorem table](./1.54/reviews/ribbon-intervals-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-intervals-review.md#map-zh) · [Folder / 题号](./1.54/)
 
-<a id="paper-10"></a>
+<a id="paper-16"></a>
 
-### 10 · K3 2.39 · Normal cores of quasiconformal subgroups of big mapping class groups
+### 16 · K3 2.39 · Normal cores of quasiconformal subgroups of big mapping class groups
 
 On an infinite-type Riemann surface, the normal core of the quasiconformal subgroup consists of compactly supported classes when both cusps and funnels occur, and of classes with finite-type support otherwise.
 
@@ -205,9 +271,9 @@ On an infinite-type Riemann surface, the normal core of the quasiconformal subgr
 
 [PDF · 16 pp.](./2.39/quasiconformal-normal-cores.pdf) · [LaTeX](./2.39/quasiconformal-normal-cores.tex) · [Proof review / 审查报告](./2.39/reviews/quasiconformal-normal-cores-review.md) · [Theorem table](./2.39/reviews/quasiconformal-normal-cores-review.md#map-en) · [定理核读表](./2.39/reviews/quasiconformal-normal-cores-review.md#map-zh) · [Folder / 题号](./2.39/)
 
-<a id="paper-11"></a>
+<a id="paper-17"></a>
 
-### 11 · K3 1.54 · Direct summands and genus in topological knot concordance
+### 17 · K3 1.54 · Direct summands and genus in topological knot concordance
 
 On a free direct summand of the topological knot concordance group, concordance genus and concordance $\mathbb Z$-genus agree with the same weighted $\ell^1$ norm.
 
@@ -215,9 +281,9 @@ On a free direct summand of the topological knot concordance group, concordance 
 
 [PDF · 19 pp.](./1.54/concordance-genus.pdf) · [LaTeX](./1.54/concordance-genus.tex) · [Proof review / 审查报告](./1.54/reviews/concordance-genus-review.md) · [Theorem table](./1.54/reviews/concordance-genus-review.md#map-en) · [定理核读表](./1.54/reviews/concordance-genus-review.md#map-zh) · [Folder / 题号](./1.54/)
 
-<a id="paper-12"></a>
+<a id="paper-18"></a>
 
-### 12 · K3 1.54 · Ribbon distance and Seifert forms
+### 18 · K3 1.54 · Ribbon distance and Seifert forms
 
 Every nonempty upper set in a smooth concordance class has the same countable universal homogeneous integer ultrametric. Finite integer ultrametrics occur on antichains with identical Seifert matrices.
 
@@ -225,9 +291,9 @@ Every nonempty upper set in a smooth concordance class has the same countable un
 
 [PDF · 12 pp.](./1.54/ribbon-distance.pdf) · [LaTeX](./1.54/ribbon-distance.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-distance-review.md) · [Theorem table](./1.54/reviews/ribbon-distance-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-distance-review.md#map-zh) · [Folder / 题号](./1.54/)
 
-<a id="paper-13"></a>
+<a id="paper-19"></a>
 
-### 13 · K3 3.62 · Heegaard Floer homology under torus pinches and knot exterior replacements
+### 19 · K3 3.62 · Heegaard Floer homology under torus pinches and knot exterior replacements
 
 Suppose two rational homology solid tori are glued to form a rational homology sphere. If one piece is a graph manifold, replacing it with a solid torus whose meridian follows its rational longitude cannot increase any normalized truncated reduced Floer rank. The other piece need not be a graph manifold.
 
@@ -235,9 +301,9 @@ Suppose two rational homology solid tori are glued to form a rational homology s
 
 [PDF · 17 pp.](./3.62/torus-pinches.pdf) · [LaTeX](./3.62/torus-pinches.tex) · [Proof review / 审查报告](./3.62/reviews/torus-pinches-review.md) · [Theorem table](./3.62/reviews/torus-pinches-review.md#map-en) · [定理核读表](./3.62/reviews/torus-pinches-review.md#map-zh) · [Folder / 题号](./3.62/)
 
-<a id="paper-14"></a>
+<a id="paper-20"></a>
 
-### 14 · K3 1.49 · Integral S-equivalence of freely periodic knots in a fixed quotient class
+### 20 · K3 1.49 · Integral S-equivalence of freely periodic knots in a fixed quotient class
 
 Fix a free cyclic action on the three-sphere and a generator in the homology of its quotient. Connected lifts of knots in that class realize every algebraic concordance class exactly when the group order is odd.
 
@@ -245,9 +311,9 @@ Fix a free cyclic action on the three-sphere and a generator in the homology of 
 
 [PDF · 12 pp.](./1.49/freely-periodic-knots.pdf) · [LaTeX](./1.49/freely-periodic-knots.tex) · [Proof review / 审查报告](./1.49/reviews/freely-periodic-knots-review.md) · [Theorem table](./1.49/reviews/freely-periodic-knots-review.md#map-en) · [定理核读表](./1.49/reviews/freely-periodic-knots-review.md#map-zh) · [Folder / 题号](./1.49/)
 
-<a id="paper-15"></a>
+<a id="paper-21"></a>
 
-### 15 · K3 1.85 · Rotation arcs on canonical components of Montesinos knots
+### 21 · K3 1.85 · Rotation arcs on canonical components of Montesinos knots
 
 For three-tangle Montesinos knots with hyperbolic base triangle and odd denominators of greatest common divisor one, the canonical character curve is defined over the rationals and contains an arc of rotation characters.
 
@@ -255,9 +321,9 @@ For three-tangle Montesinos knots with hyperbolic base triangle and odd denomina
 
 [PDF · 20 pp.](./1.85/montesinos-rotation-arcs.pdf) · [LaTeX](./1.85/montesinos-rotation-arcs.tex) · [Proof review / 审查报告](./1.85/reviews/montesinos-rotation-arcs-review.md) · [Theorem table](./1.85/reviews/montesinos-rotation-arcs-review.md#map-en) · [定理核读表](./1.85/reviews/montesinos-rotation-arcs-review.md#map-zh) · [Folder / 题号](./1.85/)
 
-<a id="paper-16"></a>
+<a id="paper-22"></a>
 
-### 16 · K3 1.75 · Conformal balancing and knot energies with great-circle critical set
+### 22 · K3 1.75 · Conformal balancing and knot energies with great-circle critical set
 
 On the round three-sphere, smooth self-repulsive energies can approximate the Möbius energy uniformly, agree with all its variations at great circles, and have only great circles as critical curves.
 
@@ -265,9 +331,9 @@ On the round three-sphere, smooth self-repulsive energies can approximate the M�
 
 [PDF · 7 pp.](./1.75/knot-energies.pdf) · [LaTeX](./1.75/knot-energies.tex) · [Proof review / 审查报告](./1.75/reviews/knot-energies-review.md) · [Theorem table](./1.75/reviews/knot-energies-review.md#map-en) · [定理核读表](./1.75/reviews/knot-energies-review.md#map-zh) · [Folder / 题号](./1.75/)
 
-<a id="paper-17"></a>
+<a id="paper-23"></a>
 
-### 17 · K3 2.44 · A local obstruction to hyperbolizing abelian covers of surface bundles
+### 23 · K3 2.44 · A local obstruction to hyperbolizing abelian covers of surface bundles
 
 A local obstruction at neighboring hyperbolic blocks detects covers with no complete hyperbolic metric. It yields a classification of the free abelian covers of the double of the magic manifold.
 
@@ -275,9 +341,9 @@ A local obstruction at neighboring hyperbolic blocks detects covers with no comp
 
 [PDF · 11 pp.](./2.44/abelian-covers.pdf) · [LaTeX](./2.44/abelian-covers.tex) · [Proof review / 审查报告](./2.44/reviews/abelian-covers-review.md) · [Theorem table](./2.44/reviews/abelian-covers-review.md#map-en) · [定理核读表](./2.44/reviews/abelian-covers-review.md#map-zh) · [Folder / 题号](./2.44/)
 
-<a id="paper-18"></a>
+<a id="paper-24"></a>
 
-### 18 · K3 2.21 · Shortest positive factorizations of boundary multitwists with many boundary components
+### 24 · K3 2.21 · Shortest positive factorizations of boundary multitwists with many boundary components
 
 For $g\ge 3$ and $2g-2 < b \le 4g+4$, the paper determines the minimum length of a positive factorization of the boundary multitwist, with 71 exceptions to the general formula. Twists must be about essential nonperipheral curves. Both separating and nonseparating curves are allowed.
 
@@ -285,9 +351,9 @@ For $g\ge 3$ and $2g-2 < b \le 4g+4$, the paper determines the minimum length of
 
 [PDF · 13 pp.](./2.21/boundary-multitwists.pdf) · [LaTeX](./2.21/boundary-multitwists.tex) · [Proof review / 审查报告](./2.21/reviews/boundary-multitwists-review.md) · [Theorem table](./2.21/reviews/boundary-multitwists-review.md#map-en) · [定理核读表](./2.21/reviews/boundary-multitwists-review.md#map-zh) · [Folder / 题号](./2.21/)
 
-<a id="paper-19"></a>
+<a id="paper-25"></a>
 
-### 19 · K3 2.44 · Prescribed deck groups for fibered covers of closed hyperbolic three-manifolds
+### 25 · K3 2.44 · Prescribed deck groups for fibered covers of closed hyperbolic three-manifolds
 
 For each closed orientable hyperbolic three-manifold and each generator bound, one fibered finite cover realizes every infinite group within that bound as a deck group, with connected inverse image of the fiber.
 
@@ -295,9 +361,9 @@ For each closed orientable hyperbolic three-manifold and each generator bound, o
 
 [PDF · 6 pp.](./2.44/fibered-deck-groups.pdf) · [LaTeX](./2.44/fibered-deck-groups.tex) · [Proof review / 审查报告](./2.44/reviews/fibered-deck-groups-review.md) · [Theorem table](./2.44/reviews/fibered-deck-groups-review.md#map-en) · [定理核读表](./2.44/reviews/fibered-deck-groups-review.md#map-zh) · [Folder / 题号](./2.44/)
 
-<a id="paper-20"></a>
+<a id="paper-26"></a>
 
-### 20 · K3 4.35 · Optimal relative realization of 2-knot Alexander modules
+### 26 · K3 4.35 · Optimal relative realization of 2-knot Alexander modules
 
 Given a smooth 2-knot $J$ and an exact sequence $0 \to A(J) \to E \to B \to 0$ with $B$ an integer-torsion-free knot module, a ribbon concordance from $J$ realizes the sequence with one birth per generator in a minimal generating set of $B$. This is optimal. The group inclusion can admit a retraction exactly when the sequence splits.
 
@@ -305,9 +371,9 @@ Given a smooth 2-knot $J$ and an exact sequence $0 \to A(J) \to E \to B \to 0$ w
 
 [PDF · 15 pp.](./4.35/relative-alexander-modules.pdf) · [LaTeX](./4.35/relative-alexander-modules.tex) · [Proof review / 审查报告](./4.35/reviews/relative-alexander-modules-review.md) · [Theorem table](./4.35/reviews/relative-alexander-modules-review.md#map-en) · [定理核读表](./4.35/reviews/relative-alexander-modules-review.md#map-zh) · [Folder / 题号](./4.35/)
 
-<a id="paper-21"></a>
+<a id="paper-27"></a>
 
-### 21 · K3 1.33 · HOMFLY-PT homology and split concordance subgroups of mixed three-braids
+### 27 · K3 1.33 · HOMFLY-PT homology and split concordance subgroups of mixed three-braids
 
 For a two-parameter family of mixed three-braids, we compute reduced HOMFLY–PT homology in all three gradings and find free direct summands in smooth concordance at each positive four-ball genus.
 
@@ -315,9 +381,9 @@ For a two-parameter family of mixed three-braids, we compute reduced HOMFLY–PT
 
 [PDF · 24 pp.](./1.33/mixed-three-braids.pdf) · [LaTeX](./1.33/mixed-three-braids.tex) · [Proof review / 审查报告](./1.33/reviews/mixed-three-braids-review.md) · [Theorem table](./1.33/reviews/mixed-three-braids-review.md#map-en) · [定理核读表](./1.33/reviews/mixed-three-braids-review.md#map-zh) · [Folder / 题号](./1.33/)
 
-<a id="paper-22"></a>
+<a id="paper-28"></a>
 
-### 22 · K3 2.9 · Relations in every degree for the quasipositive braid monoid
+### 28 · K3 2.9 · Relations in every degree for the quasipositive braid monoid
 
 On three or more strands, every presentation of the quasipositive monoid on all positive half-twists requires infinitely many simultaneous conjugacy classes of relations in every degree at least two.
 
@@ -325,9 +391,9 @@ On three or more strands, every presentation of the quasipositive monoid on all 
 
 [PDF · 8 pp.](./2.9/quasipositive-relations.pdf) · [LaTeX](./2.9/quasipositive-relations.tex) · [Proof review / 审查报告](./2.9/reviews/quasipositive-relations-review.md) · [Theorem table](./2.9/reviews/quasipositive-relations-review.md#map-en) · [定理核读表](./2.9/reviews/quasipositive-relations-review.md#map-zh) · [Folder / 题号](./2.9/)
 
-<a id="paper-23"></a>
+<a id="paper-29"></a>
 
-### 23 · K3 1.76 · Isometric retracts and geodesics in Reidemeister graphs
+### 29 · K3 1.76 · Isometric retracts and geodesics in Reidemeister graphs
 
 Every knot type admits integer lattices of arbitrary finite rank as isometric retracts of both Reidemeister graphs. Other examples prescribe how many moves of each type occur on every shortest path.
 
@@ -335,9 +401,9 @@ Every knot type admits integer lattices of arbitrary finite rank as isometric re
 
 [PDF · 17 pp.](./1.76/reidemeister-graphs.pdf) · [LaTeX](./1.76/reidemeister-graphs.tex) · [Proof review / 审查报告](./1.76/reviews/reidemeister-graphs-review.md) · [Theorem table](./1.76/reviews/reidemeister-graphs-review.md#map-en) · [定理核读表](./1.76/reviews/reidemeister-graphs-review.md#map-zh) · [Folder / 题号](./1.76/)
 
-<a id="paper-24"></a>
+<a id="paper-30"></a>
 
-### 24 · K3 2.13 · Disk surgery on four-valent graphs and a sharp three-face threshold
+### 30 · K3 2.13 · Disk surgery on four-valent graphs and a sharp three-face threshold
 
 For cellular four-valent graphs of vanishing mod-two class on a fixed closed oriented surface of positive genus, two faces give infinitely many isolated vertices. With any fixed number of faces at least three, the surgery graph is connected.
 
@@ -346,19 +412,3 @@ For cellular four-valent graphs of vanishing mod-two class on a fixed closed ori
 [PDF · 11 pp.](./2.13/disk-surgery.pdf) · [LaTeX](./2.13/disk-surgery.tex) · [Proof review / 审查报告](./2.13/reviews/disk-surgery-review.md) · [Theorem table](./2.13/reviews/disk-surgery-review.md#map-en) · [定理核读表](./2.13/reviews/disk-surgery-review.md#map-zh) · [Folder / 题号](./2.13/)
 
 [Back to index · 返回目录](#index)
-
-## Reproduce a PDF · 复现 PDF
-
-Each source is self-contained. With a full TeX Live installation, open the relevant problem folder and run pdfLaTeX three times on the chosen source to resolve the cross-references.
-
-每篇论文均为单文件 LaTeX 工程。安装完整 TeX Live 后，进入对应题号目录，对所选文件连续运行三遍 pdfLaTeX，即可生成同名 PDF 并解析交叉引用。例如在 3.37 目录中运行以下命令。
-
-~~~sh
-pdflatex -no-shell-escape -halt-on-error sharp-linear-dimensions.tex
-pdflatex -no-shell-escape -halt-on-error sharp-linear-dimensions.tex
-pdflatex -no-shell-escape -halt-on-error sharp-linear-dimensions.tex
-~~~
-
-The hashes in each report identify the distributed files. Build dates and TeX versions can change the bytes of a freshly compiled PDF.
-
-各报告中的哈希值标识仓库所附文件。编译日期或 TeX 版本变化可能使重新生成的 PDF 字节不同。

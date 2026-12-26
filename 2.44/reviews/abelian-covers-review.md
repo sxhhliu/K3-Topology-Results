@@ -1,8 +1,8 @@
 # A local obstruction to hyperbolizing abelian covers of surface bundles
 
-**17 / 24 · K3 2.44 · Proof review / 证明审查**<br>
+**23 / 30 · K3 2.44 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-17)** · [PDF](../abelian-covers.pdf) · [LaTeX](../abelian-covers.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-23)** · [PDF](../abelian-covers.pdf) · [LaTeX](../abelian-covers.tex) · [中文审查](#zh) · [English review](#en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -111,4 +111,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 16](../../1.75/reviews/knot-energies-review.md) · [Next · 下一篇 · 18](../../2.21/reviews/boundary-multitwists-review.md)
+[Previous · 上一篇 · 22](../../1.75/reviews/knot-energies-review.md) · [Next · 下一篇 · 24](../../2.21/reviews/boundary-multitwists-review.md)
