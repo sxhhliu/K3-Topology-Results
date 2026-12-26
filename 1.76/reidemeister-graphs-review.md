@@ -1,0 +1,74 @@
+# Isometric retracts and geodesics in Reidemeister graphs
+
+**23 / 24 · K3 1.76 · Proof review / 证明审查**<br>
+Manuscript author · 论文作者 **Wenbiao Liu**<br>
+**[All papers · 总览](../README.md#paper-23)** · [PDF](reidemeister-graphs.pdf) · [LaTeX](reidemeister-graphs.tex) · [中文审查](#zh) · [English review](#en)
+
+> **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
+
+[Statement · 命题 · 69–94](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L69-L94) · [Smoothing · 平滑 · 351–381](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L351-L381) · [Partitions · 分拆 · 468–505](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L468-L505) · [Asymptotic cones · 渐近锥 · 594–669](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L594-L669)
+
+<a id="en"></a>
+
+## English review
+
+**Status.** The project maintainer reports three rounds of checking with ChatGPT 6.3. No human has yet worked through and understood the entire proof. There is no Lean formalization. These AI-assisted notes cover selected arguments. No contradiction was found in the checks below. The complete proof still needs human review.
+
+### Claim under review
+
+Every knot type admits integer lattices of arbitrary finite rank as isometric retracts of both Reidemeister graphs. Other examples prescribe how many moves of each type occur on every shortest path.
+
+### How the proof works
+
+A path inside a product gives an upper bound for distance. The lower bound has to hold for paths leaving the product as well. Smoothing data and colouring estimates control changes under individual moves. Equality of the total distance forces equality in the separate move budgets.
+
+### Check and result
+
+For one marked block the four linking numbers are $(-u,u,u,1-u)$. Their threshold contribution is $3\mathbf1_{u\ge d}+\mathbf1_{u\ge d+1}$. Independent enumeration of the 912 partitions in rectangles of side lengths one to five gave the expected factor of four times the symmetric difference for all 55,055 distinct unordered pairs in the same rectangle.
+
+### What to verify next
+
+Check the decorated parallel strands and the one-move bounds on arbitrary diagrams. The exact move counts apply to the specified endpoints. The finite rectangles do not establish the asymptotic cone statements.
+
+Compare the cited input or precedent in [Hass–Nowik](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L697) with its use in the paper.
+
+<a id="zh"></a>
+
+## 中文审查
+
+**核查状态**　项目负责人说明，ChatGPT 6.3 已核查本稿三遍。目前尚无人完整读懂并复核全部证明，也没有 Lean 形式化验证。下列 AI 辅助核查尚未发现所查步骤中的矛盾。全文仍待人工审读，不能据此保证无误。
+
+### 所核命题
+
+每种结型的平面和球面 Reidemeister 图都含任意有限秩整数格的等距收缩像。另在指定乘积中确定任意两点间每条最短路的各类移动次数。
+
+### 证明如何推进
+
+乘积内部的路径给出距离上界。下界必须同时约束离开乘积的路径。平滑数据与染色估计分别控制一次移动的变化。总距离取等后，各类移动的预算也必须同时取等。
+
+### 复核过程与结果
+
+一个标记块给出四个链接数 $(-u,u,u,1-u)$，对应阈值贡献为 $3\mathbf1_{u\ge d}+\mathbf1_{u\ge d+1}$。独立枚举边长各为一至五的矩形中的 912 个带框分拆。同框的 55,055 对不同无序分拆，阈值向量距离均为对称差大小的四倍。
+
+### 请优先复查
+
+请检查带装饰平行股及任意图上的单步界。精确移动数适用于指定端点。有限矩形计算也不能代替渐近锥的论证。
+
+请对照文中引用的 [Hass–Nowik](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L697)，核查已有结论的范围与本稿中的用法。
+
+## Version and reproducibility · 版本与复现
+
+[Manuscript commit · 论文版本](https://github.com/sxhhliu/K3-Topology-Results/commit/f4b9b9adf1691ac2ae187c5da923470a0bc5339b) · [AI disclosure · AI 声明](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L670) · [References · 参考文献](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L674)
+
+Three pdfLaTeX passes with shell escape disabled reproduced the extracted text and the 64 dpi grayscale rendering of all 17 pages. This checks the files, not the proofs.
+
+使用 pdfLaTeX 禁用外部命令后编译三遍。全部 17 页的提取文本和 64 dpi 灰度渲染均与所附 PDF 一致。这项比对只检验版本与排版。
+
+| File · 文件 | SHA-256 |
+|---|---|
+| PDF | <code>1190fb67940fdde8521fc0c014e70ae644017fd04b875ec1f3bcbe15102b179c</code> |
+| TeX | <code>604d2eb90c68b61b30a76af7f2623a3882416d01ce63455ac6a3a52bd921e286</code> |
+
+**[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
+
+[Previous · 上一篇 · 22](../2.9/quasipositive-relations-review.md) · [Next · 下一篇 · 24](../2.13/disk-surgery-review.md)
