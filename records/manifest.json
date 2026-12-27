@@ -1,0 +1,1804 @@
+{
+  "schema_version": 1,
+  "repository": "sxhhliu/K3-Topology-Results",
+  "source_snapshot": "45536438bbb77e2ce2c45bd7fe9776e0b34ec77d",
+  "activity_file": "github-activity.json",
+  "author_of_current_github_copies": "Wenbiao Liu",
+  "scope": "File pairs in the public repository history through source_snapshot. Times on main are from repository activity. Hexagon dates and PDF hashes describe separate public versions.",
+  "papers": [
+    {
+      "rank": 1,
+      "problem": "3.37",
+      "slug": "uniform-linearity",
+      "title": "Uniform linearity of graph manifold groups",
+      "pages": 20,
+      "topic": {
+        "en": "Three-manifolds and covers",
+        "zh": "三维流形与覆盖"
+      },
+      "summary": {
+        "en": "For compact connected orientable irreducible graph manifolds with empty or toroidal boundary, the paper constructs faithful real representations of dimension 1372. It also examines which coefficient fields admit a uniform dimension bound.",
+        "zh": "对边界为空或由环面组成的紧致、连通、可定向且不可约的图流形，文章构造其基本群的 1372 维忠实实表示，并研究哪些系数域允许统一的维数上界。"
+      },
+      "review": "3.37/reviews/uniform-linearity-review.md",
+      "hexagon": {
+        "id": "2612.04159v1",
+        "version_url": "https://hexagonmath.org/2612.04159v1",
+        "version_date": "2026-12-19",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.04159v1",
+        "pdf_sha256": "6e04820616f08547f5f22ccb0d4eb0a1f264bacfdc586121272ea6b1cb2530e0"
+      },
+      "github_versions": [
+        {
+          "commit": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "git_author_time": "2026-12-26T00:09:02-08:00",
+          "git_commit_time": "2026-12-26T00:09:02-08:00",
+          "main_activity_id": 56746680199,
+          "main_time_utc": "2026-12-26T08:09:09Z",
+          "main_head": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "files": {
+            "pdf": {
+              "path": "3.37/uniform-linearity.pdf",
+              "blob": "040744d41a106089bd367f65468684fa08617291",
+              "sha256": "b2d54e5d2f189e4c02f9e791128e75ae31127320accebc442f986d83099dd727",
+              "bytes": 331247
+            },
+            "tex": {
+              "path": "3.37/uniform-linearity.tex",
+              "blob": "3a7fce5566272987da59b5bfdec6117bc9f40569",
+              "sha256": "31fc571a5842735e193936a34aef80368ab3111f3b4dc1b0079eaf7134f158c7",
+              "bytes": 85399
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "problem": "3.12",
+      "slug": "uniform-area-gap",
+      "title": "A uniform area gap for incompressible surfaces in hyperbolic three-manifolds",
+      "pages": 14,
+      "topic": {
+        "en": "Three-manifolds and covers",
+        "zh": "三维流形与覆盖"
+      },
+      "summary": {
+        "en": "For a complete two-sided stable minimal surface of finite area without boundary in a complete hyperbolic three-manifold, the paper gives the strict lower bound $(1+10257/2000000)\\pi|\\chi|$, slightly stronger than $(196\\pi/195)|\\chi|$. It also treats smooth $\\pi_1$-injective maps from closed surfaces of negative Euler characteristic.",
+        "zh": "在完备双曲三维流形中，完备、双侧、无边界且面积有限的稳定极小曲面的面积严格大于 $(1+10257/2000000)\\pi|\\chi|$，略强于 $(196\\pi/195)|\\chi|$。文章也处理负欧拉示性数闭曲面的光滑 $\\pi_1$ 单射映射。"
+      },
+      "review": "3.12/reviews/uniform-area-gap-review.md",
+      "hexagon": {
+        "id": "2612.04717v1",
+        "version_url": "https://hexagonmath.org/2612.04717v1",
+        "version_date": "2026-12-20",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.04717v1",
+        "pdf_sha256": "849f9ea4e989d7a20cda4910752cf544e311775387075c45cbb474d50d8b914c"
+      },
+      "github_versions": [
+        {
+          "commit": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "git_author_time": "2026-12-26T00:09:02-08:00",
+          "git_commit_time": "2026-12-26T00:09:02-08:00",
+          "main_activity_id": 56746680199,
+          "main_time_utc": "2026-12-26T08:09:09Z",
+          "main_head": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "files": {
+            "pdf": {
+              "path": "3.12/uniform-area-gap.pdf",
+              "blob": "73faece80d21e50859b9e1e76c6d11a968d815bd",
+              "sha256": "c21a6542d1ec9be2434d052a2cf9028b328e6552c6d1e297836da65010a3ac62",
+              "bytes": 446712
+            },
+            "tex": {
+              "path": "3.12/uniform-area-gap.tex",
+              "blob": "86bda1db658ff1ddba76f03d09242d0d81e5f054",
+              "sha256": "c753fca481e0a5e7c5155e117011f5bd2de7c590dd2e6afd71e352f7001c1776",
+              "bytes": 48565
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "problem": "3.37",
+      "slug": "sharp-linear-dimensions",
+      "title": "Sharp linear dimensions of Seifert and geometric three-manifold groups",
+      "pages": 18,
+      "topic": {
+        "en": "Three-manifolds and covers",
+        "zh": "三维流形与覆盖"
+      },
+      "summary": {
+        "en": "The optimal uniform dimensions of faithful representations of compact Seifert and closed geometric three-manifold groups are ten over the reals and seven over the complex numbers. The real maximum occurs precisely for fibrations over $S^2(2,3,7)$, with a gap down to eight.",
+        "zh": "紧 Seifert 三维流形群及闭几何三维流形群的最优统一实维数为十，复维数为七。实维数十恰对应底轨形为 $S^2(2,3,7)$ 的 Seifert 纤维化，其他情形至多为八。"
+      },
+      "review": "3.37/reviews/sharp-linear-dimensions-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "3.37/sharp-linear-dimensions.pdf",
+              "blob": "e61450504c8bd0d03f48e1a728eda10ed8cc079a",
+              "sha256": "66e22b4002c94ca8f82d22ab3ea77042aba40ffe592d051a3420b04f44333dfc",
+              "bytes": 330403
+            },
+            "tex": {
+              "path": "3.37/sharp-linear-dimensions.tex",
+              "blob": "2fa163f80cd3bd62aef5c84af6afc23f24d6d4e2",
+              "sha256": "8b34e931dd7b834e90fbd8e12a0fe58195c8037d01c0daf60cf3edf59659e9fe",
+              "bytes": 76622
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "3.37/sharp-linear-dimensions.pdf",
+              "blob": "ffebea6e18eaad3972280853034342fd52174c8b",
+              "sha256": "3c7008530e94e282264b38e8d34d032a9cf6b1607069dc2f51e5981cf0634b63",
+              "bytes": 334825
+            },
+            "tex": {
+              "path": "3.37/sharp-linear-dimensions.tex",
+              "blob": "cfca7436b2e531dbfabc4d24029930dbdf2d50fc",
+              "sha256": "64b4d930216b1719d4df64e0df2550ad759ce27cfeff7be05b392cf828802971",
+              "bytes": 76775
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "problem": "2.28",
+      "slug": "simultaneous-realization",
+      "title": "Simultaneous pseudo-Anosov realization for right-angled Artin groups",
+      "pages": 21,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "One quasi-isometric embedding into a mapping class group makes any prescribed finite set of nonidentity elements of a right-angled Artin group pseudo-Anosov, provided none is conjugate into a nontrivial join subgroup. We also bound the required genus.",
+        "zh": "给定直角 Artin 群中任意有限批不共轭进非平凡 join 子群的非单位元，存在同一个拟等距嵌入使它们全为伪 Anosov。固定定义图时，所需曲面属有关于二进制音节总长度的多项式上界。"
+      },
+      "review": "2.28/reviews/simultaneous-realization-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.28/simultaneous-realization.pdf",
+              "blob": "7698da123aab8619976e03f47f7f26aa4501c46a",
+              "sha256": "2970cddebdd6029268c4094392f6f8fff3eed7721512fef97e217acb774e16ed",
+              "bytes": 310458
+            },
+            "tex": {
+              "path": "2.28/simultaneous-realization.tex",
+              "blob": "f3cbda47a96e861c850cf974e90f511b27e1db8c",
+              "sha256": "c53e2e861a1e2422819eed6dfa8f37ee86f373acc151bb003c138105318df190",
+              "bytes": 75677
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.28/simultaneous-realization.pdf",
+              "blob": "3315e346fc699e3c9f7527b3407300582cfc5378",
+              "sha256": "128ba65b727a1eb3cd8342c56cabd1b6ef38a4b394db7fe93d876e4b2f45fc15",
+              "bytes": 317021
+            },
+            "tex": {
+              "path": "2.28/simultaneous-realization.tex",
+              "blob": "a7199730f8ccbbd661636a63d5190b1329743fbd",
+              "sha256": "dd9b70352dc6dcd00f6f12b377b9736252b0178d2c736e0d7d21e38b7523b7c7",
+              "bytes": 75973
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "problem": "1.83",
+      "slug": "open-virtual-strings",
+      "title": "Free subgroups and coverings of open virtual strings",
+      "pages": 7,
+      "topic": {
+        "en": "Diagrams and graph moves",
+        "zh": "图示与图变换"
+      },
+      "summary": {
+        "en": "A free group of countably infinite rank lies in the common kernel of the $u$-polynomial and all coverings of degree at least two. It is a retract of the subgroup represented by diagrams with all arrow indices odd.",
+        "zh": "开虚弦协边群中，$u$ 多项式及所有非平凡覆盖的共同核含可数秩自由群。在可用全奇指标图表示的子群上还得到收缩。"
+      },
+      "review": "1.83/reviews/open-virtual-strings-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.83/open-virtual-strings.pdf",
+              "blob": "f18f88e701efc2e766e6d2be9fa8d08f25ecf3c7",
+              "sha256": "4d93af9c687a3283b0d658ee1651affce9e4911be51b20142d765162495405c1",
+              "bytes": 326488
+            },
+            "tex": {
+              "path": "1.83/open-virtual-strings.tex",
+              "blob": "fb34e7ca4e6004bc0f4c610cdae9da8fe74d1c18",
+              "sha256": "9a6576f5f993f8ed7b2fea755f1c682130cb9a3c0bda5655e655e50f3ba48191",
+              "bytes": 25240
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.83/open-virtual-strings.pdf",
+              "blob": "126879a9e1069e23565d37e5fb7cd65cd07dc186",
+              "sha256": "ef740f12711eb9d5af0580e884969637e42e40c892a539c8fec714f917955a82",
+              "bytes": 349450
+            },
+            "tex": {
+              "path": "1.83/open-virtual-strings.tex",
+              "blob": "0ed8a4abe573e6932e5e952207c2bc37ac510aa3",
+              "sha256": "10a46866a2ed44fa6624372345760c4da4b5ff971aeb4f31100fbf4edcc9eadd",
+              "bytes": 25393
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "problem": "2.28",
+      "slug": "nine-vertex-obstruction",
+      "title": "A nine-vertex obstruction to preserving loxodromics in mapping class groups",
+      "pages": 13,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "The paper constructs a nine-vertex graph for which every embedding of its right-angled Artin group into a finite-type mapping class group sends some loxodromic element to a reducible mapping class. Three test words suffice for each fixed target surface.",
+        "zh": "文章构造一个九顶点图，使其直角 Artin 群到有限型曲面映射类群的每个嵌入都把某个 loxodromic 元送到可约映射类。目标曲面固定后，三个测试词就足以检测这一障碍。"
+      },
+      "review": "2.28/reviews/nine-vertex-obstruction-review.md",
+      "hexagon": {
+        "id": "2612.04709v1",
+        "version_url": "https://hexagonmath.org/2612.04709v1",
+        "version_date": "2026-12-20",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.04709v1",
+        "pdf_sha256": "9ecf2a7f99aadb76cd93ce7be0f4ea7a5fdd487bc44b163f5dbee9bcb3426abd"
+      },
+      "github_versions": [
+        {
+          "commit": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "git_author_time": "2026-12-26T00:09:02-08:00",
+          "git_commit_time": "2026-12-26T00:09:02-08:00",
+          "main_activity_id": 56746680199,
+          "main_time_utc": "2026-12-26T08:09:09Z",
+          "main_head": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "files": {
+            "pdf": {
+              "path": "2.28/nine-vertex-obstruction.pdf",
+              "blob": "c988ff997a5047e5cc968ecf6f8e39759965a1ae",
+              "sha256": "d08f9c27cf028c741833e755b44ffd1ff3c7f063c8a9579cc493b99b13766924",
+              "bytes": 259884
+            },
+            "tex": {
+              "path": "2.28/nine-vertex-obstruction.tex",
+              "blob": "a72ee96f43faf6eda8bfbec7bc673ec53eaa0f54",
+              "sha256": "487b9e6bbbdba1a45d3a96ac9c6a4824c4d0760057eef1b1b7a19a660563c74c",
+              "bytes": 47498
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "problem": "1.64",
+      "slug": "braid-lifts",
+      "title": "Positive factorizations of braid lifts and the covering degree",
+      "pages": 19,
+      "topic": {
+        "en": "Braids and factorizations",
+        "zh": "辫子与分解"
+      },
+      "summary": {
+        "en": "For a finite set of covering degrees, every downward-closed failure pattern can be realized by pure braids on sufficiently many strands. A separate theorem gives the minimum strand count for nonquasipositive knot examples with arbitrarily long positive allowable factorizations in all prescribed covers.",
+        "zh": "对有限个覆盖次数，任一按整除关系向下封闭的正分解失败集，都能由股数充分大的纯辫实现。另一定理研究在所有指定次数下都能作任意长正允许分解的非拟正结例。最小覆盖次数为二、三、至少四时，最少股数依次为五、四、三。"
+      },
+      "review": "1.64/reviews/braid-lifts-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.64/braid-lifts.pdf",
+              "blob": "722f3d5e2e7be8b42d99dcbf4d33e800ccd2fe58",
+              "sha256": "cff9c48a1ae200c0c70fda10a81bd06d4c666882005cf7e1f1df60a4c61e66b2",
+              "bytes": 471209
+            },
+            "tex": {
+              "path": "1.64/braid-lifts.tex",
+              "blob": "2791864149a1e68d8a9def326c22763fd10050d0",
+              "sha256": "9e49bb02f2df3aaad3c37f2ce36af0ba2d6c5a0c747d74ab8ff05efa9d5b7504",
+              "bytes": 73716
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.64/braid-lifts.pdf",
+              "blob": "4756d3181617f595785943fb6a581549ab080fd4",
+              "sha256": "f87e8e596a122b5f017f7ca5405ee0edf8f30c805ff84d0cea5e887703991ddc",
+              "bytes": 473356
+            },
+            "tex": {
+              "path": "1.64/braid-lifts.tex",
+              "blob": "4fa10966b6c51e654c045a9ad216fa2edee25a57",
+              "sha256": "6b9c9fedd9dbf6869facfb8bd463756348cea9e6c738cb866da84ab431398dfe",
+              "bytes": 73869
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "problem": "1.89",
+      "slug": "long-links",
+      "title": "Spaces of long links and knot exteriors",
+      "pages": 14,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "Each path component of the space of smooth, labelled, parametrized long links fixed outside a box in three-space has the homotopy type of a finite product of long-knot components. The paper identifies the factors using knot exteriors inside the link exterior.",
+        "zh": "三维空间中，考虑固定盒外取标准形式、有标号且参数化的光滑长链环。其空间的每个道路连通分支，都与有限个长结空间分支的乘积同伦等价。从链环外部中选出的各个结外部，分别决定这些乘积因子。"
+      },
+      "review": "1.89/reviews/long-links-review.md",
+      "hexagon": {
+        "id": "2612.03843v1",
+        "version_url": "https://hexagonmath.org/2612.03843v1",
+        "version_date": "2026-12-18",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.03843v1",
+        "pdf_sha256": "37df8d8b1b290ba2ce4a70b6505a46c5cb4ee213916d5f8ce78130370c79bbda"
+      },
+      "github_versions": [
+        {
+          "commit": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "git_author_time": "2026-12-26T00:09:02-08:00",
+          "git_commit_time": "2026-12-26T00:09:02-08:00",
+          "main_activity_id": 56746680199,
+          "main_time_utc": "2026-12-26T08:09:09Z",
+          "main_head": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "files": {
+            "pdf": {
+              "path": "1.89/long-links.pdf",
+              "blob": "f48b090b68a8c81806baf7a91bd9ee20e941be18",
+              "sha256": "070c4870be4d5013acd9ee6657f5966c6d1570319d65b9371c49f204f6e41db0",
+              "bytes": 277590
+            },
+            "tex": {
+              "path": "1.89/long-links.tex",
+              "blob": "31ac7fc3e8b90e6c6e6f46f0b1ccc9e1395f78fb",
+              "sha256": "baeba9af5c46c9ee09e71ddeb1ed5ba4a7dc16a0fe18c2cbf8eb0f52d1ce92b3",
+              "bytes": 56847
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "problem": "2.40",
+      "slug": "extremal-dilatation",
+      "title": "Extremal dilatation and nonattainment on surfaces of infinite type",
+      "pages": 29,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "For a mapping class acting on a quasiconformal component of Teichmüller space, the paper uses all iterates of a single representative to test whether the infimal dilatation is attained. It constructs an example with unattained infimum in which every dilatation sublevel set is uniformly thick.",
+        "zh": "文章用同一代表的全部迭代刻画映射类在 Teichmüller 空间拟共形分支上的伸缩率下确界何时取到，并构造下确界不取到、每个伸缩率次水平集却都一致厚的例子。"
+      },
+      "review": "2.40/reviews/extremal-dilatation-review.md",
+      "hexagon": {
+        "id": "2612.04739v1",
+        "version_url": "https://hexagonmath.org/2612.04739v1",
+        "version_date": "2026-12-20",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.04739v1",
+        "pdf_sha256": "50b8d06d543c9b0606994f6517dad4fa828ca17cf835dfcdffcb761aaa8b8615"
+      },
+      "github_versions": [
+        {
+          "commit": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "git_author_time": "2026-12-26T00:09:02-08:00",
+          "git_commit_time": "2026-12-26T00:09:02-08:00",
+          "main_activity_id": 56746680199,
+          "main_time_utc": "2026-12-26T08:09:09Z",
+          "main_head": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "files": {
+            "pdf": {
+              "path": "2.40/extremal-dilatation.pdf",
+              "blob": "617a6b65a2d187ad7ae1b8bfb15ab266bf3aa91c",
+              "sha256": "e8490d01173fb347e2f14935b2da3e8b0b0fcf2d518df5a89aa4168824e4d795",
+              "bytes": 397665
+            },
+            "tex": {
+              "path": "2.40/extremal-dilatation.tex",
+              "blob": "ee850651cb03dee517865590c5fe21439db946f0",
+              "sha256": "70b6add6b6c8d63544e9c7ce218c90445343f36154ce3bacd11deb67696b22a9",
+              "bytes": 115948
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "problem": "1.18",
+      "slug": "meridional-subgroups",
+      "title": "Persistent meridional subgroups of Montesinos knot groups",
+      "pages": 14,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "Intervals of two to $n-2$ tangles in a Montesinos knot presentation with $n\\ge 4$ nonintegral rational tangles define subgroups that embed with infinite index after every nonmeridional filling. Containment up to conjugacy records the nesting of the intervals.",
+        "zh": "对由 $n\\ge 4$ 个非整有理缠结构成的 Montesinos 结表示，长度从 2 到 $n-2$ 的区间给出一族子群。每次非子午线填充后，这些子群都以无穷指数嵌入，其相差共轭的包含关系恰好反映区间的嵌套关系。"
+      },
+      "review": "1.18/reviews/meridional-subgroups-review.md",
+      "hexagon": {
+        "id": "2612.04161v1",
+        "version_url": "https://hexagonmath.org/2612.04161v1",
+        "version_date": "2026-12-19",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.04161v1",
+        "pdf_sha256": "478d345c57260ac0ce56685110a878006be787ab552571c7eee86430a795f65d"
+      },
+      "github_versions": [
+        {
+          "commit": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "git_author_time": "2026-12-26T00:09:02-08:00",
+          "git_commit_time": "2026-12-26T00:09:02-08:00",
+          "main_activity_id": 56746680199,
+          "main_time_utc": "2026-12-26T08:09:09Z",
+          "main_head": "22c26b59e80a523c1d779a54f11fe19fc164c2e0",
+          "files": {
+            "pdf": {
+              "path": "1.18/meridional-subgroups.pdf",
+              "blob": "5714212065c781626d2fa17bc9b09373b4c09305",
+              "sha256": "c4961dba55285cf6944bb4128966d573babb4ff4b2d6534e44d9e98dffe5347b",
+              "bytes": 283788
+            },
+            "tex": {
+              "path": "1.18/meridional-subgroups.tex",
+              "blob": "5497fb40a8dc80fa1f8be5e146cbf1ecbc645d94",
+              "sha256": "7e669d04aca7407f2d4ec9a50d58968641c6b0c84cc0a4d8983a925dac84acae",
+              "bytes": 56245
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "problem": "3.62",
+      "slug": "finite-dehn-fillings",
+      "title": "A finite set of Dehn fillings determines ungraded Heegaard Floer homology",
+      "pages": 9,
+      "topic": {
+        "en": "Floer homology and K3 3.62",
+        "zh": "Floer 同调与 3.62"
+      },
+      "summary": {
+        "en": "For a rational homology solid torus, finitely many fillings determine the ungraded $HF^-$ modules over $\\mathbb F_2[U]$, summed over all spin-c structures, for every rational homology sphere filling. One finite fan controls all truncation orders.",
+        "zh": "对有理同调实心环面，有限个填充决定所有有理同调球填充的无分次 $HF^-$ 模。系数环为 $\\mathbb F_2[U]$，对全部 spin-c 结构求直和。同一个有限扇控制所有截断阶。"
+      },
+      "review": "3.62/reviews/finite-dehn-fillings-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "3.62/finite-dehn-fillings.pdf",
+              "blob": "24e74f3ded9cc029c432df93002f9c0d6662530f",
+              "sha256": "e91c603dca265ddd797eeb4f4c92c683af72738fb6c1f870a53c0c18492dc6d8",
+              "bytes": 358533
+            },
+            "tex": {
+              "path": "3.62/finite-dehn-fillings.tex",
+              "blob": "6e43992d569b85b5f07f9d001ddad626d5282e57",
+              "sha256": "1c8a792da59333abd03cf7e2ad7566cc35061dbb16f3042d674e4717c2d997c2",
+              "bytes": 32917
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "3.62/finite-dehn-fillings.pdf",
+              "blob": "aef145d948f2bc03876ebddd2e93c28e525394f9",
+              "sha256": "a96165a76041f2aefab85e812daefd3146b36b561036a18440cf78ad6729eb65",
+              "bytes": 381503
+            },
+            "tex": {
+              "path": "3.62/finite-dehn-fillings.tex",
+              "blob": "42b59aef559f880a4d594b7bfa095a3f27609667",
+              "sha256": "543ced148a3dfc05ffb205c175cbcdc92f49703bfdb628ab92fc7cb6aafbcdec",
+              "bytes": 33070
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "problem": "3.62",
+      "slug": "seifert-degree-bounds",
+      "title": "Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds",
+      "pages": 12,
+      "topic": {
+        "en": "Floer homology and K3 3.62",
+        "zh": "Floer 同调与 3.62"
+      },
+      "summary": {
+        "en": "For maps between Seifert rational homology spheres, we compare truncated reduced Floer ranks at orders $Dc$ and $c$, where $D$ is the absolute degree. The dilation by $D$ is sharp.",
+        "zh": "对 Seifert 有理同调球间绝对度为 $D>0$ 的映射，源端 $Dc$ 阶截断秩控制目标端 $c$ 阶。给出各阶最优比值及何时可取到。"
+      },
+      "review": "3.62/reviews/seifert-degree-bounds-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "3.62/seifert-degree-bounds.pdf",
+              "blob": "7b1936e2a87f07846e0e71c757ce00a788c56042",
+              "sha256": "80f12361314214625bb51e27ec71b20523eb8306fe3e466bd83c60063c5f6c90",
+              "bytes": 375701
+            },
+            "tex": {
+              "path": "3.62/seifert-degree-bounds.tex",
+              "blob": "db55eb813166b817702e9f3fb56c82690c30954c",
+              "sha256": "ee13a3bcbb74d04dba0b64cee946a48c95a72f7c5c5117fe3214a18129b24b26",
+              "bytes": 41558
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "3.62/seifert-degree-bounds.pdf",
+              "blob": "e452287a6ed674b079c67c809da8c4e24bc4ee5a",
+              "sha256": "293bf66a89eb6f8664e340b4315675b8ff3bdefbb3171839e739c57d17c76a2a",
+              "bytes": 398045
+            },
+            "tex": {
+              "path": "3.62/seifert-degree-bounds.tex",
+              "blob": "5b3930ad089f02d3550bcd32873b31cefee80db1",
+              "sha256": "b410dba7793ed9674fcfa94d55bef550dfc3a2286bcb931beedb0df5d1150d30",
+              "bytes": 41711
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "problem": "2.48",
+      "slug": "symmetric-product-tori",
+      "title": "Triple cup products and isotopy of product tori in symmetric products of surfaces",
+      "pages": 25,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "An integral triple cup form distinguishes homotopy and isotopy questions for product tori. For deficient rank at fixed homology span, smooth isotopy has a parity obstruction in genus four and rank three.",
+        "zh": "用整三重杯积区分曲面对称积中乘积环面的同伦、光滑同位和 Lagrangian 同位。在亏秩情形，属四秩三出现额外的奇偶障碍。"
+      },
+      "review": "2.48/reviews/symmetric-product-tori-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.48/symmetric-product-tori.pdf",
+              "blob": "45574a36a857a94e79ee311d131a63388c7d81c3",
+              "sha256": "0e697ae71bc727bd18f4805900827a19c7900ece2cfbb78f7389ca92ce8cd2d4",
+              "bytes": 466761
+            },
+            "tex": {
+              "path": "2.48/symmetric-product-tori.tex",
+              "blob": "65afd79648feb107792e8e83fc14e6be77976fba",
+              "sha256": "e14c8f8e92f3fefb82268cba27740bb5aeda0829f3bc23753eb96981132f08df",
+              "bytes": 94644
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.48/symmetric-product-tori.pdf",
+              "blob": "90209be582e7ba707fac171a7335e0f7cdbe91d3",
+              "sha256": "5a3d96c3f034b7786cfb45b524ca77f224c7b6821377e61730afc655654aa445",
+              "bytes": 489127
+            },
+            "tex": {
+              "path": "2.48/symmetric-product-tori.tex",
+              "blob": "18d9841867bf9c891da22d04b80d7123647defb3",
+              "sha256": "aecb60450642eeb395451dba28082d0011fcf39a05ecfdd7f1900199aa415912",
+              "bytes": 94797
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "problem": "2.11",
+      "slug": "simple-elevations",
+      "title": "Simple elevations of closed curves: typical degree and prescribed winding",
+      "pages": 13,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "For primitive closed geodesics sampled uniformly in length balls or fixed-width windows on a closed oriented negatively curved surface, the typical minimum cover degree for a simple elevation has order $T/\\log T$. For each primitive class and each $m\\ge2$, a finite regular cover realizes winding exactly $m$ with all elevations simple and nonseparating.",
+        "zh": "在闭定向负曲率曲面上，从长度球或固定宽度的窗口中均匀抽取本原闭测地线，其典型最小简单提升度为 $T/\\log T$ 量级。另对每个本原类及每个整数 $m\\ge2$，存在有限正则覆盖，使所有提升均恰好绕行 $m$ 次且为非分离简单闭曲线。"
+      },
+      "review": "2.11/reviews/simple-elevations-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.11/simple-elevations.pdf",
+              "blob": "488807b825b6233dcc1eea59719cf30cf6b9c7e1",
+              "sha256": "62ad4c1ccb23ffb480305dd48c768b1cf815de8c42cba10e7cc9810462af0d6f",
+              "bytes": 394364
+            },
+            "tex": {
+              "path": "2.11/simple-elevations.tex",
+              "blob": "99d03e6a5181b81b1baec0b5759d332ecd60c462",
+              "sha256": "6074ecab9fd4d93bc78b01b093028066c6a7b63dbfb3b5f914ab3c2f9eebc949",
+              "bytes": 55967
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.11/simple-elevations.pdf",
+              "blob": "79913ca4e47646ee66eff2bbe04d0b564be9f40a",
+              "sha256": "28230a36f6e9d31b61824bd73f83b8ff77ae6623adcbd7f2d452dc44751d6a01",
+              "bytes": 416480
+            },
+            "tex": {
+              "path": "2.11/simple-elevations.tex",
+              "blob": "f8b90bf4749d1a9d5184356c1b205703373c7b4a",
+              "sha256": "b60a41bc27d78144fc51a8e2e579063251f0bd8348359b7cbe4fc4470f49493c",
+              "bytes": 56133
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "problem": "1.54",
+      "slug": "ribbon-intervals",
+      "title": "Intervals in the ribbon concordance order",
+      "pages": 16,
+      "topic": {
+        "en": "Concordance and K3 1.54",
+        "zh": "协和与 1.54"
+      },
+      "summary": {
+        "en": "The unreduced suspension of any finite simplicial complex with at least one vertex occurs up to homotopy as the order complex of an open ribbon concordance interval. All knots in the corresponding closed interval can be prime fibered ribbon knots.",
+        "zh": "任意至少有一个顶点的有限单纯复形，其非约化悬挂都能作为带状协和偏序中某个开区间的序复形的同伦型。相应闭区间中的所有结均可取为素纤维带状结。"
+      },
+      "review": "1.54/reviews/ribbon-intervals-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.54/ribbon-intervals.pdf",
+              "blob": "0d95dd63dd28a560cd0211ec55753ad4bc6c1839",
+              "sha256": "4608244d2eb2a12acc1535f40e5c5d4c6cd905f99630c574c7fe1978ff2f6509",
+              "bytes": 398761
+            },
+            "tex": {
+              "path": "1.54/ribbon-intervals.tex",
+              "blob": "9af960480c33942c85eaa0596bc856fba2c3b24c",
+              "sha256": "789a39ed20db3b921bec631cc2ca8c12db02c30046a8334fde6c562da38396e3",
+              "bytes": 59403
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.54/ribbon-intervals.pdf",
+              "blob": "326ef41d0d865d36a6d337b0f7a6a85d9ed4c7a8",
+              "sha256": "60051635817aeb1d69e7058d8e88e89be01b4fc2651e62ec5cd5c8fe2edea976",
+              "bytes": 420940
+            },
+            "tex": {
+              "path": "1.54/ribbon-intervals.tex",
+              "blob": "9c614071d1c1b23715aa95e7b9ba79f1e21cc328",
+              "sha256": "c42e7e125522c6c6832a3aeee4374c5ecb983ac62a425f79fb8d5bf046d4d227",
+              "bytes": 59556
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "problem": "2.39",
+      "slug": "quasiconformal-normal-cores",
+      "title": "Normal cores of quasiconformal subgroups of big mapping class groups",
+      "pages": 16,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "On an infinite-type Riemann surface, the normal core of the quasiconformal subgroup consists of compactly supported classes when both cusps and funnels occur, and of classes with finite-type support otherwise.",
+        "zh": "在无限型黎曼曲面上分类拟共形子群的正规核。尖点和漏斗端同时出现时得到紧支撑类，其余情形得到有限型支撑类。"
+      },
+      "review": "2.39/reviews/quasiconformal-normal-cores-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.39/quasiconformal-normal-cores.pdf",
+              "blob": "62e48626bbf7fa576eb3cf871e4c3746d256bcd4",
+              "sha256": "1d74490921c6bb5063204d2f08e1a0be79a7001ff247305d44dd808fb0dc9eee",
+              "bytes": 408793
+            },
+            "tex": {
+              "path": "2.39/quasiconformal-normal-cores.tex",
+              "blob": "b8aff8fd8f89d6fd2ae330aadd8330481945303e",
+              "sha256": "e1b10a1c8748c99b00f55fe51015731fb005e08c0f76738f4a441a34821a740e",
+              "bytes": 59807
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.39/quasiconformal-normal-cores.pdf",
+              "blob": "e6ff92dd3a180b698c5b1ff8121ace11c84c845f",
+              "sha256": "1082f9fb8bab7e9aa2744c900fbf9fb8d284c9aa069db864aca0403cf81cd0eb",
+              "bytes": 430977
+            },
+            "tex": {
+              "path": "2.39/quasiconformal-normal-cores.tex",
+              "blob": "c6828a940bbed4adf91cc1da7884e6731d4759c4",
+              "sha256": "1b5193d9de5c93c561c555e222f0e21adece200b1ff38cb9e649a60d16fecec6",
+              "bytes": 59961
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "problem": "1.54",
+      "slug": "concordance-genus",
+      "title": "Direct summands and genus in topological knot concordance",
+      "pages": 19,
+      "topic": {
+        "en": "Concordance and K3 1.54",
+        "zh": "协和与 1.54"
+      },
+      "summary": {
+        "en": "On a free direct summand of the topological knot concordance group, concordance genus and concordance $\\mathbb Z$-genus agree with the same weighted $\\ell^1$ norm.",
+        "zh": "拓扑结协和群有一个自由直和因子，协和亏格和协和 $\\mathbb Z$ 亏格在其上等于同一个带权 $\\ell^1$ 范数。每个正整数权重都能出现无穷多次。"
+      },
+      "review": "1.54/reviews/concordance-genus-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.54/concordance-genus.pdf",
+              "blob": "cd0e0e1b4b6e7f4ef1d511ca22516fd9eff9fc95",
+              "sha256": "3f822c4adac848476cce80c8c589ea3e3d2b35ea345ef408430828219a093f2a",
+              "bytes": 426814
+            },
+            "tex": {
+              "path": "1.54/concordance-genus.tex",
+              "blob": "ae109bc038670d42fe91a5a1aa38cc996fe808ef",
+              "sha256": "0e051efe94fd084715ac8139712e654c1c9aeb30bb02ed889d1cc0455738b76d",
+              "bytes": 70773
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.54/concordance-genus.pdf",
+              "blob": "42b1f85c58d18f5850d72a69dc979bf7d31637bf",
+              "sha256": "b1e48dff2b85a086b8b5522cebd79af8277162542d6590c970471fe824c0ce92",
+              "bytes": 449372
+            },
+            "tex": {
+              "path": "1.54/concordance-genus.tex",
+              "blob": "a1ee1e4b776a741e7288542b0b2ab516222a0041",
+              "sha256": "82198f39af355f5f6c6694a2a3ae68485b59ffa98d009cc6b9d4a203d8dd00f0",
+              "bytes": 70926
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "problem": "1.54",
+      "slug": "ribbon-distance",
+      "title": "Ribbon distance and Seifert forms",
+      "pages": 12,
+      "topic": {
+        "en": "Concordance and K3 1.54",
+        "zh": "协和与 1.54"
+      },
+      "summary": {
+        "en": "Every nonempty upper set in a smooth concordance class has the same countable universal homogeneous integer ultrametric. Finite integer ultrametrics occur on antichains with identical Seifert matrices.",
+        "zh": "在一个光滑结协和类中，每个非空上集配上带状距离，都等距于同一个可数普适齐性整数超度量空间。任意有限整数超度量还能由具有相同 Seifert 矩阵的反链实现。"
+      },
+      "review": "1.54/reviews/ribbon-distance-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.54/ribbon-distance.pdf",
+              "blob": "ce909766d8650d98bda8c15d63d895c8d0a72e88",
+              "sha256": "510485ad1d04187c62db2e09b1451815d1c37191f4ffea3500c6805aa2e36b78",
+              "bytes": 420677
+            },
+            "tex": {
+              "path": "1.54/ribbon-distance.tex",
+              "blob": "d5fcfe047133f9cb1c2dac9374aa0152cde56c65",
+              "sha256": "436773bc5b2e404b292ae5fbdf6bbe035a14b2b95483f8934a039557937a0942",
+              "bytes": 43536
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.54/ribbon-distance.pdf",
+              "blob": "ec231e6874af5ba558c2adf65ef2314f7f0eff2a",
+              "sha256": "d17b9478f479c3c76e2cd2679ecfa40339ac216fa222905b6adaf11e67a38cd0",
+              "bytes": 423725
+            },
+            "tex": {
+              "path": "1.54/ribbon-distance.tex",
+              "blob": "6558608123b9ce1f8eca4b2a1227a08f48b13e61",
+              "sha256": "c62e8fba615b51d6cf22fe189f6e53fda657416a6f19e3847f3fa6123707bde4",
+              "bytes": 43689
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "problem": "3.62",
+      "slug": "torus-pinches",
+      "title": "Heegaard Floer homology under torus pinches and knot exterior replacements",
+      "pages": 17,
+      "topic": {
+        "en": "Floer homology and K3 3.62",
+        "zh": "Floer 同调与 3.62"
+      },
+      "summary": {
+        "en": "Suppose two rational homology solid tori are glued to form a rational homology sphere. If one piece is a graph manifold, replacing it with a solid torus whose meridian follows its rational longitude cannot increase any normalized truncated reduced Floer rank. The other piece need not be a graph manifold.",
+        "zh": "设两个有理同调实心环面粘合得到有理同调球。若一侧是图流形，将这一侧换成子午线沿原有理纵线粘合的实心环面后，各阶归一化截断约化 Floer 秩均不增。保留侧无须是图流形。"
+      },
+      "review": "3.62/reviews/torus-pinches-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "3.62/torus-pinches.pdf",
+              "blob": "b047c024926716b0ba3112b6c0affe3aa2ba4352",
+              "sha256": "87df485b4cd8f3affbf67976f4e65e1cab88815dbea0365324859e52423c3487",
+              "bytes": 436669
+            },
+            "tex": {
+              "path": "3.62/torus-pinches.tex",
+              "blob": "5d82d360ce047af215eb428a2b2346f1c9a66101",
+              "sha256": "9c5f4263c2885d625718315addb52d0ba564efde08e712bb888a4b7f73f6e369",
+              "bytes": 62394
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "3.62/torus-pinches.pdf",
+              "blob": "78ff4f5891b8177e727e681d3e1ccc55f136e72b",
+              "sha256": "75d6edeea885c4dcde0622b2ec4153f2c3e745bc70f4f21dd4e8399209cb6750",
+              "bytes": 458476
+            },
+            "tex": {
+              "path": "3.62/torus-pinches.tex",
+              "blob": "4ea4cae977cffa5a4e8dfad55e19bf35c64d5aaa",
+              "sha256": "2ece2357d8eb94390eaee6140b8c840db0246767a43794cf4483757122770f97",
+              "bytes": 62547
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "problem": "1.49",
+      "slug": "freely-periodic-knots",
+      "title": "Integral S-equivalence of freely periodic knots in a fixed quotient class",
+      "pages": 12,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "Fix a free cyclic action on the three-sphere and a generator in the homology of its quotient. Connected lifts of knots in that class realize every algebraic concordance class exactly when the group order is odd.",
+        "zh": "固定三维球面的自由循环作用及商空间一阶同调的一个生成元。代表此类的商结的连通提升能实现全部代数协和类，当且仅当作用阶为奇数。"
+      },
+      "review": "1.49/reviews/freely-periodic-knots-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.49/freely-periodic-knots.pdf",
+              "blob": "6bc690e628fd5078d2fc349354866ac7d8f7f516",
+              "sha256": "fefd7f6dd37816b1bf0f05f2beb89b4975b4fa6063c510af99872b5d2fc38cba",
+              "bytes": 434544
+            },
+            "tex": {
+              "path": "1.49/freely-periodic-knots.tex",
+              "blob": "c63d921aa2616e9ae8ac1f8e917d4c9967ed4870",
+              "sha256": "b6118bcae8c75d26cc20f85c7e765b347ff074a9894d9feb4ace768b9718f19e",
+              "bytes": 46490
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.49/freely-periodic-knots.pdf",
+              "blob": "83424046eb65abdb81b6fc58f622324a2e7e04a5",
+              "sha256": "9b7fa4d2d5351b2827d69fbf1d4894af70eff36728c805f433c79beca41d9e94",
+              "bytes": 456907
+            },
+            "tex": {
+              "path": "1.49/freely-periodic-knots.tex",
+              "blob": "add4ea88e91ad7f91cd4ee6d581baa8b11124427",
+              "sha256": "c00190de7ef5cd7a70761dd30669719605ff644297a35cead9424caab685544a",
+              "bytes": 46633
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "problem": "1.85",
+      "slug": "montesinos-rotation-arcs",
+      "title": "Rotation arcs on canonical components of Montesinos knots",
+      "pages": 20,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "For three-tangle Montesinos knots with hyperbolic base triangle and odd denominators of greatest common divisor one, the canonical character curve is defined over the rationals and contains an arc of rotation characters.",
+        "zh": "对底三角形双曲、三个分母均为奇数且整体互素的由三个有理缠结构成的 Montesinos 结，规范特征曲线定义在有理数域上并含旋转特征弧。三个分母允许两两有公因子。"
+      },
+      "review": "1.85/reviews/montesinos-rotation-arcs-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.85/montesinos-rotation-arcs.pdf",
+              "blob": "8b4d14ed300eedc417f2df077ede0e465e77b29d",
+              "sha256": "12829249050b9b96ab41e5af82a3eee909730ffa6aa86e16fe67d25008c5c20f",
+              "bytes": 318836
+            },
+            "tex": {
+              "path": "1.85/montesinos-rotation-arcs.tex",
+              "blob": "db0f8935cdf15560cdd9ae8ac88a87ac9d375fb9",
+              "sha256": "98a96b8cb2669205f611ba9d47903557f50dd73cac5fb3ea019c905feba2b62d",
+              "bytes": 78745
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.85/montesinos-rotation-arcs.pdf",
+              "blob": "4e4a7675f94e3d1e656b3bbf5b4aa6c77a7124b5",
+              "sha256": "1b28cfc1c7c783592a1c06fd3b34fa72e9a443dc1530f3e341367e578761c513",
+              "bytes": 322911
+            },
+            "tex": {
+              "path": "1.85/montesinos-rotation-arcs.tex",
+              "blob": "0f99342907daa9b29e6b68cf228eacd2d8d81137",
+              "sha256": "69d4f52069cedefba7f041ab9edec4703d88152090868f96b6f011d9b70829bf",
+              "bytes": 78898
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "problem": "1.75",
+      "slug": "knot-energies",
+      "title": "Conformal balancing and knot energies with great-circle critical set",
+      "pages": 7,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "On the round three-sphere, smooth self-repulsive energies can approximate the Möbius energy uniformly, agree with all its variations at great circles, and have only great circles as critical curves.",
+        "zh": "在圆三维球面上构造仅以大圆为临界曲线的光滑自排斥结能量。它们可以一致任意逼近 Möbius 能量，并在每个大圆处保持所有阶变分。"
+      },
+      "review": "1.75/reviews/knot-energies-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.75/knot-energies.pdf",
+              "blob": "5877b671110145e983b29c90b462ba7f58da775c",
+              "sha256": "a53acfa84e18835049fdd31185e4c13db0cbd4f721533853810907fcaf2b2655",
+              "bytes": 343386
+            },
+            "tex": {
+              "path": "1.75/knot-energies.tex",
+              "blob": "ef804ebb023424f1e7f012dbc9a3c6142a2ef36c",
+              "sha256": "f13013cb8a83eaad2e99407974b59897114cf348668e67eee419255efa709663",
+              "bytes": 25159
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.75/knot-energies.pdf",
+              "blob": "d2db4152e9271203e9149d8692309819000426df",
+              "sha256": "9b86549d45890c64af42eeb13fdf1f3beff9287c0adc7980ffa26f5c3748ab30",
+              "bytes": 366732
+            },
+            "tex": {
+              "path": "1.75/knot-energies.tex",
+              "blob": "e9c4355d83a047c13c753c4cec11617892b7fae2",
+              "sha256": "8206ed6adb48429294b3f9571a2c456e2a2202939606436d30943c25eb5ea2af",
+              "bytes": 25313
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "problem": "2.44",
+      "slug": "abelian-covers",
+      "title": "A local obstruction to hyperbolizing abelian covers of surface bundles",
+      "pages": 11,
+      "topic": {
+        "en": "Three-manifolds and covers",
+        "zh": "三维流形与覆盖"
+      },
+      "summary": {
+        "en": "A local obstruction at neighboring hyperbolic blocks detects covers with no complete hyperbolic metric. It yields a classification of the free abelian covers of the double of the magic manifold.",
+        "zh": "相邻双曲块给出覆盖不可双曲化的局部障碍。应用包括 magic manifold 加倍后的自由阿贝尔覆盖分类，以及一族可约映射环面的例外提升。"
+      },
+      "review": "2.44/reviews/abelian-covers-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.44/abelian-covers.pdf",
+              "blob": "5b2ec6c87343e0fbea7bee6c3f8da410367b0a54",
+              "sha256": "b9fbc1f941d6f40a757c4718affdd13e7f28ddba6f72f5d0484c02f54b5fc90c",
+              "bytes": 334384
+            },
+            "tex": {
+              "path": "2.44/abelian-covers.tex",
+              "blob": "cc761e90c530141ec96508b1c389aad21b363792",
+              "sha256": "5caee91a56ab7756984422ae17f963500e3b9f391378bdc982601b9dc810f5c3",
+              "bytes": 43984
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.44/abelian-covers.pdf",
+              "blob": "ada5e6e827205106db6ff7d643ac5d74b5e6dda8",
+              "sha256": "b3de3e5982109a975d314a4fff9c051e1edf73efbae062ce623e44e7317a1e59",
+              "bytes": 356511
+            },
+            "tex": {
+              "path": "2.44/abelian-covers.tex",
+              "blob": "8617a16e269db39fa1eff9d19e7364939463e952",
+              "sha256": "04cde36806d269bf2d46759f633a8604bf4e53553c65d96ec58ac651fe253a83",
+              "bytes": 44137
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "problem": "2.21",
+      "slug": "boundary-multitwists",
+      "title": "Shortest positive factorizations of boundary multitwists with many boundary components",
+      "pages": 13,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "For $g\\ge 3$ and $2g-2 < b \\le 4g+4$, the paper determines the minimum length of a positive factorization of the boundary multitwist, with 71 exceptions to the general formula. Twists must be about essential nonperipheral curves. Both separating and nonseparating curves are allowed.",
+        "zh": "当亏格 $g\\ge3$ 且边界数满足 $2g-2<b\\le4g+4$ 时，给出边界多重扭转的正分解最短长度及通式的 71 个例外。扭转曲线必须本质且不平行于边界，允许分离和非分离曲线。"
+      },
+      "review": "2.21/reviews/boundary-multitwists-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.21/boundary-multitwists.pdf",
+              "blob": "01f69811a490c18e4a1c03f64d873d9833e297ea",
+              "sha256": "bc730a5df3eb8fdb6ba746a826dd8ff3c52374977bb2bd33c6cb4e745c5044cd",
+              "bytes": 467916
+            },
+            "tex": {
+              "path": "2.21/boundary-multitwists.tex",
+              "blob": "7079cf66fc1cb27f5ae685658cea80df635faac3",
+              "sha256": "5f1a36cb15733855a10d6af0cc2aa68ca8213fc0e3d3ce48346407f3d4193ba9",
+              "bytes": 47867
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.21/boundary-multitwists.pdf",
+              "blob": "0a72ffc4546b61a5bc1b5127dd83799be81f117e",
+              "sha256": "3adb000babc2200fe7ee926b37d6857d2b9ee9f82dda76346241abfee490880b",
+              "bytes": 470108
+            },
+            "tex": {
+              "path": "2.21/boundary-multitwists.tex",
+              "blob": "eb202cbdcc7f0e042fe7a4c1a67d4dcf74a12413",
+              "sha256": "be2c09971ff95e7cc7508619fbb6eeb66db4a0e82aca14b12156b5cc68333a82",
+              "bytes": 48020
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "problem": "2.44",
+      "slug": "fibered-deck-groups",
+      "title": "Prescribed deck groups for fibered covers of closed hyperbolic three-manifolds",
+      "pages": 6,
+      "topic": {
+        "en": "Three-manifolds and covers",
+        "zh": "三维流形与覆盖"
+      },
+      "summary": {
+        "en": "For each closed orientable hyperbolic three-manifold and each generator bound, one fibered finite cover realizes every infinite group within that bound as a deck group, with connected inverse image of the fiber.",
+        "zh": "对固定闭定向双曲三维流形和生成元个数上界，可先选一个有限纤维覆盖，再把满足上界的每个无限群实现为其某个正则覆盖的甲板群。"
+      },
+      "review": "2.44/reviews/fibered-deck-groups-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.44/fibered-deck-groups.pdf",
+              "blob": "a45a77f74e4dbdf5e7792c2a5f2df95503a8e876",
+              "sha256": "b8850aafe52f1029ad9fcde1a7deff66e195100c3f226a389bb867655b31d385",
+              "bytes": 299561
+            },
+            "tex": {
+              "path": "2.44/fibered-deck-groups.tex",
+              "blob": "b306c1ba2c1cc660ca70046a3f7eae3bcd5631ed",
+              "sha256": "db424e827993d29032228a5ece473cd693fe2558d770f8b6b363570a5261070e",
+              "bytes": 25073
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.44/fibered-deck-groups.pdf",
+              "blob": "3e31cd3cedb48cef6a23da2c9521f152f9586553",
+              "sha256": "4a2a4f93db01b04453e7521708efdd8bfdb71953ff2c70b0c9b6d5ac65b9a71e",
+              "bytes": 322603
+            },
+            "tex": {
+              "path": "2.44/fibered-deck-groups.tex",
+              "blob": "eedb40b9c432bbfd6d8058383d754b4563d96ea8",
+              "sha256": "53f3e17eb5229397b4770ccf0abf1a57234240079b1c5834858ea1a26e3cf3c2",
+              "bytes": 25241
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "problem": "4.35",
+      "slug": "relative-alexander-modules",
+      "title": "Optimal relative realization of 2-knot Alexander modules",
+      "pages": 15,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "Given a smooth 2-knot $J$ and an exact sequence $0 \\to A(J) \\to E \\to B \\to 0$ with $B$ an integer-torsion-free knot module, a ribbon concordance from $J$ realizes the sequence with one birth per generator in a minimal generating set of $B$. This is optimal. The group inclusion can admit a retraction exactly when the sequence splits.",
+        "zh": "固定光滑二结 $J$ 和正合列 $0\\to A(J)\\to E\\to B\\to0$，其中结模 $B$ 无整数挠。以带状协和实现两条指定映射，最少出生数等于 $B$ 的最小模生成元数。"
+      },
+      "review": "4.35/reviews/relative-alexander-modules-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "4.35/relative-alexander-modules.pdf",
+              "blob": "172bd991f585b0c9f9439ac6ae2e2aaf3c302747",
+              "sha256": "d64e62d397873add385847039032f4782dbfaa2e894269da28507dab0a48cdc4",
+              "bytes": 438468
+            },
+            "tex": {
+              "path": "4.35/relative-alexander-modules.tex",
+              "blob": "8e4706694dd22f89398cd2ea737f3bfb660231bf",
+              "sha256": "03e692837fbc30f309b5b51c50ee35f79b23ac6bd119051591098641eb95a809",
+              "bytes": 53741
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "4.35/relative-alexander-modules.pdf",
+              "blob": "757b1038a8b9bbb40303a7672f652086ea9dc2ca",
+              "sha256": "6d72d5630f41bc56024b51eb582956eb74432f61302cb8d58cc3470d2bb9cc6b",
+              "bytes": 440350
+            },
+            "tex": {
+              "path": "4.35/relative-alexander-modules.tex",
+              "blob": "4d74bdd2dd18d39133047ed267fdd380f73d6889",
+              "sha256": "d2a63aecaade61814268f901fdb48986ce27c4656befa556865140d043ae5d31",
+              "bytes": 53884
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "problem": "1.33",
+      "slug": "mixed-three-braids",
+      "title": "HOMFLY-PT homology and split concordance subgroups of mixed three-braids",
+      "pages": 24,
+      "topic": {
+        "en": "Braids and factorizations",
+        "zh": "辫子与分解"
+      },
+      "summary": {
+        "en": "For a two-parameter family of mixed three-braids, we compute reduced HOMFLY–PT homology in all three gradings and find free direct summands in smooth concordance at each positive four-ball genus.",
+        "zh": "计算混合三股辫族的有理约化 HOMFLY–PT 三分次同调。固定任一正四维球亏格，参数行的充分大尾段给出光滑协和群的自由直和因子。"
+      },
+      "review": "1.33/reviews/mixed-three-braids-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.33/mixed-three-braids.pdf",
+              "blob": "ab7c72c3debdfa34acd872164c4e22c0a4d2035f",
+              "sha256": "b42b3fa9dead870297e112264478f275753004fb642a57c8513fe491a2339338",
+              "bytes": 515542
+            },
+            "tex": {
+              "path": "1.33/mixed-three-braids.tex",
+              "blob": "7092df90a43f6a3f5ef5d9fa3e7b524a166fb662",
+              "sha256": "40279f426882d6e8129c5512771d15df20654a9f372e3a0cfbc47ac8f7e1be0c",
+              "bytes": 80231
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.33/mixed-three-braids.pdf",
+              "blob": "9a005687d7596bfd8b70a4d478b4b625e97a531f",
+              "sha256": "8dd9014f0f49c1de2855d5edb3067a40c970d94930c860394d32d728d565297e",
+              "bytes": 575996
+            },
+            "tex": {
+              "path": "1.33/mixed-three-braids.tex",
+              "blob": "5d3abfe4d7dbbb8615dd328f1f50618f5d50e444",
+              "sha256": "a100f476db11e62be4b6cb34e12bf76be1993e6c08ccf31f4610cf7a5863f72b",
+              "bytes": 80483
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "problem": "2.9",
+      "slug": "quasipositive-relations",
+      "title": "Relations in every degree for the quasipositive braid monoid",
+      "pages": 8,
+      "topic": {
+        "en": "Braids and factorizations",
+        "zh": "辫子与分解"
+      },
+      "summary": {
+        "en": "On three or more strands, every presentation of the quasipositive monoid on all positive half-twists requires infinitely many simultaneous conjugacy classes of relations in every degree at least two.",
+        "zh": "取全部正半扭转为生成元，三股及以上的拟正辫幺半群在每个至少为二的次数均需无穷多个关系的同时共轭轨道。"
+      },
+      "review": "2.9/reviews/quasipositive-relations-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.9/quasipositive-relations.pdf",
+              "blob": "c0289d9c942a046c35c97fa8e4ff13c67e78ee42",
+              "sha256": "63f9c70a68f0dea67ee8205eff9632680d7becea8b174041830087cb70cf66d0",
+              "bytes": 372404
+            },
+            "tex": {
+              "path": "2.9/quasipositive-relations.tex",
+              "blob": "013688aeb76efe11bf221fc646e71380fb186ed2",
+              "sha256": "850d2cb4c185f1d4357e21970cc0c88acc60eb54a3fa8ca174fd55e4ddec3b45",
+              "bytes": 31096
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.9/quasipositive-relations.pdf",
+              "blob": "ebd710e7746f3356704bf755981212c7b8f575e8",
+              "sha256": "ab48d26176ae259f0603747be9802c0346341746dcd8100d2dc3c2a7e940edf2",
+              "bytes": 395022
+            },
+            "tex": {
+              "path": "2.9/quasipositive-relations.tex",
+              "blob": "f2bc603449a06a6c019c3a3195e2d12cbf3986a5",
+              "sha256": "dc7fb4865ed15fd1d643349e8dd901f9b3ae64cec141b895cbfe366b2aa2ca9d",
+              "bytes": 31249
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "problem": "1.76",
+      "slug": "reidemeister-graphs",
+      "title": "Isometric retracts and geodesics in Reidemeister graphs",
+      "pages": 17,
+      "topic": {
+        "en": "Diagrams and graph moves",
+        "zh": "图示与图变换"
+      },
+      "summary": {
+        "en": "Every knot type admits integer lattices of arbitrary finite rank as isometric retracts of both Reidemeister graphs. Other examples prescribe how many moves of each type occur on every shortest path.",
+        "zh": "每种结型的平面和球面 Reidemeister 图都含任意有限秩整数格的等距收缩像。另在指定乘积中确定任意两点间每条最短路的各类移动次数。"
+      },
+      "review": "1.76/reviews/reidemeister-graphs-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "1.76/reidemeister-graphs.pdf",
+              "blob": "9dc4952239e885289451dd90105c72aed5e7268a",
+              "sha256": "cf50943a7bfa826c00e383942a92cd5c63c43a4a2ed54eaa06fb2018b5472825",
+              "bytes": 443493
+            },
+            "tex": {
+              "path": "1.76/reidemeister-graphs.tex",
+              "blob": "3b6779310f59a97868676abe5bb596b47feb21b5",
+              "sha256": "cad070627f15e2ea921c5a237b86e3b0f02bbc2a66edddfd1393ee237124e58e",
+              "bytes": 63429
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "1.76/reidemeister-graphs.pdf",
+              "blob": "20c6941d7dfadd05a1eb71d3313081f3553c8de1",
+              "sha256": "1190fb67940fdde8521fc0c014e70ae644017fd04b875ec1f3bcbe15102b179c",
+              "bytes": 466232
+            },
+            "tex": {
+              "path": "1.76/reidemeister-graphs.tex",
+              "blob": "86a802f7dbfeb19716ad473b9a396800679e339c",
+              "sha256": "604d2eb90c68b61b30a76af7f2623a3882416d01ce63455ac6a3a52bd921e286",
+              "bytes": 63572
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "problem": "2.13",
+      "slug": "disk-surgery",
+      "title": "Disk surgery on four-valent graphs and a sharp three-face threshold",
+      "pages": 11,
+      "topic": {
+        "en": "Diagrams and graph moves",
+        "zh": "图示与图变换"
+      },
+      "summary": {
+        "en": "For cellular four-valent graphs of vanishing mod-two class on a fixed closed oriented surface of positive genus, two faces give infinitely many isolated vertices. With any fixed number of faces at least three, the surgery graph is connected.",
+        "zh": "在正属闭定向曲面上，模二总同调类为零的胞腔四价图在两面时存在无穷多个孤立顶点，固定任意至少三个面时手术图连通。"
+      },
+      "review": "2.13/reviews/disk-surgery-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "git_author_time": "2026-12-25T21:44:56-08:00",
+          "git_commit_time": "2026-12-25T21:44:56-08:00",
+          "main_activity_id": 56730900132,
+          "main_time_utc": "2026-12-26T05:45:26Z",
+          "main_head": "ee23fd3f71fa9803022beb6200db2f3b22a63f60",
+          "files": {
+            "pdf": {
+              "path": "2.13/disk-surgery.pdf",
+              "blob": "e1d3bc2ce79068e8cb707b8c1e40c8e0d97dd008",
+              "sha256": "289a927366146c2bd2baa7109b7e31a5c05e45931269d41feb452ad3ab2b4cfb",
+              "bytes": 376430
+            },
+            "tex": {
+              "path": "2.13/disk-surgery.tex",
+              "blob": "26b5b446c7d1ad983aa695c12f072a26d3a51e68",
+              "sha256": "27f3987b0f97315794f6e63f9e37efa181d2bec69fbd9a623a45a2949b3b385e",
+              "bytes": 42432
+            }
+          }
+        },
+        {
+          "commit": "f4b9b9adf1691ac2ae187c5da923470a0bc5339b",
+          "git_author_time": "2026-12-25T22:25:15-08:00",
+          "git_commit_time": "2026-12-25T22:25:15-08:00",
+          "main_activity_id": 56735472102,
+          "main_time_utc": "2026-12-26T06:27:21Z",
+          "main_head": "54d0e2623584b47f61d3aaf99afdf2f55f45cd40",
+          "files": {
+            "pdf": {
+              "path": "2.13/disk-surgery.pdf",
+              "blob": "b4e1de3dadfc151cc6ad57dfdb96f21c31fdfcdd",
+              "sha256": "04b05045ec51a25f1f7063b7aac288491160c78744fdf21ea869403ec3ee4167",
+              "bytes": 378659
+            },
+            "tex": {
+              "path": "2.13/disk-surgery.tex",
+              "blob": "c1ab4e4c9f930661a18e9404ffc1391cafe7d027",
+              "sha256": "e7ec1157123211232a814bd4c65bbadc2da58ad01bc28164577b116026cac8a6",
+              "bytes": 42585
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
