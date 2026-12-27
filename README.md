@@ -8,12 +8,12 @@ School of Mathematical Sciences, East China Normal University · 华东师范大
 > **Please do not cite these manuscripts or their review reports at this stage.**<br>
 > **现阶段请勿引用这些论文及审查报告。**
 >
-> The original 24 manuscripts have each had three checks by ChatGPT 6.3. Full human understanding and verification remain pending. Two papers have partial [Lean checks](./3.62/lean/). No paper has been verified in full.
+> The original 24 manuscripts have each had three checks by ChatGPT 6.3. The six HexagonMath preprints now have separate AI-assisted proof reviews. Full human understanding and verification remain pending. Two papers have partial [Lean checks](./3.62/lean/). No paper has been verified in full.
 >
-> 原有 24 篇稿件均已由 ChatGPT 6.3 核查三遍。目前尚无人完整读懂并逐步核验这些证明。两篇论文已有[部分 Lean 验证](./3.62/lean/)，尚无全文形式化的论文。
+> 原有 24 篇稿件均已由 ChatGPT 6.3 核查三遍。另六篇 HexagonMath 预印本已分别补充 AI 辅助证明审查报告。目前尚无人完整读懂并逐步核验这些证明。两篇论文已有[部分 Lean 验证](./3.62/lean/)，尚无全文形式化的论文。
 
-**30 manuscripts · 23 problems · 452 pages · 6 HexagonMath preprints · 24 bilingual reviews**<br>
-**30 篇论文 · 23 个题号 · 452 页 · 6 篇 HexagonMath 预印本 · 24 份双语审查报告**
+**30 manuscripts · 23 problems · 452 pages · 6 HexagonMath preprints · 30 bilingual reviews**<br>
+**30 篇论文 · 23 个题号 · 452 页 · 6 篇 HexagonMath 预印本 · 30 份双语审查报告**
 
 [English](#english) · [中文](#chinese) · [Reading guide / 核读指南](#guide) · [Topics / 按主题选读](#topics) · [Index / 论文目录](#index) · [Collaboration / 合作核读](#collaboration)
 
@@ -21,11 +21,11 @@ School of Mathematical Sciences, East China Normal University · 华东师范大
 
 ## About this collection
 
-These research drafts address questions in [*K3: A New Problem List in Low-Dimensional Topology*](https://doi.org/10.1090/surv/295), edited by R. İnanç Baykur, Robion C. Kirby and Daniel Ruberman. Some manuscripts propose an answer to a specific question. Others treat a restricted case or a related theorem. Each summary gives the scope of the result claimed in that manuscript.
+These research drafts address questions in [*K3: A New Problem List in Low-Dimensional Topology*](https://doi.org/10.1090/surv/295), edited by R. İnanç Baykur, Robion C. Kirby and Daniel Ruberman ([editors’ PDF · 编者公开版](https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf)). Some manuscripts propose an answer to a specific question. Others treat a restricted case or a related theorem. Each summary gives the scope of the result claimed in that manuscript.
 
 **Public versions.** Six entries link to the corresponding HexagonMath preprints. The copies here add author and contact details and a disclosure to the public mathematical text. The links identify the precise work and version, including when a different paper concerns the same problem.
 
-**Review status.** The accompanying AI-assisted reports identify steps to inspect, calculations to reproduce and points that still need human judgment. They do not certify correctness or constitute peer review. Each manuscript describes the use of AI in its preparation.
+**Review status.** Each report links the numbered theorems to the signed source and gives calculations, boundary cases and points for human review. These checks do not certify correctness or constitute peer review. Each manuscript describes the use of AI in its preparation.
 
 **Publication plans.** I am sharing these drafts so that we can study and check them together. Once the arguments have been fully understood and checked by human readers and any necessary corrections have been made, I plan to post the revised papers on arXiv or another mathematics platform. Please wait for those versions before citing the work.
 
@@ -37,7 +37,7 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 
 **公开版本**　六篇预印本的条目附有对应的 HexagonMath 原文链接。仓库版保留公开稿的数学正文，补入署名、联系信息和版本及 AI 使用说明。平台链接只标注在对应论文名下，同题独立续篇分别列出。
 
-**审查进度**　随文的 AI 辅助审查报告列出了可复算的细节、证明中的关键环节和仍待人工判断之处。它们不能保证全文无误，也不代表已完成同行评审。论文中另有 AI 使用声明。
+**审查进度**　每份报告将编号定理链接到署名版源码，并列出可复算的细节、边界情形和仍待人工判断之处。它们不能保证全文无误，也不代表已完成同行评审。论文中另有 AI 使用声明。
 
 **公开计划**　现阶段公开这些研究稿，是为了邀请大家一起理解、核对和改进证明。待人工完整理解并核验论证、完成必要修订后，我计划将核定版本上传到 arXiv 等数学平台。请等待核定版本发布后再引用。
 
@@ -54,9 +54,9 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 | [11 · Dehn fillings / Dehn 填充](./3.62/lean/README.md#fillings) | Recovering generic length multiplicities from rank data under the stated hypotheses.<br>在指定秩公式假设下恢复长度重数并证明算法终止。 |
 | [12 · Seifert degree bounds / Seifert 映射次数界](./3.62/lean/README.md#seifert) | Binary optimization, path window limits and sampling, with selected arithmetic estimates.<br>二元最优化、路径模型的窗口极限和抽样定理，以及部分算术估计。 |
 
-**Start with one theorem.** Choose one of the 24 papers with a proof review in the [ranked index](#index). In each language the table links the statement and the main steps of the argument to the exact LaTeX lines. The page number gives the start of the statement in the PDF. The tables cover **76 numbered or lettered theorems**. Auxiliary lemmas, propositions and corollaries are additional dependencies.
+**Start with one theorem.** Choose any of the 30 papers in the [ranked index](#index) and open its proof review. In each language the table links the statement and the main steps of the argument to the exact LaTeX lines. The page number gives the start of the statement in the PDF. The tables cover **99 numbered or lettered theorems**. Auxiliary lemmas, propositions and corollaries are additional dependencies.
 
-**先选一条定理。** 从[按数学价值排列的目录](#index)选择一篇附有审查报告的论文。中英文部分各有一张表，定理编号和证明行号分别链接到受核 LaTeX 原文，页码指向定理在 PDF 中的起始页。表格共列出 **76 条以数字或字母编号的定理**。引用的引理、命题和推论仍需一并检查。
+**先选一条定理。** 从[按数学价值排列的目录](#index)任选一篇，打开对应的审查报告。中英文部分各有一张表，定理编号和证明行号分别链接到受核 LaTeX 原文，页码指向定理在 PDF 中的起始页。表格共列出 **99 条以数字或字母编号的定理**。引用的引理、命题和推论仍需一并检查。
 
 | What to read | 阅读位置 | What it tells you · 可据此判断的内容 |
 |---|---|---|
@@ -113,21 +113,21 @@ This index follows the relative order of the manuscripts in the 63rd project ass
 
 ### 01 · K3 3.37 · Uniform linearity of graph manifold groups
 
-For compact orientable irreducible graph manifolds with empty or toroidal boundary, the paper constructs faithful real representations of dimension 1372. It also examines which coefficient fields admit a uniform dimension bound.
+For compact connected orientable irreducible graph manifolds with empty or toroidal boundary, the paper constructs faithful real representations of dimension 1372. It also examines which coefficient fields admit a uniform dimension bound.
 
-对边界为空或由环面组成的紧致可定向不可约图流形，文章构造其基本群的 1372 维忠实实表示，并研究哪些系数域允许统一的维数上界。
+对边界为空或由环面组成的紧致、连通、可定向且不可约的图流形，文章构造其基本群的 1372 维忠实实表示，并研究哪些系数域允许统一的维数上界。
 
-[PDF · 20 pp.](./3.37/uniform-linearity.pdf) · [LaTeX](./3.37/uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [Folder / 题号](./3.37/)
+[PDF · 20 pp.](./3.37/uniform-linearity.pdf) · [LaTeX](./3.37/uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [Proof review / 审查报告](./3.37/reviews/uniform-linearity-review.md) · [Theorem table](./3.37/reviews/uniform-linearity-review.md#map-en) · [定理核读表](./3.37/reviews/uniform-linearity-review.md#map-zh) · [Folder / 题号](./3.37/)
 
 <a id="paper-02"></a>
 
 ### 02 · K3 3.12 · A uniform area gap for incompressible surfaces in hyperbolic three-manifolds
 
-For a complete two-sided stable minimal surface of finite area without boundary in a complete hyperbolic three-manifold, the paper gives a strict area bound of $(196\pi/195)|\chi|$. It also treats smooth $\pi_1$-injective maps from closed surfaces of negative Euler characteristic.
+For a complete two-sided stable minimal surface of finite area without boundary in a complete hyperbolic three-manifold, the paper gives the strict lower bound $(1+10257/2000000)\pi|\chi|$, slightly stronger than $(196\pi/195)|\chi|$. It also treats smooth $\pi_1$-injective maps from closed surfaces of negative Euler characteristic.
 
-在完备双曲三维流形中，完备、双侧、无边界且面积有限的稳定极小曲面的面积严格大于 $(196\pi/195)|\chi|$。文章也处理负欧拉示性数闭曲面的光滑 $\pi_1$ 单射映射。
+在完备双曲三维流形中，完备、双侧、无边界且面积有限的稳定极小曲面的面积严格大于 $(1+10257/2000000)\pi|\chi|$，略强于 $(196\pi/195)|\chi|$。文章也处理负欧拉示性数闭曲面的光滑 $\pi_1$ 单射映射。
 
-[PDF · 14 pp.](./3.12/uniform-area-gap.pdf) · [LaTeX](./3.12/uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [Verification scripts / 验算脚本](./3.12/anc/) · [Folder / 题号](./3.12/)
+[PDF · 14 pp.](./3.12/uniform-area-gap.pdf) · [LaTeX](./3.12/uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [Verification scripts / 验算脚本](./3.12/anc/) · [Proof review / 审查报告](./3.12/reviews/uniform-area-gap-review.md) · [Theorem table](./3.12/reviews/uniform-area-gap-review.md#map-en) · [定理核读表](./3.12/reviews/uniform-area-gap-review.md#map-zh) · [Folder / 题号](./3.12/)
 
 <a id="paper-03"></a>
 
@@ -167,7 +167,7 @@ The paper constructs a nine-vertex graph for which every embedding of its right-
 
 文章构造一个九顶点图，使其直角 Artin 群到有限型曲面映射类群的每个嵌入都把某个 loxodromic 元送到可约映射类。目标曲面固定后，三个测试词就足以检测这一障碍。
 
-[PDF · 13 pp.](./2.28/nine-vertex-obstruction.pdf) · [LaTeX](./2.28/nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [Folder / 题号](./2.28/)
+[PDF · 13 pp.](./2.28/nine-vertex-obstruction.pdf) · [LaTeX](./2.28/nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [Proof review / 审查报告](./2.28/reviews/nine-vertex-obstruction-review.md) · [Theorem table](./2.28/reviews/nine-vertex-obstruction-review.md#map-en) · [定理核读表](./2.28/reviews/nine-vertex-obstruction-review.md#map-zh) · [Folder / 题号](./2.28/)
 
 <a id="paper-07"></a>
 
@@ -183,21 +183,21 @@ For a finite set of covering degrees, every downward-closed failure pattern can 
 
 ### 08 · K3 1.89 · Spaces of long links and knot exteriors
 
-Each path component of the space of parametrized long links in three-space has the homotopy type of a finite product of long-knot components. The paper identifies the factors using knot exteriors inside the link exterior.
+Each path component of the space of smooth, labelled, parametrized long links fixed outside a box in three-space has the homotopy type of a finite product of long-knot components. The paper identifies the factors using knot exteriors inside the link exterior.
 
-三维空间中参数化长链环空间的每个道路连通分支，都与有限个长结空间分支的乘积同伦等价。文章在链环外部中找出给出这些因子的结外部。
+三维空间中，考虑固定盒外取标准形式、有标号且参数化的光滑长链环。其空间的每个道路连通分支，都与有限个长结空间分支的乘积同伦等价。从链环外部中选出的各个结外部，分别决定这些乘积因子。
 
-[PDF · 14 pp.](./1.89/long-links.pdf) · [LaTeX](./1.89/long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [Folder / 题号](./1.89/)
+[PDF · 14 pp.](./1.89/long-links.pdf) · [LaTeX](./1.89/long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [Proof review / 审查报告](./1.89/reviews/long-links-review.md) · [Theorem table](./1.89/reviews/long-links-review.md#map-en) · [定理核读表](./1.89/reviews/long-links-review.md#map-zh) · [Folder / 题号](./1.89/)
 
 <a id="paper-09"></a>
 
 ### 09 · K3 2.40 · Extremal dilatation and nonattainment on surfaces of infinite type
 
-For a mapping class acting on a quasiconformal component of Teichmüller space, the paper characterizes attainment of the infimal dilatation by the growth of iterates. It constructs an example with unattained infimum in which every dilatation sublevel set is uniformly thick.
+For a mapping class acting on a quasiconformal component of Teichmüller space, the paper uses all iterates of a single representative to test whether the infimal dilatation is attained. It constructs an example with unattained infimum in which every dilatation sublevel set is uniformly thick.
 
-文章用迭代增长刻画映射类在 Teichmüller 空间拟共形分支上的伸缩率下确界何时取到，并构造下确界不取到、每个伸缩率次水平集却都一致厚的例子。
+文章用同一代表的全部迭代刻画映射类在 Teichmüller 空间拟共形分支上的伸缩率下确界何时取到，并构造下确界不取到、每个伸缩率次水平集却都一致厚的例子。
 
-[PDF · 29 pp.](./2.40/extremal-dilatation.pdf) · [LaTeX](./2.40/extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [Folder / 题号](./2.40/)
+[PDF · 29 pp.](./2.40/extremal-dilatation.pdf) · [LaTeX](./2.40/extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [Proof review / 审查报告](./2.40/reviews/extremal-dilatation-review.md) · [Theorem table](./2.40/reviews/extremal-dilatation-review.md#map-en) · [定理核读表](./2.40/reviews/extremal-dilatation-review.md#map-zh) · [Folder / 题号](./2.40/)
 
 *The second local draft was posted as HexagonMath v1. 本地第 2 版对应 HexagonMath 公开的 v1。*
 
@@ -209,7 +209,7 @@ Intervals of two to $n-2$ tangles in a Montesinos knot presentation with $n\ge 4
 
 对由 $n\ge 4$ 个非整有理缠结构成的 Montesinos 结表示，长度从 2 到 $n-2$ 的区间给出一族子群。每次非子午线填充后，这些子群都以无穷指数嵌入，其相差共轭的包含关系恰好反映区间的嵌套关系。
 
-[PDF · 14 pp.](./1.18/meridional-subgroups.pdf) · [LaTeX](./1.18/meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [Folder / 题号](./1.18/)
+[PDF · 14 pp.](./1.18/meridional-subgroups.pdf) · [LaTeX](./1.18/meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [Proof review / 审查报告](./1.18/reviews/meridional-subgroups-review.md) · [Theorem table](./1.18/reviews/meridional-subgroups-review.md#map-en) · [定理核读表](./1.18/reviews/meridional-subgroups-review.md#map-zh) · [Folder / 题号](./1.18/)
 
 <a id="paper-11"></a>
 

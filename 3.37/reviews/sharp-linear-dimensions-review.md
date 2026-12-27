@@ -113,4 +113,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 02](../../README.md#paper-02) · [Next · 下一篇 · 04](../../2.28/reviews/simultaneous-realization-review.md)
+[Previous · 上一篇 · 02](../../3.12/reviews/uniform-area-gap-review.md) · [Next · 下一篇 · 04](../../2.28/reviews/simultaneous-realization-review.md)

@@ -111,4 +111,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 10](../../README.md#paper-10) · [Next · 下一篇 · 12](seifert-degree-bounds-review.md)
+[Previous · 上一篇 · 10](../../1.18/reviews/meridional-subgroups-review.md) · [Next · 下一篇 · 12](seifert-degree-bounds-review.md)
