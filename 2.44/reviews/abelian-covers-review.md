@@ -2,7 +2,7 @@
 
 **23 / 30 · K3 2.44 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-23)** · [PDF](../abelian-covers.pdf) · [LaTeX](../abelian-covers.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-23)** · [PDF](../abelian-covers.pdf) · [LaTeX](../abelian-covers.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -46,11 +46,19 @@ Set $a=1$ in $(a-4b,3a-4b,-3a+6b)$. At $b=2/5$ and $3/5$ two absolute values equ
 
 Suppose the scale is nonunit and choose the contracting direction, so $0<a<1$. The fixed horizontal coordinate is $x_*=b/(1-a)$. In each period both the distance to $x_*$ and the radii of the opposite semicircles shrink by $a$. On any compact interval of positive heights the triangles therefore fill a one-sided strip up to the missing axis. Its period length is $\lvert\log a\rvert$. Equivariance gives the target translation length as a lower bound on the endpoint distance, while the nonexpanding bending map gives the same upper bound. Equality forces the boundary to map to the axis. The cusp case $a=1$ uses a different argument.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the completion step for the bent surface and the peripheral marking at the common torus. The explicit list of slopes belongs to the indicated family. It is not a list for every reducible mapping torus.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Canary](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L211) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/reviews/abelian-covers-review.md#en) · 26 December 2026
+
+At [65–73](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L65-L73) Canary applies to the finitely generated piece group in the finite-volume block lattice. A character vanishing on a finite-index subgroup of a fibre kills the entire fibre since the target is torsion free. Factoring through time gives a finitely generated kernel upstairs and hence downstairs, contrary to the nonfibred hypothesis. Relative quasiconvexity then permits the finite-height part of Hruska–Wise. Its additional packing condition concerns width.
+
+At [92–108](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L92-L108) choose $c$ once on the inner plane. Its translate is still $c$ by commutation. The other translations are realized by conjugation in the kernel since $\chi(\gamma^n\gamma_j^{-n})=0$. This keeps lengths fixed without supposing that $\gamma$ acts isometrically. Bonahon–Liu justify distinct ideal vertices and straightening for an injective surface representation. For the completion, the unfolded return is $x\mapsto ax+b$. If $a=1$, strict monotonicity forces $b\ne0$ and the end is a cusp. Otherwise the semicircle radii shrink geometrically towards $b/(1-a)$ on the contracting side. Set $q=b/(1-a)$. The ratio of the opposite semicircle's radius to its minimum horizontal distance from the axis is periodic, hence bounded. The fan contains a one-sided wedge $y>C|x-q|$. Increasing $C$ keeps the chosen sectors disjoint at different vertices of the finitely many triangle types, giving a collar of the added vertical boundary. Its quotient has length $|\log a|$. The nonexpanding map attains the translation length there and maps it to the axis.
+
+At [145–157](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L145-L157) multiplication gives $\det(D,S)=1$, $\det A=-1$, and $\det(-AD,AS)=1$. The two rows on $S$ give $m,-1$. Of the five possible ties at [169–170](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L169-L170), the ones at $2/5,3/5$ are strictly below the maximum. The extra line $ma=b$ comes from the product circle. These tests are specific to this family.
+
+**Sources**  [Canary, Cor. 8.1, p. 15](https://websites.umich.edu/~canary/tamenessrevise.pdf#page=15) · [Hruska–Wise, Thm. 1.4](https://msp.org/gt/2009/13-4/gt-v13-n4-p03-p.pdf#page=4) · [Bonahon–Liu, proof of Lemma 34, pp. 929–930](https://msp.org/gt/2007/11-2/gt-v11-n2-p07-p.pdf#page=41)
 
 <a id="zh"></a>
 
@@ -90,11 +98,19 @@ Compare the cited input or precedent in [Canary](https://github.com/sxhhliu/K3-T
 
 倍率不为一时取收缩方向，使 $0<a<1$。固定横坐标为 $x_*=b/(1-a)$。每过一周期，到 $x_*$ 的横距与对边半圆半径均乘 $a$。所以在任意正高度紧区间内，三角形会填满逼近缺失轴的单侧条带。轴的周期长度为 $\lvert\log a\rvert$。等变性给出的端点距离下界是目标平移长度，不增距的弯折映射给出相同上界，取等迫使边界映到轴。$a=1$ 的尖点情形须另论。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请检查弯折曲面的完备化以及公共环面的周边标记。明确列出的斜率属于指定例族，不能推广到所有可约映射环面。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Canary](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/abelian-covers.tex#L211)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/reviews/abelian-covers-review.md#zh) · 2026 年 12 月 26 日
+
+[65–73](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L65-L73) 在有限体积块的格内，对有限生成的曲面片群用 Canary。特征若在纤维群的有限指数子群上为零，因值域无挠，在整个纤维群上也为零。经时间方向分解使有限覆盖内的核有限生成，从而原核亦然，与非纤维化假设冲突。相对拟凸性允许使用 Hruska–Wise 的有限高度结论，附加的有界堆积条件用于宽度。
+
+[92–108](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L92-L108) 在内平面上一次选定 $c$，因交换性各次平移仍为同一 $c$。其他边界元由核内元素共轭，因为 $\chi(\gamma^n\gamma_j^{-n})=0$。因此长度固定，无须假设 $\gamma$ 是等距变换。Bonahon–Liu 的证明给出单射表示下理想顶点互异及拉直。展开后的回归为 $x\mapsto ax+b$。若 $a=1$，严格单调迫使 $b\ne0$，所得端是尖点。否则收缩方向上的半圆半径几何衰减并趋向横坐标 $b/(1-a)$。令 $q=b/(1-a)$。对边半圆半径与它到轴的最小水平距离之比按周期有界，扇形因而含有单侧区域 $y>C|x-q|$。增大 $C$ 后，有限种三角形中不同顶点的所取区域互斥，给出新增竖直边界的领圈。其商长为 $|\log a|$。不增距映射在该边界达到平移长度，故映到轴上。
+
+[145–157](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L145-L157) 直接相乘得 $\det(D,S)=1$、$\det A=-1$、$\det(-AD,AS)=1$。两行在 $S$ 上取值为 $m,-1$。[169–170](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/abelian-covers.tex#L169-L170) 五个可能并列值中，$2/5,3/5$ 的并列项严格小于最大项。额外直线 $ma=b$ 来自乘积圆。这一方向表只对所构造的族成立。
+
+**原文定位**  [Canary, Cor. 8.1, p. 15](https://websites.umich.edu/~canary/tamenessrevise.pdf#page=15) · [Hruska–Wise, Thm. 1.4](https://msp.org/gt/2009/13-4/gt-v13-n4-p03-p.pdf#page=4) · [Bonahon–Liu, proof of Lemma 34, pp. 929–930](https://msp.org/gt/2007/11-2/gt-v11-n2-p07-p.pdf#page=41)
 
 ## Version and reproducibility · 版本与复现
 

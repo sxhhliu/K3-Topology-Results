@@ -2,7 +2,7 @@
 
 **07 / 30 · K3 1.64 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-07)** · [PDF](../braid-lifts.pdf) · [LaTeX](../braid-lifts.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-07)** · [PDF](../braid-lifts.pdf) · [LaTeX](../braid-lifts.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -47,11 +47,19 @@ In $\{2,3,6\}$ a downward-closed prescription containing six must contain two an
 
 After capping all but one boundary, $V^d=W^s=T$. At $Q=dA+1$ right-veering would force $V^{ds}\alpha\preceq W^{ds}\alpha$, hence $T^s\alpha\preceq T^d\alpha$, impossible for an essential arc if $d<s$. Equality at $d=s$ forces $V=W$. In the capped homology quotient their images of $e_1-e_2$ differ by $e_1-2e_2+e_3$, which is nonconstant. At $s=4$ in characteristic two this is $(1,0,1,0)$, still nonzero modulo constants. The argument uses the specified page and the right-veering implication.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the lift of a full twist on every boundary component and the capping obstruction. Failure of positive factorization on one page does not rule out Stein fillability through a different open book.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Baykur–Monden–Van Horn-Morris](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L814) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/reviews/braid-lifts-review.md#en) · 26 December 2026
+
+At [153–207](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L153-L207) the lift fixing one boundary point commutes with the deck group and fixes every boundary component pointwise. A loop around $j$ points adds $j$ to the sheet index. Its $\gcd(j,d)$ lifts each have degree $k=d/\gcd(j,d)$. Dividing the angular displacement $2\pi kF$ by $k$ gives one positive twist on each lifted annulus, with identity on both edges. Apply this for $j=s,s-1$.
+
+At [415–450](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L415-L450) for $d\mid s$ capping all but one boundary sends $Z,t_u$ to $T$. At $Q=dA+1$ the image is $V^{-1}W$ with $V^d=W^s=T$. Right-veering would give $T^s\alpha\preceq T^d\alpha$ if $d<s$. For $d=s\ge4$ it forces $V=W$, contradicted by their actions on zero-sum vectors modulo constants over $\mathbb F_p$ for $p\mid s$. The difference $(1,-2,1,0,\ldots)$ is nonconstant even for $p=2$. If a larger $Q$ admitted a positive factorization, multiplying by the omitted positive inner twists would give one at the excluded threshold.
+
+At [257–295](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L257-L295) equation (4) has $9+12$ twists before $T_{10j}$. Both parity formulas on p. 1548 retain this block for $g\ge4$ and $2g-4$ boundaries. Dual curves preserve nonseparation after capping. Proposition 3 applies to each fixed lifted arc at [514–531](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L514-L531). Failure of positivity on this page leaves Stein fillability via other open books undecided.
+
+**Sources**  [Harvey–Kawamuro–Plamenevskaya, Lemma 3.1, p. 7](https://arxiv.org/pdf/0712.1557#page=7) · [Honda–Kazez–Matić, Lemma 2.5, p. 4](https://arxiv.org/pdf/math/0510639#page=4) · [Baykur–Monden–Van Horn-Morris, Props. 1, 3, Thms. 8, 9, 16, pp. 1532–1534, 1540–1541, 1547–1548](https://msp.org/agt/2017/17-3/agt-v17-n3-p06-p.pdf#page=14)
 
 <a id="zh"></a>
 
@@ -92,11 +100,19 @@ Compare the cited input or precedent in [Baykur–Monden–Van Horn-Morris](http
 
 封帽至只剩一个边界后 $V^d=W^s=T$。在 $Q=dA+1$，右偏性将迫使 $V^{ds}\alpha\preceq W^{ds}\alpha$，即 $T^s\alpha\preceq T^d\alpha$。当 $d<s$，本质弧的严格右移排除了这种可能。当 $d=s$，取等会迫使 $V=W$。但在全封帽同调商中，二者对 $e_1-e_2$ 的像相差非常向量 $e_1-2e_2+e_3$。即使 $s=4$ 且特征为二，此向量仍为 $(1,0,1,0)$，模常向量后非零。论证依赖指定的页及正分解蕴含右偏性。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请逐个边界分量核对全扭转的提升及封帽障碍。指定页没有正分解，不能据此排除由另一开书给出的 Stein 填充。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Baykur–Monden–Van Horn-Morris](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.64/braid-lifts.tex#L814)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/reviews/braid-lifts-review.md#zh) · 2026 年 12 月 26 日
+
+[153–207](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L153-L207) 固定一个边界点的提升与甲板群交换，逐点固定所有边界。围住 $j$ 个点的圈使片号加 $j$，有 $\gcd(j,d)$ 个提升，每个次数 $k=d/\gcd(j,d)$。角位移 $2\pi kF$ 除以 $k$，在每个提升环带上得到一次正扭转，两边均为恒等。分别取 $j=s,s-1$。
+
+[415–450](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L415-L450) 当 $d\mid s$，只留一条边界时 $Z,t_u$ 均变为 $T$。在 $Q=dA+1$ 处得到 $V^{-1}W$，其中 $V^d=W^s=T$。若右偏且 $d<s$，则 $T^s\alpha\preceq T^d\alpha$，矛盾。若 $d=s\ge4$ 则迫使 $V=W$。取素数 $p\mid s$，在模常向量的零和空间中，两作用之差可取 $(1,-2,1,0,\ldots)$，特征二仍非常向量。若更大的 $Q$ 有正分解，补上所差的正内扭转即会在已排除的阈值处得到正分解。
+
+[257–295](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L257-L295) 原文式(4)在 $T_{10j}$ 前有 $9+12$ 个扭转。第1548页两种奇偶公式均保留此块，适用于 $g\ge4$、$2g-4$ 条边界。封帽后对偶曲线仍证非分离。[514–531](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.64/braid-lifts.tex#L514-L531) 对每条固定提升弧用命题3。本页无正分解仍不能排除其他开书给出 Stein 填充。
+
+**原文定位**  [Harvey–Kawamuro–Plamenevskaya, Lemma 3.1, p. 7](https://arxiv.org/pdf/0712.1557#page=7) · [Honda–Kazez–Matić, Lemma 2.5, p. 4](https://arxiv.org/pdf/math/0510639#page=4) · [Baykur–Monden–Van Horn-Morris, Props. 1, 3, Thms. 8, 9, 16, pp. 1532–1534, 1540–1541, 1547–1548](https://msp.org/agt/2017/17-3/agt-v17-n3-p06-p.pdf#page=14)
 
 ## Version and reproducibility · 版本与复现
 

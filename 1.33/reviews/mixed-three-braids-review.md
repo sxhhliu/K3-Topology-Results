@@ -2,7 +2,7 @@
 
 **27 / 30 · K3 1.33 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-27)** · [PDF](../mixed-three-braids.pdf) · [LaTeX](../mixed-three-braids.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-27)** · [PDF](../mixed-three-braids.pdf) · [LaTeX](../mixed-three-braids.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -48,11 +48,21 @@ Acyclicity requires $Y_0=q^2X_0$, whereas the two reflection identities give $Y_
 
 At fixed $d$, a shared upper-semicircle root would give $\cos(M\theta)=\cos(M'\theta)$ for distinct positive $M,M'$. Thus $(M-M')\theta$ or $(M+M')\theta$ lies in $2\pi\mathbb Z$, forcing a root of unity. The selected infinite-order roots are therefore exclusive. Each knot has only finitely many Alexander roots, so the signed half-jumps land in a direct sum. At each chosen simple root the squared sign is one, yielding the corresponding basis vector. Cyclotomic generators contribute zero. Existence of enough simple infinite-order roots and the homology calculation are distinct questions.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the grading shifts in the spectral sequences and the isolation of signature jumps under the quotient by cyclotomic classes. Agreement of Alexander polynomials alone cannot verify triply graded homology.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Chandler–Gorsky](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1769) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/reviews/mixed-three-braids-review.md#en) · 26 December 2026
+
+At [474–523](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L474-L523) the reduced skein arrows have coarse degrees $(N,1)$ and $(-2N,0)$. The raw shifts $(0,1,0)$ and $(0,-2,2)$ give these degrees. The outgoing map enters with reversed shift in the bound, giving $a^2T^{-2}$, while the incoming map gives $aT^{-1/2}$. Injectivity is needed only on the shifted finite union for fixed $u,v$. At [649–695](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L649-L695) the optional upper summand has $i+j=2\bmod4$. The first $\mathfrak{sl}_1$ differential preserves this residue and $\Delta$, and the second would land below the available $j$-range. Since the survivor has $i+j=0$, the optional pair is acyclic. Reflection on each layer separately gives both $Y_0=q^2X_0$ and $Y_0=q^{-2}X_0$, forcing zero.
+
+At [761–829](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L761-L829) the shift $(2Nr,-2r,2-2r)$ gives $\delta\ell=1$ and $\delta\Delta=2+2r(N-2)$. For $N=2$ and $d>0$ the only possible second-page pair has $i$-residues differing by two modulo four, incompatible with shift eight. The first map has rank $(4d-2)/2=2d-1$ by the separate determinant and quasi-alternating calculation. At [848–884](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L848-L884) Chandler–Gorsky require $N$ strictly greater than thickness, hence $N\ge3$ on two rows and $N\ge2$ on one. Their DGR time is $-\ell$.
+
+At [1482–1497](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1482-L1497) a shared root within a fixed row forces $(M\pm M')\theta\in2\pi\mathbb Z$ for one sign and thus finite order. At [1681–1725](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1681-L1725) a simple infinite-order root has half-jump $\pm1$, zero on every cyclotomic generator. Each knot has finitely many roots, so the retraction takes values in a direct sum and descends to the quotient. Counting both conjugates gives the factor two in the breadth bound. This argument neither separates different rows nor determines the triply graded character from the Alexander polynomial.
+
+For the existence needed here, [1533–1585](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1533-L1585) gives alternating signs at consecutive grid points inside $|h_d|<1$, a set of positive length by $\tan(s/2)>2\sin\theta$. A multiple root also annihilates $(h'_d)^2+M^2(h_d^2-1)$, a nonzero trigonometric polynomial of degree at most $2(d+1)$. This deletes at most $4(d+1)$ interior cells. The excluded torsion angles form a finite set for fixed $d$. The linear supply thus survives on a tail. The no-cutoff arguments are separate at [1589–1677](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1589-L1677) for $d=1,2$.
+
+**Sources**  [Rasmussen v2, Thm. 5.1, Props. 5.14, 7.6, pp. 31, 36, 47](https://arxiv.org/pdf/math/0607544v2#page=31) · [Chandler–Gorsky v2, Cors. 2.6, 2.8, Prop. 2.13, Lemma 2.16(b), Thm. 3.26, pp. 5–6, 16](https://arxiv.org/pdf/2209.13058v2#page=5) · [Gilmer–Livingston v3, Thms. 2.1, 2.4, p. 2](https://arxiv.org/pdf/1508.04394v3#page=2)
 
 <a id="zh"></a>
 
@@ -94,11 +104,21 @@ Compare the cited input or precedent in [Chandler–Gorsky](https://github.com/s
 
 固定 $d$，若两个结共享上半圆根，则对不同正整数 $M,M'$ 有 $\cos(M\theta)=\cos(M'\theta)$。于是 $(M-M')\theta$ 或 $(M+M')\theta$ 落在 $2\pi\mathbb Z$，该根必为单位根。所选无限阶根因而各自独有。每个结的 Alexander 根有限，故带符号半跳跃落在直和中。所选单根处符号的平方为一，给出标准基向量。圆分生成元贡献零。足够多的无限阶单根是否存在及同调计算仍须各自检验。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请复核谱序列分次平移，以及模去圆分根相关子群后如何隔离签名跳跃。仅核对 Alexander 多项式无法确认三分次同调。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Chandler–Gorsky](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.33/mixed-three-braids.tex#L1769)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/reviews/mixed-three-braids-review.md#zh) · 2026 年 12 月 26 日
+
+[474–523](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L474-L523) 约化 skein 映射的粗分次为 $(N,1)$ 与 $(-2N,0)$，由原始位移 $(0,1,0)$ 和 $(0,-2,2)$ 得到。出射在上界中反向平移，故贡献 $a^2T^{-2}$，入射贡献 $aT^{-1/2}$。只需对固定 $u,v$ 的平移后有限并集证明投影单射。[649–695](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L649-L695) 可选高行项满足 $i+j=2\bmod4$，第一支 $\mathfrak{sl}_1$ 微分保持该剩余类与 $\Delta$，第二支会落在允许的 $j$ 范围以下。存活元满足 $i+j=0$，故可选两层无同调。逐层反射同时迫出 $Y_0=q^2X_0$ 与 $Y_0=q^{-2}X_0$，于是两层均为零。
+
+[761–829](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L761-L829) 位移 $(2Nr,-2r,2-2r)$ 给出 $\delta\ell=1$ 与 $\delta\Delta=2+2r(N-2)$。当 $N=2,d>0$ 时，第二页唯一候选的 $i$ 模四相差二，与平移八不相容。独立的行列式及拟交错性计算给出第一支秩 $(4d-2)/2=2d-1$。[848–884](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L848-L884) Chandler–Gorsky 要求 $N$ 严格大于厚度，故双行取 $N\ge3$，单行取 $N\ge2$。其 DGR 时间为 $-\ell$。
+
+[1482–1497](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1482-L1497) 固定同一行时，共根会使某一符号下 $(M\pm M')\theta\in2\pi\mathbb Z$，故为有限阶根。[1681–1725](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1681-L1725) 无限阶单根的半跳跃为 $\pm1$，在每个分圆生成元上为零。每个结只有有限多个根，故收缩映射落在直和且可下降到商群。共轭根同时计入给出幅度界中的因子二。该论证只在固定行内分离，也不能从 Alexander 多项式确定三重分次。
+
+所需单根的存在性见 [1533–1585](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1533-L1585)。$\tan(s/2)>2\sin\theta$ 保证 $|h_d|<1$ 的集合有正长度，内部相邻格点函数值异号。重根还须使 $(h'_d)^2+M^2(h_d^2-1)$ 为零。该非零三角多项式次数至多 $2(d+1)$，至多删去 $4(d+1)$ 个内部格子。固定 $d$ 后还只需删有限个单位根角，余下单根数仍线性增长。$d=1,2$ 无阈值的结论另用 [1589–1677](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.33/mixed-three-braids.tex#L1589-L1677)。
+
+**原文定位**  [Rasmussen v2, Thm. 5.1, Props. 5.14, 7.6, pp. 31, 36, 47](https://arxiv.org/pdf/math/0607544v2#page=31) · [Chandler–Gorsky v2, Cors. 2.6, 2.8, Prop. 2.13, Lemma 2.16(b), Thm. 3.26, pp. 5–6, 16](https://arxiv.org/pdf/2209.13058v2#page=5) · [Gilmer–Livingston v3, Thms. 2.1, 2.4, p. 2](https://arxiv.org/pdf/1508.04394v3#page=2)
 
 ## Version and reproducibility · 版本与复现
 

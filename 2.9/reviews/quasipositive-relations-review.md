@@ -2,7 +2,7 @@
 
 **28 / 30 · K3 2.9 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-28)** · [PDF](../quasipositive-relations.pdf) · [LaTeX](../quasipositive-relations.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-28)** · [PDF](../quasipositive-relations.pdf) · [LaTeX](../quasipositive-relations.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -49,11 +49,19 @@ In the hyperbolic case let $S$ be a nonempty proper prefix and $H$ the remaining
 
 [Orevkov, combinatorial proof of Theorem 3.1](https://www.math.univ-toulouse.fr/~orevkov/wim.pdf#page=7) starts with the given factorization. Positivity excludes a factor involving the last strand in the maximal order class. The conjugacy argument then puts each half-twist in the smaller group. This factorwise conclusion is what allows the iteration along a replacement path. The equality of the two monoids in the theorem statement alone would not suffice.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the shorter-product rigidity argument in each geometry and stability on adding strands. Guynee's earlier answer to the original question is credited in the paper. The review concerns the stronger assertion in every degree.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Guynee](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L625) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/reviews/quasipositive-relations-review.md#en) · 26 December 2026
+
+At [173–191](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L173-L191) the four dot products lie in $[-1,1)$ and force $\operatorname{tr}(AB)=1$. For $k<p$ the broken path in the unit three-sphere has length $k\pi/p<\pi$ equal to the distance, so its vertices are exactly $A^j$. At [212–251](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L212-L251) subtracting the prescribed central height gives $-\sin(\alpha/2)\sin(\beta/2)|c-d|^2/\sin((\alpha+\beta)/2)$. The coefficient of the squared distance is strictly negative at each step before six. A zero total forces a common center. The planar example has squared separation three and height defect $-\sqrt3/2$.
+
+At [268–316](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L268-L316) a proper nonempty prefix $S$ satisfies $x<S(x)<A^k(x)<x+1$ because its suffix strictly advances every point. Every prefix is therefore canonical. The half-trace decreases with center distance. If both endpoints of the center path are elliptic, an initial sum greater than one cannot end on the canonical branch without an integral turn. Sum one is excluded by the half-trace bound. Thus equality at $k/p$ forces equality at every step. At [320–344](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L320-L344) the two words agree by $Dh^t=j$ and $y^tD=a$, whereas every shorter replacement preserves the all-$A$ condition.
+
+At [357–410](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L357-L410) Orevkov's combinatorial proof works on the given factors. Any factor positive in the highest generator forces the product into the same positive stratum, impossible in the smaller braid group. Once a factor lies in the smaller group, its permutation fixes the added strand. Forgetting that strand retains an embedded arc between the old endpoints, hence a positive half-twist. Iterate for every intermediate word. The trace $2-tq^2(1+tq^2)^2$ gains only $n-2$ on the complementary quotient. At [64–113](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L64-L113) Guynee starts with finitely many relation orbits and uses a Hurwitz move. For $p>2$ this move is itself permitted here. The new obstruction concerns all lower degrees simultaneously, including infinitely many orbits.
+
+**Sources**  [Guynee v1, Thms. 1.1–1.2 and Lemma 2.1, pp. 2–4](https://arxiv.org/pdf/2610.12808v1#page=2) · [Orevkov, §3.3, combinatorial proof of Thm. 3.1, author copy p. 7](https://www.math.univ-toulouse.fr/~orevkov/wim.pdf#page=7)
 
 <a id="zh"></a>
 
@@ -96,11 +104,19 @@ Compare the cited input or precedent in [Guynee](https://github.com/sxhhliu/K3-T
 
 [Orevkov 定理 3.1 的组合证明](https://www.math.univ-toulouse.fr/~orevkov/wim.pdf#page=7)从给定分解出发，用正性排除落在涉及末股的最高序类中的因子，再用共轭论证把每个半扭转放回较小的辫群。沿替换路径迭代时需要这个逐因子结论，单凭定理陈述中的幺半群等式还不够。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请分几何类型核对短乘积刚性，并检查增加股数时的稳定性。论文已将原问题的先行解答归于 Guynee。这里核对的是每个次数分别成立的加强。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Guynee](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.9/quasipositive-relations.tex#L625)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/reviews/quasipositive-relations-review.md#zh) · 2026 年 12 月 26 日
+
+[173–191](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L173-L191) 四个内积皆在 $[-1,1)$ 内，且给出 $\operatorname{tr}(AB)=1$。当 $k<p$ 时，单位三维球面上的折线路长 $k\pi/p<\pi$ 恰等于端点距离，故各顶点只能是 $A^j$。[212–251](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L212-L251) 减去指定提升的中心高度得到 $-\sin(\alpha/2)\sin(\beta/2)|c-d|^2/\sin((\alpha+\beta)/2)$。未满六步时距离平方的系数严格为负，总和为零迫使同心。平面反例中距离平方为三，高度差为 $-\sqrt3/2$。
+
+[268–316](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L268-L316) 非空真前缀 $S$ 的后缀逐点严格向前，故 $x<S(x)<A^k(x)<x+1$，每个前缀都是规范提升。半迹随中心距离减小而增大。中心变动路径两端椭圆时，初始转数和若大于一，必须越过整数才能进入规范分支，而沿路半迹界排除此事。等于一也被半迹界排除。末端转数等于 $k/p$ 迫使逐步取等。[320–344](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L320-L344) 两字相等来自 $Dh^t=j$ 与 $y^tD=a$，而所有较短替换均保持逐字母映到 $A$ 的性质。
+
+[357–410](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L357-L410) Orevkov 的组合证明直接作用于给定的因子。若某因子在最高生成元上为正，整个积也落入同一正层，与积在小辫群中矛盾。因子一旦属于小辫群，其置换固定新增股。忘掉该股仍留下旧端点之间的嵌入弧，故仍为正半扭转。可对每个中间字逐股重复。迹 $2-tq^2(1+tq^2)^2$ 在商空间上仅增加 $n-2$。[64–113](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.9/quasipositive-relations.tex#L64-L113) Guynee 从有限多个关系轨道出发，用一次 Hurwitz 移动得到等积词。当 $p>2$ 时这一移动本身已获准使用，本稿同时允许所有较低次数的关系，包括无穷多个轨道。
+
+**原文定位**  [Guynee v1, Thms. 1.1–1.2 and Lemma 2.1, pp. 2–4](https://arxiv.org/pdf/2610.12808v1#page=2) · [Orevkov, §3.3, combinatorial proof of Thm. 3.1, author copy p. 7](https://www.math.univ-toulouse.fr/~orevkov/wim.pdf#page=7)
 
 ## Version and reproducibility · 版本与复现
 

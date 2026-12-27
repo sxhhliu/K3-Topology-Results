@@ -2,7 +2,7 @@
 
 **05 / 30 · K3 1.83 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-05)** · [PDF](../open-virtual-strings.pdf) · [LaTeX](../open-virtual-strings.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-05)** · [PDF](../open-virtual-strings.pdf) · [LaTeX](../open-virtual-strings.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -46,11 +46,21 @@ For $m=4$ the even arrows have indices $3,1,-1,-3$ and the odd arrows have indic
 
 For arrows in distinct blocks the cross term is $b(e,f)=\delta_f n(e)-\delta_e n(f)$. Substituting $e-\delta_e s$ and $f-\delta_f s$ cancels it because $b(s,f)=-n(f)$. Take arrows $(0,3),(1,5),(2,4)$ on the interval. Their indices are $2,-1,-1$. The first arrow pairs with the others by $2,1$. Moving the cut just past endpoint zero subtracts $s$ from its corrected class, changing the pairings to $1,0$. Thus $\lambda_{2,1}$ changes from three to one. Additivity for open diagrams does not imply invariance under moving the cut.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Verify the separation condition before invoking the disjoint disks and check the correction for changing the cut. The group retraction is on the all-odd subgroup. The splitting claimed for the whole group is on abelianization. Noncommutativity already has a prior proof.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Bouchebaba](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L512) with its use in the paper. The earlier noncommutativity result is distinguished in the introduction. A related 2026 article on free knots was available only in part for comparison.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.83/reviews/open-virtual-strings-review.md#en) · 26 December 2026
+
+**Source limit.** The 2026 free-knot article was available only in preview.
+
+At [160–239](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.83/open-virtual-strings.tex#L160-L239) symmetry and $(S-S)\cap S=\varnothing$ exclude index zero. Distinct nonzero translates meeting the central lift cannot meet each other, since their difference would also lie in $S$. Null-homotopy and Dehn's lemma supply disks. Innermost circles of intersection with earlier disks can be removed in turn. Transverse inverse-image arcs pair opposite letters and an innermost pair cancels.
+
+At [339–393](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.83/open-virtual-strings.tex#L339-L393) across blocks $b(e,f)=\delta_fn(e)-\delta_en(f)$, so replacing $e$ by $e-\delta_e s$ and similarly for $f$ cancels both terms. Moving the cut forward across a tail of absolute index $p$ subtracts $s$ from $V_p$, hence adds $q u_q$ to $\lambda_{p,q}$ for $p\ne q$. A head gives the opposite sign. The isotropic filling groups entire absolute-index classes. The group retraction applies on the all-odd subgroup, with the ambient splitting on abelianization.
+
+Bouchebaba had answered noncommutativity. The determinant vanishes on the common kernel, and the later linking identity does not supply the disjoint pairing. The accessible Manturov preprint concerns invariance of long free knots. Comparison with the full 2026 article is still open.
+
+**Sources**  [Hatcher, Cor. 3.2](https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf#page=60) · [Turaev, Lemma 4.2.1, Thm. 8.1.2](https://doi.org/10.5802/aif.2086) · [Chen, Def. 6.18](https://math.mcmaster.ca/~boden/students/Chen-PhD.pdf#page=88) · [Bouchebaba, Thm. B, §3 (1)](https://doi.org/10.5281/zenodo.25584149) · [Bouchebaba, Thm. 3](https://doi.org/10.5281/zenodo.25589635) · [Manturov preprint, Thms. 2–3](https://arxiv.org/pdf/2012.15571#page=7) · [2026 article, preview only](https://doi.org/10.1142/S0218216526500148)
 
 <a id="zh"></a>
 
@@ -90,11 +100,21 @@ Compare the cited input or precedent in [Bouchebaba](https://github.com/sxhhliu/
 
 分属两块的箭头满足 $b(e,f)=\delta_f n(e)-\delta_e n(f)$。代入 $e-\delta_e s$ 和 $f-\delta_f s$，由 $b(s,f)=-n(f)$ 恰好抵消。用区间上的三箭 $(0,3),(1,5),(2,4)$ 核对符号，指标为 $2,-1,-1$，第一箭与另两箭的配对为 $2,1$。切口刚越过端点零时，第一箭的修正类减去 $s$，配对变为 $1,0$，故 $\lambda_{2,1}$ 从三变一。开图的可加性不蕴含任意换切口不变。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-先核对使用互不相交盘的分离条件，再核对换切口的修正项。群收缩限于全奇子群。全群的分裂结论在阿贝尔化后成立。非交换性已有先例。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Bouchebaba](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.83/open-virtual-strings.tex#L512)，核查已有结论的范围与本稿中的用法。引言已区分已有的非交换性结果。一篇 2026 年自由结相关文章的对照限于可取得的部分。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.83/reviews/open-virtual-strings-review.md#zh) · 2026 年 12 月 26 日
+
+**原文缺口**　2026 年自由结论文只有预览，不能将旧预印本视作同版。
+
+[160–239](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.83/open-virtual-strings.tex#L160-L239) 对称性与 $(S-S)\cap S=\varnothing$ 排除零指标。与中央提升相交的不同非零平移若互交，下标差也在 $S$，矛盾。零伦配合 Dehn 引理给出盘，依次沿与旧盘的最内交圈作手术消交。横截逆像弧配对逆字母，最内一对先消去。
+
+[339–393](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.83/open-virtual-strings.tex#L339-L393) 跨块交数 $b(e,f)=\delta_fn(e)-\delta_en(f)$。两箭分别减去相应的 $\delta s$ 后两项抵消。切口向前越过绝对指标为 $p$ 的尾，$V_p$ 减去 $s$，故 $p\ne q$ 时 $\lambda_{p,q}$ 增加 $q u_q$，越头反号。零配对填充可按绝对指标整块合并。群收缩适用于全奇子群，全群的分裂只在阿贝尔化后取得。
+
+Bouchebaba 已证明非交换性。其行列式在公共核上为零，后稿的链接恒等式也未给出上述不交配对。已读 Manturov 预印本处理长自由结等价下的不变性。2026 年论文全文仍待对照。
+
+**原文定位**  [Hatcher, Cor. 3.2](https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf#page=60) · [Turaev, Lemma 4.2.1, Thm. 8.1.2](https://doi.org/10.5802/aif.2086) · [Chen, Def. 6.18](https://math.mcmaster.ca/~boden/students/Chen-PhD.pdf#page=88) · [Bouchebaba, Thm. B, §3 (1)](https://doi.org/10.5281/zenodo.25584149) · [Bouchebaba, Thm. 3](https://doi.org/10.5281/zenodo.25589635) · [Manturov preprint, Thms. 2–3](https://arxiv.org/pdf/2012.15571#page=7) · [2026 article, preview only](https://doi.org/10.1142/S0218216526500148)
 
 ## Version and reproducibility · 版本与复现
 

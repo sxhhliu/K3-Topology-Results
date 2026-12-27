@@ -2,7 +2,7 @@
 
 **20 / 30 · K3 1.49 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-20)** · [PDF](../freely-periodic-knots.pdf) · [LaTeX](../freely-periodic-knots.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-20)** · [PDF](../freely-periodic-knots.pdf) · [LaTeX](../freely-periodic-knots.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -45,11 +45,19 @@ The change-of-basis matrix has determinant $S$, possibly a nonunit. Cancel $S^{2
 
 For the $(i,j)$ entry of the lifted matrix the coefficient of $s^\ell$ comes from exponent $p\ell+i-j$ of the original entry, because $\rho$ first sees the shift $t^{j-i}$. This fixes the index order. With $P=V^T-sV$ we have $\Sigma_V=(1-s^{-1})P$, so $\Sigma_V^{-1}(1-s)B=-sP^{-1}B$. Substitution into the Schur complement yields $E-(1-s)B^TP^{-1}B$. The computation over the fraction field fixes the sign. The integral congruence additionally needs $P^{-1}B$ integral in the stated ring.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the linking signs in the surgery formula and the lift of each attaching circle. The algebraic statement gives neither ordinary smooth sliceness nor an equivariant slice disk.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Bayer-Fluckiger–Lenstra](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.49/freely-periodic-knots.tex#L947) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/reviews/freely-periodic-knots-review.md#en) · 26 December 2026
+
+At [200–217](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L200-L217) the linking form and the generator hypothesis kill torsion in the exterior, hence the positive meridian is $p$ times the chosen generator. At [247–264](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L247-L264) and [309–347](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L309-L347) the two strips lie at offsets differing by $p$. The opposite crossing changes contribute $\pm(t^k-t^{k+p})$ off the diagonal. For a self-crossing include both translates, with $S_0=2$ forced by preservation of the framing at $t=1$. The homotopies stay in the exterior. Every attaching circle is null-homotopic there and its bounding map lifts at each of the $p$ starting sheets. The disjoint unlink balls in the filled ambient manifold each lift to $p$ balls, so the lifted framing is unchanged. In [542–556](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L542-L556) translating the second lift back by $t^{-j}$ gives $k=p\ell+i-j$, exactly the coefficient extracted by $\rho(t^{j-i}A_{\alpha\beta})$.
+
+At [441–500](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L441-L500) puncturing a bounding chain for $x$ contributes $-\operatorname{lk}(x,C_\alpha)$ meridians. Adding the corresponding multiple of the filling slope leaves a zero-longitude term, removed by subtracting the same multiple of a bounding chain for $C_\alpha$. This gives $V'=V-BE^{-1}B^t$. The seam relation is $e^- -se^+$, so $P=V^t-sV$ and $PZ=B$. The two shifted intersections give $W=E-(1-s)B^tZ$. Independently, $\Sigma_V^{-1}(1-s)B=-sZ$ gives the same sign in the Schur complement and gives $\operatorname{sign}W(-1)-\operatorname{sign}E$ for the signature change.
+
+At [185–194](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L185-L194) the cited proposition gives injectivity on hermitian Witt groups for finite odd-degree field extensions. Its proof uses (1.3) to obtain a left inverse. The integral reduction at [573–644](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L573-L644) instead follows from $u^*Fu=S$, $cS=s+s^{-1}-2$ and $t^p-1\mid c$. The basis change of determinant $S$ is used as an isometry only after localization. In the transfer, reversing the negative-index columns gives triangular cross pairing with diagonal $s^{-1}-1$, a unit there. Neither smooth nor equivariant sliceness follows.
+
+**Sources**  [Bayer-Fluckiger–Lenstra, Prop. 1.2 and (1.3), printed p. 362](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1990e/art.pdf#page=5)
 
 <a id="zh"></a>
 
@@ -88,11 +96,19 @@ Compare the cited input or precedent in [Bayer-Fluckiger–Lenstra](https://gith
 
 提升矩阵的 $(i,j)$ 项中，$s^\ell$ 系数来自原项的 $p\ell+i-j$ 次项，因为取 $\rho$ 前先平移 $t^{j-i}$。这确定了下标次序。令 $P=V^T-sV$，由 $\Sigma_V=(1-s^{-1})P$ 得 $\Sigma_V^{-1}(1-s)B=-sP^{-1}B$。代入 Schur 补恰为 $E-(1-s)B^TP^{-1}B$。分式域上的计算核对了符号，整环上的合同还要用到 $P^{-1}B$ 的整性。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请核对手术公式中的链接数符号和逐条附着圈的提升。本篇代数结论不能推出普通光滑切片性或等变切片盘的存在。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Bayer-Fluckiger–Lenstra](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.49/freely-periodic-knots.tex#L947)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/reviews/freely-periodic-knots-review.md#zh) · 2026 年 12 月 26 日
+
+[200–217](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L200-L217) 非退化连结型与生成元假设排除外部第一同调的挠元，正子午线等于所选生成元的 $p$ 倍。[247–264](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L247-L264) 和 [309–347](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L309-L347) 两条带的偏移量相差 $p$，反向换交使非对角元增加 $\pm(t^k-t^{k+p})$。同一分量的自交要计入正负两个平移，$t=1$ 处标架不变给出 $S_0=2$。各分量在外部保持零伦，填盘映射从每个起始片均可提升。环境流形内无链环所在的互不相交的球各提升为 $p$ 个球，标架随之提升。[542–556](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L542-L556) 把第二个提升平移 $t^{-j}$ 后得 $k=p\ell+i-j$，与 $\rho(t^{j-i}A_{\alpha\beta})$ 取出的系数一致。
+
+[441–500](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L441-L500) 将 $x$ 的界链穿孔后出现 $-\operatorname{lk}(x,C_\alpha)$ 条子午线。加上相应倍数的填充斜率消去子午线，再减去同倍数的 $C_\alpha$ 界链消去零经线项，得到 $V'=V-BE^{-1}B^t$。接缝关系为 $e^- -se^+$，故 $P=V^t-sV$ 且 $PZ=B$。两次平移交数给出 $W=E-(1-s)B^tZ$。另用 $\Sigma_V^{-1}(1-s)B=-sZ$ 算 Schur 补，负号一致，签名差为 $\operatorname{sign}W(-1)-\operatorname{sign}E$。
+
+[185–194](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L185-L194) 所引命题给出有限奇次域扩张下厄米 Witt 群上的单射，其证明用式 (1.3) 构造左逆。[573–644](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.49/freely-periodic-knots.tex#L573-L644) 整系数约化另靠 $u^*Fu=S$、$cS=s+s^{-1}-2$ 及 $t^p-1\mid c$。行列式为 $S$ 的换基只在局部化后才作为等距同构使用。转移时把负指标列反序，交叉配对成为三角矩阵，对角元 $s^{-1}-1$ 在该环中可逆。未由此推出光滑切片或等变切片。
+
+**原文定位**  [Bayer-Fluckiger–Lenstra, Prop. 1.2 and (1.3), printed p. 362](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1990e/art.pdf#page=5)
 
 ## Version and reproducibility · 版本与复现
 

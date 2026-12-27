@@ -2,7 +2,7 @@
 
 **29 / 30 · K3 1.76 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-29)** · [PDF](../reidemeister-graphs.pdf) · [LaTeX](../reidemeister-graphs.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-29)** · [PDF](../reidemeister-graphs.pdf) · [LaTeX](../reidemeister-graphs.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -47,11 +47,19 @@ For one marked block the four linking numbers are $(-u,u,u,1-u)$. Their threshol
 
 Label the four entrances and swap adjacent labels after recording the sign of each letter. Form cycles of the final permutation. Sum signs only across different cycles and compare each decorated entrance with its exit at the end of the core $C$, before the extra word. For $1\le j\le8$, $0\le t\le32$ and both signs, all 528 checks of the partition, mixed sum and split sides matched the table, with $t=0$ denoting the height case. At $j=t=\epsilon=1$ the singleton is $2$, the sum is $-2$, and only the right pair splits. This finite test does not establish the coloring bound for arbitrary moves.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the decorated parallel strands and the one-move bounds on arbitrary diagrams. The exact move counts apply to the specified endpoints. The finite rectangles do not establish the asymptotic cone statements.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Hass–Nowik](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L697) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reviews/reidemeister-graphs-review.md#en) · 26 December 2026
+
+At [130–148](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L130-L148) Hass–Nowik give $X_{j-1}+Y_j$ for a matched addition and consecutive indices at the top–bottom crossing of III. Their Theorem 3.1 fixes two type I moves and excludes unmatched moves for a specific pair. The quadratic unknot bounds and the three-braid exchange have separate precedents. At [208–232](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L208-L232) and [272–275](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L272-L275) the two remaining switches after smoothing III consist of one mixed and one self switch, both in the parallel case and in the cap-and-cup case. Deleting the other component removes the mixed switch. The alternating boundary equation plus one overstrand equality bounds the change of each minimum by one, for arbitrary intermediate diagrams.
+
+At [279–291](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L279-L291) the open two-braid imposes $p(a-b)=0$. Two copies give two free parameters exactly at prime $p$ for one retained strand with prescribed entrance color. Retaining both gives a common translation $\pm2\delta$ at each underpass of the original diagram, with sign determined by the crossing. Zero writhe cancels these translations and the mutual signed sum. At [351–381](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L351-L381) the check followed entrance labels through the braid, partitioned the exits into cycles and summed the signs between cycles. All 656 cases with $1\le j\le8$, either the height case or $1\le t\le40$, and both remaining signs agreed. This finite check concerns the table. The general counts follow from the singleton contributions $-1,-2,-2,-1$ and the extra $\pm t+\epsilon$.
+
+At [401–423](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L401-L423) each parity test with writhe has cost at most one per move. Equality for both excludes unmatched II. Matched II must hit the two records of one coordinate. For III, distinct prescribed color vectors have distance at least two, and adjacent levels with common sign and color are confined to a single positive box pair. The counts hold for the indicated endpoints. The cone step [594–625](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L594-L625) additionally uses eventual separation of any finite set of prefixes, rounding error $O(h/s_n)$ and lower semicontinuity of variation before taking the supremum over finite label sets. The density of the absolutely continuous part gives a contractive left inverse.
+
+**Sources**  [Hass–Nowik, §2 and Thm. 3.1, pp. 3–5, 8–9](https://arxiv.org/pdf/0708.2509#page=4) · [Hass–Nowik, Thm. 2.1, p. 3](https://arxiv.org/pdf/0711.2350#page=3) · [Hass–Kalka–Nowik, Thm. 2.3 and §3, pp. 3–7](https://arxiv.org/pdf/0906.0137#page=3)
 
 <a id="zh"></a>
 
@@ -92,11 +100,19 @@ Compare the cited input or precedent in [Hass–Nowik](https://github.com/sxhhli
 
 给四条入口编号，每读一个字母先记录交叉符号再交换相邻标号。以最终置换的循环划分分支，只累加异支之间的符号。检验装饰时，要把入口同核心 $C$ 结束处、附加词之前的出口比较。取 $1\le j\le8$、$0\le t\le32$ 和两个符号，共 528 例，分支划分、异支带符号交叉数之和及分开的装饰侧均与表格一致，$t=0$ 代表高度情形。$j=t=\epsilon=1$ 时单支标号为二，总和为 $-2$，仅右侧分开。这项有限检验不能证明任意移动下的染色界。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请检查带装饰平行股及任意图上的单步界。精确移动数适用于指定端点。有限矩形计算也不能代替渐近锥的论证。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Hass–Nowik](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.76/reidemeister-graphs.tex#L697)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reviews/reidemeister-graphs-review.md#zh) · 2026 年 12 月 26 日
+
+[130–148](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L130-L148) Hass–Nowik 给出同向 II 型增加的 $X_{j-1}+Y_j$ 及 III 型顶底交叉的相邻指标。其定理 3.1 对特定端点固定两次 I 型并排除反向 II 型。平凡结的二次界与三股辫交换另有先例。[208–232](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L208-L232) 和 [272–275](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L272-L275) 中，无论平行平滑还是帽杯平滑，比较两幅局部图都涉及一次混合换交及一次自换交。删去另一分量后混合换交消失。四端颜色交替和条件外只多一个上股等式，每个着色最小值至多变一。此论证对任意中间图有效。
+
+[279–291](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L279-L291) 剪开的二股辫要求 $p(a-b)=0$，仅留一条平行线且固定入口色时，两份串接恰在素数 $p$ 处给出两个自由参数。两条都保留时，原图每次下穿使两个颜色同移 $\pm2\delta$，符号由交叉决定。零 writhe 使总平移和两股间的有符号交叉和均为零。[351–381](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L351-L381) 另逐字跟踪入口标签，按出口置换分圈并累加跨圈符号。取 $1\le j\le8$，每个 $j$ 分别取高度情形及 $1\le t\le40$ 的坐标情形，剩余交叉各取两种符号，656 项均与表相符。有限核算只检查该表。一般式来自单点分量的贡献 $-1,-2,-2,-1$ 及附加的 $\pm t+\epsilon$。
+
+[401–423](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L401-L423) 两套奇偶检验分别连同 writhe 每步至多变一。同时取等排除反向 II 型，同向 II 型必须命中同坐标的两条记录。III 型中预设的不同颜色向量相距至少二，同号同色的相邻层只可能来自一个盒坐标的正交叉对。计数限于指定端点。渐近锥步骤 [594–625](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.76/reidemeister-graphs.tex#L594-L625) 还要对任意有限标签集先分开前缀，控制舍入误差 $O(h/s_n)$，用全变差下半连续性后再对有限集取上确界。取绝对连续部分的密度给出非扩张左逆。
+
+**原文定位**  [Hass–Nowik, §2 and Thm. 3.1, pp. 3–5, 8–9](https://arxiv.org/pdf/0708.2509#page=4) · [Hass–Nowik, Thm. 2.1, p. 3](https://arxiv.org/pdf/0711.2350#page=3) · [Hass–Kalka–Nowik, Thm. 2.3 and §3, pp. 3–7](https://arxiv.org/pdf/0906.0137#page=3)
 
 ## Version and reproducibility · 版本与复现
 

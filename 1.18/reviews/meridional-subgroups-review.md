@@ -2,7 +2,7 @@
 
 **10 / 30 · K3 1.18 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-10)** · [PDF](../meridional-subgroups.pdf) · [LaTeX](../meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-10)** · [PDF](../meridional-subgroups.pdf) · [LaTeX](../meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -54,11 +54,23 @@ Place the even denominator last if present. Conjugation by the common prefix $W_
 
 There are $n$ cyclic starting positions at each of $n-3$ lengths. Avoiding the final position leaves $n-k$ choices of length $k$, totaling $n(n-3)/2$. At $n=4$ this gives two triples from one tuple versus four cyclic intervals in A. A finite check for $4\le n\le30$ enumerated 8,064 cyclic intervals, of which 4,032 avoid the last position. For each interval of length $k$ it counted $k-j+1$ contained intervals of length $j$ for $2\le j\le k$. The check concerns the indexing. The tree argument is what transfers the order to subgroups.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Read [Oertel, Proposition 2.13, printed p. 218](https://msp.org/pjm/1984/111-1/pjm-v111-n1-p15-s.pdf#page=11) in the scan. Both inequalities include equality, critical for two tangles and for denominator two. Recheck the odd-label amalgam rank input at [388–395](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.18/meridional-subgroups.tex#L388-L395). The 1998 rank bound has not been checked here in full.
+### Follow-up on the proof and sources
 
-**Prior work.** [Nogueira’s 2022 abstract](https://sites.google.com/view/awr-conference/lightning-talks) announces joint work on the proper-subset question for Montesinos knots. [Reid’s list](https://math.rice.edu/~ar99/publications.html) names the project under work in progress. The abstract does not specify the full interval and filling statement. As at [122–125](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.18/meridional-subgroups.tex#L122-L125), leave priority for the negative answer unclaimed. Comparison with a full proof remains open.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/reviews/meridional-subgroups-review.md#en) · 26 December 2026
+
+**Source limit.** The 1998 rank proof and the full Gordon–Nogueira–Reid comparison remain open.
+
+At [285–299](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L285-L299) the scan gives $r\ge2$ and $q_i\ge2$. Both sides satisfy these inclusive bounds. The four-punctured sphere injects by the loop theorem. Its rank-three abelianization rules out equality with either vertex group, whose first homology has rank two. The separate closed-boundary exception at [304–313](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L304-L313) is compatible with this.
+
+At [388–395](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L388-L395) choose odd divisors $h_j>1$. In a dihedral factor a rotation normalizing a reflection satisfies $2a=0\bmod h_j$, hence is trivial. The reflection subgroups are conjugate. After identifying them, reduced words preserve malnormality in the partial amalgam. Weidmann explicitly recalls the $k+1$ bound for $k$ factors with a common malnormal amalgam on p. 2, before Theorem 1. His Fuchsian paper uses this inference on pp. 17–18 with $k=n-2$. The two-factor Theorem 1 is weaker and would not justify induction by rank addition. The $k+1$ named generators attain the bound. The original 1998 Corollary 1 proof is still unverified here.
+
+At [122–125](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L122-L125) Nogueira announces an answer for Montesinos knots and Reid lists the project in progress. Neither page specifies the interval order after filling. Full comparison and priority remain open.
+
+At [460–519](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L460-L519) both edge inclusions are proper. Alternating reduced words give infinitely many cosets. For a nonfree target a missing lens fixes only the opposite vertex. For two different free pairs the shared lens forces the conjugator into $Y_*$ and then into $V_*$ by cyclicity of the inner edge groups. The missing lens would lie in $D$, excluded by the quotient.
+
+**Sources**  [Oertel, Prop. 2.13, p. 218](https://msp.org/pjm/1984/111-1/pjm-v111-n1-p15-s.pdf#page=11) · [Weidmann, proof of Lemma 2.4, pp. 17–18](https://www.math.uni-kiel.de/algebra/de/weidmann/research/material-research/fuchs1-pdf#page=17) · [Weidmann, introduction, p. 2, before Thm. 1](https://www.math.uni-kiel.de/algebra/de/weidmann/research/material-research/grushkom-pdf#page=2) · [Nogueira, 2022 abstract](https://sites.google.com/view/awr-conference/lightning-talks) · [Reid, In Progress](https://math.rice.edu/~ar99/publications.html)
 
 <a id="zh"></a>
 
@@ -106,11 +118,23 @@ Read [Oertel, Proposition 2.13, printed p. 218](https://msp.org/pjm/1984/111-1/p
 
 循环区间有 $n-3$ 种长度，每种有 $n$ 个起点。避开末位后长 $k$ 的选择有 $n-k$ 个，总计 $n(n-3)/2$。取 $n=4$，一个生成组给两组三元组，定理 A 则给四个循环区间。在 $4\le n\le30$ 的有限复算中，枚举出 8,064 个循环区间，其中 4,032 个避开末位。每个长 $k$ 的区间内，长 $j$ 的子区间恰有 $k-j+1$ 个，$2\le j\le k$。这只核对了下标。把偏序传到子群需要前述树的论证。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请看 [Oertel 命题 2.13，原刊第 218 页](https://msp.org/pjm/1984/111-1/pjm-v111-n1-p15-s.pdf#page=11) 的扫描页。两处不等号都包含等号，直接关系到二项及分母二的情形。另请核查 [388–395](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.18/meridional-subgroups.tex#L388-L395) 的奇标号融合积秩估计。本次未完整核对 1998 年的秩下界原文。
+### 待核项复审与原文对照
 
-**先例范围。** [Nogueira 2022 年报告摘要](https://sites.google.com/view/awr-conference/lightning-talks) 已宣布与合作者研究 Montesinos 结最小生成组的真子集问题。[Reid 的著作目录](https://math.rice.edu/~ar99/publications.html) 将相应项目列在进行中。摘要未列明完整的区间和填充结论。沿用 [122–125](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.18/meridional-subgroups.tex#L122-L125) 的限制，对否定答案不作优先权主张，仍待与完整证明逐项比较。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/reviews/meridional-subgroups-review.md#zh) · 2026 年 12 月 26 日
+
+**原文缺口**　1998 年秩界原证和 Gordon–Nogueira–Reid 全文对照仍缺。
+
+[285–299](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L285-L299) Oertel 扫描页明列 $r\ge2$、$q_i\ge2$，区间与补区间都满足，等号可取。四孔球由环路定理单射，它的阿贝尔化秩三，两侧顶点群第一同调秩二，故均为真包含。[304–313](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L304-L313) 分母二的例外涉及另一张闭边界。
+
+[388–395](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L388-L395) 取奇因子 $h_j>1$。二面体因子内正规化反射的旋转满足 $2a=0\bmod h_j$，故为恒等，各反射子群共轭。统一粘合子群后，约化词保证它在部分融合积中仍为 malnormal。Weidmann 在另一篇论文第 2 页定理 1 之前明确回述了共用 malnormal 子群的 $k$ 因子秩下界 $k+1$。其 Fuchsian 群论文第 17–18 页取 $k=n-2$ 用同一推断。第 2 页的二因子定理 1 较弱，不能据此作秩相加归纳。原有 $k+1$ 个生成元达到下界。1998 年推论 1 的原始证明仍未核到。
+
+[122–125](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L122-L125) Nogueira 宣布已回答 Montesinos 结问题，Reid 将项目列为进行中。两页都未列填充后的区间偏序，全文对照及优先权仍待核。
+
+[460–519](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.18/meridional-subgroups.tex#L460-L519) 边群在两侧均为真子群，交替约化词给出无穷多个陪集。目标非自由时，缺失透镜只固定对侧顶点。两个不同自由对的公共透镜先迫使共轭元落在 $Y_*$，再由内树边群循环迫使它落在 $V_*$。于是缺失透镜群落在 $D$ 中，与商群检测矛盾。
+
+**原文定位**  [Oertel, Prop. 2.13, p. 218](https://msp.org/pjm/1984/111-1/pjm-v111-n1-p15-s.pdf#page=11) · [Weidmann, proof of Lemma 2.4, pp. 17–18](https://www.math.uni-kiel.de/algebra/de/weidmann/research/material-research/fuchs1-pdf#page=17) · [Weidmann, introduction, p. 2, before Thm. 1](https://www.math.uni-kiel.de/algebra/de/weidmann/research/material-research/grushkom-pdf#page=2) · [Nogueira, 2022 abstract](https://sites.google.com/view/awr-conference/lightning-talks) · [Reid, In Progress](https://math.rice.edu/~ar99/publications.html)
 
 ## Version and reproducibility · 版本与复现
 

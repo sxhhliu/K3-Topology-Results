@@ -2,7 +2,7 @@
 
 **02 / 30 · K3 3.12 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-02)** · [PDF](../uniform-area-gap.pdf) · [LaTeX](../uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-02)** · [PDF](../uniform-area-gap.pdf) · [LaTeX](../uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -52,9 +52,21 @@ The [mesh check](../anc/verify_triangles.py) has 91 vertices and 144 positive de
 
 In finite volume, $\Lambda\pi x(\alpha)\le N_1(\alpha)\le2\pi x(\alpha)$ holds on ordinary real cohomology. The harmonic ratio requires $0\ne\alpha\in V_M$, the image of compact supports. Cauchy–Schwarz then gives $D(\alpha)\le1/\Lambda<195/196$.
 
-### What to verify next
+<a id="audit-en"></a>
 
-[Freedman–Hass–Scott, Theorem 2.1](https://www.math.ucdavis.edu/~hass/Research/Papers/Minimal/FreedmanHassScott82.pdf#page=10) needs an immersed least-area homotopy equivalence in a manifold without boundary. At [323–330](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.12/uniform-area-gap.tex#L323-L330) check minimization in the compact product first, then passage to its interior. At [449–470](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.12/uniform-area-gap.tex#L449-L470) verify that the periods survive local convergence and that the cusp tail vanishes under the stated support hypothesis. Neither numerical certificate checks these steps.
+### Follow-up on the proof and sources
+
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/reviews/uniform-area-gap-review.md#en) · 26 December 2026
+
+**Source note.** The review supplies a closed-product argument for smooth convex boundary.
+
+**Suggested clarification at [323–330](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/uniform-area-gap.tex#L323-L330).** FHS §7 discusses the mean-convex extension. Meeks–Yau 5 has a real-analytic hypothesis. For the smooth product one can extend the metric to $S_g\times S^1$. In short outward normal collars strict convexity makes the tangential metric increase. Collapse each collar normally to its end leaf. On the remaining cylinder interpolate the interval coordinate smoothly, constant near the joins. Enlarge the outside metric away from the joins so the retraction strictly contracts outside $K$.
+
+FHS 1.1 applies in the closed irreducible product since the surface is still incompressible. For the minimizer $u\simeq f_i$ the retraction gives $ru\simeq rf_i=f_i$, even though the retraction on the closed product is not homotopic to its identity. An immersed open patch outside loses positive area. Uniform and strong $W^{1,2}$ smoothing of the Lipschitz composite as in [337](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/uniform-area-gap.tex#L337) preserves homotopy and the strict inequality, a contradiction. The maximum principle excludes boundary contact. In the interior both spaces are aspherical and the map induces a fundamental group isomorphism. All interior competitors are competitors in the closed product. FHS 2.1 now applies to the immersed least-area homotopy equivalence without boundary. This gives no attainment assertion for the infimum over closed targets.
+
+**Periods and ends.** At [438–470](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/uniform-area-gap.tex#L438-L470) each closed test form has compact support in one exhaustion stage. Local weak convergence preserves the finitely many periods. Compact boundary variations preserve them by Stokes, supplying PLNPR 2.10. Zero restriction makes the regular slices null-homologous. Pair essential parallel circles with opposite signs and multiplicities. The ratio of area to squared systole of a cusp torus is constant. Filling the other circles by disks gives $F\le C\ell^2$ beyond the test supports. Coarea gives $-F'\ge\ell$, hence $(\sqrt F)'\le-1/(2\sqrt C)$ almost everywhere while positive. Singular decrease only shortens this interval.
+
+**Sources**  [Freedman–Hass–Scott, Thms. 1.1, 2.1, §7](https://www.math.ucdavis.edu/~hass/Research/Papers/Minimal/FreedmanHassScott82.pdf) · [Meeks–Yau, Thm. 5, p. 161](https://archive.ymsc.tsinghua.edu.cn/pacm_download/59/11046-Shing-Tung_Yau_57.pdf) · [PLNPR v1, Props. 2.10–11, Lemmas 3.12–13](https://arxiv.org/pdf/2612.09825v1#page=11)
 
 <a id="zh"></a>
 
@@ -100,9 +112,21 @@ $J_g$ 固定闭定向属 $g$ 的源曲面，在完备可定向目标中取下确
 
 有限体积情形下，普通实上同调上有 $\Lambda\pi x(\alpha)\le N_1(\alpha)\le2\pi x(\alpha)$。调和范数比值则要求 $0\ne\alpha\in V_M$，即来自紧支上同调。此时 Cauchy–Schwarz 给出 $D(\alpha)\le1/\Lambda<195/196$。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-[Freedman–Hass–Scott 定理 2.1](https://www.math.ucdavis.edu/~hass/Research/Papers/Minimal/FreedmanHassScott82.pdf#page=10) 要求目标无边界，且最小面积浸入是同伦等价。读 [323–330](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.12/uniform-area-gap.tex#L323-L330) 时先核对紧乘积内的极小化，再核对转入其内部的理由。读 [449–470](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.12/uniform-area-gap.tex#L449-L470) 时要确认局部收敛保留周期，并在所述支撑条件下排除无限延伸的尖端尾部。两份有限证书均未检验这些步骤。
+### 待核项复审与原文对照
+
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/reviews/uniform-area-gap-review.md#zh) · 2026 年 12 月 26 日
+
+**引文说明**　为光滑严格凸边界补充闭积归约。
+
+**建议补充 [323–330](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/uniform-area-gap.tex#L323-L330) 的边界引证。** FHS 第 7 节说明平均凸边界的推广，直接使用 Meeks–Yau 定理 5 时须注意其实解析条件。这里可把光滑度量延到 $S_g\times S^1$。严格凸保证两端短外法向领圈的切向度量向外严格增加，沿法线各自压回端面。在外部余下的柱体上光滑插值区间坐标，接头附近取常值。远离接头处放大外部度量，使回缩在 $K$ 外严格缩短。
+
+闭积不可约，曲面仍不可压，适用 FHS 定理 1.1。对极小浸入 $u\simeq f_i$，回缩给出 $ru\simeq rf_i=f_i$，无需回缩在整个闭积上同伦于恒等。若有开片在外，其面积严格减小。按 [337](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/uniform-area-gap.tex#L337) 对 Lipschitz 复合作一致且强 $W^{1,2}$ 的光滑逼近，仍保持同伦类及严格不等式，矛盾。最大原理排除触界。在内部，映射诱导基本群同构，两空间万有覆盖可缩，故为同伦等价。内部竞争者也是闭积内的竞争者，此时才在无边界的内部用 FHS 定理 2.1。该补证只用于中间步骤，闭目标下确界的取到性仍需另论。
+
+**周期与尖点。** [438–470](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.12/uniform-area-gap.tex#L438-L470) 每个闭测试形式的紧支撑都落在穷竭的某一级，局部弱极限逐项保持有限个周期。Stokes 公式保证紧支边界变分保周期，符合 PLNPR 命题 2.10。限制类为零使正则切片零调。本质平行圈按重数反向配对，环面面积与最短本质圈长度平方之比恒定。其余圈填盘，在测试支撑以外换尾得 $F\le C\ell^2$。余面积给出 $-F'\ge\ell$，故正值区间上几乎处处 $(\sqrt F)'\le-1/(2\sqrt C)$。单调函数的奇异下降只会缩短该区间。
+
+**原文定位**  [Freedman–Hass–Scott, Thms. 1.1, 2.1, §7](https://www.math.ucdavis.edu/~hass/Research/Papers/Minimal/FreedmanHassScott82.pdf) · [Meeks–Yau, Thm. 5, p. 161](https://archive.ymsc.tsinghua.edu.cn/pacm_download/59/11046-Shing-Tung_Yau_57.pdf) · [PLNPR v1, Props. 2.10–11, Lemmas 3.12–13](https://arxiv.org/pdf/2612.09825v1#page=11)
 
 ## Version and reproducibility · 版本与复现
 

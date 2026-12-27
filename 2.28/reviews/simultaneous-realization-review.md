@@ -2,7 +2,7 @@
 
 **04 / 30 · K3 2.28 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-04)** · [PDF](../simultaneous-realization.pdf) · [LaTeX](../simultaneous-realization.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-04)** · [PDF](../simultaneous-realization.pdf) · [LaTeX](../simultaneous-realization.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -45,13 +45,21 @@ The three test words have bounded syllable count with powers of size $M$, so the
 
 **Source lines** [500–516](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.28/simultaneous-realization.tex#L500-L516) · [538–553](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.28/simultaneous-realization.tex#L538-L553)
 
-Write $A=A_0=p^C$ and $P=p^L$. At most $D_0A^2$ indices are deleted. Grouping loses a factor at most $A$, and a radius-two ball contains at most $(1+D_0A)^2$ vertices. Survivals at mutual distance at least three depend on disjoint random variables. Each succeeds with probability at least $1/(4D_0A)$. The failure probability is thus at most $\exp(-c p^{L-4C})$ for some $c>0$ and large $p$. When $L>4C$ this beats a polynomial number of tests. Assuming independence for adjacent candidates would invalidate the estimate. The quotient and high-power twist steps need separate checks.
+Write $A=A_0=p^C$ and $P=p^L$. At most $D_0A^2$ indices are deleted. Grouping loses a factor at most $A$, and a radius-two ball contains at most $(1+D_0A)^2$ vertices. Survivals at mutual distance at least three depend on disjoint random variables. Each succeeds with probability at least $1/(4D_0A)$. The failure probability is thus at most $\exp(-c p^{L-4C})$ for some $c>0$ and large $p$. When $L>4C$ this beats a polynomial number of tests. Assuming independence for adjacent candidates would invalidate the estimate. The follow-up below examines the finite quotient and the high powers of twists.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the collision count and both signs of a syllable in the cover. The exponential ball lower bound uses the eighteen-vertex graph. The argument supplies neither one surface for all lists nor uniform quasi-isometry constants.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Masur–Minsky](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.28/simultaneous-realization.tex#L769) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/reviews/simultaneous-realization-review.md#en) · 26 December 2026
+
+At [299–398](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L299-L398) a star omits a directed step, bounding degrees there. A maximal trace term jumps at every relevant syllable. Replacing an exponent $e$ by $e+1$ changes its factor by $(e+1)^2/e^2$, increasing for positive $e$, decreasing for negative $e$, with zero at $-1$. Avoid the finitely many bad primes and specialize the product of the required nonzero differences in one field.
+
+At [500–516](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L500-L516) a crossing sends $q$ to $qs$. Bad orbits lie in products $L_vL_us^{-1}$, costing at most $D_0A^2$ indices. With degree at most $D_0A$, a greedy choice at distance three leaves at least $(p^L-D_0A^2)/(A(1+D_0A)^2)$ independent trials. Survival is at least $1/(4D_0A)$ each. Since $A=p^C$, the exponent $L-4C$ is positive. At [523–558](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L523-L558) a negative letter belongs to its translating prefix. Equal weights of opposite sign give $bL_v=w^{j'-j}b'L_v$, excluded by separation. The largest weight dominates as $J>B_0|w|$.
+
+At [193–253](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L193-L253) injectivity and the centralizer argument separate the annuli. Both endpoint markings project. The diameter convention and the upper bound on the thresholded sum for complete clean markings in Masur–Minsky give the required length estimate. At [627–651](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L627-L651) the exponential lower bound uses eighteen vertices. Both the surface and comparison constants may depend on the finite list.
+
+**Sources**  [Masur–Minsky II, (2.1), §2.4, Thm. 6.12, p. 55](https://arxiv.org/pdf/math/9807150v1#page=55)
 
 <a id="zh"></a>
 
@@ -90,13 +98,21 @@ Compare the cited input or precedent in [Masur–Minsky](https://github.com/sxhh
 
 **源码行号** [500–516](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.28/simultaneous-realization.tex#L500-L516) · [538–553](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.28/simultaneous-realization.tex#L538-L553)
 
-写 $A=A_0=p^C$、$P=p^L$。删除至多 $D_0A^2$ 个指标，按轨道分组至多损失因子 $A$，冲突图半径二的球至多含 $(1+D_0A)^2$ 个顶点。距离至少三的候选的存活事件依赖不相交的随机变量。单项成功概率至少为 $1/(4D_0A)$，故充分大的 $p$ 下失败概率至多为 $\exp(-c p^{L-4C})$，其中 $c>0$。当 $L>4C$，足以同时应付多项式多个要求。相邻候选不能直接视为独立。有限商与高次扭转部分仍需另核。
+写 $A=A_0=p^C$、$P=p^L$。删除至多 $D_0A^2$ 个指标，按轨道分组至多损失因子 $A$，冲突图半径二的球至多含 $(1+D_0A)^2$ 个顶点。距离至少三的候选的存活事件依赖不相交的随机变量。单项成功概率至少为 $1/(4D_0A)$，故充分大的 $p$ 下失败概率至多为 $\exp(-c p^{L-4C})$，其中 $c>0$。当 $L>4C$，足以同时应付多项式多个要求。相邻候选不能直接视为独立。有限商与高次扭转步骤见下文复审。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请核对覆盖构造的冲突计数和正负音节。字球指数下界用的是十八点图。这里既未固定一张适用于所有清单的曲面，也未给出统一拟等距常数。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Masur–Minsky](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.28/simultaneous-realization.tex#L769)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/reviews/simultaneous-realization-review.md#zh) · 2026 年 12 月 26 日
+
+[299–398](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L299-L398) 星子群缺一个有向步，故次数受限。极大迹项在有关音节都必须跳。把指数 $e$ 改为 $e+1$，相应因子乘 $(e+1)^2/e^2$，正指数增大，负指数减小，$-1$ 时归零。避开有限个坏素数，对所有所需非零差的乘积在同一域内赋值。
+
+[500–516](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L500-L516) 交点使 $q$ 对应 $qs$。坏轨道落在 $L_vL_us^{-1}$ 一类乘积内，至多删去 $D_0A^2$ 个指标。度至多 $D_0A$，按距离至少三贪心选取，至少保留 $(p^L-D_0A^2)/(A(1+D_0A)^2)$ 个独立试验。各自存活率至少 $1/(4D_0A)$。因 $A=p^C$，指数 $L-4C$ 为正。[523–558](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L523-L558) 负字母的平移前缀包含本字母。同权异号会给出 $bL_v=w^{j'-j}b'L_v$，与分离条件冲突。由 $J>B_0|w|$ 最大权不会被抵消。
+
+[193–253](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L193-L253) 先有单射，再由中心化子论证区别各环带。两端标记都有投影，Masur–Minsky 的直径约定与完整干净标记的阈值和上界给出长度估计。[627–651](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/simultaneous-realization.tex#L627-L651) 指数下界用十八点图。曲面与比较常数均可依赖给定的有限清单。
+
+**原文定位**  [Masur–Minsky II, (2.1), §2.4, Thm. 6.12, p. 55](https://arxiv.org/pdf/math/9807150v1#page=55)
 
 ## Version and reproducibility · 版本与复现
 

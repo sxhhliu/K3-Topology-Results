@@ -2,7 +2,7 @@
 
 **03 / 30 · K3 3.37 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-03)** · [PDF](../sharp-linear-dimensions.pdf) · [LaTeX](../sharp-linear-dimensions.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-03)** · [PDF](../sharp-linear-dimensions.pdf) · [LaTeX](../sharp-linear-dimensions.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -47,11 +47,17 @@ In the real four-dimensional middle case with fibre acting by minus the identity
 
 On a hyperbolic base $S^2(2,q,r)$ with $r\ge q\ge4$, odd-order lifts allow either power sign. At even orders coprimality forces the required sign. Changing the first lift last fixes the product without altering its square. At $j=q,r$, tripling the angle preserves the $j$th powers but separates the spectra since $3\not\equiv\pm1\pmod{2j}$, even for $j=4$. This leaves complex $h^1=4-2=2$. Realifying only the middle plane gives $2+4+2=8$. Projective faithfulness on the outer layer confines the kernel to the fibre, which the detector must separate. This tests one branch of the upper bound.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the passage from the detector to a faithful representation over each triangle base. Verify lift signs simultaneously at the cone points. The four-dimensional exclusion alone does not prove the gap at nine.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Guo](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.37/sharp-linear-dimensions.tex#L1535) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/reviews/sharp-linear-dimensions-review.md#en) · 26 December 2026
+
+At [309–408](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L309-L408) pairing against the full endomorphism space prescribes $eI_U$. Projective faithfulness restricts the kernel to the fibre, whose nonzero powers the corner detects. At [704–846](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L704-L846) the forced four-dimensional type is quaternionic. The surviving small detectors have finite diagonal image, hence virtually unipotent image, impossible for a faithful representation of a group surjecting onto the hyperbolic triangle group. Adding the two-dimensional lift gives real dimension ten and complex dimension seven. The residues of $42d-21a-14b-6c$ are $a,b,c$ modulo $2,3,7$ respectively, allowing the root extension.
+
+At [856–919](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L856-L919) for odd $r\ge9$ take $Y'=(-1)^{b+1}Y$, $X'=(-1)^{b+c+d+1}X$, $Z'=(-1)^c(XY)^{-1}$. Their product in the order $X'Y'Z'$ is $(-1)^dI$ with prescribed cone powers. The pairs stay distinct at nine. Overlaps $4,2,0$ leave $8-4-2=2$ cohomology dimensions. The other cases [937–1183](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L937-L1183) use a twisted symmetric power for even $r$, the adjoint construction for $p\ge3$, and compatible signs at two cones for $p=2,q\ge4$. Together with the remaining geometries these give at most eight. Guo proves the uniform upper bound and states sharpness as a conjecture on p. 2. The lower bound and exclusion of nine need separate arguments.
+
+**Sources**  [Guo v1, Thms. 1–2, Cor. 3, pp. 1–2, Lemmas 5–6, Prop. 7](https://arxiv.org/pdf/2612.33821v1) · [Scott, Lemma 3.2, Thms. 4.15, 5.3](https://bpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/0/158/files/2017/04/Scott.The-Geometries-of-3-Manifolds.1983-1jyfss5.pdf)
 
 <a id="zh"></a>
 
@@ -92,11 +98,17 @@ Compare the cited input or precedent in [Guo](https://github.com/sxhhliu/K3-Topo
 
 对双曲底 $S^2(2,q,r)$，设 $r\ge q\ge4$。奇阶提升可选幂的符号，偶阶的所需符号由互素性确定。最后改变二阶提升的符号可满足乘积关系且不改变平方。取 $j=q,r$，由于 $3\not\equiv\pm1\pmod{2j}$，三倍角与原角的谱不交而 $j$ 次幂相同，$j=4$ 也成立。仅二阶点贡献修正，故复 $h^1=4-2=2$。只把中层复平面实化，实维数为 $2+4+2=8$。外层射影忠实把核限制在纤维内，还须借助检测构造排除纤维核。这里核对的是上界的一个分支。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-逐个三角形底轨形核对检测表示如何成为忠实表示，特别要同时满足各锥点提升的符号条件。仅排除这个四维中层还推不出九维空档。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Guo](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.37/sharp-linear-dimensions.tex#L1535)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/reviews/sharp-linear-dimensions-review.md#zh) · 2026 年 12 月 26 日
+
+[309–408](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L309-L408) 对全体模自同态配对指定杯积类 $eI_U$。射影忠实块把核压到纤维，右上角检测纤维的每个非零幂。[704–846](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L704-L846) 被迫出现的四维型为四元数型。其余小检测器的对角像有限，故像虚幂零，无法忠实表示满射到双曲三角群的群。添二维提升得实十维、复七维。$42d-21a-14b-6c$ 模 $2,3,7$ 分别同余于 $a,b,c$，可作取根延拓。
+
+[856–919](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L856-L919) 奇数 $r\ge9$ 时取 $Y'=(-1)^{b+1}Y$、$X'=(-1)^{b+c+d+1}X$、$Z'=(-1)^c(XY)^{-1}$。按 $X'Y'Z'$ 次序乘积为 $(-1)^dI$，三处幂都符合要求。九阶时两对谱仍互异。重数内积 $4,2,0$ 留下 $8-4-2=2$ 维上同调。[937–1183](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/sharp-linear-dimensions.tex#L937-L1183) 偶阶用扭转对称幂，$p\ge3$ 用伴随构造，$p=2,q\ge4$ 用两锥相容符号。连同其余几何，均至多八维。Guo 第 2 页将实十维上界的锐性列为猜想，极值下界与排除九维都需另外证明。
+
+**原文定位**  [Guo v1, Thms. 1–2, Cor. 3, pp. 1–2, Lemmas 5–6, Prop. 7](https://arxiv.org/pdf/2612.33821v1) · [Scott, Lemma 3.2, Thms. 4.15, 5.3](https://bpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/0/158/files/2017/04/Scott.The-Geometries-of-3-Manifolds.1983-1jyfss5.pdf)
 
 ## Version and reproducibility · 版本与复现
 

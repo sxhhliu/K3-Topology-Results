@@ -2,7 +2,7 @@
 
 **13 / 30 · K3 2.48 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-13)** · [PDF](../symmetric-product-tori.pdf) · [LaTeX](../symmetric-product-tori.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-13)** · [PDF](../symmetric-product-tori.pdf) · [LaTeX](../symmetric-product-tori.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -49,11 +49,21 @@ The constant node line contributes no first Chern class. Subtracting one degree 
 
 [Perutz, published Theorem 3.10 (3)–(5)](https://msp.org/gt/2007/11-2/gt-v11-n2-p04-s.pdf#page=48) identifies the Lagrangian correspondence, embedding and circle projection. Pulling the difference of the forms back to the correspondence gives $\Omega|_V=\rho^*\Omega_{\rm crit}$. The [preprint numbers this result 3.13](https://arxiv.org/pdf/math/0606061#page=50). Applying it requires the appropriate Kähler form on the relative Hilbert scheme. The choice of metric near the protected configurations is part of the manuscript's argument.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check transport for one fixed taming form at sufficiently small positive parameter. In full rank and genus at least three, vanishing is only necessary for the two isotopy columns. The homotopy classification does not supply the converse there.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Perutz](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.48/symmetric-product-tori.tex#L698) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/reviews/symmetric-product-tori-review.md#en) · 26 December 2026
+
+At [263–284](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L263-L284) the degree-$n!$ pullback gives $[\Delta]/2=(h+n-1)\eta-\theta$. Smoothing the normalized quotient area form and correcting its class near the diagonal preserves the prescribed configurations. For varying complex structures choose a trivialization fixed near the end configurations. A finite cover of the parameter interval at $\lambda=0$ gives a common positive upper bound by openness of tameness. Parameterwise convex combinations preserve the class and both Lagrangian conditions. If $\phi_s^*\omega_s=\omega_0$, concatenate $\phi_s^{-1}T_\alpha$, the comparison at $s=1$ pulled back by $\phi_1$, and the reversed path $\phi_s^{-1}T_\beta$. This works without requiring Moser transport to fix either torus.
+
+At [294–331](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L294-L331) the determinant curvature is positive near the nonreduced locus. Away from it the distinct-point sum is positive, and compactness controls the transition for small $\lambda$. Perutz's smoothing lemma permits a correction away from the protected trajectories. The node contributes a constant line and each cap subtracts one degree. Thus $s_i=(1+\lambda H_0)D_i/D_0-\lambda(h_i+m_i+k_i-1)$. For a nonseparating compression the last parenthesis is $H_0$, giving $s_1=1$. Equal degrees in the separating case give $s_i\to1/2$. All active parameters $\lambda/s_i$ therefore tend to zero from above.
+
+At [333–341](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L333-L341) Perutz's Lagrangian correspondence gives $\Omega|_V=\rho^*\Omega_{\rm crit}$. Over either end the protected circle is embedded in a connected circle fibre, so fills it. Interpolate the scaled product form to the actual critical restriction before pulling the bundle over the isotopy. Interval transport gives embeddings and the restriction identity gives isotropy even at caps. The smooth matching of Lemma 3.13 alone does not ensure closedness. At [69–86](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L69-L86) for $r=g\ge3$ and equal lattices, $D=0$ characterizes homotopy and is necessary for both isotopies. Perutz's handleslide theorem assumes two transverse intersections in a specified configuration. Neither it nor the shared-circle case at [395–400](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L395-L400) supplies the unrestricted converse.
+
+At [603–611](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L603-L611) the diagonal contributes the mod-two Euler class of the rank-four excess bundle. The Wu classes are those of a torus. The pullback of $\theta$ is divisible by the time class and has square zero. Torsion-freeness and the Chern class formula kill this contribution, leaving the transverse points.
+
+**Sources**  [Perutz I, Prop. 3.6, p. 802, Thm. 3.10, pp. 806–807](https://msp.org/gt/2007/11-2/gt-v11-n2-p04-s.pdf#page=48) · [Perutz I, Lemma 3.13, pp. 813–814](https://msp.org/gt/2007/11-2/gt-v11-n2-p04-s.pdf#page=55) · [Perutz, Handleslides, Thm. 1.2, p. 4](https://arxiv.org/pdf/0801.0564v2#page=4) · [Prop. 7.1, Cor. 7.2 and Lemma 7.5, pp. 21–22](https://arxiv.org/pdf/0801.0564v2#page=21)
 
 <a id="zh"></a>
 
@@ -96,11 +106,21 @@ Compare the cited input or precedent in [Perutz](https://github.com/sxhhliu/K3-T
 
 [Perutz 期刊版定理 3.10 第 (3)–(5) 项](https://msp.org/gt/2007/11-2/gt-v11-n2-p04-s.pdf#page=48)给出 Lagrangian 对应、嵌入及圆丛投影。将两个形式之差拉回该对应便得 $\Omega|_V=\rho^*\Omega_{\rm crit}$。[预印本的编号为 3.13](https://arxiv.org/pdf/math/0606061#page=50)。应用时须先在相对 Hilbert 概形上取得符合要求的 Kähler 形式。受保护构形附近的度量选择属于本稿自己的论证。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请在足够小的正参数下核对同一个驯服形式上的搬运。满秩且属至少三时，消失对两类同位仅为必要条件，同伦分类不能补出逆向结论。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Perutz](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.48/symmetric-product-tori.tex#L698)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/reviews/symmetric-product-tori-review.md#zh) · 2026 年 12 月 26 日
+
+[263–284](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L263-L284) 用次数 $n!$ 的拉回得 $[\Delta]/2=(h+n-1)\eta-\theta$。平滑归一化商面积形式并在对角线附近修正上同调类，保留指定构形。沿复结构路径取在两端构形附近不动的平凡化。在 $\lambda=0$ 先用驯服性的开性取有限覆盖，再统一缩小正参数上界。按参数凸组合保持上同调类与两端的 Lagrangian 条件。若 $\phi_s^*\omega_s=\omega_0$，依次拼接 $\phi_s^{-1}T_\alpha$、由 $\phi_1$ 拉回的末端比较及反向的 $\phi_s^{-1}T_\beta$。无需 Moser 搬运固定任一环面。
+
+[294–331](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L294-L331) 非约化轨迹附近行列式曲率为正，外侧不同支点的和形式为正，紧致性控制小 $\lambda$ 下的过渡区。Perutz 的平滑引理允许把修正支撑放在受保护轨迹之外。节点贡献常值线，每个帽点扣一次次数，得 $s_i=(1+\lambda H_0)D_i/D_0-\lambda(h_i+m_i+k_i-1)$。非分离时末括号为 $H_0$，故 $s_1=1$。分离时两边等次数给出 $s_i\to1/2$。所有有效参数 $\lambda/s_i$ 同时从正侧趋零。
+
+[333–341](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L333-L341) Perutz 的 Lagrangian 对应给出 $\Omega|_V=\rho^*\Omega_{\rm crit}$。端点上受保护的圆嵌入连通圆纤维，故填满该纤维。先将缩放乘积形式插值到真正的临界限制，再沿同位拉回圆丛。区间搬运给出嵌入，限制恒等式保证经过帽点时仍各向同性。单用引理 3.13 的光滑匹配不能确保闭性。[69–86](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L69-L86) 在 $r=g\ge3$ 且子格相同时，$D=0$ 刻画同伦，对两种同位只给必要条件。Perutz 的滑柄定理要求特定构形中的两个横截交点。该定理与 [395–400](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L395-L400) 共用曲线的特例均未给出一般逆命题。
+
+[603–611](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.48/symmetric-product-tori.tex#L603-L611) 对角线贡献是秩四超额丛的模二 Euler 类。Wu 类与环面相同，$\theta$ 的拉回含时间因子，平方为零。再用无挠性和陈类公式，这项贡献为零，剩下的才是横截点计数。
+
+**原文定位**  [Perutz I, Prop. 3.6, p. 802, Thm. 3.10, pp. 806–807](https://msp.org/gt/2007/11-2/gt-v11-n2-p04-s.pdf#page=48) · [Perutz I, Lemma 3.13, pp. 813–814](https://msp.org/gt/2007/11-2/gt-v11-n2-p04-s.pdf#page=55) · [Perutz, Handleslides, Thm. 1.2, p. 4](https://arxiv.org/pdf/0801.0564v2#page=4) · [Prop. 7.1, Cor. 7.2 and Lemma 7.5, pp. 21–22](https://arxiv.org/pdf/0801.0564v2#page=21)
 
 ## Version and reproducibility · 版本与复现
 

@@ -27,6 +27,9 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 
 **Review status.** Each report links the numbered theorems to the signed source and gives calculations, boundary cases and points for human review. These checks do not certify correctness or constitute peer review. Each manuscript describes the use of AI in its preparation.
 
+**Follow-up on all 30 reports · 26 December 2026**<br>
+The linked notes address the earlier proof questions in rank order. For example, see the smooth boundary argument in [02](./3.12/reviews/uniform-area-gap-review.md#audit-en), the parallelism lemma in [08](./1.89/reviews/long-links-review.md#audit-en) and the surgery conventions in [11](./3.62/reviews/finite-dehn-fillings-review.md#audit-en). Full-text or priority comparisons remain open in [05](./1.83/reviews/open-virtual-strings-review.md#audit-en), [10](./1.18/reviews/meridional-subgroups-review.md#audit-en), [15](./1.54/reviews/ribbon-intervals-review.md#audit-en), [16](./2.39/reviews/quasiconformal-normal-cores-review.md#audit-en), [24](./2.21/reviews/boundary-multitwists-review.md#audit-en), [26](./4.35/reviews/relative-alexander-modules-review.md#audit-en), [30](./2.13/reviews/disk-surgery-review.md#audit-en). The papers and their ranking are unchanged.
+
 **Publication plans.** I am sharing these drafts so that we can study and check them together. Once the arguments have been fully understood and checked by human readers and any necessary corrections have been made, I plan to post the revised papers on arXiv or another mathematics platform. Please wait for those versions before citing the work.
 
 <a id="chinese"></a>
@@ -38,6 +41,9 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 **公开版本**　六篇预印本的条目附有对应的 HexagonMath 原文链接。仓库版保留公开稿的数学正文，补入署名、联系信息和版本及 AI 使用说明。平台链接只标注在对应论文名下，同题独立续篇分别列出。
 
 **审查进度**　每份报告将编号定理链接到署名版源码，并列出可复算的细节、边界情形和仍待人工判断之处。它们不能保证全文无误，也不代表已完成同行评审。论文中另有 AI 使用声明。
+
+**30 篇待核项复审 · 2026 年 12 月 26 日**<br>
+按原排名逐项补充了推导和原文定位。可直接查阅[第 02 篇的光滑边界补证](./3.12/reviews/uniform-area-gap-review.md#audit-zh)、[第 08 篇的边界平行引理](./1.89/reviews/long-links-review.md#audit-zh)、[第 11 篇的手术约定](./3.62/reviews/finite-dehn-fillings-review.md#audit-zh)。仍有全文或优先权对照缺口的报告为[05](./1.83/reviews/open-virtual-strings-review.md#audit-zh)、[10](./1.18/reviews/meridional-subgroups-review.md#audit-zh)、[15](./1.54/reviews/ribbon-intervals-review.md#audit-zh)、[16](./2.39/reviews/quasiconformal-normal-cores-review.md#audit-zh)、[24](./2.21/reviews/boundary-multitwists-review.md#audit-zh)、[26](./4.35/reviews/relative-alexander-modules-review.md#audit-zh)、[30](./2.13/reviews/disk-surgery-review.md#audit-zh)。论文和排名均未改变。
 
 **公开计划**　现阶段公开这些研究稿，是为了邀请大家一起理解、核对和改进证明。待人工完整理解并核验论证、完成必要修订后，我计划将核定版本上传到 arXiv 等数学平台。请等待核定版本发布后再引用。
 
@@ -63,7 +69,7 @@ These research drafts address questions in [*K3: A New Problem List in Low-Dimen
 | Claim and proof outline | 所核命题与证明思路 | Which hypotheses the proof uses and how its main steps fit together.<br>结论需要哪些假设，主要步骤如何衔接。 |
 | Theorem table | 定理与证明定位表 | Where to read the exact quantifiers and the critical implications. A row is a reading guide, not a verdict.<br>定位准确量词和关键推理。列入表格不代表这条定理已通过完整验证。 |
 | Calculations and tests | 复算与补充核查 | Which signs, boundary cases or finite examples were actually checked. A finite test cannot prove a universal statement.<br>哪些符号、边界或有限算例已实际复算。有限例子不能证明全称命题。 |
-| Open checks and sources | 优先复查项与文献 | Which input still needs comparison with its original hypotheses. A bibliography link alone records where the manuscript cites it.<br>哪些外部输入仍需回到原文核准条件。单独的文献表链接只标记稿件的引用位置。 |
+| Proof and source follow-up | 待核项复审与原文对照 | Each follow-up links to the prior checklist and the relevant proof lines. The source notes distinguish theorems checked in the original from indirect evidence.<br>每篇复审链接到旧清单和相应证明行，区分已核的原始定理、间接证据及缺失全文。 |
 
 **A first calculation.** In [paper 12](./3.62/reviews/seifert-degree-bounds-review.md#test-en), try the two-state recurrence with $D=c=2$. Compare the two residue subsequences with the original row. For a geometric example, [paper 29](./1.76/reviews/reidemeister-graphs-review.md#test-en) describes how to trace four strands and test a sign in the crossing table.
 
@@ -117,7 +123,7 @@ For compact connected orientable irreducible graph manifolds with empty or toroi
 
 对边界为空或由环面组成的紧致、连通、可定向且不可约的图流形，文章构造其基本群的 1372 维忠实实表示，并研究哪些系数域允许统一的维数上界。
 
-[PDF · 20 pp.](./3.37/uniform-linearity.pdf) · [LaTeX](./3.37/uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [Proof review / 审查报告](./3.37/reviews/uniform-linearity-review.md) · [Theorem table](./3.37/reviews/uniform-linearity-review.md#map-en) · [定理核读表](./3.37/reviews/uniform-linearity-review.md#map-zh) · [Folder / 题号](./3.37/)
+[PDF · 20 pp.](./3.37/uniform-linearity.pdf) · [LaTeX](./3.37/uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [Proof review / 审查报告](./3.37/reviews/uniform-linearity-review.md) · [Theorem table](./3.37/reviews/uniform-linearity-review.md#map-en) · [定理核读表](./3.37/reviews/uniform-linearity-review.md#map-zh) · [Follow-up](./3.37/reviews/uniform-linearity-review.md#audit-en) · [待核项复审](./3.37/reviews/uniform-linearity-review.md#audit-zh) · [Folder / 题号](./3.37/)
 
 <a id="paper-02"></a>
 
@@ -127,7 +133,7 @@ For a complete two-sided stable minimal surface of finite area without boundary 
 
 在完备双曲三维流形中，完备、双侧、无边界且面积有限的稳定极小曲面的面积严格大于 $(1+10257/2000000)\pi|\chi|$，略强于 $(196\pi/195)|\chi|$。文章也处理负欧拉示性数闭曲面的光滑 $\pi_1$ 单射映射。
 
-[PDF · 14 pp.](./3.12/uniform-area-gap.pdf) · [LaTeX](./3.12/uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [Verification scripts / 验算脚本](./3.12/anc/) · [Proof review / 审查报告](./3.12/reviews/uniform-area-gap-review.md) · [Theorem table](./3.12/reviews/uniform-area-gap-review.md#map-en) · [定理核读表](./3.12/reviews/uniform-area-gap-review.md#map-zh) · [Folder / 题号](./3.12/)
+[PDF · 14 pp.](./3.12/uniform-area-gap.pdf) · [LaTeX](./3.12/uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [Verification scripts / 验算脚本](./3.12/anc/) · [Proof review / 审查报告](./3.12/reviews/uniform-area-gap-review.md) · [Theorem table](./3.12/reviews/uniform-area-gap-review.md#map-en) · [定理核读表](./3.12/reviews/uniform-area-gap-review.md#map-zh) · [Follow-up](./3.12/reviews/uniform-area-gap-review.md#audit-en) · [待核项复审](./3.12/reviews/uniform-area-gap-review.md#audit-zh) · [Folder / 题号](./3.12/)
 
 <a id="paper-03"></a>
 
@@ -137,7 +143,7 @@ The optimal uniform dimensions of faithful representations of compact Seifert an
 
 紧 Seifert 三维流形群及闭几何三维流形群的最优统一实维数为十，复维数为七。实维数十恰对应底轨形为 $S^2(2,3,7)$ 的 Seifert 纤维化，其他情形至多为八。
 
-[PDF · 18 pp.](./3.37/sharp-linear-dimensions.pdf) · [LaTeX](./3.37/sharp-linear-dimensions.tex) · [Proof review / 审查报告](./3.37/reviews/sharp-linear-dimensions-review.md) · [Theorem table](./3.37/reviews/sharp-linear-dimensions-review.md#map-en) · [定理核读表](./3.37/reviews/sharp-linear-dimensions-review.md#map-zh) · [Folder / 题号](./3.37/)
+[PDF · 18 pp.](./3.37/sharp-linear-dimensions.pdf) · [LaTeX](./3.37/sharp-linear-dimensions.tex) · [Proof review / 审查报告](./3.37/reviews/sharp-linear-dimensions-review.md) · [Theorem table](./3.37/reviews/sharp-linear-dimensions-review.md#map-en) · [定理核读表](./3.37/reviews/sharp-linear-dimensions-review.md#map-zh) · [Follow-up](./3.37/reviews/sharp-linear-dimensions-review.md#audit-en) · [待核项复审](./3.37/reviews/sharp-linear-dimensions-review.md#audit-zh) · [Folder / 题号](./3.37/)
 
 <a id="paper-04"></a>
 
@@ -147,7 +153,7 @@ One quasi-isometric embedding into a mapping class group makes any prescribed fi
 
 给定直角 Artin 群中任意有限批不共轭进非平凡 join 子群的非单位元，存在同一个拟等距嵌入使它们全为伪 Anosov。固定定义图时，所需曲面属有关于二进制音节总长度的多项式上界。
 
-[PDF · 21 pp.](./2.28/simultaneous-realization.pdf) · [LaTeX](./2.28/simultaneous-realization.tex) · [Proof review / 审查报告](./2.28/reviews/simultaneous-realization-review.md) · [Theorem table](./2.28/reviews/simultaneous-realization-review.md#map-en) · [定理核读表](./2.28/reviews/simultaneous-realization-review.md#map-zh) · [Folder / 题号](./2.28/)
+[PDF · 21 pp.](./2.28/simultaneous-realization.pdf) · [LaTeX](./2.28/simultaneous-realization.tex) · [Proof review / 审查报告](./2.28/reviews/simultaneous-realization-review.md) · [Theorem table](./2.28/reviews/simultaneous-realization-review.md#map-en) · [定理核读表](./2.28/reviews/simultaneous-realization-review.md#map-zh) · [Follow-up](./2.28/reviews/simultaneous-realization-review.md#audit-en) · [待核项复审](./2.28/reviews/simultaneous-realization-review.md#audit-zh) · [Folder / 题号](./2.28/)
 
 <a id="paper-05"></a>
 
@@ -157,7 +163,7 @@ A free group of countably infinite rank lies in the common kernel of the $u$-pol
 
 开虚弦协边群中，$u$ 多项式及所有非平凡覆盖的共同核含可数秩自由群。在可用全奇指标图表示的子群上还得到收缩。
 
-[PDF · 7 pp.](./1.83/open-virtual-strings.pdf) · [LaTeX](./1.83/open-virtual-strings.tex) · [Proof review / 审查报告](./1.83/reviews/open-virtual-strings-review.md) · [Theorem table](./1.83/reviews/open-virtual-strings-review.md#map-en) · [定理核读表](./1.83/reviews/open-virtual-strings-review.md#map-zh) · [Folder / 题号](./1.83/)
+[PDF · 7 pp.](./1.83/open-virtual-strings.pdf) · [LaTeX](./1.83/open-virtual-strings.tex) · [Proof review / 审查报告](./1.83/reviews/open-virtual-strings-review.md) · [Theorem table](./1.83/reviews/open-virtual-strings-review.md#map-en) · [定理核读表](./1.83/reviews/open-virtual-strings-review.md#map-zh) · [Follow-up](./1.83/reviews/open-virtual-strings-review.md#audit-en) · [待核项复审](./1.83/reviews/open-virtual-strings-review.md#audit-zh) · [Folder / 题号](./1.83/)
 
 <a id="paper-06"></a>
 
@@ -167,7 +173,7 @@ The paper constructs a nine-vertex graph for which every embedding of its right-
 
 文章构造一个九顶点图，使其直角 Artin 群到有限型曲面映射类群的每个嵌入都把某个 loxodromic 元送到可约映射类。目标曲面固定后，三个测试词就足以检测这一障碍。
 
-[PDF · 13 pp.](./2.28/nine-vertex-obstruction.pdf) · [LaTeX](./2.28/nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [Proof review / 审查报告](./2.28/reviews/nine-vertex-obstruction-review.md) · [Theorem table](./2.28/reviews/nine-vertex-obstruction-review.md#map-en) · [定理核读表](./2.28/reviews/nine-vertex-obstruction-review.md#map-zh) · [Folder / 题号](./2.28/)
+[PDF · 13 pp.](./2.28/nine-vertex-obstruction.pdf) · [LaTeX](./2.28/nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [Proof review / 审查报告](./2.28/reviews/nine-vertex-obstruction-review.md) · [Theorem table](./2.28/reviews/nine-vertex-obstruction-review.md#map-en) · [定理核读表](./2.28/reviews/nine-vertex-obstruction-review.md#map-zh) · [Follow-up](./2.28/reviews/nine-vertex-obstruction-review.md#audit-en) · [待核项复审](./2.28/reviews/nine-vertex-obstruction-review.md#audit-zh) · [Folder / 题号](./2.28/)
 
 <a id="paper-07"></a>
 
@@ -177,7 +183,7 @@ For a finite set of covering degrees, every downward-closed failure pattern can 
 
 对有限个覆盖次数，任一按整除关系向下封闭的正分解失败集，都能由股数充分大的纯辫实现。另一定理研究在所有指定次数下都能作任意长正允许分解的非拟正结例。最小覆盖次数为二、三、至少四时，最少股数依次为五、四、三。
 
-[PDF · 19 pp.](./1.64/braid-lifts.pdf) · [LaTeX](./1.64/braid-lifts.tex) · [Proof review / 审查报告](./1.64/reviews/braid-lifts-review.md) · [Theorem table](./1.64/reviews/braid-lifts-review.md#map-en) · [定理核读表](./1.64/reviews/braid-lifts-review.md#map-zh) · [Folder / 题号](./1.64/)
+[PDF · 19 pp.](./1.64/braid-lifts.pdf) · [LaTeX](./1.64/braid-lifts.tex) · [Proof review / 审查报告](./1.64/reviews/braid-lifts-review.md) · [Theorem table](./1.64/reviews/braid-lifts-review.md#map-en) · [定理核读表](./1.64/reviews/braid-lifts-review.md#map-zh) · [Follow-up](./1.64/reviews/braid-lifts-review.md#audit-en) · [待核项复审](./1.64/reviews/braid-lifts-review.md#audit-zh) · [Folder / 题号](./1.64/)
 
 <a id="paper-08"></a>
 
@@ -187,7 +193,7 @@ Each path component of the space of smooth, labelled, parametrized long links fi
 
 三维空间中，考虑固定盒外取标准形式、有标号且参数化的光滑长链环。其空间的每个道路连通分支，都与有限个长结空间分支的乘积同伦等价。从链环外部中选出的各个结外部，分别决定这些乘积因子。
 
-[PDF · 14 pp.](./1.89/long-links.pdf) · [LaTeX](./1.89/long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [Proof review / 审查报告](./1.89/reviews/long-links-review.md) · [Theorem table](./1.89/reviews/long-links-review.md#map-en) · [定理核读表](./1.89/reviews/long-links-review.md#map-zh) · [Folder / 题号](./1.89/)
+[PDF · 14 pp.](./1.89/long-links.pdf) · [LaTeX](./1.89/long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [Proof review / 审查报告](./1.89/reviews/long-links-review.md) · [Theorem table](./1.89/reviews/long-links-review.md#map-en) · [定理核读表](./1.89/reviews/long-links-review.md#map-zh) · [Follow-up](./1.89/reviews/long-links-review.md#audit-en) · [待核项复审](./1.89/reviews/long-links-review.md#audit-zh) · [Folder / 题号](./1.89/)
 
 <a id="paper-09"></a>
 
@@ -197,7 +203,7 @@ For a mapping class acting on a quasiconformal component of Teichmüller space, 
 
 文章用同一代表的全部迭代刻画映射类在 Teichmüller 空间拟共形分支上的伸缩率下确界何时取到，并构造下确界不取到、每个伸缩率次水平集却都一致厚的例子。
 
-[PDF · 29 pp.](./2.40/extremal-dilatation.pdf) · [LaTeX](./2.40/extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [Proof review / 审查报告](./2.40/reviews/extremal-dilatation-review.md) · [Theorem table](./2.40/reviews/extremal-dilatation-review.md#map-en) · [定理核读表](./2.40/reviews/extremal-dilatation-review.md#map-zh) · [Folder / 题号](./2.40/)
+[PDF · 29 pp.](./2.40/extremal-dilatation.pdf) · [LaTeX](./2.40/extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [Proof review / 审查报告](./2.40/reviews/extremal-dilatation-review.md) · [Theorem table](./2.40/reviews/extremal-dilatation-review.md#map-en) · [定理核读表](./2.40/reviews/extremal-dilatation-review.md#map-zh) · [Follow-up](./2.40/reviews/extremal-dilatation-review.md#audit-en) · [待核项复审](./2.40/reviews/extremal-dilatation-review.md#audit-zh) · [Folder / 题号](./2.40/)
 
 *The second local draft was posted as HexagonMath v1. 本地第 2 版对应 HexagonMath 公开的 v1。*
 
@@ -209,7 +215,7 @@ Intervals of two to $n-2$ tangles in a Montesinos knot presentation with $n\ge 4
 
 对由 $n\ge 4$ 个非整有理缠结构成的 Montesinos 结表示，长度从 2 到 $n-2$ 的区间给出一族子群。每次非子午线填充后，这些子群都以无穷指数嵌入，其相差共轭的包含关系恰好反映区间的嵌套关系。
 
-[PDF · 14 pp.](./1.18/meridional-subgroups.pdf) · [LaTeX](./1.18/meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [Proof review / 审查报告](./1.18/reviews/meridional-subgroups-review.md) · [Theorem table](./1.18/reviews/meridional-subgroups-review.md#map-en) · [定理核读表](./1.18/reviews/meridional-subgroups-review.md#map-zh) · [Folder / 题号](./1.18/)
+[PDF · 14 pp.](./1.18/meridional-subgroups.pdf) · [LaTeX](./1.18/meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [Proof review / 审查报告](./1.18/reviews/meridional-subgroups-review.md) · [Theorem table](./1.18/reviews/meridional-subgroups-review.md#map-en) · [定理核读表](./1.18/reviews/meridional-subgroups-review.md#map-zh) · [Follow-up](./1.18/reviews/meridional-subgroups-review.md#audit-en) · [待核项复审](./1.18/reviews/meridional-subgroups-review.md#audit-zh) · [Folder / 题号](./1.18/)
 
 <a id="paper-11"></a>
 
@@ -219,7 +225,7 @@ For a rational homology solid torus, finitely many fillings determine the ungrad
 
 对有理同调实心环面，有限个填充决定所有有理同调球填充的无分次 $HF^-$ 模。系数环为 $\mathbb F_2[U]$，对全部 spin-c 结构求直和。同一个有限扇控制所有截断阶。
 
-[PDF · 9 pp.](./3.62/finite-dehn-fillings.pdf) · [LaTeX](./3.62/finite-dehn-fillings.tex) · [Proof review / 审查报告](./3.62/reviews/finite-dehn-fillings-review.md) · [Theorem table](./3.62/reviews/finite-dehn-fillings-review.md#map-en) · [定理核读表](./3.62/reviews/finite-dehn-fillings-review.md#map-zh) · [Lean · 部分核验](./3.62/lean/README.md#fillings) · [Folder / 题号](./3.62/)
+[PDF · 9 pp.](./3.62/finite-dehn-fillings.pdf) · [LaTeX](./3.62/finite-dehn-fillings.tex) · [Proof review / 审查报告](./3.62/reviews/finite-dehn-fillings-review.md) · [Theorem table](./3.62/reviews/finite-dehn-fillings-review.md#map-en) · [定理核读表](./3.62/reviews/finite-dehn-fillings-review.md#map-zh) · [Follow-up](./3.62/reviews/finite-dehn-fillings-review.md#audit-en) · [待核项复审](./3.62/reviews/finite-dehn-fillings-review.md#audit-zh) · [Lean · 部分核验](./3.62/lean/README.md#fillings) · [Folder / 题号](./3.62/)
 
 <a id="paper-12"></a>
 
@@ -229,7 +235,7 @@ For maps between Seifert rational homology spheres, we compare truncated reduced
 
 对 Seifert 有理同调球间绝对度为 $D>0$ 的映射，源端 $Dc$ 阶截断秩控制目标端 $c$ 阶。给出各阶最优比值及何时可取到。
 
-[PDF · 12 pp.](./3.62/seifert-degree-bounds.pdf) · [LaTeX](./3.62/seifert-degree-bounds.tex) · [Proof review / 审查报告](./3.62/reviews/seifert-degree-bounds-review.md) · [Theorem table](./3.62/reviews/seifert-degree-bounds-review.md#map-en) · [定理核读表](./3.62/reviews/seifert-degree-bounds-review.md#map-zh) · [Lean · 部分核验](./3.62/lean/README.md#seifert) · [Folder / 题号](./3.62/)
+[PDF · 12 pp.](./3.62/seifert-degree-bounds.pdf) · [LaTeX](./3.62/seifert-degree-bounds.tex) · [Proof review / 审查报告](./3.62/reviews/seifert-degree-bounds-review.md) · [Theorem table](./3.62/reviews/seifert-degree-bounds-review.md#map-en) · [定理核读表](./3.62/reviews/seifert-degree-bounds-review.md#map-zh) · [Follow-up](./3.62/reviews/seifert-degree-bounds-review.md#audit-en) · [待核项复审](./3.62/reviews/seifert-degree-bounds-review.md#audit-zh) · [Lean · 部分核验](./3.62/lean/README.md#seifert) · [Folder / 题号](./3.62/)
 
 <a id="paper-13"></a>
 
@@ -239,7 +245,7 @@ An integral triple cup form distinguishes homotopy and isotopy questions for pro
 
 用整三重杯积区分曲面对称积中乘积环面的同伦、光滑同位和 Lagrangian 同位。在亏秩情形，属四秩三出现额外的奇偶障碍。
 
-[PDF · 25 pp.](./2.48/symmetric-product-tori.pdf) · [LaTeX](./2.48/symmetric-product-tori.tex) · [Proof review / 审查报告](./2.48/reviews/symmetric-product-tori-review.md) · [Theorem table](./2.48/reviews/symmetric-product-tori-review.md#map-en) · [定理核读表](./2.48/reviews/symmetric-product-tori-review.md#map-zh) · [Folder / 题号](./2.48/)
+[PDF · 25 pp.](./2.48/symmetric-product-tori.pdf) · [LaTeX](./2.48/symmetric-product-tori.tex) · [Proof review / 审查报告](./2.48/reviews/symmetric-product-tori-review.md) · [Theorem table](./2.48/reviews/symmetric-product-tori-review.md#map-en) · [定理核读表](./2.48/reviews/symmetric-product-tori-review.md#map-zh) · [Follow-up](./2.48/reviews/symmetric-product-tori-review.md#audit-en) · [待核项复审](./2.48/reviews/symmetric-product-tori-review.md#audit-zh) · [Folder / 题号](./2.48/)
 
 <a id="paper-14"></a>
 
@@ -249,7 +255,7 @@ For primitive closed geodesics sampled uniformly in length balls or fixed-width 
 
 在闭定向负曲率曲面上，从长度球或固定宽度的窗口中均匀抽取本原闭测地线，其典型最小简单提升度为 $T/\log T$ 量级。另对每个本原类及每个整数 $m\ge2$，存在有限正则覆盖，使所有提升均恰好绕行 $m$ 次且为非分离简单闭曲线。
 
-[PDF · 13 pp.](./2.11/simple-elevations.pdf) · [LaTeX](./2.11/simple-elevations.tex) · [Proof review / 审查报告](./2.11/reviews/simple-elevations-review.md) · [Theorem table](./2.11/reviews/simple-elevations-review.md#map-en) · [定理核读表](./2.11/reviews/simple-elevations-review.md#map-zh) · [Folder / 题号](./2.11/)
+[PDF · 13 pp.](./2.11/simple-elevations.pdf) · [LaTeX](./2.11/simple-elevations.tex) · [Proof review / 审查报告](./2.11/reviews/simple-elevations-review.md) · [Theorem table](./2.11/reviews/simple-elevations-review.md#map-en) · [定理核读表](./2.11/reviews/simple-elevations-review.md#map-zh) · [Follow-up](./2.11/reviews/simple-elevations-review.md#audit-en) · [待核项复审](./2.11/reviews/simple-elevations-review.md#audit-zh) · [Folder / 题号](./2.11/)
 
 <a id="paper-15"></a>
 
@@ -259,7 +265,7 @@ The unreduced suspension of any finite simplicial complex with at least one vert
 
 任意至少有一个顶点的有限单纯复形，其非约化悬挂都能作为带状协和偏序中某个开区间的序复形的同伦型。相应闭区间中的所有结均可取为素纤维带状结。
 
-[PDF · 16 pp.](./1.54/ribbon-intervals.pdf) · [LaTeX](./1.54/ribbon-intervals.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-intervals-review.md) · [Theorem table](./1.54/reviews/ribbon-intervals-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-intervals-review.md#map-zh) · [Folder / 题号](./1.54/)
+[PDF · 16 pp.](./1.54/ribbon-intervals.pdf) · [LaTeX](./1.54/ribbon-intervals.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-intervals-review.md) · [Theorem table](./1.54/reviews/ribbon-intervals-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-intervals-review.md#map-zh) · [Follow-up](./1.54/reviews/ribbon-intervals-review.md#audit-en) · [待核项复审](./1.54/reviews/ribbon-intervals-review.md#audit-zh) · [Folder / 题号](./1.54/)
 
 <a id="paper-16"></a>
 
@@ -269,7 +275,7 @@ On an infinite-type Riemann surface, the normal core of the quasiconformal subgr
 
 在无限型黎曼曲面上分类拟共形子群的正规核。尖点和漏斗端同时出现时得到紧支撑类，其余情形得到有限型支撑类。
 
-[PDF · 16 pp.](./2.39/quasiconformal-normal-cores.pdf) · [LaTeX](./2.39/quasiconformal-normal-cores.tex) · [Proof review / 审查报告](./2.39/reviews/quasiconformal-normal-cores-review.md) · [Theorem table](./2.39/reviews/quasiconformal-normal-cores-review.md#map-en) · [定理核读表](./2.39/reviews/quasiconformal-normal-cores-review.md#map-zh) · [Folder / 题号](./2.39/)
+[PDF · 16 pp.](./2.39/quasiconformal-normal-cores.pdf) · [LaTeX](./2.39/quasiconformal-normal-cores.tex) · [Proof review / 审查报告](./2.39/reviews/quasiconformal-normal-cores-review.md) · [Theorem table](./2.39/reviews/quasiconformal-normal-cores-review.md#map-en) · [定理核读表](./2.39/reviews/quasiconformal-normal-cores-review.md#map-zh) · [Follow-up](./2.39/reviews/quasiconformal-normal-cores-review.md#audit-en) · [待核项复审](./2.39/reviews/quasiconformal-normal-cores-review.md#audit-zh) · [Folder / 题号](./2.39/)
 
 <a id="paper-17"></a>
 
@@ -279,7 +285,7 @@ On a free direct summand of the topological knot concordance group, concordance 
 
 拓扑结协和群有一个自由直和因子，协和亏格和协和 $\mathbb Z$ 亏格在其上等于同一个带权 $\ell^1$ 范数。每个正整数权重都能出现无穷多次。
 
-[PDF · 19 pp.](./1.54/concordance-genus.pdf) · [LaTeX](./1.54/concordance-genus.tex) · [Proof review / 审查报告](./1.54/reviews/concordance-genus-review.md) · [Theorem table](./1.54/reviews/concordance-genus-review.md#map-en) · [定理核读表](./1.54/reviews/concordance-genus-review.md#map-zh) · [Folder / 题号](./1.54/)
+[PDF · 19 pp.](./1.54/concordance-genus.pdf) · [LaTeX](./1.54/concordance-genus.tex) · [Proof review / 审查报告](./1.54/reviews/concordance-genus-review.md) · [Theorem table](./1.54/reviews/concordance-genus-review.md#map-en) · [定理核读表](./1.54/reviews/concordance-genus-review.md#map-zh) · [Follow-up](./1.54/reviews/concordance-genus-review.md#audit-en) · [待核项复审](./1.54/reviews/concordance-genus-review.md#audit-zh) · [Folder / 题号](./1.54/)
 
 <a id="paper-18"></a>
 
@@ -289,7 +295,7 @@ Every nonempty upper set in a smooth concordance class has the same countable un
 
 在一个光滑结协和类中，每个非空上集配上带状距离，都等距于同一个可数普适齐性整数超度量空间。任意有限整数超度量还能由具有相同 Seifert 矩阵的反链实现。
 
-[PDF · 12 pp.](./1.54/ribbon-distance.pdf) · [LaTeX](./1.54/ribbon-distance.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-distance-review.md) · [Theorem table](./1.54/reviews/ribbon-distance-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-distance-review.md#map-zh) · [Folder / 题号](./1.54/)
+[PDF · 12 pp.](./1.54/ribbon-distance.pdf) · [LaTeX](./1.54/ribbon-distance.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-distance-review.md) · [Theorem table](./1.54/reviews/ribbon-distance-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-distance-review.md#map-zh) · [Follow-up](./1.54/reviews/ribbon-distance-review.md#audit-en) · [待核项复审](./1.54/reviews/ribbon-distance-review.md#audit-zh) · [Folder / 题号](./1.54/)
 
 <a id="paper-19"></a>
 
@@ -299,7 +305,7 @@ Suppose two rational homology solid tori are glued to form a rational homology s
 
 设两个有理同调实心环面粘合得到有理同调球。若一侧是图流形，将这一侧换成子午线沿原有理纵线粘合的实心环面后，各阶归一化截断约化 Floer 秩均不增。保留侧无须是图流形。
 
-[PDF · 17 pp.](./3.62/torus-pinches.pdf) · [LaTeX](./3.62/torus-pinches.tex) · [Proof review / 审查报告](./3.62/reviews/torus-pinches-review.md) · [Theorem table](./3.62/reviews/torus-pinches-review.md#map-en) · [定理核读表](./3.62/reviews/torus-pinches-review.md#map-zh) · [Folder / 题号](./3.62/)
+[PDF · 17 pp.](./3.62/torus-pinches.pdf) · [LaTeX](./3.62/torus-pinches.tex) · [Proof review / 审查报告](./3.62/reviews/torus-pinches-review.md) · [Theorem table](./3.62/reviews/torus-pinches-review.md#map-en) · [定理核读表](./3.62/reviews/torus-pinches-review.md#map-zh) · [Follow-up](./3.62/reviews/torus-pinches-review.md#audit-en) · [待核项复审](./3.62/reviews/torus-pinches-review.md#audit-zh) · [Folder / 题号](./3.62/)
 
 <a id="paper-20"></a>
 
@@ -309,7 +315,7 @@ Fix a free cyclic action on the three-sphere and a generator in the homology of 
 
 固定三维球面的自由循环作用及商空间一阶同调的一个生成元。代表此类的商结的连通提升能实现全部代数协和类，当且仅当作用阶为奇数。
 
-[PDF · 12 pp.](./1.49/freely-periodic-knots.pdf) · [LaTeX](./1.49/freely-periodic-knots.tex) · [Proof review / 审查报告](./1.49/reviews/freely-periodic-knots-review.md) · [Theorem table](./1.49/reviews/freely-periodic-knots-review.md#map-en) · [定理核读表](./1.49/reviews/freely-periodic-knots-review.md#map-zh) · [Folder / 题号](./1.49/)
+[PDF · 12 pp.](./1.49/freely-periodic-knots.pdf) · [LaTeX](./1.49/freely-periodic-knots.tex) · [Proof review / 审查报告](./1.49/reviews/freely-periodic-knots-review.md) · [Theorem table](./1.49/reviews/freely-periodic-knots-review.md#map-en) · [定理核读表](./1.49/reviews/freely-periodic-knots-review.md#map-zh) · [Follow-up](./1.49/reviews/freely-periodic-knots-review.md#audit-en) · [待核项复审](./1.49/reviews/freely-periodic-knots-review.md#audit-zh) · [Folder / 题号](./1.49/)
 
 <a id="paper-21"></a>
 
@@ -319,7 +325,7 @@ For three-tangle Montesinos knots with hyperbolic base triangle and odd denomina
 
 对底三角形双曲、三个分母均为奇数且整体互素的由三个有理缠结构成的 Montesinos 结，规范特征曲线定义在有理数域上并含旋转特征弧。三个分母允许两两有公因子。
 
-[PDF · 20 pp.](./1.85/montesinos-rotation-arcs.pdf) · [LaTeX](./1.85/montesinos-rotation-arcs.tex) · [Proof review / 审查报告](./1.85/reviews/montesinos-rotation-arcs-review.md) · [Theorem table](./1.85/reviews/montesinos-rotation-arcs-review.md#map-en) · [定理核读表](./1.85/reviews/montesinos-rotation-arcs-review.md#map-zh) · [Folder / 题号](./1.85/)
+[PDF · 20 pp.](./1.85/montesinos-rotation-arcs.pdf) · [LaTeX](./1.85/montesinos-rotation-arcs.tex) · [Proof review / 审查报告](./1.85/reviews/montesinos-rotation-arcs-review.md) · [Theorem table](./1.85/reviews/montesinos-rotation-arcs-review.md#map-en) · [定理核读表](./1.85/reviews/montesinos-rotation-arcs-review.md#map-zh) · [Follow-up](./1.85/reviews/montesinos-rotation-arcs-review.md#audit-en) · [待核项复审](./1.85/reviews/montesinos-rotation-arcs-review.md#audit-zh) · [Folder / 题号](./1.85/)
 
 <a id="paper-22"></a>
 
@@ -329,7 +335,7 @@ On the round three-sphere, smooth self-repulsive energies can approximate the M�
 
 在圆三维球面上构造仅以大圆为临界曲线的光滑自排斥结能量。它们可以一致任意逼近 Möbius 能量，并在每个大圆处保持所有阶变分。
 
-[PDF · 7 pp.](./1.75/knot-energies.pdf) · [LaTeX](./1.75/knot-energies.tex) · [Proof review / 审查报告](./1.75/reviews/knot-energies-review.md) · [Theorem table](./1.75/reviews/knot-energies-review.md#map-en) · [定理核读表](./1.75/reviews/knot-energies-review.md#map-zh) · [Folder / 题号](./1.75/)
+[PDF · 7 pp.](./1.75/knot-energies.pdf) · [LaTeX](./1.75/knot-energies.tex) · [Proof review / 审查报告](./1.75/reviews/knot-energies-review.md) · [Theorem table](./1.75/reviews/knot-energies-review.md#map-en) · [定理核读表](./1.75/reviews/knot-energies-review.md#map-zh) · [Follow-up](./1.75/reviews/knot-energies-review.md#audit-en) · [待核项复审](./1.75/reviews/knot-energies-review.md#audit-zh) · [Folder / 题号](./1.75/)
 
 <a id="paper-23"></a>
 
@@ -339,7 +345,7 @@ A local obstruction at neighboring hyperbolic blocks detects covers with no comp
 
 相邻双曲块给出覆盖不可双曲化的局部障碍。应用包括 magic manifold 加倍后的自由阿贝尔覆盖分类，以及一族可约映射环面的例外提升。
 
-[PDF · 11 pp.](./2.44/abelian-covers.pdf) · [LaTeX](./2.44/abelian-covers.tex) · [Proof review / 审查报告](./2.44/reviews/abelian-covers-review.md) · [Theorem table](./2.44/reviews/abelian-covers-review.md#map-en) · [定理核读表](./2.44/reviews/abelian-covers-review.md#map-zh) · [Folder / 题号](./2.44/)
+[PDF · 11 pp.](./2.44/abelian-covers.pdf) · [LaTeX](./2.44/abelian-covers.tex) · [Proof review / 审查报告](./2.44/reviews/abelian-covers-review.md) · [Theorem table](./2.44/reviews/abelian-covers-review.md#map-en) · [定理核读表](./2.44/reviews/abelian-covers-review.md#map-zh) · [Follow-up](./2.44/reviews/abelian-covers-review.md#audit-en) · [待核项复审](./2.44/reviews/abelian-covers-review.md#audit-zh) · [Folder / 题号](./2.44/)
 
 <a id="paper-24"></a>
 
@@ -349,7 +355,7 @@ For $g\ge 3$ and $2g-2 < b \le 4g+4$, the paper determines the minimum length of
 
 当亏格 $g\ge3$ 且边界数满足 $2g-2<b\le4g+4$ 时，给出边界多重扭转的正分解最短长度及通式的 71 个例外。扭转曲线必须本质且不平行于边界，允许分离和非分离曲线。
 
-[PDF · 13 pp.](./2.21/boundary-multitwists.pdf) · [LaTeX](./2.21/boundary-multitwists.tex) · [Proof review / 审查报告](./2.21/reviews/boundary-multitwists-review.md) · [Theorem table](./2.21/reviews/boundary-multitwists-review.md#map-en) · [定理核读表](./2.21/reviews/boundary-multitwists-review.md#map-zh) · [Folder / 题号](./2.21/)
+[PDF · 13 pp.](./2.21/boundary-multitwists.pdf) · [LaTeX](./2.21/boundary-multitwists.tex) · [Proof review / 审查报告](./2.21/reviews/boundary-multitwists-review.md) · [Theorem table](./2.21/reviews/boundary-multitwists-review.md#map-en) · [定理核读表](./2.21/reviews/boundary-multitwists-review.md#map-zh) · [Follow-up](./2.21/reviews/boundary-multitwists-review.md#audit-en) · [待核项复审](./2.21/reviews/boundary-multitwists-review.md#audit-zh) · [Folder / 题号](./2.21/)
 
 <a id="paper-25"></a>
 
@@ -359,7 +365,7 @@ For each closed orientable hyperbolic three-manifold and each generator bound, o
 
 对固定闭定向双曲三维流形和生成元个数上界，可先选一个有限纤维覆盖，再把满足上界的每个无限群实现为其某个正则覆盖的甲板群。
 
-[PDF · 6 pp.](./2.44/fibered-deck-groups.pdf) · [LaTeX](./2.44/fibered-deck-groups.tex) · [Proof review / 审查报告](./2.44/reviews/fibered-deck-groups-review.md) · [Theorem table](./2.44/reviews/fibered-deck-groups-review.md#map-en) · [定理核读表](./2.44/reviews/fibered-deck-groups-review.md#map-zh) · [Folder / 题号](./2.44/)
+[PDF · 6 pp.](./2.44/fibered-deck-groups.pdf) · [LaTeX](./2.44/fibered-deck-groups.tex) · [Proof review / 审查报告](./2.44/reviews/fibered-deck-groups-review.md) · [Theorem table](./2.44/reviews/fibered-deck-groups-review.md#map-en) · [定理核读表](./2.44/reviews/fibered-deck-groups-review.md#map-zh) · [Follow-up](./2.44/reviews/fibered-deck-groups-review.md#audit-en) · [待核项复审](./2.44/reviews/fibered-deck-groups-review.md#audit-zh) · [Folder / 题号](./2.44/)
 
 <a id="paper-26"></a>
 
@@ -369,7 +375,7 @@ Given a smooth 2-knot $J$ and an exact sequence $0 \to A(J) \to E \to B \to 0$ w
 
 固定光滑二结 $J$ 和正合列 $0\to A(J)\to E\to B\to0$，其中结模 $B$ 无整数挠。以带状协和实现两条指定映射，最少出生数等于 $B$ 的最小模生成元数。
 
-[PDF · 15 pp.](./4.35/relative-alexander-modules.pdf) · [LaTeX](./4.35/relative-alexander-modules.tex) · [Proof review / 审查报告](./4.35/reviews/relative-alexander-modules-review.md) · [Theorem table](./4.35/reviews/relative-alexander-modules-review.md#map-en) · [定理核读表](./4.35/reviews/relative-alexander-modules-review.md#map-zh) · [Folder / 题号](./4.35/)
+[PDF · 15 pp.](./4.35/relative-alexander-modules.pdf) · [LaTeX](./4.35/relative-alexander-modules.tex) · [Proof review / 审查报告](./4.35/reviews/relative-alexander-modules-review.md) · [Theorem table](./4.35/reviews/relative-alexander-modules-review.md#map-en) · [定理核读表](./4.35/reviews/relative-alexander-modules-review.md#map-zh) · [Follow-up](./4.35/reviews/relative-alexander-modules-review.md#audit-en) · [待核项复审](./4.35/reviews/relative-alexander-modules-review.md#audit-zh) · [Folder / 题号](./4.35/)
 
 <a id="paper-27"></a>
 
@@ -379,7 +385,7 @@ For a two-parameter family of mixed three-braids, we compute reduced HOMFLY–PT
 
 计算混合三股辫族的有理约化 HOMFLY–PT 三分次同调。固定任一正四维球亏格，参数行的充分大尾段给出光滑协和群的自由直和因子。
 
-[PDF · 24 pp.](./1.33/mixed-three-braids.pdf) · [LaTeX](./1.33/mixed-three-braids.tex) · [Proof review / 审查报告](./1.33/reviews/mixed-three-braids-review.md) · [Theorem table](./1.33/reviews/mixed-three-braids-review.md#map-en) · [定理核读表](./1.33/reviews/mixed-three-braids-review.md#map-zh) · [Folder / 题号](./1.33/)
+[PDF · 24 pp.](./1.33/mixed-three-braids.pdf) · [LaTeX](./1.33/mixed-three-braids.tex) · [Proof review / 审查报告](./1.33/reviews/mixed-three-braids-review.md) · [Theorem table](./1.33/reviews/mixed-three-braids-review.md#map-en) · [定理核读表](./1.33/reviews/mixed-three-braids-review.md#map-zh) · [Follow-up](./1.33/reviews/mixed-three-braids-review.md#audit-en) · [待核项复审](./1.33/reviews/mixed-three-braids-review.md#audit-zh) · [Folder / 题号](./1.33/)
 
 <a id="paper-28"></a>
 
@@ -389,7 +395,7 @@ On three or more strands, every presentation of the quasipositive monoid on all 
 
 取全部正半扭转为生成元，三股及以上的拟正辫幺半群在每个至少为二的次数均需无穷多个关系的同时共轭轨道。
 
-[PDF · 8 pp.](./2.9/quasipositive-relations.pdf) · [LaTeX](./2.9/quasipositive-relations.tex) · [Proof review / 审查报告](./2.9/reviews/quasipositive-relations-review.md) · [Theorem table](./2.9/reviews/quasipositive-relations-review.md#map-en) · [定理核读表](./2.9/reviews/quasipositive-relations-review.md#map-zh) · [Folder / 题号](./2.9/)
+[PDF · 8 pp.](./2.9/quasipositive-relations.pdf) · [LaTeX](./2.9/quasipositive-relations.tex) · [Proof review / 审查报告](./2.9/reviews/quasipositive-relations-review.md) · [Theorem table](./2.9/reviews/quasipositive-relations-review.md#map-en) · [定理核读表](./2.9/reviews/quasipositive-relations-review.md#map-zh) · [Follow-up](./2.9/reviews/quasipositive-relations-review.md#audit-en) · [待核项复审](./2.9/reviews/quasipositive-relations-review.md#audit-zh) · [Folder / 题号](./2.9/)
 
 <a id="paper-29"></a>
 
@@ -399,7 +405,7 @@ Every knot type admits integer lattices of arbitrary finite rank as isometric re
 
 每种结型的平面和球面 Reidemeister 图都含任意有限秩整数格的等距收缩像。另在指定乘积中确定任意两点间每条最短路的各类移动次数。
 
-[PDF · 17 pp.](./1.76/reidemeister-graphs.pdf) · [LaTeX](./1.76/reidemeister-graphs.tex) · [Proof review / 审查报告](./1.76/reviews/reidemeister-graphs-review.md) · [Theorem table](./1.76/reviews/reidemeister-graphs-review.md#map-en) · [定理核读表](./1.76/reviews/reidemeister-graphs-review.md#map-zh) · [Folder / 题号](./1.76/)
+[PDF · 17 pp.](./1.76/reidemeister-graphs.pdf) · [LaTeX](./1.76/reidemeister-graphs.tex) · [Proof review / 审查报告](./1.76/reviews/reidemeister-graphs-review.md) · [Theorem table](./1.76/reviews/reidemeister-graphs-review.md#map-en) · [定理核读表](./1.76/reviews/reidemeister-graphs-review.md#map-zh) · [Follow-up](./1.76/reviews/reidemeister-graphs-review.md#audit-en) · [待核项复审](./1.76/reviews/reidemeister-graphs-review.md#audit-zh) · [Folder / 题号](./1.76/)
 
 <a id="paper-30"></a>
 
@@ -409,6 +415,6 @@ For cellular four-valent graphs of vanishing mod-two class on a fixed closed ori
 
 在正属闭定向曲面上，模二总同调类为零的胞腔四价图在两面时存在无穷多个孤立顶点，固定任意至少三个面时手术图连通。
 
-[PDF · 11 pp.](./2.13/disk-surgery.pdf) · [LaTeX](./2.13/disk-surgery.tex) · [Proof review / 审查报告](./2.13/reviews/disk-surgery-review.md) · [Theorem table](./2.13/reviews/disk-surgery-review.md#map-en) · [定理核读表](./2.13/reviews/disk-surgery-review.md#map-zh) · [Folder / 题号](./2.13/)
+[PDF · 11 pp.](./2.13/disk-surgery.pdf) · [LaTeX](./2.13/disk-surgery.tex) · [Proof review / 审查报告](./2.13/reviews/disk-surgery-review.md) · [Theorem table](./2.13/reviews/disk-surgery-review.md#map-en) · [定理核读表](./2.13/reviews/disk-surgery-review.md#map-zh) · [Follow-up](./2.13/reviews/disk-surgery-review.md#audit-en) · [待核项复审](./2.13/reviews/disk-surgery-review.md#audit-zh) · [Folder / 题号](./2.13/)
 
 [Back to index · 返回目录](#index)

@@ -2,7 +2,7 @@
 
 **26 / 30 · K3 4.35 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-26)** · [PDF](../relative-alexander-modules.pdf) · [LaTeX](../relative-alexander-modules.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-26)** · [PDF](../relative-alexander-modules.pdf) · [LaTeX](../relative-alexander-modules.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -48,11 +48,21 @@ With $t$ acting by conjugation by a positive meridian, the module coordinate of 
 
 There is a direct check for cyclic $B=R/I\ne0$. Integer torsion freeness implies $I=(I\otimes\mathbb Q)\cap R$. Over the rational Laurent ring the ideal is principal. Choosing a primitive polynomial generator after clearing denominators, Gauss's lemma gives $I=(P)$ over $R$. The type $K$ condition implies $B/(t-1)B=0$, hence $P(1)=\pm1$. Normalize it to one. The last exponent in $W$ is $p_d$ and the first in $x_0^{-1}W$ is $-p_0$. For $d=1$ these are $q_0$ and $q_0-1$, both nonzero. This tests the two associated subgroups in the cyclic construction only.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the minimal presentation input and the two ends of the word construction in the one-generator case. A splitting is the criterion for a realization admitting a group retraction. The theorem does not compute the fusion number of a preassigned upper knot.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Levine](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/4.35/relative-alexander-modules.tex#L789) with its use in the paper. Comparison with Kawauchi (1990) and Silver (1992) is incomplete.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/reviews/relative-alexander-modules-review.md#en) · 26 December 2026
+
+**Source limit.** Full comparison with Kawauchi (1990) and Silver (1992) is pending.
+
+At [171–201](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L171-L201) Levine gives homological dimension one for nonzero integer-torsion-free modules of type $K$ and uses a square resolution with unimodular augmentation. To keep the specified generators, compare this resolution with the chosen surjection. Schanuel gives $L\oplus R^s\simeq R^{r+s}$, so the projective kernel has class extended from $\mathbb Z$. For $r\ge2$ Swan's strict rank inequality holds. For $r=1$ take determinants, and for $r=0$ use the empty presentation. The kernel and cokernel of $t-1$ vanish, so augmentation gives an integral isomorphism. Left multiplication by $P(1)^{-1}$ changes only the relations. At [290–310](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L290-L310) the relative complex has just the square differential with invertible augmentation. It is injective and its cokernel needs at most one generator per birth.
+
+At [381–421](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L381-L421) normalizing a cyclic relation by a unit multiplies its right side by the same unit. In $W$ one can remove the known prefix and $v$ to isolate $x_{d-1}^{p_d}$. In $x_0^{-1}W$ removing the known suffix leaves $x_0^{-p_0}$. Both powers are nonzero even at $d=1$, when $q_0=p_1=1-p_0$. The relative free bases thus define the HNN isomorphism. Britton embeds the base, and the meridian exponent detects the remaining time coordinate. The relation $x=(1-t)(qx+[v])$ gives $Px=c$. In the variant [571–604](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L571-L604) the commutator retains $x_d$ with total exponent zero, so the first associated subgroup is proper. The other endpoint still has nonzero $x_0$ exponent.
+
+At [544–559](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L544-L559) a group retraction respects meridian conjugation and gives a module splitting. Conversely lifts in the prescribed kernel give $c_i=0$, so sending every new meridian to $a$ realizes that retraction. The upper knot varies. At [144–149](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L144-L149) Kawauchi's 2008 paper credits the earlier one-component bound and treats absolute realization. Silver's abstract discusses Rapaport's conjecture for efficient ribbon concordances. Full comparison with Kawauchi 1990 and Silver 1992 is still open, including any relative realization statements.
+
+**Sources**  [Levine, Prop. 3.5, p. 10](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/knotmods.pdf#page=11) · [Levine, proof of Thm. 11.1, p. 31](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/knotmods.pdf#page=32) · [Swan, Thm. 1.1, p. 112](https://scispace.com/pdf/projective-modules-over-laurent-polynomial-rings-2nvim4o8j2.pdf#page=2) · [Kawauchi, 2008, Lemma 3.1 and Thm. 3.2, p. 358](https://msp.org/gtm/2008/14/gtm-2008-14-016s.pdf#page=6) · [Kawauchi, publication list, no. 37](https://sites.google.com/view/kawauchiwriting) · [Silver, 1992, abstract](https://www.sciencedirect.com/science/article/pii/0022404992900136)
 
 <a id="zh"></a>
 
@@ -94,11 +104,21 @@ Compare the cited input or precedent in [Levine](https://github.com/sxhhliu/K3-T
 
 对循环模 $B=R/I\ne0$ 可直接检验。无整数挠给出 $I=(I\otimes\mathbb Q)\cap R$。有理 Laurent 环上该理想为主理想，清分母后取本原多项式生成元，由 Gauss 引理在 $R$ 上仍有 $I=(P)$。型 $K$ 条件给 $B/(t-1)B=0$，故 $P(1)=\pm1$，可规范到一。$W$ 末端的指数为 $p_d$，$x_0^{-1}W$ 首端的指数为 $-p_0$。即使 $d=1$，二者分别是 $q_0$ 与 $q_0-1$，均非零。这里只检验循环模构造中的两个关联子群。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请检查最小表示定理的输入和单生成元构造中字的两端。正合列分裂是能选到群收缩实现的判据。本定理不计算预先指定上端二结的融合数。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Levine](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/4.35/relative-alexander-modules.tex#L789)，核查已有结论的范围与本稿中的用法。与 Kawauchi（1990）及 Silver（1992）的比对尚未完成。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/reviews/relative-alexander-modules-review.md#zh) · 2026 年 12 月 26 日
+
+**原文缺口**　Kawauchi（1990）及 Silver（1992）全文覆盖范围待核。
+
+[171–201](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L171-L201) Levine 给出非零、无整数挠的 $K$ 型模的同调维数为一，并在证明中使用增广可逆的方阵自由分解。为保留指定生成元，须将此分解与指定满射比较。Schanuel 给出 $L\oplus R^s\simeq R^{r+s}$，故投射核的类来自 $\mathbb Z$。当 $r\ge2$ 时满足 Swan 的严格秩条件，$r=1$ 时取行列式，$r=0$ 用空呈示。乘以 $t-1$ 的核和余核均为零，故增广后为整数同构。左乘 $P(1)^{-1}$ 只改变关系。[290–310](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L290-L310) 相对复形只有增广可逆的方阵微分，它是单射，余核所需生成元数至多为出生数。
+
+[381–421](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L381-L421) 循环关系用单位归一化时，右端也要乘同一单位。从 $W$ 去掉已知前缀和 $v$ 后得到 $x_{d-1}^{p_d}$，从 $x_0^{-1}W$ 去掉已知后缀后得到 $x_0^{-p_0}$。即使 $d=1$，也有 $q_0=p_1=1-p_0$，两端指数均非零。两套相对自由基给出 HNN 同构。Britton 引理嵌入基群，子午线指数检测余下的时间坐标。关系 $x=(1-t)(qx+[v])$ 化为 $Px=c$。[571–604](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L571-L604) 的改造中，交换子保留字母 $x_d$ 且其总指数为零，故第一关联子群为真子群。另一端的 $x_0$ 总指数仍非零。
+
+[544–559](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L544-L559) 群收缩保持子午线共轭，因而诱导模分裂。反之在指定收缩的核内取提升可令 $c_i=0$，将各新子午线送到 $a$ 即实现该收缩。上端结允许变化。[144–149](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/4.35/relative-alexander-modules.tex#L144-L149) Kawauchi 的 2008 年论文追溯了早先的单分支界，并给出绝对实现。Silver 摘要讨论高效带状协和的 Rapaport 猜想。Kawauchi 1990 和 Silver 1992 两篇全文尚未取得，是否含相对实现命题仍待核。
+
+**原文定位**  [Levine, Prop. 3.5, p. 10](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/knotmods.pdf#page=11) · [Levine, proof of Thm. 11.1, p. 31](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/knotmods.pdf#page=32) · [Swan, Thm. 1.1, p. 112](https://scispace.com/pdf/projective-modules-over-laurent-polynomial-rings-2nvim4o8j2.pdf#page=2) · [Kawauchi, 2008, Lemma 3.1 and Thm. 3.2, p. 358](https://msp.org/gtm/2008/14/gtm-2008-14-016s.pdf#page=6) · [Kawauchi, publication list, no. 37](https://sites.google.com/view/kawauchiwriting) · [Silver, 1992, abstract](https://www.sciencedirect.com/science/article/pii/0022404992900136)
 
 ## Version and reproducibility · 版本与复现
 

@@ -2,7 +2,7 @@
 
 **22 / 30 · K3 1.75 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-22)** · [PDF](../knot-energies.pdf) · [LaTeX](../knot-energies.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-22)** · [PDF](../knot-energies.pdf) · [LaTeX](../knot-energies.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -46,11 +46,17 @@ For $a>0$ the second derivative of $a^2\exp(-1/(2a^2))$ is $\exp(-1/(2a^2))(2+a^
 
 For a latitude $x=ce+\sqrt{1-c^2}\,y$ with $0<c<1$ and $y$ a great circle perpendicular to $e$, arclength differentiation gives $K=c^2/(1-c^2)$ and $u=z=c$. Thus $J_e=Lc[2(1+K)F'(K)-F(K)]$ for length $L$. The bracket equals $e^{-1/K}(3K^2+6K+2)$ and is positive. This tests the sign of the perturbation using an explicit family. At $c=0$ all derivatives of the extension of $F$ vanish. The prescribed boost used to test criticality is distinct from a gradient flow of the energy.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check smooth dependence at curvature zeros and the symmetry retained after choosing the direction. The critical-point statement does not imply convergence of a negative gradient flow to great circles.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Freedman–He–Wang](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L319) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/reviews/knot-energies-review.md#en) · 26 December 2026
+
+At [127–153](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L127-L153) the power integrand needs only two derivatives for $p\ge2$. For the smooth perturbation put $K=|k|^2$. Every derivative of $K^2e^{-1/K}$ for $K>0$ is an exponential times a Laurent polynomial and tends to zero at $0$. The radial derivative of $G$ equals $(3+2/|v|^2)G$ away from zero and extends by zero. Convexity and $W''=W$ give the factor three without differentiating $|k|$ at a zero.
+
+FHW treat Euclidean curves, with a loss of four if the image passes through infinity. At [204–248](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L204-L248) the compact chord calculation has no such end. The opposite corrections in $1/A_++1/A_-$ cancel, giving $2L/\eta-4+O(\eta)$ after integration. At [252–275](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L252-L275) the perturbation uses $k\cdot e$ and $x\cdot e$. Reparametrization, orientation reversal and orthogonal transformations fixing $e$ preserve it. Sending $e$ to $-e$ negates it. The boost derivative is positive off great circles, where all perturbation jets vanish. In fact [281–285](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L281-L285) gives $E(G_{-t})<4<E(G_t)$ for $t>0$. A negative gradient trajectory from the lower value cannot end at a great circle, nor can a positive gradient trajectory from the higher value. Part (b) remains open for a different functional.
+
+**Sources**  [Freedman–He–Wang, Thm. 2.1(i)–(ii), scan p. 11](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Freedman-Mobius-energy.pdf#page=11)
 
 <a id="zh"></a>
 
@@ -90,11 +96,17 @@ Compare the cited input or precedent in [Freedman–He–Wang](https://github.co
 
 取纬圆 $x=ce+\sqrt{1-c^2}\,y$，其中 $0<c<1$，$y$ 是垂直于 $e$ 的大圆。对弧长求导得 $K=c^2/(1-c^2)$、$u=z=c$。设曲线长为 $L$，则 $J_e=Lc[2(1+K)F'(K)-F(K)]$，方括号内恰为正数 $e^{-1/K}(3K^2+6K+2)$。这个显式族检验了扰动符号。$c=0$ 时延拓后的 $F$ 各阶导数皆为零。检验临界性所用的指定共形流与能量本身的梯度流须分清。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请检查曲率零点处的光滑依赖和选定方向后保留的对称性。临界点分类不能推出负梯度流收敛到大圆。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Freedman–He–Wang](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.75/knot-energies.tex#L319)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/reviews/knot-energies-review.md#zh) · 2026 年 12 月 26 日
+
+[127–153](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L127-L153) 幂函数估计在 $p\ge2$ 时只需二阶可微。光滑扰动用 $K=|k|^2$。在 $K>0$ 处，$K^2e^{-1/K}$ 的每阶导数都是指数函数乘 Laurent 多项式，在零点极限全为零。$G$ 的径向导数在非零处为 $(3+2/|v|^2)G$，在零点延拓为零。用凸性和 $W''=W$ 得系数三，无须在零点直接微分 $|k|$。
+
+FHW 讨论欧氏曲线，像通过无穷远点时能量减四。[204–248](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L204-L248) 的紧球面弦长论证没有这一端。$1/A_++1/A_-$ 的两个修正项相消，积分为 $2L/\eta-4+O(\eta)$。[252–275](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L252-L275) 用到 $k\cdot e$ 与 $x\cdot e$。重参数化、曲线反向和固定 $e$ 的正交变换保留扰动，把 $e$ 变到 $-e$ 则改变扰动符号。沿选定共形流的导数在非大圆上为正，大圆上扰动的全部阶导数消失。进一步由 [281–285](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.75/knot-energies.tex#L281-L285) 得 $t>0$ 时 $E(G_{-t})<4<E(G_t)$。由能量单调性，低值一侧的负梯度轨迹和高值一侧的正梯度轨迹均不能收敛到大圆。另选泛函的第 (b) 问仍开放。
+
+**原文定位**  [Freedman–He–Wang, Thm. 2.1(i)–(ii), scan p. 11](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Freedman-Mobius-energy.pdf#page=11)
 
 ## Version and reproducibility · 版本与复现
 

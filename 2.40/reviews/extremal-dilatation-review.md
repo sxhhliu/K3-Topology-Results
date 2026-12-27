@@ -2,7 +2,7 @@
 
 **09 / 30 · K3 2.40 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-09)** · [PDF](../extremal-dilatation.pdf) · [LaTeX](../extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-09)** · [PDF](../extremal-dilatation.pdf) · [LaTeX](../extremal-dilatation.tex) · [HexagonMath · 2612.04739v1](https://hexagonmath.org/2612.04739v1) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -60,11 +60,19 @@ The boundary correction was checked for $0\le j\le30$. For a fixed power $r$ the
 
 Strictness needs more. In the periodic component the dual error has bounded norm for fixed $r$. A deficit of order $\sqrt N$ bounds each small-direction norm by $O(N^{1/4})$. The integrated absolute wedge is then $O(N^{3/4})$. One connected translate must carry both periods with bounded energy and vanishing wedge in the limit. The limiting forms would be real proportional, contradicting the determinant 16. Separate translates could not give this contradiction.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the lift, projection and survival of periods on the common disc at [939–971](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L939-L971). For 1.4 let $m$ be the supremum of first positive intersection times. When $m$ is finite the least intersection at time $m$ among curves first meeting then is $p_{\ast}$. After multiplication by $D^{m/2}$ the lower estimate for an earlier meeting diverges, while the extremal time gives the limit $\pi p_{\ast}$. For the two rows, $m=1$ and $p_{\ast}=6$. If $m=\infty$, the decay faster than any fixed power does not itself imply vanishing at a fixed $D$. See [729–734](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L729-L734) · [794–852](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L794-L852).
+### Follow-up on the proof and sources
 
-The positive infimum example leaves open the existence of some pinching minimizing sequence when $L=0$ is unattained. In the separate annulus argument [1066–1068](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L1066-L1068), [Matsuzaki, Theorem 4.1](https://matsuzak.w.waseda.jp/Preprint/annulusQC.pdf#page=5) applied to the second iterate with turn at least $4\pi$ and $\log R=2\pi M$ yields $K^2\ge1+1/M^2$. The sharper first-order coefficient needs the additional iteration estimate in the paper. [Journal DOI record](https://api.crossref.org/works/10.1080/17476933.2011.603417).
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/reviews/extremal-dilatation-review.md#en) · 26 December 2026
+
+At [905–971](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L905-L971) lift the isotopy from $F_0$. The circle-valued Thom potential difference has a real lift supported in one compact set throughout the isotopy. Its differential lies in the closure of compactly supported gradients. Projection preserves periods because limits of gradients have single-valued local-region potentials after subtracting means. The energy deficit $O(\sqrt N)$ bounds each minor component in norm by $O(N^{1/4})$, giving wedge integral $O(N^{3/4})$. Among bounded-energy translates choose one with wedge integral tending to zero. On the same disc both forms converge along a common subsequence. The lifted endpoints converge inside the disc, so the period matrix remains $4I$. Zero wedge forces a real constant ratio of holomorphic differentials, a contradiction.
+
+At [650–657](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L650-L657) and [727–734](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L727-L734) the bound $\pi p/(D^{n/2}+p)$ gives divergence after scaling by $D^{m/2}$ for $n<m$. The last time gives $\pi p_*$ by the cylinder construction with $h\uparrow1/p_*$. At [767–852](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L767-L852) four retained ends give at least four intersections. The two bigon colors exclude four, and removing a bigon from eight realizes six. Thus $m=1,p_*=6$. For infinite $m$ the constants depend on $n$, so this decay alone does not imply zero at fixed $D$.
+
+At [1066–1085](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L1066-L1085) the normalized second iterate has turn at least $4\pi$. With $\log R=2\pi M$, Theorem 4.1 gives $K^2\ge1+M^{-2}$. The mean displacement gap $n-1$ gives the sharper $\ell(c)\le 2\pi\sinh(n\log K/2)/(n-1)$. Take $n\to\infty$ with $n\log K\to0$. Existence of a pinching minimizing sequence for every unattained $L=0$ remains open.
+
+**Sources**  [Matsuzaki, definition of turn, p. 1, Thm. 4.1, pp. 5–6](https://matsuzak.w.waseda.jp/Preprint/annulusQC.pdf#page=5) · [Journal record, vol. 58, pp. 923–932](https://doi.org/10.1080/17476933.2011.603417)
 
 <a id="zh"></a>
 
@@ -118,11 +126,19 @@ $\displaystyle \lambda-\frac{8w^2+4w}{(2j+1)(w^2+1)}.$
 
 严格性还需要额外条件。周期分支上固定 $r$ 后，对偶误差的范数有界。能量亏损为 $O(\sqrt N)$，迫使每个小奇异方向的范数为 $O(N^{1/4})$，故楔积绝对值的积分为 $O(N^{3/4})$。必须用同一个连通区域的平移，同时保留两组周期、控制能量并使楔积在极限中消失。此时两极限形式应实比例，和周期矩阵的行列式 16 矛盾。若两排各取一个区域，便得不到这个矛盾。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请复查 [939–971](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L939-L971) 的提升、投影与两组周期在同一圆盘上的保留。定理 1.4 中，$m$ 是几何交数首次大于零的时间的上确界。若 $m$ 有限，在首次相交时间为 $m$ 的曲线中取最小交数 $p_{\ast}$。乘以 $D^{m/2}$ 后，更早相交的下界趋于无穷，而最晚相交给出极限 $\pi p_{\ast}$。两排穿孔的例子满足 $m=1$、$p_{\ast}=6$。若 $m=\infty$，快于任意固定幂的衰减本身不能推出在固定 $D$ 时下确界已为零。见 [729–734](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L729-L734) · [794–852](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L794-L852)。
+### 待核项复审与原文对照
 
-正下确界的例子仍留下一个问题，若 $L=0$ 且取不到，是否总有某列极小化序列发生夹短？另在 [1066–1068](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.40/extremal-dilatation.tex#L1066-L1068) 的环带论证中，对第二次迭代使用 [Matsuzaki 定理 4.1](https://matsuzak.w.waseda.jp/Preprint/annulusQC.pdf#page=5)，代入转角至少 $4\pi$ 和 $\log R=2\pi M$，得到 $K^2\ge1+1/M^2$。更精细的首项系数还需原稿的迭代估计。另见[期刊 DOI 登记](https://api.crossref.org/works/10.1080/17476933.2011.603417)。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/reviews/extremal-dilatation-review.md#zh) · 2026 年 12 月 26 日
+
+[905–971](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L905-L971) 从 $F_0$ 提升同痕，圆值 Thom 势之差有共同紧支撑的实提升，微分属于紧支撑梯度闭包。减去均值后，梯度极限在相对紧连通区域有单值势，故投影保周期。能量亏损 $O(\sqrt N)$ 使小方向范数为 $O(N^{1/4})$，楔积积分为 $O(N^{3/4})$。从有界能量平移中选楔积趋零者。两形式在同一圆盘取共同子列，提升端点收敛于盘内，周期矩阵仍为 $4I$。零楔积迫使全纯微分之比为实常数，矛盾。
+
+[650–657](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L650-L657)、[727–734](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L727-L734) 下界 $\pi p/(D^{n/2}+p)$ 乘 $D^{m/2}$ 后，$n<m$ 时一致发散。最晚时刻用柱高 $h\uparrow1/p_*$ 得 $\pi p_*$。[767–852](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L767-L852) 留四端得至少四交，二角形染色排除四交，八交消去一个二角形得六交，故 $m=1,p_*=6$。无限 $m$ 时常数依赖 $n$，不能据衰减断定固定 $D$ 时为零。
+
+[1066–1085](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.40/extremal-dilatation.tex#L1066-L1085) 归一化二次迭代转角至少 $4\pi$，代入 $\log R=2\pi M$ 得 $K^2\ge1+M^{-2}$。平均位移差至少 $n-1$，故 $\ell(c)\le2\pi\sinh(n\log K/2)/(n-1)$。令 $n\to\infty$ 且 $n\log K\to0$ 得首项系数 $\pi$。未解决所有 $L=0$ 不取到时是否存在夹短极小化列。
+
+**原文定位**  [Matsuzaki, definition of turn, p. 1, Thm. 4.1, pp. 5–6](https://matsuzak.w.waseda.jp/Preprint/annulusQC.pdf#page=5) · [Journal record, vol. 58, pp. 923–932](https://doi.org/10.1080/17476933.2011.603417)
 
 ## Version and reproducibility · 版本与复现
 

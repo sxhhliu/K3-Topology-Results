@@ -2,7 +2,7 @@
 
 **01 / 30 · K3 3.37 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-01)** · [PDF](../uniform-linearity.pdf) · [LaTeX](../uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-01)** · [PDF](../uniform-linearity.pdf) · [LaTeX](../uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -53,11 +53,21 @@ The geometric transition matrix need only be nonzero. Entrywise seventh powers p
 
 For $(a,b)=(2,3)$ the averaging factors $5/6$ and $7/6$ multiply to $35/36$. With $D$ edges counted with multiplicity in the relevant component, the doubled Euler circuit gives $\sqrt{35}/6\le\cos(\pi/D)$. Thus $D\ge\pi/\arcsin(1/6)\approx18.76159$, requiring at least 19 dimensions for a faithful unitary representation. The same threshold applies to the prime-characteristic minimum and the degree of a fibered cover. Over $\mathbb R$ a nontrivial unipotent can have infinite order, so the argument supplies no such lower bound for arbitrary real representations.
 
-For D the four rows applied to $(-268,136,-23,-4,1)^t$ give zero. The last two entries are $-23-12+35$ and $-8+8$. This check of the relation leaves the relative splitting argument to verify separately.
+For D the four rows applied to $(-268,136,-23,-4,1)^t$ give zero. The last two entries are $-23-12+35$ and $-8+8$. The follow-up below checks why this relation splits the extension.
 
-### What to verify next
+<a id="audit-en"></a>
 
-[Liu, Theorem 1.1](https://arxiv.org/pdf/1110.1940v2#page=1) gives the virtual Artin-group embedding for a compact aspherical nonpositively curved graph manifold. At [1368–1384](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.37/uniform-linearity.tex#L1368-L1384) this is an input to finiteness. The quantitative bound comes from the determinant equations. Check the relative cup product orientations at [444–467](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.37/uniform-linearity.tex#L444-L467), repeated-root interpolation at [639–689](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.37/uniform-linearity.tex#L639-L689) and descent to real chains. In D verify why $(C-I)^5=0$ forces a single translation value before using the dimension count.
+### Follow-up on the proof and sources
+
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/reviews/uniform-linearity-review.md#en) · 26 December 2026
+
+At [444–481](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L444-L481) the dual action gives $b'_pB_p=\beta_j(I-B_p)$, hence $\delta(\beta_j a)=\omega|_j$. Conjugation leaves $t_j=w+\beta_j a$. Adding $d(w,0)$ and evaluating on $(S,-\partial S)$ gives $-\sum t_j=-\Delta$. The boundary restriction image has sum zero. Reversing all orientations changes the sign only. GHJW's symmetric pairing applies to $V\oplus V^*$ over the reals.
+
+At [639–689](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L639-L689) write the change as $tR$ with $\deg R\le5$. Choose $P$ of degree at most three with constant $R(0)/H(0)$ and cubic coefficient equal to the fifth coefficient of $R$. Then $(R-HP)/t$ has degree at most three even if $rx_0=x_5$. At [839–885](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L839-L885) weights $\pm7$ give at least one nonzero entry off the peripheral case. The image and its annihilator are real, so a zero pairing would remain zero upon complexification.
+
+At [1061–1152](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L1061-L1152) the cusp splitting preserves the fifth difference relation on the extension. The last column is $(430,-260,35,8)^t$ and the null vector gives $\pi(e)=-96$. Thus $-e/96$ splits every parabolic extension in characteristic zero. After killing the column the additive coordinate takes values $a/2,a'/3$, forcing $r=h-a/2-a'/3$ before dimension counting. At [1368–1384](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L1368-L1384) compactness, asphericity and the nonpositively curved graph metric give Liu's virtual embedding. The quantitative obstruction has a separate determinant argument.
+
+**Sources**  [GHJW, §3 (3.6), §8](https://arxiv.org/pdf/dg-ga/9510006#page=10) · [Liu, Thm. 1.1](https://arxiv.org/pdf/1110.1940v2#page=1)
 
 <a id="zh"></a>
 
@@ -104,11 +114,21 @@ For D the four rows applied to $(-268,136,-23,-4,1)^t$ give zero. The last two e
 
 取 $(a,b)=(2,3)$，两侧平均因子为 $5/6$、$7/6$，乘积为 $35/36$。设有关连通分支按重数计有 $D$ 条边。每条边正反各走一次的欧拉回路给出 $\sqrt{35}/6\le\cos(\pi/D)$，故 $D\ge\pi/\arcsin(1/6)\approx18.76159$。忠实幺正表示至少需要 19 维。相同门槛还约束素特征下的最小维数和纤维化覆盖的次数。实数域上非平凡幺幂元可有无限阶，因此这一步不能给任意忠实实表示同样的下界。
 
-定理 D 的四行矩阵乘以 $(-268,136,-23,-4,1)^t$ 给出零向量。末两行为 $-23-12+35$ 和 $-8+8$。这项复算只核对了线性关系，相对分裂论证仍须单独检查。
+定理 D 的四行矩阵乘以 $(-268,136,-23,-4,1)^t$ 给出零向量。末两行为 $-23-12+35$ 和 $-8+8$。这项复算核对线性关系，下面的复审再说明它为何给出分裂。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-[Liu 定理 1.1](https://arxiv.org/pdf/1110.1940v2#page=1) 对紧致、非正曲率且万有覆盖可缩的图流形给出虚嵌入直角 Artin 群的结论。原稿 [1368–1384](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.37/uniform-linearity.tex#L1368-L1384) 用它说明有限性，定量下界则来自行列式方程。建议首先检查 [444–467](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.37/uniform-linearity.tex#L444-L467) 相对杯积的定向，再检查 [639–689](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/3.37/uniform-linearity.tex#L639-L689) 的重根插值以及复链基如何降到实数域。定理 D 中，先弄清 $(C-I)^5=0$ 为何锁死平移量，再使用维数估计。
+### 待核项复审与原文对照
+
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/reviews/uniform-linearity-review.md#zh) · 2026 年 12 月 26 日
+
+[444–481](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L444-L481) 对偶作用给出 $b'_pB_p=\beta_j(I-B_p)$，故 $\delta(\beta_j a)=\omega|_j$。共轭后右上角为 $t_j=w+\beta_j a$。加上 $d(w,0)$ 后在 $(S,-\partial S)$ 上取值得 $-\sum t_j=-\Delta$。限制像恰为边界和为零的超平面，全部反向只改变总符号。实系数下对 $V\oplus V^*$ 用 GHJW 的对称配对。
+
+[639–689](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L639-L689) 把变化写成 $tR$，其中 $\deg R\le5$。令至多三次的 $P$ 的常数为 $R(0)/H(0)$，三次项系数取 $R$ 的五次项系数。则 $(R-HP)/t$ 至多三次，即使 $rx_0=x_5$ 也成立。[839–885](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L839-L885) 权 $\pm7$ 在非周边情形留下至少一个非零元。像和零化子有实定义，实配对若为零，复化也为零。
+
+[1061–1152](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L1061-L1152) 尖点分裂使扩张仍满足五阶差分。末列为 $(430,-260,35,8)^t$，核向量给出 $\pi(e)=-96$。故 $-e/96$ 给出全局分裂。消去列后，加性坐标在两生成元取 $a/2,a'/3$，先迫出 $r=h-a/2-a'/3$ 再用维数界。[1368–1384](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.37/uniform-linearity.tex#L1368-L1384) 紧致、万有覆盖可缩及非正曲率图流形条件给出 Liu 的虚嵌入。定量障碍另由行列式证明。
+
+**原文定位**  [GHJW, §3 (3.6), §8](https://arxiv.org/pdf/dg-ga/9510006#page=10) · [Liu, Thm. 1.1](https://arxiv.org/pdf/1110.1940v2#page=1)
 
 ## Version and reproducibility · 版本与复现
 

@@ -2,7 +2,7 @@
 
 **12 / 30 · K3 3.62 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-12)** · [PDF](../seifert-degree-bounds.pdf) · [LaTeX](../seifert-degree-bounds.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-12)** · [PDF](../seifert-degree-bounds.pdf) · [LaTeX](../seifert-degree-bounds.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -45,11 +45,19 @@ For $w<0$ the negative contribution is bounded by $1+\kappa(\lvert w\rvert-1)/m$
 
 An independent two-state calculation used the floor formula for $d(t)$ before simplifying it. Start at $(x,y)=(0,0)$. At each step $d$ replace the pair simultaneously by $(\min(x,y)+d^-,\min(x+u,y)+d^+)$ and take the smaller final entry. For all twelve pairs $1\le D\le4$, $1\le c\le3$, with $p=D+1,M=2c$, the source through $u=Dc$ and the $D$ residue subsequences through $u=c$ agreed with the formulas. At $D=c=2$ the source gave $94,176,246,304$. Each subsequence gave $88,152$. Their sums recover the second and fourth entries. This tests the finite rows, conditional on the graded-root interpretation.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the realization by free cyclic fibre quotients and strictness below $Dc$. The target kernel must have positive dimension in the ratio. Inequalities of cumulative ranks need not survive taking successive differences.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Némethi](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L437) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/reviews/seifert-degree-bounds-review.md#en) · 26 December 2026
+
+At [99–120](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L99-L120) the normalized negative Euler number gives a negative definite star, hence an almost rational graph. Némethi's reduced condition is $d_b(-i)\le0$ for $i>0$ and $b_0\ge0$. His increment for $HF^+(-X)$ is the displayed floor formula. Proposition 3.5.2 assigns a finite block its merger height minus its birth height. The comparison of different manifolds requires the paper's further argument.
+
+At [341–347](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L341-L347) zero residues maximize each fixed-time drop. Any positive-to-negative pair forces a negative entry of the zero row. No positive entry lies strictly between time zero and its first negative time, since translation would give an earlier negative. This produces a lifetime one, including a tie. With $K_c(Z)>0$ the excess is at least $Dc-u$ for $u<Dc$. Cumulative inequalities cannot be differenced termwise.
+
+At [349–394](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L349-L394) all three multiplicities are coprime to $D$, so the fibre action is free. The first $Dv$ semigroup elements are multiples of $p$ and give each residue $v$ times. Successive blocks contribute $D(F-2p(u-1))$ to the $u$th difference. Direct binary minimization for $(D,p,M,c)=(3,4,2,1)$ gave $K_3(Y)=K_1(Z)=567=3\cdot189$, then $K_9(Y)=1095>1089=3\cdot363=K_3(Z)$ outside the range. At [397–405](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L397-L405) the ratio tends to $u/(Dc)$ below threshold. Above it the only possible drop occurs at $s$, a multiple of $D$, giving one surviving pair. The general map factorization was not re-audited here.
+
+**Sources**  [Némethi, Prop. 3.5.2, p. 1002, Thm. 8.3, p. 1019](https://arxiv.org/pdf/math/0310083#page=12) · [Némethi, Props. 11.5–11.6, Cor. 11.7, pp. 1033–1035](https://arxiv.org/pdf/math/0310083#page=43) · [Némethi, §§11.12–11.13, pp. 1037–1038](https://arxiv.org/pdf/math/0310083#page=47)
 
 <a id="zh"></a>
 
@@ -88,11 +96,19 @@ Compare the cited input or precedent in [Némethi](https://github.com/sxhhliu/K3
 
 直接使用化简前的取整公式生成 $d(t)$。从 $(x,y)=(0,0)$ 开始，每遇到一步 $d$，同步更新为 $(\min(x,y)+d^-,\min(x+u,y)+d^+)$，末端取较小值。令 $1\le D\le4$、$1\le c\le3$、$p=D+1,M=2c$。十二组中，源行算到 $u=Dc$，按模 $D$ 拆出的各行算到 $u=c$，均与公式一致。$D=c=2$ 时源行为 $94,176,246,304$，两个子行各为 $88,152$，相加恰为源行第二、四项。这只检验有限行的计算，仍依赖分次根的解释。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请检查自由循环纤维商给出的逼近例和低于 $Dc$ 时的不取等性。比值要求目标核维数为正。累计秩的不等式未必能逐项差分。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Némethi](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/seifert-degree-bounds.tex#L437)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/reviews/seifert-degree-bounds-review.md#zh) · 2026 年 12 月 26 日
+
+[99–120](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L99-L120) 规范化后负 Euler 数给出负定星形图，满足几乎有理条件。Némethi 的代表约束是 $i>0$ 时 $d_b(-i)\le0$ 且 $b_0\ge0$。其 $HF^+(-X)$ 增量正是文中取整式。命题3.5.2给出有限块长度为合并高度减出生高度。流形间比较仍需本文后续推导。
+
+[341–347](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L341-L347) 固定间隔的降幅在全零余数时最大。正负对迫使零行出现负项，零时刻与首个负项之间若有正项，平移即产生更早的负项。因此至少有一个长度一的块，等高时也成立。假设 $K_c(Z)>0$，则 $u<Dc$ 时交叉相乘的余量至少 $Dc-u$。累计不等式不能逐项差分。
+
+[349–394](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L349-L394) 三个重数均与 $D$ 互素，纤维作用自由。半群前 $Dv$ 项为 $p$ 的倍数，每个余数恰出现 $v$ 次。第 $u$ 次差分为 $D(F-2p(u-1))$。独立二元优化复算 $(D,p,M,c)=(3,4,2,1)$ 得 $K_3(Y)=K_1(Z)=567=3\cdot189$，越界后 $K_9(Y)=1095>1089=3\cdot363=K_3(Z)$。[397–405](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/seifert-degree-bounds.tex#L397-L405) 阈值以下比值趋于 $u/(Dc)$，以上例子的唯一降幅间隔为 $D$ 的倍数 $s$，商中保留唯一一对。本次未重审一般映射分解。
+
+**原文定位**  [Némethi, Prop. 3.5.2, p. 1002, Thm. 8.3, p. 1019](https://arxiv.org/pdf/math/0310083#page=12) · [Némethi, Props. 11.5–11.6, Cor. 11.7, pp. 1033–1035](https://arxiv.org/pdf/math/0310083#page=43) · [Némethi, §§11.12–11.13, pp. 1037–1038](https://arxiv.org/pdf/math/0310083#page=47)
 
 ## Version and reproducibility · 版本与复现
 

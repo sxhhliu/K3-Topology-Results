@@ -2,7 +2,7 @@
 
 **24 / 30 · K3 2.21 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-24)** · [PDF](../boundary-multitwists.pdf) · [LaTeX](../boundary-multitwists.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-24)** · [PDF](../boundary-multitwists.pdf) · [LaTeX](../boundary-multitwists.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -45,11 +45,21 @@ For $3\le g\le17$ each genus has $2g+6$ admissible boundary counts. Their sum is
 
 For $(g,b)=(17,57)$ consider the one-point blowup of the plane. The class $11F-8E=3F+8(F-E)$ is the restriction of $\mathcal O(3,8)$ under the graph embedding of the blowdown and the pencil of lines. Its square is $121-64=57$, and its canonical pairing is $-33+8=-25$. Adjunction gives $1+(57-25)/2=17$. The length is $4(17-1)+57+4=125$. If all vanishing cycles separated, the blown-up fibration with section would retain the fibre's first homology, contradicting $b_1=0$. Connectedness of the nodal stratum is needed to pass from one to all. This verifies the example without settling the exclusions.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Reconstruct the exceptional pencils, including the last pair $(17,57)$, and the uniform argument above the cutoff. Enumeration checks arithmetic feasibility alone. The range $b\le2g-2$ is outside this result.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Akhmedov–Monden](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L968) with its use in the paper. Full comparison with Akhmedov–Monden (2024) remains open.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/reviews/boundary-multitwists-review.md#en) · 26 December 2026
+
+**Source limit.** Only the abstract of Akhmedov–Monden (2024) was available for the comparison.
+
+**Uniform comparison.** At [217–290](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L217-L290) any disk after capping would first force the planar sides to partition the labels. Retaining two marked centers from one part then leaves a nontrivial twist. Relative minimality gives maximality in Li–Zhang. Positive area and genus, positivity on exceptional classes and $g>h$ allow Lemma 3.15. If $p>0$ the positive component has negative definite orthogonal complement, hence is the whole adjoint surface. Its genus $p+2-g$ is at least $h$. At [349–367](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L349-L367) improvement forces $j=0,1$ and $p\le8,16$ respectively. At or above genus eighteen the sole borderline case requires square $61$ in the plane. At [404–479](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L404-L479) both quartic discriminants recompute to $257$. For $c=g-2h+1\ge2$ the four reducible fibers give $4c$ nodes. Simple branch values give another $2(2h+2c-2)$, with $2c-2>0$ residual branch points at each tangency. Taking $h=H$ gives the required upper bound.
+
+**Independent count.** At [529–608](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L529-L608) the independent search enumerated sorted signed plane tuples subject to the two moments and sorted ruled tuples with $1\le m_i<a$, testing $a\sum m_i-\sum m_i^2=w$ and divisibility by $2a$ for even $a$. Including the quadric gives 71 strict improvements in 390 pairs. Recomputing genus, square and Euler contribution for each of the 36 right endpoints at [105–122](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L105-L122) gives 29 plane, 10 quadric, 26 elliptic and 6 genus-two-base pairs after capping. At [509–516](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L509-L516) the plane square $57$ is impossible. On its one-point blowup $11F-8E=3F+8(F-E)$ is very ample, with square $57$ and canonical pairing $-25$. This gives genus 17 and length 125. The two zero-square adjoints give 128 and 140.
+
+**Existence.** At [673–716](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L673-L716) every plane entry satisfies $d>\sum m_i$. For odd $q\ge3$ Homma's condition becomes $(q-a)/2\ge(3-a)/2$. At [718–833](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L718-L833) the product with $4a$ base points gives $2a$ by a free involution, or twelve before quotient for $a=3$. The free Klein action gives $(4+8k)/4=2k+1$ points. Only $t=p(0)$ cancels both coordinate factors once, leaving degree $2k-1>0$. Reducedness permits local perturbation downstairs. A trivial vanishing cycle would force the ruling degree to divide one. At [835–876](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L835-L876) the degree-five product handles $q=10$. For $9,11$ the bad locus over the exceptional section has codimension at least two by the three conditions along a curve and at least two at finitely many points. The argument requires $b>2g-2$. Akhmedov–Monden's abstract confirms a relation between ruling genus, blowups and fiber genus. The full paper was unavailable for comparison of its precise inequalities or any further overlap.
+
+**Sources**  [Li–Zhang, Def. 3.7, Lemmas 3.9 and 3.15, Cor. 3.16](https://arxiv.org/pdf/0904.4294#page=16) · [Li–Liu v3, Lemma 3.5(2)](https://arxiv.org/pdf/math/0012048v3#page=14) · [Homma, Thm. 3.4, p. 24](https://teapot.lib.ocha.ac.jp/record/34791/file_preview/KJ00004830508.pdf#page=8) · [Baykur–Monden–Van Horn-Morris, proof of Thm. 6](https://msp.org/agt/2017/17-3/agt-v17-n3-p06-p.pdf#page=9) · [Akhmedov–Monden, 2024, abstract](https://www.jstage.jst.go.jp/article/jmath/76/2/76_337/_article/-char/en)
 
 <a id="zh"></a>
 
@@ -88,11 +98,21 @@ Compare the cited input or precedent in [Akhmedov–Monden](https://github.com/s
 
 对 $(g,b)=(17,57)$，取平面的一点吹起。吹下与过该点的直线铅笔给出图嵌入，$11F-8E=3F+8(F-E)$ 是 $\mathcal O(3,8)$ 的限制。自交 $121-64=57$，典范配对 $-33+8=-25$，伴随公式给亏格 $1+(57-25)/2=17$。长度为 $4(17-1)+57+4=125$。若消失圈全部分离，吹起后有截面的纤维化会保留纤维的一阶同调，与 $b_1=0$ 矛盾。从一个分离圈推到全部需要节点层连通。这核对了构造，其他长度的排除仍须另证。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请重建例外铅笔，特别是末项 $(17,57)$，并核对超过阈值后的统一论证。枚举只核验算术可行性，本结果未覆盖 $b\le2g-2$。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Akhmedov–Monden](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.21/boundary-multitwists.tex#L968)，核查已有结论的范围与本稿中的用法。与 Akhmedov–Monden（2024）的全文比对尚待完成。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/reviews/boundary-multitwists-review.md#zh) · 2026 年 12 月 26 日
+
+**原文缺口**　Akhmedov–Monden（2024）只取得摘要，精确不等式待核。
+
+**统一比较。** [217–290](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L217-L290) 若封帽后有曲线围盘，先保留单个边界可知各平面侧把标号分块。再保留同一块内两个标记点，只剩非平凡扭转，矛盾。相对极小性给出 Li–Zhang 所需极大性。面积与属为正、与所有例外类的交数为正及 $g>h$ 允许应用引理 3.15。若 $p>0$，正平方分量的正交补负定，故伴随曲面连通，其属 $p+2-g$ 至少是 $h$。[349–367](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L349-L367) 严格改进只可能有 $j=0,1$，相应 $p$ 至多为 8、16。属至少十八时唯一边界情形要求平面中平方数为 61。[404–479](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L404-L479) 两个四次式的判别式复算均为 257。令 $c=g-2h+1\ge2$，四个可约纤维共给 $4c$ 个节点，单分支值再给 $2(2h+2c-2)$ 个，切触时仍有 $2c-2>0$ 个分支点。取 $h=H$ 即达上界。
+
+**独立计数。** [529–608](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L529-L608) 对平面情形按大小枚举满足两矩条件的带符号元组。直纹情形枚举 $1\le m_i<a$ 的有序元组，核验 $a\sum m_i-\sum m_i^2=w$，偶数 $a$ 时再验 $2a$ 整除条件。加上二次曲面后，390 对中有 71 对严格改进。逐行复算 [105–122](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L105-L122) 的 36 个右端点的属、自交数和欧拉示性数贡献，封帽后平面、二次曲面、椭圆底及属二底各覆盖 29、10、26、6 对。[509–516](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L509-L516) 平面上不可能有平方 57。吹起一点后 $11F-8E=3F+8(F-E)$ 很充沛，平方 57，典范配对 $-25$，给出属 17 和长度 125。两种零平方伴随类给出 128、140。
+
+**几何实现。** [673–716](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L673-L716) 全部平面条目均满足 $d>\sum m_i$。奇数 $q\ge3$ 时 Homma 的条件化为 $(q-a)/2\ge(3-a)/2$。[718–833](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L718-L833) 乘积上 $4a$ 个基点经自由对合得 $2a$ 个，$a=3$ 时直接取乘积得十二个。自由 Klein 四元群作用给出 $(4+8k)/4=2k+1$ 个基点。仅 $t=p(0)$ 时两个坐标因子各约去一次，剩余次数 $2k-1>0$。所有成员均约化，故可在商上局部扰动。平凡消失圈会迫使直纹次数整除一。[835–876](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.21/boundary-multitwists.tex#L835-L876) 当 $q=10$ 用五次线丛的乘积。$q=9,11$ 时，沿特殊截面的一般点有三个条件，有限个特殊点至少有两个条件，故坏集余维至少二。结论限于 $b>2g-2$。Akhmedov–Monden 摘要确认研究底属、吹起数和纤维属的关系，未取得全文以核实精确不等式或排除进一步重合。
+
+**原文定位**  [Li–Zhang, Def. 3.7, Lemmas 3.9 and 3.15, Cor. 3.16](https://arxiv.org/pdf/0904.4294#page=16) · [Li–Liu v3, Lemma 3.5(2)](https://arxiv.org/pdf/math/0012048v3#page=14) · [Homma, Thm. 3.4, p. 24](https://teapot.lib.ocha.ac.jp/record/34791/file_preview/KJ00004830508.pdf#page=8) · [Baykur–Monden–Van Horn-Morris, proof of Thm. 6](https://msp.org/agt/2017/17-3/agt-v17-n3-p06-p.pdf#page=9) · [Akhmedov–Monden, 2024, abstract](https://www.jstage.jst.go.jp/article/jmath/76/2/76_337/_article/-char/en)
 
 ## Version and reproducibility · 版本与复现
 

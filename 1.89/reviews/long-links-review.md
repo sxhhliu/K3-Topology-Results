@@ -2,7 +2,7 @@
 
 **08 / 30 · K3 1.89 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-08)** · [PDF](../long-links.pdf) · [LaTeX](../long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-08)** · [PDF](../long-links.pdf) · [LaTeX](../long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -54,9 +54,21 @@ With $m\ge2$ the auxiliary manifold has one boundary of genus $m-1$ and the spec
 
 The construction of $\Phi$ holds the other strands fixed, so $p_i\Phi$ is constant. Therefore deletion $p_i$ is nullhomotopic. For its strict fiber $F$ in the chosen component, path lifting gives transitivity on $\pi_0F$. The stabilizer is the trivial image of $(p_i)_*$. Since the base is aspherical, each component of $F$ maps by a homotopy equivalence to the total component. The entire fiber need not be connected.
 
-### What to verify next
+<a id="audit-en"></a>
 
-[Hatcher–McCullough, Main Theorem](https://arxiv.org/pdf/math/9712260#page=2) requires a nonempty fixed union including every compressible boundary component. Check this both for the full marking and at the root, where incompressibility of the other tori matters. The delicate independent steps are annular twists at [452–525](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.89/long-links.tex#L452-L525) and minimality of the retained tori at [803–821](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.89/long-links.tex#L803-L821). In particular, justify why a torus homotopic into the enlarged boundary would be parallel to it.
+### Follow-up on the proof and sources
+
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/reviews/long-links-review.md#en) · 26 December 2026
+
+**Source note.** Waldhausen’s Lemma 5.3 supplies the boundary-parallelism step.
+
+At [347–364](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L347-L364) the connected exterior lies on one side of each interior sphere, leaving a ball inside the manifold on the other side. Fixing the whole nonempty boundary includes every compressible component. At [585–612](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L585-L612) the root remains irreducible after cutting along incompressible tori. Every boundary torus other than the fixed surface $S$ is incompressible, so the Main Theorem gives $\pi_1\mathrm{Diff}(W\ \mathrm{rel}\ S)=0$. The separate assertion about components uses the restriction to the whole closed surface of genus at least two.
+
+At [452–538](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L452-L538) two Seifert faces would glue fiberwise even for a self-gluing, since every relative annular twist has a fiber-preserving representative. Minimality therefore supplies a simple or interval-bundle side. Its old face is fixed and has no Euler-zero component. Proposition 3.2 or Lemma 2.1 supplies an isotopy whose restriction kills the annular twist relative to both circles. Relative uniqueness and Lemma 1.3(i) allow the torus marking to be forgotten. The identity component of the relative annulus group is contractible.
+
+At [803–821](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L803-L821) insert Waldhausen's Lemma 5.3. The enlarged piece is irreducible and both $F_j$ and a target boundary torus $G$ are incompressible. In the lemma take $H=F_j$ with the identity as initial covering and the proposed homotopy into $G$. The resulting parallel closed subsurface of $G$ equals $G$. The product cannot face $S_n$ or end at a torus essential in $Q_j$. The whole nontrivial knot exterior is also not a torus product. This fills the omitted implication. The argument concerns 1.89(a) only.
+
+**Sources**  [Hatcher–McCullough, Main Theorem, Lemmas 1.3 and 2.1, Prop. 3.2, §§3–4, pp. 92, 97, 99, 102, 104, 106–107](https://arxiv.org/pdf/math/9712260#page=2) · [Waldhausen, Lemma 5.3, p. 73](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/haken.pdf#page=19)
 
 <a id="zh"></a>
 
@@ -104,9 +116,21 @@ K3 1.89(a) 讨论固定盒子外保持标准、有标号且参数化的光滑长
 
 同伦等价 $\Phi$ 所表示的运动保持其余各股不动，故 $p_i\Phi$ 为常值，遗忘映射 $p_i$ 零伦。在选定分支内取严格纤维 $F$，道路提升给出在 $\pi_0F$ 上的传递作用，稳定子是 $(p_i)_*$ 的平凡像。底空间的高阶同伦群消失，因而 $F$ 的每个道路分支嵌入总分支都是同伦等价。整个纤维仍可能不连通。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-[Hatcher–McCullough 主定理](https://arxiv.org/pdf/math/9712260#page=2) 要求固定的边界分支并集非空，且包括全部可压边界分支。在固定全边界和只固定根块上的 $S$ 时须分别核对，后一处用到其他环面的不可压性。另请优先复查 [452–525](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.89/long-links.tex#L452-L525) 的环带扭数和 [803–821](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/1.89/long-links.tex#L803-L821) 保留环面系统的极小性，尤其要说明为何环面若同伦入扩大块的边界便会与该边界平行。
+### 待核项复审与原文对照
+
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/reviews/long-links-review.md#zh) · 2026 年 12 月 26 日
+
+**引文说明**　边界平行步骤可补引 Waldhausen 引理 5.3。
+
+[347–364](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L347-L364) 外部连通，内嵌球面的另一侧在流形内围球，故不可约。固定非空全边界包含所有可压分量。[585–612](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L585-L612) 沿不可压环面切开保留不可约性，根块除固定面 $S$ 外的边界环面皆不可压，主定理给 $\pi_1\mathrm{Diff}(W\ \mathrm{rel}\ S)=0$。分支群消失另用属至少二的整个闭面限制。
+
+[452–538](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L452-L538) 相对环带扭转均有保纤维代表，两个 Seifert 面即使自粘也能合并。极小性保证一侧为简单块或区间丛。固定旧面无欧拉数零的分量，命题3.2或引理2.1给出的同痕限制到环带，逐点固定两端并消去扭数。相对唯一性与引理1.3(i)允许忘掉环面标记，相对环带群恒等分支可缩。
+
+[803–821](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.89/long-links.tex#L803-L821) 应补引 Waldhausen 引理5.3。扩大块不可约，$F_j$ 与目标边界环面 $G$ 皆不可压。取 $H=F_j$，初始覆盖为恒等，以所设同伦移入 $G$。所得平行闭子面只能是整个 $G$。乘积侧不能朝向 $S_n$，也不能止于 $Q_j$ 内的本质环面，整个非平凡结外部亦非环面乘积。此处推论可补齐，仅涉及1.89(a)。
+
+**原文定位**  [Hatcher–McCullough, Main Theorem, Lemmas 1.3 and 2.1, Prop. 3.2, §§3–4, pp. 92, 97, 99, 102, 104, 106–107](https://arxiv.org/pdf/math/9712260#page=2) · [Waldhausen, Lemma 5.3, p. 73](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/haken.pdf#page=19)
 
 ## Version and reproducibility · 版本与复现
 

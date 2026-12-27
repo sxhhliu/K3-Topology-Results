@@ -2,7 +2,7 @@
 
 **30 / 30 · K3 2.13 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-30)** · [PDF](../disk-surgery.pdf) · [LaTeX](../disk-surgery.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-30)** · [PDF](../disk-surgery.pdf) · [LaTeX](../disk-surgery.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -47,13 +47,23 @@ For a tree exchange $T'=T-e+f$, contract the two components of $T-e$ first. In t
 
 ### Check against the original source
 
-[Bene, Sections 2.1–2.2](https://arxiv.org/pdf/0802.2747#page=5) describes the vertices of the dual complex as marked trivalent bordered fatgraphs and its edges as Whitehead moves. Connectivity follows from its homotopy equivalence with Teichmüller space. Passing from these marked moves to surgeries on the closed surface still needs the disk and tree arguments here.
+[Bene, Sections 2.1–2.2](https://arxiv.org/pdf/0802.2747#page=5) describes the vertices of the dual complex as marked trivalent bordered fatgraphs and its edges as Whitehead moves. Connectivity follows from its homotopy equivalence with Teichmüller space. The follow-up examines how the disk and tree arguments turn marked moves into surgeries on the closed surface.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check that the disk isotopy preserves the marking, and that the change of spanning tree lifts to the stated sequence of surgeries. A combinatorial pairing check does not prove the marked statement or classify all nonzero classes.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Salter–Sane](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.13/disk-surgery.tex#L888) with its use in the paper. Two early papers could not be checked in full in the prior literature review.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/reviews/disk-surgery-review.md#en) · 26 December 2026
+
+**Source limit.** The earlier proofs from 1996 and 1997 were not available in full.
+
+**Fixed surface.** At [488–543](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L488-L543) the backs of the white corner lie in distinct black disks. Switching pairs $k_0$ with $h_1$. After reducing the resulting monogon the new corner pairs join the ends of the two lists in the order $(U,W)$. If one list is empty, the last end of the other list joins its first. Both cannot be empty since $r+t=4g$. Thickening the two stars joined by the edge gives a disk with fixed, distinct ports even when two arms meet outside. The two reduced arc systems have the same noncrossing matching and no interior circle. Match an outermost pair by an isotopy fixing the boundary, then repeat in the remaining disk. Extension by the identity preserves the marking.
+
+**From trees to surgeries.** At [558–629](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L558-L629) use Bene's marked complex with the same puncturing disk, basepoint and tail endpoint throughout. For a Whitehead move lift a spanning tree of the common contraction to either side and add the collapsed edge. It reconnects the split vertex, giving a connected subgraph with one fewer edge than vertices. The two trees contract to the same marked bouquet. For an exchange $T'=T-e+f$, contracting $T-e$ leaves two vertices joined by both $e$ and $f$. At [644–657](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L644-L657) reverse the surgery for $e$ and perform the one for $f$. Both steps have three faces and $2g+1$ vertices. At [356–385](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L356-L385) passage through a bigon sends the port list to the cyclic shift $(1,2,3,0)$ after reduction. This joins different curl placements without deleting a curl along the actual path.
+
+**Scope of the sources.** At [681–709](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L681-L709) a right-angled polygon gives geodesics without repeated edges. Alternating endpoints of lifts force the intersections, giving minimal position. Salter–Sane's rectangles include ordered disjoint intervals on one edge. Their Theorems A and 5.2 require $g\ge3$, despite the broader wording of Corollary B in the author version. The torus uses a separate winding-two argument at [726–758](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L726-L758). Genus-two nonzero classes remain open here. At [157–167](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L157-L167) dual walk parity is intersection with the total mod-two class. Nakamoto's survey states the 1996 results up to homeomorphism and the 1997 results up to isotopy for sufficiently large simple quadrangulations. At $F=2,3$ the dual has $2(2g+F-2)>\binom{F}{2}$ edges. Those hypotheses fail. The early proofs were unavailable in full. The survey and publisher records support only this comparison.
+
+**Sources**  [Bene v1, §§2.1–2.2, pp. 4–5](https://arxiv.org/pdf/0802.2747v1#page=4) · [Salter–Sane, author version, Thm. A, Fig. 2, Rem. 2.5, Lemma 3.5 and Thm. 5.2, pp. 2, 4–5, 7, 10](https://nsalter.science.nd.edu/research/unicellular.pdf#page=2) · [Nakamoto, p. 78, Thms. 3.1, 5.1, 6.1, 6.8, pp. 82, 90–93](https://doi.org/10.4036/iis.2001.77) · [1997, cycle parity, abstract](https://doi.org/10.1006/jctb.1997.1730) · [1997, bipartite case, abstract](https://doi.org/10.1006/jctb.1997.1759)
 
 <a id="zh"></a>
 
@@ -94,13 +104,23 @@ Compare the cited input or precedent in [Salter–Sane](https://github.com/sxhhl
 
 ### 对照文献原文
 
-[Bene 第 2.1–2.2 节](https://arxiv.org/pdf/0802.2747#page=5)将对偶复形的顶点描述为带标记的三价有边界胖图，边对应 Whitehead 移动。它与 Teichmüller 空间同伦等价，因而连通。从这些带标记的移动过渡到闭曲面上的手术，仍需本稿的盘及生成树论证。
+[Bene 第 2.1–2.2 节](https://arxiv.org/pdf/0802.2747#page=5)将对偶复形的顶点描述为带标记的三价有边界胖图，边对应 Whitehead 移动。它与 Teichmüller 空间同伦等价，因而连通。下文复审检查盘与生成树论证如何把带标记的移动变成闭曲面上的手术。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请确认盘内同痕保留标记，且换生成树可以提升为所述手术序列。组合配对检查既不能证明带标记的结论，也不能分类全部非零类。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Salter–Sane](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.13/disk-surgery.tex#L888)，核查已有结论的范围与本稿中的用法。前期文献查核尚未读全两篇早期论文。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/reviews/disk-surgery-review.md#zh) · 2026 年 12 月 26 日
+
+**原文缺口**　1996 年前史及两篇 1997 年论文的完整原证待核。
+
+**固定曲面。** [488–543](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L488-L543) 白角的两个背面属于不同黑盘，交换后 $k_0$ 与 $h_1$ 配对。为辨认结果而约去单边形后，新角按 $(U,W)$ 的次序衔接两列端点。一列为空时另一列首尾相接。因 $r+t=4g$，两列不能同时为空。两颗星与连接边加厚成盘，纵使两条臂在盘外相接，边界端口仍分别固定。盘内两套弧没有闭分量，且具有相同的无交叉配对。先逐点固定边界对齐最外层弧，再在余盘中重复。向盘外作恒等延拓，因而保留标记。
+
+**换树如何提升为手术。** [558–629](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L558-L629) 在 Bene 的带标记复形中始终共用挖去的盘、基点和尾端点。一次 Whitehead 变换两侧各自提升共同收缩图的生成树，再加回被收缩边。该边接通分裂的顶点，所得子图连通且边数比顶点数少一。两树收缩后得到同一带标记的花束图。对交换 $T'=T-e+f$，先收缩 $T-e$，则 $e,f$ 都连接余下两个顶点。[644–657](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L644-L657) 反向走对应 $e$ 的手术，再正向走对应 $f$ 的手术，两步均保留三面和 $2g+1$ 个顶点。[356–385](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L356-L385) 经二边形移卷后，约去单边形所见端口次序为循环移位 $(1,2,3,0)$。由此可接合不同加卷位置，实际路径中无需删卷。
+
+**原文范围。** [681–709](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L681-L709) 直角多边形给出不重复用边的测地线，提升的理想端点交错迫使相交，故已达最小位置。Salter–Sane 的矩形允许同一边上按指定次序取不交区间。作者版推论 B 写得较宽，但定理 A 和 5.2 都要求 $g\ge3$。环面在 [726–758](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L726-L758) 单独用绕数二证明。属二非零类在本稿仍未解决。[157–167](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.13/disk-surgery.tex#L157-L167) 对偶闭路长度的奇偶性等于它与模二总类的交数。Nakamoto 综述中，1996 年结果允许同胚，1997 年结果保留同痕，都要求顶点充分多且四边剖分为简单图。$F=2,3$ 时对偶边数 $2(2g+F-2)>\binom{F}{2}$，不满足假设。未能取得早期原篇的完整证明，此处只按作者综述和刊方记录比较范围。
+
+**原文定位**  [Bene v1, §§2.1–2.2, pp. 4–5](https://arxiv.org/pdf/0802.2747v1#page=4) · [Salter–Sane, author version, Thm. A, Fig. 2, Rem. 2.5, Lemma 3.5 and Thm. 5.2, pp. 2, 4–5, 7, 10](https://nsalter.science.nd.edu/research/unicellular.pdf#page=2) · [Nakamoto, p. 78, Thms. 3.1, 5.1, 6.1, 6.8, pp. 82, 90–93](https://doi.org/10.4036/iis.2001.77) · [1997, cycle parity, abstract](https://doi.org/10.1006/jctb.1997.1730) · [1997, bipartite case, abstract](https://doi.org/10.1006/jctb.1997.1759)
 
 ## Version and reproducibility · 版本与复现
 

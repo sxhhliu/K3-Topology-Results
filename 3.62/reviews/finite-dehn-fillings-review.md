@@ -2,7 +2,7 @@
 
 **11 / 30 · K3 3.62 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-11)** · [PDF](../finite-dehn-fillings.pdf) · [LaTeX](../finite-dehn-fillings.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-11)** · [PDF](../finite-dehn-fillings.pdf) · [LaTeX](../finite-dehn-fillings.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -44,13 +44,23 @@ For adjacent integral affine pieces meeting at a reduced fraction $q/p$, the cro
 
 **Source lines** [181–204](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/finite-dehn-fillings.tex#L181-L204)
 
-Work over $\mathbb F_2[t,t^{-1}]$ and multiply the free chain complex by $a=t^n-1$. In total homology each free generator contributes $n$ through the cokernel alone. A torsion block with invariant factor $P$ contributes $\deg\gcd(P,a)$ in the kernel and again in the cokernel. For $P=(t+1)^3$ the two contributions together are $4,2,6$ at $n=2,3,4$. This checks the factor two even for repeated roots. Applying the result to fillings still requires the correct cyclic coefficient system in the triangle.
+Work over $\mathbb F_2[t,t^{-1}]$ and multiply the free chain complex by $a=t^n-1$. In total homology each free generator contributes $n$ through the cokernel alone. A torsion block with invariant factor $P$ contributes $\deg\gcd(P,a)$ in the kernel and again in the cokernel. For $P=(t+1)^3$ the two contributions together are $4,2,6$ at $n=2,3,4$. This checks the factor two even for repeated roots. The follow-up identifies the required cyclic coefficient system in the triangle.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Audit the exact triangle with cyclic coefficients and the generic local system at the rational longitude. Ordinary longitude rank cannot replace the twisted block data. Absolute gradings are not recovered.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Nahm](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/finite-dehn-fillings.tex#L346) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/reviews/finite-dehn-fillings-review.md#en) · 26 December 2026
+
+**Source note.** The two surgery formulations at line 155 should be distinguished.
+
+At [154–166](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L154-L166) take Nahm's meridian $v$, framing $-x$ and $(p,q)=(n,1)$, interchanging the outer slopes if needed. The surgeries are $M(x),M(nv-x)$ and the third term uses the core class on $M(v)$. Nahm allows a knot in any closed oriented target. Clarify the antecedent of “that formulation” in line 155. The framed-link presentation belongs to Manolescu–Ozsváth and is unnecessary for applying Nahm. Their p. 129 gives the exponent $n_w-n_z$. When $H^1=0$ the twist is trivial even for a torsion core. The snake lemma at [131–151](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L131-L151) avoids exactness assumptions on tensor reduction.
+
+At [181–203](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L181-L203) mixed signs on a generator of the periodic domains bound its coefficient for fixed ends and $n_w<c$. Each Laurent torsion factor $P$ contributes $\deg\gcd(P,t^n-1)$ twice, from kernel and cokernel. This counts repeated factors. The ordinary specialization can exceed the generic dimension.
+
+At [207–220](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L207-L220) the nontorsion case is bounded by twice the ordinary plus dimension. In a torsion structure the fully twisted infinity action is trivial, while the core sends a generator to $t^d$ with $d\ne0$. Inverting $t^d-1$ kills infinity homology. Bounded truncations exclude a free completed summand, giving $R_c=2\sum_i\min(c,\ell_i)$. No absolute grading or independent verification of the analytic triangle proof is supplied.
+
+**Sources**  [Nahm, Thm. 1.1(1), p. 3, §3.4 (3.6), p. 17](https://arxiv.org/pdf/2601.06654v1#page=3) · [Manolescu–Ozsváth, §11.3, Props. 11.5–11.6, pp. 128–131](https://arxiv.org/pdf/1011.1317#page=129) · [Ozsváth–Szabó, Thms. 5.2, 10.12, pp. 25, 78](https://arxiv.org/pdf/math/0105202#page=78) · [Ozsváth–Szabó, Remark 4.11, Lemma 5.4, pp. 38, 45](https://arxiv.org/pdf/math/0101206#page=38)
 
 <a id="zh"></a>
 
@@ -88,13 +98,23 @@ Compare the cited input or precedent in [Nahm](https://github.com/sxhhliu/K3-Top
 
 **源码行号** [181–204](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/finite-dehn-fillings.tex#L181-L204)
 
-在 $\mathbb F_2[t,t^{-1}]$ 上用 $a=t^n-1$ 乘自由链复形。对总同调，自由生成元只在余核中贡献 $n$，不变因子为 $P$ 的挠块在核和余核中各贡献 $\deg\gcd(P,a)$。取 $P=(t+1)^3$，当 $n=2,3,4$ 时总贡献分别为 $4,2,6$。这检验了重根情形下的因子二。用于填充时，还须核准手术三角形的循环系数系统。
+在 $\mathbb F_2[t,t^{-1}]$ 上用 $a=t^n-1$ 乘自由链复形。对总同调，自由生成元只在余核中贡献 $n$，不变因子为 $P$ 的挠块在核和余核中各贡献 $\deg\gcd(P,a)$。取 $P=(t+1)^3$，当 $n=2,3,4$ 时总贡献分别为 $4,2,6$。这检验了重根情形下的因子二。应用于填充所需的循环系数系统见下文复审。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请核对循环系数正合三角和有理经度处的一般局部系统。普通经度秩不能代替扭系数块数据，重建也不包含绝对分次。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Nahm](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/3.62/finite-dehn-fillings.tex#L346)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/reviews/finite-dehn-fillings-review.md#zh) · 2026 年 12 月 26 日
+
+**引文说明**　建议区分第 155 行两种手术表述的出处。
+
+[154–166](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L154-L166) 在 Nahm 定理中取子午线 $v$、标架 $-x$、$(p,q)=(n,1)$，必要时交换外侧斜率。两手术为 $M(x),M(nv-x)$，第三项按 $M(v)$ 的芯结类扭曲。Nahm 允许任意闭定向目标。第 155 行的指代宜修明。Nahm 不需要链环呈示，整同调球内的带标架链环表述属于 Manolescu–Ozsváth，后者第129页给出指数 $n_w-n_z$。当 $H^1=0$ 时芯结有挠也不妨碍扭曲平凡。[131–151](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L131-L151) 用蛇引理，无须假设张量约化保持正合。
+
+[181–203](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L181-L203) 周期域生成元有正负两种系数，固定端点且 $n_w<c$ 即限制其倍数。每个 Laurent 挠因子 $P$ 的核与余核各贡献 $\deg\gcd(P,t^n-1)$，重根按重数计算。普通特化维数可以严格增大。
+
+[207–220](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/3.62/finite-dehn-fillings.tex#L207-L220) 非挠结构由普通加型维数的两倍控制。挠结构的全扭无穷型群环作用平凡，芯结却把生成元送到 $t^d$，$d\ne0$。逆转 $t^d-1$ 即消去无穷型同调。截断维数有界排除完备同调的自由项，得 $R_c=2\sum_i\min(c,\ell_i)$。未恢复绝对分次，未独立重证手术三角的分析部分。
+
+**原文定位**  [Nahm, Thm. 1.1(1), p. 3, §3.4 (3.6), p. 17](https://arxiv.org/pdf/2601.06654v1#page=3) · [Manolescu–Ozsváth, §11.3, Props. 11.5–11.6, pp. 128–131](https://arxiv.org/pdf/1011.1317#page=129) · [Ozsváth–Szabó, Thms. 5.2, 10.12, pp. 25, 78](https://arxiv.org/pdf/math/0105202#page=78) · [Ozsváth–Szabó, Remark 4.11, Lemma 5.4, pp. 38, 45](https://arxiv.org/pdf/math/0101206#page=38)
 
 ## Version and reproducibility · 版本与复现
 

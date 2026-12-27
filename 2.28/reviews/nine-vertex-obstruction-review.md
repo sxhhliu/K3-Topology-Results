@@ -2,7 +2,7 @@
 
 **06 / 30 · K3 2.28 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-06)** · [PDF](../nine-vertex-obstruction.pdf) · [LaTeX](../nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-06)** · [PDF](../nine-vertex-obstruction.pdf) · [LaTeX](../nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -62,9 +62,19 @@ Fix the first induced dominating path $0,1,2$ in $H$. Sort the remaining vertice
 
 Start with the red step $01\to12$. From its last edge, take a blue step to an induced disjoint partner. Test for return to $01$, otherwise follow a red step through a dominating induced path and repeat, marking visited last edges. The 36 encodings have respectively $21,20,19,18$ edges in $H$ with counts $8,12,12,4$. Minimizing the adjacency code over all orders within equal degree classes leaves one type in each group. Their complements match the four constructions. These are counts of rooted encodings. Vertices with the same neighbor set on the fixed path may still be permuted.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the simultaneous choice of pants curves at [192–216](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.28/nine-vertex-obstruction.tex#L192-L216) and the mixed complementary regions at [250–274](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.28/nine-vertex-obstruction.tex#L250-L274). The enumeration tests the graph criterion only. It cannot exclude a smaller counterexample to K3 2.28 by another argument. The finite-group realization and low-complexity surface cases remain important external checks.
+### Follow-up on the proof and sources
+
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/reviews/nine-vertex-obstruction-review.md#en) · 26 December 2026
+
+At [192–216](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L192-L216) choose once per distinct active domain. An entering essential arc thickened with its incident boundary gives an essential projection unless peripheral or in pants. Positive translation length lets one power move every cuff distance at least two from the finite set of projections. At complexity one avoid the finite slope list directly. Overlapping active domains of commuting elements coincide. An undetected moved curve must be a cuff in a maximal such domain, so no reduction curve enters it. Its essential boundary supplies a common fixed curve.
+
+At [250–274](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L250-L274) absence of a mixed piece would propagate a single color across each component of $B$, contradicting connectedness and both colors occurring. When one cut leaves only small pieces the other first arc makes no disk, gaining at most two units, later arcs at most three each. Otherwise the connected incidence graph has at least two nonsmall vertices. Edges exceed small vertices by at least one. Rooting a spanning tree at a nonsmall vertex assigns distinct disk faces to the disk vertices by their parent edges. This also controls the extra disk weight.
+
+At [305–323](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L305-L323) separate disks and annuli, kill permutations on small spheres with the sixth power, and use the commutative centralizer of a nonscalar torus matrix after powering. At [353–382](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L353-L382) a finite-index subgroup acts trivially on the domain. Its finite image on the punctured negative Euler characteristic surface admits Nielsen realization. Below area ratio $3/10$ the exceptional cone pairs are $(2,3),(2,4)$. In the cyclic cases the cusp has full order six or four, giving a once-punctured torus where $-I$ fixes unoriented slopes. The nine-vertex minimum remains specific to the graph criterion.
+
+**Sources**  [Masur–Minsky I, Prop. 3.6 preprint, 4.6 in print](https://arxiv.org/pdf/math/9804098v2#page=14) · [Bonatti–Paris, Prop. 2.1](https://arxiv.org/pdf/math/0607278v1#page=6) · [Kerckhoff, §IV, Thm. 5](https://doi.org/10.2307/2007076) · [Hensel–Osajda–Przytycki, Thm. 1.3(A), §4.2](https://msp.org/gt/2014/18-4/gt-v18-n4-p05-p.pdf#page=17)
 
 <a id="zh"></a>
 
@@ -120,9 +130,19 @@ Check the simultaneous choice of pants curves at [192–216](https://github.com/
 
 从红步 $01\to12$ 出发。由末边走蓝步，找到与之诱导两条不交边的搭档。检查是否回到 $01$，否则经支配诱导路径走红步，重复并标记已访问的末边。36 个编码按 $H$ 边数 $21,20,19,18$ 分组，计数为 $8,12,12,4$。各组固定度数顺序、遍历同度顶点排列取最小邻接编码，都只剩一个同构型。取补图后与论文四种构造相符。表中统计的是固定起始路径的编码，不能当成所有标号图数。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-建议复查 [192–216](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.28/nine-vertex-obstruction.tex#L192-L216) 中裤曲线如何同时选择，以及 [250–274](https://github.com/sxhhliu/K3-Topology-Results/blob/22c26b59e80a523c1d779a54f11fe19fc164c2e0/2.28/nine-vertex-obstruction.tex#L250-L274) 中两种颜色同时出现的补区域。枚举只检验图论判据，不能排除别的方法找到更小的 K3 2.28 反例。有限群作用的几何实现和低复杂度曲面例外仍值得逐条核对。
+### 待核项复审与原文对照
+
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/reviews/nine-vertex-obstruction-review.md#zh) · 2026 年 12 月 26 日
+
+[192–216](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L192-L216) 同一活跃域只选一次。进入的本质弧与所接边界加厚后取本质投影，边界平行和裤面例外已排除。由正平移长度，取同一个大幂使所有裤曲线距有限个投影至少二。复杂度一直接避开有限斜率。交换者相交的活跃域重合。若漏检一条被移动的曲线，它必是极大活跃域内的裤曲线，故没有约化曲线进入该域，其本质边界给出公共固定曲线。
+
+[250–274](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L250-L274) 若无混色块，颜色沿 $B$ 各分量两侧传递，与连通且两色均出现矛盾。一种切割全为小块时，另一色首弧不能产生盘，权重至多增加二，此后每弧至多增加三。否则连通关联图至少有两个非小顶点，边数比小顶点数至少多一。以非小点为根取生成树，各盘顶点的父边对应不同盘面，额外盘权重也受控。
+
+[305–323](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L305-L323) 单列盘和环带，小穿孔球取六次幂，环面取幂后用非标量矩阵的交换中心化子。[353–382](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.28/nine-vertex-obstruction.tex#L353-L382) 有限指数子群在域上平凡，故作用像有限，可在带尖点、负欧拉示性的曲面上用 Nielsen 实现。面积比低于 $3/10$ 时例外锥阶对仅 $(2,3),(2,4)$。循环情形尖点元满阶六或四，得到一次穿孔环面，$-I$ 固定无向斜率。九点最小性仍只限该图判据。
+
+**原文定位**  [Masur–Minsky I, Prop. 3.6 preprint, 4.6 in print](https://arxiv.org/pdf/math/9804098v2#page=14) · [Bonatti–Paris, Prop. 2.1](https://arxiv.org/pdf/math/0607278v1#page=6) · [Kerckhoff, §IV, Thm. 5](https://doi.org/10.2307/2007076) · [Hensel–Osajda–Przytycki, Thm. 1.3(A), §4.2](https://msp.org/gt/2014/18-4/gt-v18-n4-p05-p.pdf#page=17)
 
 ## Version and reproducibility · 版本与复现
 

@@ -2,7 +2,7 @@
 
 **15 / 30 · K3 1.54 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-15)** · [PDF](../ribbon-intervals.pdf) · [LaTeX](../ribbon-intervals.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-15)** · [PDF](../ribbon-intervals.pdf) · [LaTeX](../ribbon-intervals.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -50,11 +50,21 @@ An annulus induces opposite boundary orientations, so the two twist exponents ca
 
 [McCullough, Theorem 2](https://arxiv.org/pdf/math/0604358#page=2) gives a boundary isotopy to a product of twists on disks and annuli with boundary circles in the indicated classes. Combining parallel curves and deleting inessential curves first matters. The argument only needs the boundary isotopy, followed by the label calculation.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the annular twist signs in the compression argument and verify that the recursive description excludes extra vertices between the two endpoints. The separate common-predecessor theorem uses a different poset.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Miyazaki](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L560) with its use in the paper. The full text of Miyazaki (1994) was unavailable for the earlier comparison.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/reviews/ribbon-intervals-review.md#en) · 26 December 2026
+
+**Source limit.** Miyazaki (1994) is documented through later work. Wider overlap remains open.
+
+At [126–179](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L126-L179) Agol–Ren's relative compression fixes the vertical annulus. The lower page has reversed orientation and unchanged meridian time. The regular orbit evaluates to $wpq$ on both boundary tori. Longitudinal velocities $1/(wpq)$ and $1/(wq)$ contribute with opposite collar signs. The replacement $q\mapsto-q$ accounts for the reverse mirror once. At [192–206](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L192-L206) combine parallel twists and discard inessential curves before applying McCullough. In annulus coordinates $(\theta,r,t)$ a twist adds $t$ to $\theta$. The faces $r=0,1$ have opposite boundary orientations. Their exponents cancel at the same unoriented label because the core loops are freely homotopic up to inversion. Replacing $Z$ by $-Z$ introduces no further sign.
+
+At [216–275](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L216-L275) squaring the projection operators excludes equal nonzero bivectors on disjoint copies. Maximal rank and the quotient splitting force the complementary bivector in a matching copy to vanish. The local contribution $-1/q$ or $-1/q+1/(pab)$ is nonzero since $p\nmid q$. Equal contributions under a single root cannot cancel. The two return actions force both divisibilities of the windings, hence equal windings and opposite $q$. At [285–311](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L285-L311) injectivity on the sum of marked spaces excludes a wholly marked part. Removing matched exits and scaling by $p$ restores the induction data. Freezing cross-deletions permits separate reductions to $D,-D$. At [114](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L114) Miyazaki provides historical context. Hom–Park confirm the iterated torus knot case and cite Theorem 5.5 for minimal summands. Agol–Ren, p. 4, explicitly relate Theorem 1.13 to parts of Miyazaki 5.3 and 5.5. Their criterion groups prime fibre summands under homotopy ribbon concordance and allows additional reversed mirror pairs. The recursive winding test and the two possible matchings in this manuscript need separate justification. The 1994 full text remained unavailable, so broader overlap is unresolved.
+
+At [342–365](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L342-L365) only label zero survives on both sides and its index set lies in a facet, giving the face poset including the empty face. At [397–459](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L397-L459) private windings force both full branches on any reduction to $x$. To retain $b$ the marked $V$ must survive. A common marked $V$ has only one nonempty $W$, forcing $v$ trivial in the second description and then $u$ trivial in the first. The remaining coordinate lies in $H$. At [463–484](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L463-L484) both $U$ factors survive because no summand can split. Following successive bijections from $(A,B)$ lifts the entire chain to one of two products. Equal orderings meet only at the deleted top. Opposite orderings leave $H$ with its minimum removed. Truncating a private coordinate by $\min(j,1)$ contracts the attaching complex. The union of the two contractible pieces thus realizes the suspension.
+
+**Sources**  [Agol–Ren, Thms. 1.4, 1.7 and 1.13, pp. 1–5](https://arxiv.org/pdf/2603.10884v1#page=2) · [McCullough, Thm. 2, p. 1332 and Lemma 1.2, pp. 1333–1334](https://arxiv.org/pdf/math/0604358v2#page=2) · [Hom–Park, introduction and use of Miyazaki Thm. 5.5, pp. 1, 7](https://arxiv.org/pdf/2507.20455v1#page=7) · [Miyazaki, 1994, pp. 1–44, bibliographic record only](https://doi.org/10.1090/S0002-9947-1994-1176509-4)
 
 <a id="zh"></a>
 
@@ -98,11 +108,34 @@ Compare the cited input or precedent in [Miyazaki](https://github.com/sxhhliu/K3
 
 [McCullough 定理 2](https://arxiv.org/pdf/math/0604358#page=2)给出的边界同痕将边界作用化为盘和环带上的扭转之积，其边界圈属于指定同痕类。须先合并平行曲线并去除非本质曲线。此处只需边界同痕，再接上标号计算。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请复查压缩论证的环带扭转符号，确认递归描述排除了两端之间额外的顶点。共同前驱定理涉及另一个偏序。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Miyazaki](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-intervals.tex#L560)，核查已有结论的范围与本稿中的用法。前期比对未取得 Miyazaki（1994）全文。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/reviews/ribbon-intervals-review.md#zh) · 2026 年 12 月 26 日
+
+**原文缺口**　Miyazaki（1994）仅追到后文所引范围，完整覆盖关系待核。
+
+[126–179](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L126-L179) Agol–Ren 的相对压缩固定竖直环带。下端页面反向，子午线时间不变。正则轨道在两个边界环面上的取值均为 $wpq$。经向速度 $1/(wpq)$ 与 $1/(wq)$ 在领圈两侧贡献相反符号。反向镜像已由 $q\mapsto-q$ 计入一次。[192–206](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L192-L206) 先合并平行扭转并删去非本质曲线，再用 McCullough。环带坐标 $(\theta,r,t)$ 中一次扭转将 $\theta$ 加上 $t$。两面 $r=0,1$ 的诱导边界取向相反，核心环至多相差取逆而自由同伦，故扭转指数在同一无向标签内抵消。将 $Z$ 换成 $-Z$ 不再变号。
+
+[216–275](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L216-L275) 投影算子的平方排除了不交副本具有相同非零双向量。最大秩及商空间分裂迫使匹配副本中的余项双向量为零。因 $p\nmid q$，局部贡献 $-1/q$ 或 $-1/q+1/(pab)$ 非零。同一根下的相等贡献无法抵消。两个首次返回作用迫出绕数互相整除，故绕数相等且 $q$ 相反。[285–311](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L285-L311) 全部标记空间之和上的单射性排除全标记部分。删去匹配出口并乘以 $p$ 恢复归纳数据。冻结跨组删除可分别化到 $D,-D$。[114](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L114) Miyazaki 用作历史背景。Hom–Park 确认迭代环面结情形，另以其定理 5.5 处理极小因子。Agol–Ren 第 4 页还明确说明定理 1.13 与 Miyazaki 定理 5.3、5.5 的部分关系。其判据在同伦带状协和下对素纤维因子分组，允许添加反向镜像对。本稿的绕数递归和两种匹配需另证。1994 年全文仍未取得，更广的重合范围待核。
+
+[342–365](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L342-L365) 两边只共同保留标签零，指标集须包含于某个极大面，故共同前驱给出含空面的面偏序。[397–459](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L397-L459) 私有绕数迫使任何到达 $x$ 的约化完整保留两支。到达 $b$ 必须保留带标记的 $V$。共同的带标记 $V$ 只能有一个非空 $W$，故第二种表示中 $v$ 平凡，继而第一种中 $u$ 平凡。余下坐标属于 $H$。[463–484](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-intervals.tex#L463-L484) 单个因子不能分裂，故两个 $U$ 因子始终保留。从 $(A,B)$ 顺次追踪双射使整条链提升至两个乘积之一。同序只交于删去的顶点，反序留下删去最小元的 $H$。用 $\min(j,1)$ 截断一个私有坐标使粘接所需的链接可缩。两个可缩子复形的并因而实现悬挂。
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:581-589|note=[K3 2.48 study scope]
+MEMORY.md:1243-1251|note=[K3 2.11 study scope]
+MEMORY.md:397-405|note=[K3 1.54 study scope]
+</citation_entries>
+<rollout_ids>
+01a26049-e507-7f22-89c4-184f6e2e4caf
+01a246c7-db0f-7db1-9d05-ef4352868bbc
+01a288e2-abb1-79b3-a166-6eb2294741c6
+</rollout_ids>
+</oai-mem-citation>
+
+**原文定位**  [Agol–Ren, Thms. 1.4, 1.7 and 1.13, pp. 1–5](https://arxiv.org/pdf/2603.10884v1#page=2) · [McCullough, Thm. 2, p. 1332 and Lemma 1.2, pp. 1333–1334](https://arxiv.org/pdf/math/0604358v2#page=2) · [Hom–Park, introduction and use of Miyazaki Thm. 5.5, pp. 1, 7](https://arxiv.org/pdf/2507.20455v1#page=7) · [Miyazaki, 1994, pp. 1–44, bibliographic record only](https://doi.org/10.1090/S0002-9947-1994-1176509-4)
 
 ## Version and reproducibility · 版本与复现
 

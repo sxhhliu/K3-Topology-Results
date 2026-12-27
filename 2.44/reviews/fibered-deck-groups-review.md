@@ -2,7 +2,7 @@
 
 **25 / 30 · K3 2.44 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-25)** · [PDF](../fibered-deck-groups.pdf) · [LaTeX](../fibered-deck-groups.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-25)** · [PDF](../fibered-deck-groups.pdf) · [LaTeX](../fibered-deck-groups.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -45,11 +45,19 @@ The kernel $J$ in the auxiliary free group contains $t^d\ne1$ even when the gene
 
 The auxiliary quotient has to be chosen before the infinite group $Q$. Write $j=ad+b$ with $0\le b<d$. Then $t^jx_it^{-j}$ is conjugate to $t^bx_it^{-b}$ by $t^{ad}$, including for negative $j$. Killing $t^d$ and the residue classes used by the chosen handle kills both handle words. Since $d>\lvert J\rvert+r$, enough other loops remain for rank $r$. Surjectivity on the fibre passes to the preimage of the finite-index subgroup. Thus the same handle lifts homeomorphically for every subsequent quotient. The initial finite-cover existence is a separate input.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Verify the common quotient before choosing the target and trace the reserved handle through all deck translates. The finite cover is the base for the later infinite regular covers.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Agol](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/fibered-deck-groups.tex#L152) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/reviews/fibered-deck-groups-review.md#en) · 26 December 2026
+
+At [52–66](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/fibered-deck-groups.tex#L52-L66) Agol gives virtual fibering and largeness for closed hyperbolic three-manifolds. Apply largeness on the fibered finite cover. In the next finite-index subgroup divide the restricted time class by its divisibility to keep the fiber connected. Its image $D$ in $F_2$ is normal and finitely generated. If trivial, the surjection to $F_2$ would factor through a cyclic group. A nonempty finite core invariant under deck translations forces $D$ to have finite index. Passing to the preimage of $D$ now gives surjectivity on the fiber. Multiplication by a fiber element puts a time generator in the kernel.
+
+At [68–83](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/fibered-deck-groups.tex#L68-L83) primitivity on the fiber gives a nonseparating dual curve. A one-holed torus in its complement exists even in genus two. In the cyclic graph of degree $d>|J|+r$ the rank is $1+d(s-1)$. At least $r$ vertices avoid the residues of the finite set $J$. For $j=ad+b$ the loop at $j$ is conjugate to the loop at $b$ by $(t^d)^a$. Killing $t^d$ and all loops at the reserved residues kills both handle words, including negative indices. The cited surface normal form also applies because an epimorphism onto a free group has rank at most the genus, by isotropy on first cohomology. The graph proof fixes the cover and map independently of $q$.
+
+At [85–97](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/fibered-deck-groups.tex#L85-L97) the intermediate image of the total kernel contains $t^d$ and has infinite index. It is infinitely generated even for $r=1$ or injective $q$. Fiber surjectivity gives connectedness. Every component above the reserved torus has degree one, so different deck translates are disjoint. An orbit is a $D$-net for some $D$. A ray point farther than $D+\operatorname{diam}P_0+1$ from a compact set reaches a translate inside the same complementary component, and the entire translate stays there. This proves genus accumulation at every end. Regularity is asserted over $N$ and its fiber.
+
+**Sources**  [Agol, Thm. 9.2, pp. 1046, 1065](https://ems.press/content/serial-article-files/26202?nt=1#page=21) · [Marzantowicz–Michalak, Thm. 3.1(1), p. 9](https://arxiv.org/pdf/2002.02388#page=9)
 
 <a id="zh"></a>
 
@@ -88,11 +96,19 @@ Compare the cited input or precedent in [Agol](https://github.com/sxhhliu/K3-Top
 
 必须在选取无限群 $Q$ 之前固定辅助商。写 $j=ad+b$、$0\le b<d$，则 $t^jx_it^{-j}$ 是 $t^bx_it^{-b}$ 经 $t^{ad}$ 的共轭，负指标亦然。杀掉 $t^d$ 与所选柄用到的剩余类即杀掉两条柄词。因 $d>\lvert J\rvert+r$，仍有足够的环给出秩 $r$。限制到有限指数子群的原像时，纤维上的满射性保留。于是后续每个商中同一个柄都可同胚提升。初始有限覆盖的存在另有依赖。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请在选目标群之前核实共同商，并追踪保留柄在各甲板平移下的像。这里的有限覆盖是后续无限正则覆盖的底空间。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Agol](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/2.44/fibered-deck-groups.tex#L152)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/reviews/fibered-deck-groups-review.md#zh) · 2026 年 12 月 26 日
+
+[52–66](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/fibered-deck-groups.tex#L52-L66) Agol 的定理给出闭双曲三流形的虚纤维化与大群性质。对已纤维化的有限覆盖再用大群性质，在新有限指数子群中将时间类除以其整除度，保证纤维连通。纤维群在 $F_2$ 中的像 $D$ 正规且有限生成。若它平凡，则满射经过循环群分解，矛盾。非空有限核心受甲板群保持，故 $D$ 指数有限。取 $D$ 的原像使纤维群已满射，再乘纤维元素使时间生成元落在核中。
+
+[68–83](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/fibered-deck-groups.tex#L68-L83) 纤维上本原类的对偶可取非分离曲线，即使属二，其补中也可选单孔环面。取 $d>|J|+r$，循环图的秩为 $1+d(s-1)$，至少有 $r$ 个顶点避开有限集 $J$ 的余数。写 $j=ad+b$，则指标 $j$ 的环由指标 $b$ 的环经 $(t^d)^a$ 共轭得到。杀去 $t^d$ 和所有保留余数处的环就杀去两个把手词，负下标也成立。由一阶上同调的各向同性，自由商秩至多为属，亦符合所引曲面标准形。图论证明已在给定 $q$ 之前固定覆盖和映射。
+
+[85–97](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/2.44/fibered-deck-groups.tex#L85-L97) 总空间核在中间自由群的像包含 $t^d$ 且指数无穷，即使 $r=1$ 或 $q$ 单射也无限生成。纤维群满射保证原像连通。保留环面上方每个分支的覆盖次数均为一，故不同甲板平移互不相交。取轨道的覆盖半径 $D$，在射线上选离紧集超过 $D+\operatorname{diam}P_0+1$ 的点，在同一补分支内即可到达某个平移，整个平移也留在其中。故每个端都积聚把手。正规覆盖的底为 $N$ 及其纤维。
+
+**原文定位**  [Agol, Thm. 9.2, pp. 1046, 1065](https://ems.press/content/serial-article-files/26202?nt=1#page=21) · [Marzantowicz–Michalak, Thm. 3.1(1), p. 9](https://arxiv.org/pdf/2002.02388#page=9)
 
 ## Version and reproducibility · 版本与复现
 

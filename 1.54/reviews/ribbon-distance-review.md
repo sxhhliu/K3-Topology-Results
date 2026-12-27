@@ -2,7 +2,7 @@
 
 **18 / 30 · K3 1.54 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-18)** · [PDF](../ribbon-distance.pdf) · [LaTeX](../ribbon-distance.tex) · [中文审查](#zh) · [English review](#en)
+**[All papers · 总览](../../README.md#paper-18)** · [PDF](../ribbon-distance.pdf) · [LaTeX](../ribbon-distance.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -46,11 +46,21 @@ Tensoring two elementary pairs of lengths $n\le\ell$ gives two bars of length $n
 
 At $p=2$ the range $1\le i\le p-2$ is empty. After the unit pairs are removed, $A_4,\gamma$ start two length-two pairs and $E_1^1,E_1^3$ start two length-one pairs, accounting for $3p-2=4$ pairs. At the two levels the long generators have degrees $-2,-1,2,3$. The dual degrees $2-e$ sort to $-1,0,3,4$, agreeing with the shift by one. Separately, each addition of $B_{p,1}$ stays in the upper set and multiplies $N_{p-1}$ by nine. This gives distinct subballs at every scale if the path obstruction applies in the full class.
 
-### What to verify next
+<a id="audit-en"></a>
 
-Check the mirror grading conventions, the small cable calculation at $p=2$, and the extension from finite patterns to every nonempty upper set. A finite antichain realization alone does not imply homogeneity.
+### Follow-up on the proof and sources
 
-Compare the cited input or precedent in [Ozsváth–Szabó](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L980) with its use in the paper.
+[**Earlier checklist**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/reviews/ribbon-distance-review.md#en) · 26 December 2026
+
+**Source note.** The opening display of Ozsváth–Szabó v4, Theorem 7.1, repeats the first input. The component formula resolves it.
+
+At [340–369](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L340-L369) the opening displays of Ozsváth–Szabó 7.1 in v4 repeat the first input in the second tensor factor. The subsequent summand formula and proof specify the two different knots. Proposition 3.7 states a hat duality. Its reversed diagram with fixed basepoints transposes disk counts and preserves their multiplicities, giving the needed duality on the free associated graded complex. For $\partial x=U^ny$ with degrees $e-n,e$, the dual differential runs from degree $-e$ to a generator of degree $n-e$. Reversing knot and Seifert surface together introduces no additional Alexander shift by Proposition 3.9 and p. 62.
+
+At [478–538](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L478-L538) Petkova's grading correction vanishes for $n=\tau=0$. For $p=2$ one square has twelve generators. In the order $A_1,\ldots,A_4,E_1^1,\ldots,E_1^4,G_1^1,\ldots,G_1^4$ the first column is $G_1^4+UE_1^2+U^2A_2$. Its second differential vanishes in characteristic two. Independent Smith reduction over $\mathbb F_2[U]$ gives nonzero entries $1,1,U,U,U^2,U^2$. The long terminal degrees are $-2t,1-2t$ for $t=\pm1$. The positive list is $-2,-1,2,3$ and the dual list $-1,0,3,4$.
+
+At [757–790](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L757-L790) the two alternating run lists each contain one copy of each length from one to $p$ for $k=1$. Hence $N_{p-1}(B_{p,1})=3^2$. At [864–909](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L864-L909) an upper set contains a common upper bound of each pair, so intrinsic distances are finite. From every center successive additions remain in the set, and the factors $9^a$ distinguish the terms even for unrestricted paths. Every radius $p$ ball therefore has countably infinitely many children in either metric. Labeling the basepoint branch by zero realizes all finite-support sequences. A finite partial isometry extends by matching children inside one ball and fixing its exterior. This proves equal isometry types without pointwise equality of the two distances.
+
+**Sources**  [Ozsváth–Szabó v4, Props. 3.7, 3.9, pp. 18–20, p. 62](https://arxiv.org/pdf/math/0209056v4#page=18) · [Thm. 7.1 and proof, pp. 43–44](https://arxiv.org/pdf/math/0209056v4#page=43) · [Petkova, §5, pp. 396–397, 403](https://ems.press/content/serial-article-files/36782#page=20) · [Juhász–Miller–Zemke, Prop. 4.1, proof of Lemma 5.1, §§4–6](https://arxiv.org/pdf/1904.02735#page=10)
 
 <a id="zh"></a>
 
@@ -90,11 +100,21 @@ Compare the cited input or precedent in [Ozsváth–Szabó](https://github.com/s
 
 取 $p=2$ 时 $1\le i\le p-2$ 为空。消去单位对后，$A_4,\gamma$ 给两对长度二的链，$E_1^1,E_1^3$ 给两对长度一的链，共 $3p-2=4$ 对。两层中长链生成元的次数为 $-2,-1,2,3$，对偶取 $2-e$ 后按序为 $-1,0,3,4$，与整体平移一格一致。另在上集中每次添加 $B_{p,1}$ 仍留在上集且使 $N_{p-1}$ 乘九。只要路径障碍对整个类有效，这就给出每个尺度上互异的子球。
 
-### 请优先复查
+<a id="audit-zh"></a>
 
-请核对镜像分次约定、$p=2$ 的小参数计算和从有限模式推广到每个非空上集的步骤。仅有有限反链实现尚不能推出齐性。
+### 待核项复审与原文对照
 
-请对照文中引用的 [Ozsváth–Szabó](https://github.com/sxhhliu/K3-Topology-Results/blob/f4b9b9adf1691ac2ae187c5da923470a0bc5339b/1.54/ribbon-distance.tex#L980)，核查已有结论的范围与本稿中的用法。
+[**原待核清单**](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/reviews/ribbon-distance-review.md#zh) · 2026 年 12 月 26 日
+
+**引文说明**　Ozsváth–Szabó 第四版定理 7.1 开头重复第一输入，按分量公式辨明。
+
+[340–369](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L340-L369) Ozsváth–Szabó 第四版定理 7.1 开头几个公式的第二个张量因子重复写了第一个输入。紧随的分量公式和证明明确使用两个不同的结。命题 3.7 陈述帽型对偶，证明中固定基点、反转图面使盘计数转置，基点重数保持，故可在所需的伴随分次自由复形上逐项对偶。若 $\partial x=U^ny$，两生成元次数为 $e-n,e$，则对偶微分从次数 $-e$ 指向次数 $n-e$ 的生成元。由命题 3.9 和第 62 页，同时反转结与 Seifert 面不再产生 Alexander 位移。
+
+[478–538](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L478-L538) 当 $n=\tau=0$，Petkova 的绝对分次修正为零。$p=2$ 时每个方块有十二个生成元，依次为 $A_1,\ldots,A_4,E_1^1,\ldots,E_1^4,G_1^1,\ldots,G_1^4$，微分首列为 $G_1^4+UE_1^2+U^2A_2$，再次微分在特征二为零。独立在 $\mathbb F_2[U]$ 上求 Smith 标准形，非零项为 $1,1,U,U,U^2,U^2$。两长对的终点次数为 $-2t,1-2t$，代入 $t=\pm1$ 得正侧 $-2,-1,2,3$，对偶侧 $-1,0,3,4$。
+
+[757–790](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L757-L790) 当 $k=1$，交替的两列游程长度均从一到 $p$ 各一次，故 $N_{p-1}(B_{p,1})=3^2$。[864–909](https://github.com/sxhhliu/K3-Topology-Results/blob/1f9fb7dec1a1368c8e5cc8239e125a6655f6481a/1.54/ribbon-distance.tex#L864-L909) 上集中任意两点有共同上界，内在距离有限。从任一中心逐次加和都留在上集内，因子 $9^a$ 连允许任意路径时也能区分各项。两种度量下每个半径 $p$ 球都有可数无穷多个子球。基点分支标零可实现每个有限支撑序列。对有限部分等距映射，在一个大球内逐层延拓子球配对，球外取恒等即可。两种度量的等距类型相同，未主张逐对距离相等。
+
+**原文定位**  [Ozsváth–Szabó v4, Props. 3.7, 3.9, pp. 18–20, p. 62](https://arxiv.org/pdf/math/0209056v4#page=18) · [Thm. 7.1 and proof, pp. 43–44](https://arxiv.org/pdf/math/0209056v4#page=43) · [Petkova, §5, pp. 396–397, 403](https://ems.press/content/serial-article-files/36782#page=20) · [Juhász–Miller–Zemke, Prop. 4.1, proof of Lemma 5.1, §§4–6](https://arxiv.org/pdf/1904.02735#page=10)
 
 ## Version and reproducibility · 版本与复现
 
