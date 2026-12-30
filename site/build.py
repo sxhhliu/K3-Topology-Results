@@ -286,7 +286,7 @@ def landing(lang):
 </section>
 <section id="papers" aria-labelledby="catalogue">
 <div class="title-line"><h2 id="catalogue">{paper_title}</h2>
-<span class="count" aria-live="polite" id="count" data-size="{len(PAPERS)}">{L('30 papers · 23 problems','30 篇论文 · 23 个题号')}</span></div>
+<span class="count" aria-live="polite" id="count" data-size="{len(PAPERS)}">{L('33 papers · 24 problems','33 篇论文 · 24 个题号')}</span></div>
 <p class="blurb">{about} <a href="#credit">{L('How to credit this work','如何注明来源')}</a></p>
 {options_html}
 <ol id="results">{''.join(rows)}</ol>
@@ -303,8 +303,8 @@ def landing(lang):
 <a class="inline" href="{base}versions/">{L('Browse version records','查看版本存证')}{svg('next')}</a></div></section>"""
     output(lang, '', L('Wenbiao Liu · Low-dimensional topology | East China Normal University',
                         'Wenbiao Liu · 低维拓扑研究 | 华东师范大学数学科学学院'),
-           L('Research by Wenbiao Liu at East China Normal University. Explore 30 manuscripts on 23 K3 problems in low-dimensional topology, with abstracts, proofs and version records.',
-             '华东师范大学数学科学学院 Wenbiao Liu 的低维拓扑研究主页。按 K3 题号、研究主题查找 30 篇研究稿的摘要、论文、双语证明审查与公开版本记录。'),
+           L('Research by Wenbiao Liu at East China Normal University. Explore 33 manuscripts on 24 K3 problems in low-dimensional topology, with abstracts, proofs and version records.',
+             '华东师范大学数学科学学院 Wenbiao Liu 的低维拓扑研究主页。按 K3 题号、研究主题查找 33 篇研究稿的摘要、论文、双语证明审查与公开版本记录。'),
            html, data={'@context':'https://schema.org','@type':'CollectionPage','name':AUTHOR+' · '+paper_title,
                        'author':person(), 'url':base,'mainEntity':{'@type':'ItemList','itemListElement':items}})
 
@@ -422,13 +422,14 @@ def versions(lang):
         <p>K3 {p['problem']} <span>·</span> {hx}</p></div>
         <a class="inline" href="{home_url+route(p)}#versions">SHA-256 {svg('next')}</a></li>""")
     overview = ''
-    for v,a,b in [(PAPERS[2]['github_versions'][0],'First 24 manuscripts','首批 24 篇进入主分支'),
-                  (PAPERS[2]['github_versions'][1],'Bylines and affiliations added','首批 24 篇增加署名和单位'),
-                  (PAPERS[0]['github_versions'][0],'Six earlier preprints added','六篇较早的预印本入库')]:
+    for v,a,b in [(PAPERS[5]['github_versions'][0],'First 24 manuscripts','首批 24 篇进入主分支'),
+                  (PAPERS[5]['github_versions'][1],'Bylines and affiliations added','首批 24 篇增加署名和单位'),
+                  (PAPERS[2]['github_versions'][0],'Six earlier preprints added','六篇较早的预印本入库'),
+                  (PAPERS[0]['github_versions'][0],'Three additional manuscripts','另三篇研究稿入库')]:
         overview+=f"""<li><time datetime="{v['main_time_utc']}">{moment(v['main_time_utc'])}</time>
         <h3>{L(a,b)}</h3><a class="inline" href="{GH}/tree/{v['main_head']}">{L('Snapshot','版本快照')} · {v['main_head'][:8]} {svg('open')}</a></li>"""
-    desc = L('Earliest versions documented here for 30 papers by Wenbiao Liu. Compare dated GitHub files with six earlier HexagonMath deposits.',
-             'Wenbiao Liu 的 30 篇研究稿，按本表可核对的最早版本日期排列。六篇有更早的 HexagonMath 预印本。')
+    desc = L('Earliest versions documented here for 33 papers by Wenbiao Liu. Compare dated GitHub files with six earlier HexagonMath deposits.',
+             'Wenbiao Liu 的 33 篇研究稿，按本表可核对的最早版本日期排列。六篇有更早的 HexagonMath 预印本。')
     html=f"""<div class="archive">
 <a class="back" href="{home_url}#papers">{svg('back')}{L('All manuscripts','全部论文')}</a>
 <p class="eyebrow">K3 · {L('Research archive','论文档案')}</p>

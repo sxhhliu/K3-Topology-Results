@@ -5,7 +5,7 @@ const out = {};
 for (const [id, body, displayMode] of items) {
   const raw = katex.renderToString(body, {
     output:'mathml', throwOnError:true, strict:'error', trust:false, displayMode,
-    macros:{'\\Z':'\\mathbb{Z}', '\\N':'\\mathbb{N}', '\\QP':'\\mathrm{QP}'}
+    macros:{'\\R':'\\mathbb{R}', '\\Hyp':'\\mathbb{H}', '\\Z':'\\mathbb{Z}', '\\N':'\\mathbb{N}', '\\QP':'\\mathrm{QP}'}
   });
   out[id] = raw.match(/<math[\s\S]*<\/math>/)[0];
 }

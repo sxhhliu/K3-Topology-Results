@@ -1,13 +1,95 @@
 {
   "schema_version": 1,
   "repository": "sxhhliu/K3-Topology-Results",
-  "source_snapshot": "45536438bbb77e2ce2c45bd7fe9776e0b34ec77d",
+  "source_snapshot": "f0fce9bb415c7a33a29032b51b32945e99873f78",
   "activity_file": "github-activity.json",
   "author_of_current_github_copies": "Wenbiao Liu",
   "scope": "File pairs in the public repository history through source_snapshot. Times on main are from repository activity. Hexagon dates and PDF hashes describe separate public versions.",
   "papers": [
     {
       "rank": 1,
+      "problem": "3.12",
+      "slug": "sharp-area-gaps",
+      "title": "Sharp area gaps for incompressible surfaces and minimal surface entropy",
+      "pages": 22,
+      "topic": {
+        "en": "Three-manifolds and covers",
+        "zh": "三维流形与覆盖"
+      },
+      "summary": {
+        "en": "Under a Ricci lower bound, the paper compares two sharp rates for the area gap of incompressible surfaces. It also studies splitting at the limiting area and separates two notions of minimal surface entropy.",
+        "zh": "在 Ricci 曲率下界下，研究不可压曲面面积间隙的两种锐阶、极限情形的分裂刚性，以及普通极小曲面熵与等分布极小曲面熵的分离。"
+      },
+      "review": "3.12/reviews/sharp-area-gaps-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "042ce8891dfe13c04e0d758fafafa226d93baebb",
+          "git_author_time": "2026-12-29T23:54:52-08:00",
+          "git_commit_time": "2026-12-29T23:54:52-08:00",
+          "main_activity_id": 57511819258,
+          "main_time_utc": "2026-12-30T07:57:21Z",
+          "main_head": "f0fce9bb415c7a33a29032b51b32945e99873f78",
+          "files": {
+            "tex": {
+              "path": "3.12/sharp-area-gaps.tex",
+              "blob": "226b740d885cc849556268d0e9733c675cc4524b",
+              "sha256": "5d6e82e9945aaa5541a81b698704ce27f32eec5637223dac777d75dfa87a3ea9",
+              "bytes": 80914
+            },
+            "pdf": {
+              "path": "3.12/sharp-area-gaps.pdf",
+              "blob": "7d06d534ef89aa65b94c2dc55b9872ef23f2c568",
+              "sha256": "f8d6035dd8e6cd938e16756c85397ca40fa10e24847ec7712130e16903434ab7",
+              "bytes": 501993
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "problem": "2.28",
+      "slug": "denominators-and-axes",
+      "title": "Denominators and powers preserving axes in crossing graphs of graph products",
+      "pages": 18,
+      "topic": {
+        "en": "Surfaces and mapping classes",
+        "zh": "曲面与映射类"
+      },
+      "summary": {
+        "en": "For actions of graph products on crossing graphs, the paper compares a translation length denominator with the least power preserving a geodesic line. One graph realizes an interval of denominators of quadratic size.",
+        "zh": "在图积对交叉图的作用中比较平移长度分母与保测地线的最小幂，并在同一张定义图上同时实现连续的二次规模分母。"
+      },
+      "review": "2.28/reviews/denominators-and-axes-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "042ce8891dfe13c04e0d758fafafa226d93baebb",
+          "git_author_time": "2026-12-29T23:54:52-08:00",
+          "git_commit_time": "2026-12-29T23:54:52-08:00",
+          "main_activity_id": 57511819258,
+          "main_time_utc": "2026-12-30T07:57:21Z",
+          "main_head": "f0fce9bb415c7a33a29032b51b32945e99873f78",
+          "files": {
+            "tex": {
+              "path": "2.28/denominators-and-axes.tex",
+              "blob": "96e033a35447e9c49ab70841990c2672b7298763",
+              "sha256": "2abf513ab491c4166f1184a56720e2462300520a6b631cf86539d35622e346ac",
+              "bytes": 64344
+            },
+            "pdf": {
+              "path": "2.28/denominators-and-axes.pdf",
+              "blob": "5c815c04243e70820b53a7a53d944ecab1111dee",
+              "sha256": "0535720c6f63fb3ec65a54f8cd78f7b27eeb7a3ec76c87de78fde7d9238bc4f2",
+              "bytes": 295007
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
       "problem": "3.37",
       "slug": "uniform-linearity",
       "title": "Uniform linearity of graph manifold groups",
@@ -54,7 +136,48 @@
       ]
     },
     {
-      "rank": 2,
+      "rank": 4,
+      "problem": "1.24",
+      "slug": "jones-fillings",
+      "title": "Jones polynomials distinguish determinant-one fillings of two-bridge quotient tangles",
+      "pages": 22,
+      "topic": {
+        "en": "Knots, characters and modules",
+        "zh": "结、特征与模"
+      },
+      "summary": {
+        "en": "For a fixed strong inversion of a nontrivial two-bridge knot, the ordinary Jones polynomial separates the determinant-one fillings of its quotient tangle. A further bound counts coincidences at each odd determinant.",
+        "zh": "固定非平凡二桥结的任一强反演，普通 Jones 多项式区分其商缠结的全部行列式一填充。另对一般强反演给出奇行列式的重合计数界。"
+      },
+      "review": "1.24/reviews/jones-fillings-review.md",
+      "hexagon": null,
+      "github_versions": [
+        {
+          "commit": "042ce8891dfe13c04e0d758fafafa226d93baebb",
+          "git_author_time": "2026-12-29T23:54:52-08:00",
+          "git_commit_time": "2026-12-29T23:54:52-08:00",
+          "main_activity_id": 57511819258,
+          "main_time_utc": "2026-12-30T07:57:21Z",
+          "main_head": "f0fce9bb415c7a33a29032b51b32945e99873f78",
+          "files": {
+            "tex": {
+              "path": "1.24/jones-fillings.tex",
+              "blob": "23c83fc3e9ffb6fc07d20b3e5ef391052916497f",
+              "sha256": "845bd3eb2c73c0dbf94af58c107c470311e9107c44de25e1e8ef397a44640679",
+              "bytes": 79472
+            },
+            "pdf": {
+              "path": "1.24/jones-fillings.pdf",
+              "blob": "220a040d5bc6f09123ddb2c76504d9a92dc588c9",
+              "sha256": "a996b058be0bb0ef89017de2ea8e2e36c570d124f8ebe92345a9cc6619484537",
+              "bytes": 518650
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
       "problem": "3.12",
       "slug": "uniform-area-gap",
       "title": "A uniform area gap for incompressible surfaces in hyperbolic three-manifolds",
@@ -101,7 +224,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 6,
       "problem": "3.37",
       "slug": "sharp-linear-dimensions",
       "title": "Sharp linear dimensions of Seifert and geometric three-manifold groups",
@@ -164,7 +287,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 7,
       "problem": "2.28",
       "slug": "simultaneous-realization",
       "title": "Simultaneous pseudo-Anosov realization for right-angled Artin groups",
@@ -227,7 +350,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 8,
       "problem": "1.83",
       "slug": "open-virtual-strings",
       "title": "Free subgroups and coverings of open virtual strings",
@@ -290,7 +413,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 9,
       "problem": "2.28",
       "slug": "nine-vertex-obstruction",
       "title": "A nine-vertex obstruction to preserving loxodromics in mapping class groups",
@@ -337,7 +460,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 10,
       "problem": "1.64",
       "slug": "braid-lifts",
       "title": "Positive factorizations of braid lifts and the covering degree",
@@ -400,7 +523,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 11,
       "problem": "1.89",
       "slug": "long-links",
       "title": "Spaces of long links and knot exteriors",
@@ -447,7 +570,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 12,
       "problem": "2.40",
       "slug": "extremal-dilatation",
       "title": "Extremal dilatation and nonattainment on surfaces of infinite type",
@@ -494,7 +617,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 13,
       "problem": "1.18",
       "slug": "meridional-subgroups",
       "title": "Persistent meridional subgroups of Montesinos knot groups",
@@ -541,7 +664,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 14,
       "problem": "3.62",
       "slug": "finite-dehn-fillings",
       "title": "A finite set of Dehn fillings determines ungraded Heegaard Floer homology",
@@ -604,7 +727,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 15,
       "problem": "3.62",
       "slug": "seifert-degree-bounds",
       "title": "Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds",
@@ -667,7 +790,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 16,
       "problem": "2.48",
       "slug": "symmetric-product-tori",
       "title": "Triple cup products and isotopy of product tori in symmetric products of surfaces",
@@ -730,7 +853,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 17,
       "problem": "2.11",
       "slug": "simple-elevations",
       "title": "Simple elevations of closed curves: typical degree and prescribed winding",
@@ -793,7 +916,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 18,
       "problem": "1.54",
       "slug": "ribbon-intervals",
       "title": "Intervals in the ribbon concordance order",
@@ -856,7 +979,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 19,
       "problem": "2.39",
       "slug": "quasiconformal-normal-cores",
       "title": "Normal cores of quasiconformal subgroups of big mapping class groups",
@@ -919,7 +1042,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 20,
       "problem": "1.54",
       "slug": "concordance-genus",
       "title": "Direct summands and genus in topological knot concordance",
@@ -982,7 +1105,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 21,
       "problem": "1.54",
       "slug": "ribbon-distance",
       "title": "Ribbon distance and Seifert forms",
@@ -1045,7 +1168,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 22,
       "problem": "3.62",
       "slug": "torus-pinches",
       "title": "Heegaard Floer homology under torus pinches and knot exterior replacements",
@@ -1108,7 +1231,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 23,
       "problem": "1.49",
       "slug": "freely-periodic-knots",
       "title": "Integral S-equivalence of freely periodic knots in a fixed quotient class",
@@ -1171,7 +1294,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 24,
       "problem": "1.85",
       "slug": "montesinos-rotation-arcs",
       "title": "Rotation arcs on canonical components of Montesinos knots",
@@ -1234,7 +1357,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 25,
       "problem": "1.75",
       "slug": "knot-energies",
       "title": "Conformal balancing and knot energies with great-circle critical set",
@@ -1297,7 +1420,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 26,
       "problem": "2.44",
       "slug": "abelian-covers",
       "title": "A local obstruction to hyperbolizing abelian covers of surface bundles",
@@ -1360,7 +1483,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 27,
       "problem": "2.21",
       "slug": "boundary-multitwists",
       "title": "Shortest positive factorizations of boundary multitwists with many boundary components",
@@ -1423,7 +1546,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 28,
       "problem": "2.44",
       "slug": "fibered-deck-groups",
       "title": "Prescribed deck groups for fibered covers of closed hyperbolic three-manifolds",
@@ -1486,7 +1609,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 29,
       "problem": "4.35",
       "slug": "relative-alexander-modules",
       "title": "Optimal relative realization of 2-knot Alexander modules",
@@ -1549,7 +1672,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 30,
       "problem": "1.33",
       "slug": "mixed-three-braids",
       "title": "HOMFLY-PT homology and split concordance subgroups of mixed three-braids",
@@ -1612,7 +1735,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 31,
       "problem": "2.9",
       "slug": "quasipositive-relations",
       "title": "Relations in every degree for the quasipositive braid monoid",
@@ -1675,7 +1798,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 32,
       "problem": "1.76",
       "slug": "reidemeister-graphs",
       "title": "Isometric retracts and geodesics in Reidemeister graphs",
@@ -1738,7 +1861,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 33,
       "problem": "2.13",
       "slug": "disk-surgery",
       "title": "Disk surgery on four-valent graphs and a sharp three-face threshold",

@@ -7,9 +7,9 @@ python records/check.py
 python site/build.py ../K3-preview
 ```
 
-The first command checks the saved Git records. The second writes 64 HTML pages, 30 PDF files, a sitemap, graphics, styles and scripts in a separate directory. Open `index.html` there. Links use the production URL. In a test browser, map the production origin to the local output with the project path `/K3-Topology-Results/` preserved.
+The first command checks the saved Git records. The second writes 70 HTML pages, 33 PDF files, a sitemap, graphics, styles and scripts in a separate directory. Open `index.html` there. Links use the production URL. In a test browser, map the production origin to the local output with the project path `/K3-Topology-Results/` preserved.
 
-从主分支仓库根目录运行以上命令。需完整 Git 历史及与入库时字节一致的文件。Windows 如有换行转换，可在另一空目录使用 `git -c core.autocrlf=false clone https://github.com/sxhhliu/K3-Topology-Results.git` 检出原字节。第一步核验存证，第二步把 64 个内容页、30 份 PDF、站点地图和静态资源写入独立目录。入口为 `index.html`，链接指向正式站点。离线测试可在隔离浏览器中把站点域名映射到本地预览，并保留项目路径。
+从主分支仓库根目录运行以上命令。需完整 Git 历史及与入库时字节一致的文件。Windows 如有换行转换，可在另一空目录使用 `git -c core.autocrlf=false clone https://github.com/sxhhliu/K3-Topology-Results.git` 检出原字节。第一步核验存证，第二步把 70 个内容页、33 份 PDF、站点地图和静态资源写入独立目录。入口为 `index.html`，链接指向正式站点。离线测试可在隔离浏览器中把站点域名映射到本地预览，并保留项目路径。
 
 ## Data and maintenance · 数据和维护
 

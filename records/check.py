@@ -58,7 +58,7 @@ def check():
     sums = {}
     count = 0
     papers = register["papers"]
-    require(len(papers) == len({p["slug"] for p in papers}) == 30, "complete index")
+    require(len(papers) == len({p["slug"] for p in papers}) == 33, "complete index")
     for p in papers:
         stem = p["problem"] + "/" + p["slug"]
         paths = [stem + ".pdf", stem + ".tex"]
