@@ -1,8 +1,8 @@
 # A finite set of Dehn fillings determines ungraded Heegaard Floer homology
 
-**11 / 30 · K3 3.62 · Proof review / 证明审查**<br>
+**14 / 33 · K3 3.62 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-11)** · [PDF](../finite-dehn-fillings.pdf) · [LaTeX](../finite-dehn-fillings.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
+**[All papers · 总览](../../README.md#manuscript-finite-dehn-fillings)** · [PDF](../finite-dehn-fillings.pdf) · [LaTeX](../finite-dehn-fillings.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -131,4 +131,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 10](../../1.18/reviews/meridional-subgroups-review.md) · [Next · 下一篇 · 12](seifert-degree-bounds-review.md)
+[Previous · 上一篇 · 13](../../1.18/reviews/meridional-subgroups-review.md) · [Index · 返回目录](../../README.md#index) · [Next · 下一篇 · 15](../../3.62/reviews/seifert-degree-bounds-review.md)

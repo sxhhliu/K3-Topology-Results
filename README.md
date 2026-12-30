@@ -143,6 +143,7 @@ This index follows the relative order of the manuscripts in the current project 
 [01–06](#paper-01) · [07–12](#paper-07) · [13–18](#paper-13) · [19–24](#paper-19) · [25–30](#paper-25) · [31–33](#paper-31)
 
 <a id="paper-01"></a>
+<a id="manuscript-sharp-area-gaps"></a>
 
 ### 01 · K3 3.12 · Sharp area gaps for incompressible surfaces and minimal surface entropy
 
@@ -155,6 +156,7 @@ Under a Ricci lower bound, the paper compares two sharp rates for the area gap o
 [PDF · 22 pp.](./3.12/sharp-area-gaps.pdf) · [LaTeX](./3.12/sharp-area-gaps.tex) · [Proof review / 审查报告](./3.12/reviews/sharp-area-gaps-review.md) · [Theorem table](./3.12/reviews/sharp-area-gaps-review.md#map-en) · [定理核读表](./3.12/reviews/sharp-area-gaps-review.md#map-zh) · [Follow-up](./3.12/reviews/sharp-area-gaps-review.md#audit-en) · [待核项复审](./3.12/reviews/sharp-area-gaps-review.md#audit-zh) · [Folder / 题号](./3.12/)
 
 <a id="paper-02"></a>
+<a id="manuscript-denominators-and-axes"></a>
 
 ### 02 · K3 2.28 · Denominators and powers preserving axes in crossing graphs of graph products
 
@@ -167,6 +169,7 @@ For actions of graph products on crossing graphs, the paper compares a translati
 [PDF · 18 pp.](./2.28/denominators-and-axes.pdf) · [LaTeX](./2.28/denominators-and-axes.tex) · [Proof review / 审查报告](./2.28/reviews/denominators-and-axes-review.md) · [Theorem table](./2.28/reviews/denominators-and-axes-review.md#map-en) · [定理核读表](./2.28/reviews/denominators-and-axes-review.md#map-zh) · [Follow-up](./2.28/reviews/denominators-and-axes-review.md#audit-en) · [待核项复审](./2.28/reviews/denominators-and-axes-review.md#audit-zh) · [Folder / 题号](./2.28/)
 
 <a id="paper-03"></a>
+<a id="manuscript-uniform-linearity"></a>
 
 ### 03 · K3 3.37 · Uniform linearity of graph manifold groups
 
@@ -179,6 +182,7 @@ For compact connected orientable irreducible graph manifolds with empty or toroi
 [PDF · 20 pp.](./3.37/uniform-linearity.pdf) · [LaTeX](./3.37/uniform-linearity.tex) · [HexagonMath · 2612.04159v1](https://hexagonmath.org/2612.04159v1) · [Proof review / 审查报告](./3.37/reviews/uniform-linearity-review.md) · [Theorem table](./3.37/reviews/uniform-linearity-review.md#map-en) · [定理核读表](./3.37/reviews/uniform-linearity-review.md#map-zh) · [Follow-up](./3.37/reviews/uniform-linearity-review.md#audit-en) · [待核项复审](./3.37/reviews/uniform-linearity-review.md#audit-zh) · [Folder / 题号](./3.37/)
 
 <a id="paper-04"></a>
+<a id="manuscript-jones-fillings"></a>
 
 ### 04 · K3 1.24 · Jones polynomials distinguish determinant-one fillings of two-bridge quotient tangles
 
@@ -191,6 +195,7 @@ For a fixed strong inversion of a nontrivial two-bridge knot, the ordinary Jones
 [PDF · 22 pp.](./1.24/jones-fillings.pdf) · [LaTeX](./1.24/jones-fillings.tex) · [Proof review / 审查报告](./1.24/reviews/jones-fillings-review.md) · [Theorem table](./1.24/reviews/jones-fillings-review.md#map-en) · [定理核读表](./1.24/reviews/jones-fillings-review.md#map-zh) · [Follow-up](./1.24/reviews/jones-fillings-review.md#audit-en) · [待核项复审](./1.24/reviews/jones-fillings-review.md#audit-zh) · [Folder / 题号](./1.24/)
 
 <a id="paper-05"></a>
+<a id="manuscript-uniform-area-gap"></a>
 
 ### 05 · K3 3.12 · A uniform area gap for incompressible surfaces in hyperbolic three-manifolds
 
@@ -203,6 +208,7 @@ For a complete two-sided stable minimal surface of finite area without boundary 
 [PDF · 14 pp.](./3.12/uniform-area-gap.pdf) · [LaTeX](./3.12/uniform-area-gap.tex) · [HexagonMath · 2612.04717v1](https://hexagonmath.org/2612.04717v1) · [Verification scripts / 验算脚本](./3.12/anc/) · [Proof review / 审查报告](./3.12/reviews/uniform-area-gap-review.md) · [Theorem table](./3.12/reviews/uniform-area-gap-review.md#map-en) · [定理核读表](./3.12/reviews/uniform-area-gap-review.md#map-zh) · [Follow-up](./3.12/reviews/uniform-area-gap-review.md#audit-en) · [待核项复审](./3.12/reviews/uniform-area-gap-review.md#audit-zh) · [Folder / 题号](./3.12/)
 
 <a id="paper-06"></a>
+<a id="manuscript-sharp-linear-dimensions"></a>
 
 ### 06 · K3 3.37 · Sharp linear dimensions of Seifert and geometric three-manifold groups
 
@@ -215,6 +221,7 @@ The optimal uniform dimensions of faithful representations of compact Seifert an
 [PDF · 18 pp.](./3.37/sharp-linear-dimensions.pdf) · [LaTeX](./3.37/sharp-linear-dimensions.tex) · [Proof review / 审查报告](./3.37/reviews/sharp-linear-dimensions-review.md) · [Theorem table](./3.37/reviews/sharp-linear-dimensions-review.md#map-en) · [定理核读表](./3.37/reviews/sharp-linear-dimensions-review.md#map-zh) · [Follow-up](./3.37/reviews/sharp-linear-dimensions-review.md#audit-en) · [待核项复审](./3.37/reviews/sharp-linear-dimensions-review.md#audit-zh) · [Folder / 题号](./3.37/)
 
 <a id="paper-07"></a>
+<a id="manuscript-simultaneous-realization"></a>
 
 ### 07 · K3 2.28 · Simultaneous pseudo-Anosov realization for right-angled Artin groups
 
@@ -227,6 +234,7 @@ One quasi-isometric embedding into a mapping class group makes any prescribed fi
 [PDF · 21 pp.](./2.28/simultaneous-realization.pdf) · [LaTeX](./2.28/simultaneous-realization.tex) · [Proof review / 审查报告](./2.28/reviews/simultaneous-realization-review.md) · [Theorem table](./2.28/reviews/simultaneous-realization-review.md#map-en) · [定理核读表](./2.28/reviews/simultaneous-realization-review.md#map-zh) · [Follow-up](./2.28/reviews/simultaneous-realization-review.md#audit-en) · [待核项复审](./2.28/reviews/simultaneous-realization-review.md#audit-zh) · [Folder / 题号](./2.28/)
 
 <a id="paper-08"></a>
+<a id="manuscript-open-virtual-strings"></a>
 
 ### 08 · K3 1.83 · Free subgroups and coverings of open virtual strings
 
@@ -239,6 +247,7 @@ A free group of countably infinite rank lies in the common kernel of the $u$-pol
 [PDF · 7 pp.](./1.83/open-virtual-strings.pdf) · [LaTeX](./1.83/open-virtual-strings.tex) · [Proof review / 审查报告](./1.83/reviews/open-virtual-strings-review.md) · [Theorem table](./1.83/reviews/open-virtual-strings-review.md#map-en) · [定理核读表](./1.83/reviews/open-virtual-strings-review.md#map-zh) · [Follow-up](./1.83/reviews/open-virtual-strings-review.md#audit-en) · [待核项复审](./1.83/reviews/open-virtual-strings-review.md#audit-zh) · [Folder / 题号](./1.83/)
 
 <a id="paper-09"></a>
+<a id="manuscript-nine-vertex-obstruction"></a>
 
 ### 09 · K3 2.28 · A nine-vertex obstruction to preserving loxodromics in mapping class groups
 
@@ -251,6 +260,7 @@ The paper constructs a nine-vertex graph for which every embedding of its right-
 [PDF · 13 pp.](./2.28/nine-vertex-obstruction.pdf) · [LaTeX](./2.28/nine-vertex-obstruction.tex) · [HexagonMath · 2612.04709v1](https://hexagonmath.org/2612.04709v1) · [Proof review / 审查报告](./2.28/reviews/nine-vertex-obstruction-review.md) · [Theorem table](./2.28/reviews/nine-vertex-obstruction-review.md#map-en) · [定理核读表](./2.28/reviews/nine-vertex-obstruction-review.md#map-zh) · [Follow-up](./2.28/reviews/nine-vertex-obstruction-review.md#audit-en) · [待核项复审](./2.28/reviews/nine-vertex-obstruction-review.md#audit-zh) · [Folder / 题号](./2.28/)
 
 <a id="paper-10"></a>
+<a id="manuscript-braid-lifts"></a>
 
 ### 10 · K3 1.64 · Positive factorizations of braid lifts and the covering degree
 
@@ -263,6 +273,7 @@ For a finite set of covering degrees, every downward-closed failure pattern can 
 [PDF · 19 pp.](./1.64/braid-lifts.pdf) · [LaTeX](./1.64/braid-lifts.tex) · [Proof review / 审查报告](./1.64/reviews/braid-lifts-review.md) · [Theorem table](./1.64/reviews/braid-lifts-review.md#map-en) · [定理核读表](./1.64/reviews/braid-lifts-review.md#map-zh) · [Follow-up](./1.64/reviews/braid-lifts-review.md#audit-en) · [待核项复审](./1.64/reviews/braid-lifts-review.md#audit-zh) · [Folder / 题号](./1.64/)
 
 <a id="paper-11"></a>
+<a id="manuscript-long-links"></a>
 
 ### 11 · K3 1.89 · Spaces of long links and knot exteriors
 
@@ -275,6 +286,7 @@ Each path component of the space of smooth, labelled, parametrized long links fi
 [PDF · 14 pp.](./1.89/long-links.pdf) · [LaTeX](./1.89/long-links.tex) · [HexagonMath · 2612.03843v1](https://hexagonmath.org/2612.03843v1) · [Proof review / 审查报告](./1.89/reviews/long-links-review.md) · [Theorem table](./1.89/reviews/long-links-review.md#map-en) · [定理核读表](./1.89/reviews/long-links-review.md#map-zh) · [Follow-up](./1.89/reviews/long-links-review.md#audit-en) · [待核项复审](./1.89/reviews/long-links-review.md#audit-zh) · [Folder / 题号](./1.89/)
 
 <a id="paper-12"></a>
+<a id="manuscript-extremal-dilatation"></a>
 
 ### 12 · K3 2.40 · Extremal dilatation and nonattainment on surfaces of infinite type
 
@@ -289,6 +301,7 @@ For a mapping class acting on a quasiconformal component of Teichmüller space, 
 *The second local draft was posted as HexagonMath v1. 本地第 2 版对应 HexagonMath 公开的 v1。*
 
 <a id="paper-13"></a>
+<a id="manuscript-meridional-subgroups"></a>
 
 ### 13 · K3 1.18 · Persistent meridional subgroups of Montesinos knot groups
 
@@ -301,6 +314,7 @@ Intervals of two to $n-2$ tangles in a Montesinos knot presentation with $n\ge 4
 [PDF · 14 pp.](./1.18/meridional-subgroups.pdf) · [LaTeX](./1.18/meridional-subgroups.tex) · [HexagonMath · 2612.04161v1](https://hexagonmath.org/2612.04161v1) · [Proof review / 审查报告](./1.18/reviews/meridional-subgroups-review.md) · [Theorem table](./1.18/reviews/meridional-subgroups-review.md#map-en) · [定理核读表](./1.18/reviews/meridional-subgroups-review.md#map-zh) · [Follow-up](./1.18/reviews/meridional-subgroups-review.md#audit-en) · [待核项复审](./1.18/reviews/meridional-subgroups-review.md#audit-zh) · [Folder / 题号](./1.18/)
 
 <a id="paper-14"></a>
+<a id="manuscript-finite-dehn-fillings"></a>
 
 ### 14 · K3 3.62 · A finite set of Dehn fillings determines ungraded Heegaard Floer homology
 
@@ -313,6 +327,7 @@ For a rational homology solid torus, finitely many fillings determine the ungrad
 [PDF · 9 pp.](./3.62/finite-dehn-fillings.pdf) · [LaTeX](./3.62/finite-dehn-fillings.tex) · [Proof review / 审查报告](./3.62/reviews/finite-dehn-fillings-review.md) · [Theorem table](./3.62/reviews/finite-dehn-fillings-review.md#map-en) · [定理核读表](./3.62/reviews/finite-dehn-fillings-review.md#map-zh) · [Follow-up](./3.62/reviews/finite-dehn-fillings-review.md#audit-en) · [待核项复审](./3.62/reviews/finite-dehn-fillings-review.md#audit-zh) · [Lean · 部分核验](./3.62/lean/README.md#fillings) · [Folder / 题号](./3.62/)
 
 <a id="paper-15"></a>
+<a id="manuscript-seifert-degree-bounds"></a>
 
 ### 15 · K3 3.62 · Sharp degree bounds for truncated Heegaard Floer homology of Seifert manifolds
 
@@ -325,6 +340,7 @@ For maps between Seifert rational homology spheres, we compare truncated reduced
 [PDF · 12 pp.](./3.62/seifert-degree-bounds.pdf) · [LaTeX](./3.62/seifert-degree-bounds.tex) · [Proof review / 审查报告](./3.62/reviews/seifert-degree-bounds-review.md) · [Theorem table](./3.62/reviews/seifert-degree-bounds-review.md#map-en) · [定理核读表](./3.62/reviews/seifert-degree-bounds-review.md#map-zh) · [Follow-up](./3.62/reviews/seifert-degree-bounds-review.md#audit-en) · [待核项复审](./3.62/reviews/seifert-degree-bounds-review.md#audit-zh) · [Lean · 部分核验](./3.62/lean/README.md#seifert) · [Folder / 题号](./3.62/)
 
 <a id="paper-16"></a>
+<a id="manuscript-symmetric-product-tori"></a>
 
 ### 16 · K3 2.48 · Triple cup products and isotopy of product tori in symmetric products of surfaces
 
@@ -337,6 +353,7 @@ An integral triple cup form distinguishes homotopy and isotopy questions for pro
 [PDF · 25 pp.](./2.48/symmetric-product-tori.pdf) · [LaTeX](./2.48/symmetric-product-tori.tex) · [Proof review / 审查报告](./2.48/reviews/symmetric-product-tori-review.md) · [Theorem table](./2.48/reviews/symmetric-product-tori-review.md#map-en) · [定理核读表](./2.48/reviews/symmetric-product-tori-review.md#map-zh) · [Follow-up](./2.48/reviews/symmetric-product-tori-review.md#audit-en) · [待核项复审](./2.48/reviews/symmetric-product-tori-review.md#audit-zh) · [Folder / 题号](./2.48/)
 
 <a id="paper-17"></a>
+<a id="manuscript-simple-elevations"></a>
 
 ### 17 · K3 2.11 · Simple elevations of closed curves: typical degree and prescribed winding
 
@@ -349,6 +366,7 @@ For primitive closed geodesics sampled uniformly in length balls or fixed-width 
 [PDF · 13 pp.](./2.11/simple-elevations.pdf) · [LaTeX](./2.11/simple-elevations.tex) · [Proof review / 审查报告](./2.11/reviews/simple-elevations-review.md) · [Theorem table](./2.11/reviews/simple-elevations-review.md#map-en) · [定理核读表](./2.11/reviews/simple-elevations-review.md#map-zh) · [Follow-up](./2.11/reviews/simple-elevations-review.md#audit-en) · [待核项复审](./2.11/reviews/simple-elevations-review.md#audit-zh) · [Folder / 题号](./2.11/)
 
 <a id="paper-18"></a>
+<a id="manuscript-ribbon-intervals"></a>
 
 ### 18 · K3 1.54 · Intervals in the ribbon concordance order
 
@@ -361,6 +379,7 @@ The unreduced suspension of any finite simplicial complex with at least one vert
 [PDF · 16 pp.](./1.54/ribbon-intervals.pdf) · [LaTeX](./1.54/ribbon-intervals.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-intervals-review.md) · [Theorem table](./1.54/reviews/ribbon-intervals-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-intervals-review.md#map-zh) · [Follow-up](./1.54/reviews/ribbon-intervals-review.md#audit-en) · [待核项复审](./1.54/reviews/ribbon-intervals-review.md#audit-zh) · [Folder / 题号](./1.54/)
 
 <a id="paper-19"></a>
+<a id="manuscript-quasiconformal-normal-cores"></a>
 
 ### 19 · K3 2.39 · Normal cores of quasiconformal subgroups of big mapping class groups
 
@@ -373,6 +392,7 @@ On an infinite-type Riemann surface, the normal core of the quasiconformal subgr
 [PDF · 16 pp.](./2.39/quasiconformal-normal-cores.pdf) · [LaTeX](./2.39/quasiconformal-normal-cores.tex) · [Proof review / 审查报告](./2.39/reviews/quasiconformal-normal-cores-review.md) · [Theorem table](./2.39/reviews/quasiconformal-normal-cores-review.md#map-en) · [定理核读表](./2.39/reviews/quasiconformal-normal-cores-review.md#map-zh) · [Follow-up](./2.39/reviews/quasiconformal-normal-cores-review.md#audit-en) · [待核项复审](./2.39/reviews/quasiconformal-normal-cores-review.md#audit-zh) · [Folder / 题号](./2.39/)
 
 <a id="paper-20"></a>
+<a id="manuscript-concordance-genus"></a>
 
 ### 20 · K3 1.54 · Direct summands and genus in topological knot concordance
 
@@ -385,6 +405,7 @@ On a free direct summand of the topological knot concordance group, concordance 
 [PDF · 19 pp.](./1.54/concordance-genus.pdf) · [LaTeX](./1.54/concordance-genus.tex) · [Proof review / 审查报告](./1.54/reviews/concordance-genus-review.md) · [Theorem table](./1.54/reviews/concordance-genus-review.md#map-en) · [定理核读表](./1.54/reviews/concordance-genus-review.md#map-zh) · [Follow-up](./1.54/reviews/concordance-genus-review.md#audit-en) · [待核项复审](./1.54/reviews/concordance-genus-review.md#audit-zh) · [Folder / 题号](./1.54/)
 
 <a id="paper-21"></a>
+<a id="manuscript-ribbon-distance"></a>
 
 ### 21 · K3 1.54 · Ribbon distance and Seifert forms
 
@@ -397,6 +418,7 @@ Every nonempty upper set in a smooth concordance class has the same countable un
 [PDF · 12 pp.](./1.54/ribbon-distance.pdf) · [LaTeX](./1.54/ribbon-distance.tex) · [Proof review / 审查报告](./1.54/reviews/ribbon-distance-review.md) · [Theorem table](./1.54/reviews/ribbon-distance-review.md#map-en) · [定理核读表](./1.54/reviews/ribbon-distance-review.md#map-zh) · [Follow-up](./1.54/reviews/ribbon-distance-review.md#audit-en) · [待核项复审](./1.54/reviews/ribbon-distance-review.md#audit-zh) · [Folder / 题号](./1.54/)
 
 <a id="paper-22"></a>
+<a id="manuscript-torus-pinches"></a>
 
 ### 22 · K3 3.62 · Heegaard Floer homology under torus pinches and knot exterior replacements
 
@@ -409,6 +431,7 @@ Suppose two rational homology solid tori are glued to form a rational homology s
 [PDF · 17 pp.](./3.62/torus-pinches.pdf) · [LaTeX](./3.62/torus-pinches.tex) · [Proof review / 审查报告](./3.62/reviews/torus-pinches-review.md) · [Theorem table](./3.62/reviews/torus-pinches-review.md#map-en) · [定理核读表](./3.62/reviews/torus-pinches-review.md#map-zh) · [Follow-up](./3.62/reviews/torus-pinches-review.md#audit-en) · [待核项复审](./3.62/reviews/torus-pinches-review.md#audit-zh) · [Folder / 题号](./3.62/)
 
 <a id="paper-23"></a>
+<a id="manuscript-freely-periodic-knots"></a>
 
 ### 23 · K3 1.49 · Integral S-equivalence of freely periodic knots in a fixed quotient class
 
@@ -421,6 +444,7 @@ Fix a free cyclic action on the three-sphere and a generator in the homology of 
 [PDF · 12 pp.](./1.49/freely-periodic-knots.pdf) · [LaTeX](./1.49/freely-periodic-knots.tex) · [Proof review / 审查报告](./1.49/reviews/freely-periodic-knots-review.md) · [Theorem table](./1.49/reviews/freely-periodic-knots-review.md#map-en) · [定理核读表](./1.49/reviews/freely-periodic-knots-review.md#map-zh) · [Follow-up](./1.49/reviews/freely-periodic-knots-review.md#audit-en) · [待核项复审](./1.49/reviews/freely-periodic-knots-review.md#audit-zh) · [Folder / 题号](./1.49/)
 
 <a id="paper-24"></a>
+<a id="manuscript-montesinos-rotation-arcs"></a>
 
 ### 24 · K3 1.85 · Rotation arcs on canonical components of Montesinos knots
 
@@ -433,6 +457,7 @@ For three-tangle Montesinos knots with hyperbolic base triangle and odd denomina
 [PDF · 20 pp.](./1.85/montesinos-rotation-arcs.pdf) · [LaTeX](./1.85/montesinos-rotation-arcs.tex) · [Proof review / 审查报告](./1.85/reviews/montesinos-rotation-arcs-review.md) · [Theorem table](./1.85/reviews/montesinos-rotation-arcs-review.md#map-en) · [定理核读表](./1.85/reviews/montesinos-rotation-arcs-review.md#map-zh) · [Follow-up](./1.85/reviews/montesinos-rotation-arcs-review.md#audit-en) · [待核项复审](./1.85/reviews/montesinos-rotation-arcs-review.md#audit-zh) · [Folder / 题号](./1.85/)
 
 <a id="paper-25"></a>
+<a id="manuscript-knot-energies"></a>
 
 ### 25 · K3 1.75 · Conformal balancing and knot energies with great-circle critical set
 
@@ -445,6 +470,7 @@ On the round three-sphere, smooth self-repulsive energies can approximate the M�
 [PDF · 7 pp.](./1.75/knot-energies.pdf) · [LaTeX](./1.75/knot-energies.tex) · [Proof review / 审查报告](./1.75/reviews/knot-energies-review.md) · [Theorem table](./1.75/reviews/knot-energies-review.md#map-en) · [定理核读表](./1.75/reviews/knot-energies-review.md#map-zh) · [Follow-up](./1.75/reviews/knot-energies-review.md#audit-en) · [待核项复审](./1.75/reviews/knot-energies-review.md#audit-zh) · [Folder / 题号](./1.75/)
 
 <a id="paper-26"></a>
+<a id="manuscript-abelian-covers"></a>
 
 ### 26 · K3 2.44 · A local obstruction to hyperbolizing abelian covers of surface bundles
 
@@ -457,6 +483,7 @@ A local obstruction at neighboring hyperbolic blocks detects covers with no comp
 [PDF · 11 pp.](./2.44/abelian-covers.pdf) · [LaTeX](./2.44/abelian-covers.tex) · [Proof review / 审查报告](./2.44/reviews/abelian-covers-review.md) · [Theorem table](./2.44/reviews/abelian-covers-review.md#map-en) · [定理核读表](./2.44/reviews/abelian-covers-review.md#map-zh) · [Follow-up](./2.44/reviews/abelian-covers-review.md#audit-en) · [待核项复审](./2.44/reviews/abelian-covers-review.md#audit-zh) · [Folder / 题号](./2.44/)
 
 <a id="paper-27"></a>
+<a id="manuscript-boundary-multitwists"></a>
 
 ### 27 · K3 2.21 · Shortest positive factorizations of boundary multitwists with many boundary components
 
@@ -469,6 +496,7 @@ For $g\ge 3$ and $2g-2 < b \le 4g+4$, the paper determines the minimum length of
 [PDF · 13 pp.](./2.21/boundary-multitwists.pdf) · [LaTeX](./2.21/boundary-multitwists.tex) · [Proof review / 审查报告](./2.21/reviews/boundary-multitwists-review.md) · [Theorem table](./2.21/reviews/boundary-multitwists-review.md#map-en) · [定理核读表](./2.21/reviews/boundary-multitwists-review.md#map-zh) · [Follow-up](./2.21/reviews/boundary-multitwists-review.md#audit-en) · [待核项复审](./2.21/reviews/boundary-multitwists-review.md#audit-zh) · [Folder / 题号](./2.21/)
 
 <a id="paper-28"></a>
+<a id="manuscript-fibered-deck-groups"></a>
 
 ### 28 · K3 2.44 · Prescribed deck groups for fibered covers of closed hyperbolic three-manifolds
 
@@ -481,6 +509,7 @@ For each closed orientable hyperbolic three-manifold and each generator bound, o
 [PDF · 6 pp.](./2.44/fibered-deck-groups.pdf) · [LaTeX](./2.44/fibered-deck-groups.tex) · [Proof review / 审查报告](./2.44/reviews/fibered-deck-groups-review.md) · [Theorem table](./2.44/reviews/fibered-deck-groups-review.md#map-en) · [定理核读表](./2.44/reviews/fibered-deck-groups-review.md#map-zh) · [Follow-up](./2.44/reviews/fibered-deck-groups-review.md#audit-en) · [待核项复审](./2.44/reviews/fibered-deck-groups-review.md#audit-zh) · [Folder / 题号](./2.44/)
 
 <a id="paper-29"></a>
+<a id="manuscript-relative-alexander-modules"></a>
 
 ### 29 · K3 4.35 · Optimal relative realization of 2-knot Alexander modules
 
@@ -493,6 +522,7 @@ Given a smooth 2-knot $J$ and an exact sequence $0 \to A(J) \to E \to B \to 0$ w
 [PDF · 15 pp.](./4.35/relative-alexander-modules.pdf) · [LaTeX](./4.35/relative-alexander-modules.tex) · [Proof review / 审查报告](./4.35/reviews/relative-alexander-modules-review.md) · [Theorem table](./4.35/reviews/relative-alexander-modules-review.md#map-en) · [定理核读表](./4.35/reviews/relative-alexander-modules-review.md#map-zh) · [Follow-up](./4.35/reviews/relative-alexander-modules-review.md#audit-en) · [待核项复审](./4.35/reviews/relative-alexander-modules-review.md#audit-zh) · [Folder / 题号](./4.35/)
 
 <a id="paper-30"></a>
+<a id="manuscript-mixed-three-braids"></a>
 
 ### 30 · K3 1.33 · HOMFLY-PT homology and split concordance subgroups of mixed three-braids
 
@@ -505,6 +535,7 @@ For a two-parameter family of mixed three-braids, we compute reduced HOMFLY–PT
 [PDF · 24 pp.](./1.33/mixed-three-braids.pdf) · [LaTeX](./1.33/mixed-three-braids.tex) · [Proof review / 审查报告](./1.33/reviews/mixed-three-braids-review.md) · [Theorem table](./1.33/reviews/mixed-three-braids-review.md#map-en) · [定理核读表](./1.33/reviews/mixed-three-braids-review.md#map-zh) · [Follow-up](./1.33/reviews/mixed-three-braids-review.md#audit-en) · [待核项复审](./1.33/reviews/mixed-three-braids-review.md#audit-zh) · [Folder / 题号](./1.33/)
 
 <a id="paper-31"></a>
+<a id="manuscript-quasipositive-relations"></a>
 
 ### 31 · K3 2.9 · Relations in every degree for the quasipositive braid monoid
 
@@ -517,6 +548,7 @@ On three or more strands, every presentation of the quasipositive monoid on all 
 [PDF · 8 pp.](./2.9/quasipositive-relations.pdf) · [LaTeX](./2.9/quasipositive-relations.tex) · [Proof review / 审查报告](./2.9/reviews/quasipositive-relations-review.md) · [Theorem table](./2.9/reviews/quasipositive-relations-review.md#map-en) · [定理核读表](./2.9/reviews/quasipositive-relations-review.md#map-zh) · [Follow-up](./2.9/reviews/quasipositive-relations-review.md#audit-en) · [待核项复审](./2.9/reviews/quasipositive-relations-review.md#audit-zh) · [Folder / 题号](./2.9/)
 
 <a id="paper-32"></a>
+<a id="manuscript-reidemeister-graphs"></a>
 
 ### 32 · K3 1.76 · Isometric retracts and geodesics in Reidemeister graphs
 
@@ -529,6 +561,7 @@ Every knot type admits integer lattices of arbitrary finite rank as isometric re
 [PDF · 17 pp.](./1.76/reidemeister-graphs.pdf) · [LaTeX](./1.76/reidemeister-graphs.tex) · [Proof review / 审查报告](./1.76/reviews/reidemeister-graphs-review.md) · [Theorem table](./1.76/reviews/reidemeister-graphs-review.md#map-en) · [定理核读表](./1.76/reviews/reidemeister-graphs-review.md#map-zh) · [Follow-up](./1.76/reviews/reidemeister-graphs-review.md#audit-en) · [待核项复审](./1.76/reviews/reidemeister-graphs-review.md#audit-zh) · [Folder / 题号](./1.76/)
 
 <a id="paper-33"></a>
+<a id="manuscript-disk-surgery"></a>
 
 ### 33 · K3 2.13 · Disk surgery on four-valent graphs and a sharp three-face threshold
 

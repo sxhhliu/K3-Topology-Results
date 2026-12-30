@@ -18,6 +18,31 @@ def require(value, label):
         raise ValueError(f"Mismatch: {label}")
 
 
+def check_navigation(papers):
+    """Make sure the links stay with the paper even if the ordering changes."""
+    index = (ROOT / "README.md").read_text("utf-8")
+    total = len(papers)
+    for i, paper in enumerate(papers, 1):
+        slug = paper["slug"]
+        num = f"{i:02d}"
+        require(paper["rank"] == i, slug)
+        marker = f'<a id="manuscript-{slug}"></a>'
+        expected = f'<a id="paper-{num}"></a>\n{marker}\n\n### {num} · K3 {paper["problem"]} · {paper["title"]}'
+        require(index.count(marker) == 1 and expected in index, "index entry " + slug)
+        review = (ROOT / paper["review"]).read_text("utf-8")
+        require(review.startswith("# " + paper["title"] + "\n"), "review title " + slug)
+        require(f'**{num} / {total} · K3 {paper["problem"]} · ' in review, "number " + slug)
+        require(f"(../../README.md#manuscript-{slug})" in review, "backlink " + slug)
+        require("(../../README.md#index)" in review, "review index " + slug)
+        for step, label in ((-1, "Previous · 上一篇"), (1, "Next · 下一篇")):
+            dest = i + step
+            if 1 <= dest <= total:
+                expected = f'[{label} · {dest:02d}](../../{papers[dest - 1]["review"]})'
+                require(expected in review, "review order " + slug)
+            else:
+                require("[" + label not in review, "end of list " + slug)
+
+
 def check():
     register = json.loads((HERE / "manifest.json").read_text("utf-8"))
     log = json.loads((HERE / "github-activity.json").read_text("utf-8"))
@@ -58,6 +83,7 @@ def check():
     sums = {}
     count = 0
     papers = register["papers"]
+    check_navigation(papers)
     require(len(papers) == len({p["slug"] for p in papers}) == 33, "complete index")
     for p in papers:
         stem = p["problem"] + "/" + p["slug"]

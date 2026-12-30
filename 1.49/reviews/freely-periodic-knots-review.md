@@ -1,8 +1,8 @@
 # Integral S-equivalence of freely periodic knots in a fixed quotient class
 
-**20 / 30 · K3 1.49 · Proof review / 证明审查**<br>
+**23 / 33 · K3 1.49 · Proof review / 证明审查**<br>
 Manuscript author · 论文作者 **Wenbiao Liu**<br>
-**[All papers · 总览](../../README.md#paper-20)** · [PDF](../freely-periodic-knots.pdf) · [LaTeX](../freely-periodic-knots.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
+**[All papers · 总览](../../README.md#manuscript-freely-periodic-knots)** · [PDF](../freely-periodic-knots.pdf) · [LaTeX](../freely-periodic-knots.tex) · [中文审查](#zh) · [English review](#en) · [待核项复审](#audit-zh) · [Follow-up](#audit-en)
 
 > **Please do not cite this draft or review. 请暂勿引用本稿及审查报告。**
 
@@ -125,4 +125,4 @@ Three pdfLaTeX passes with shell escape disabled reproduced the extracted text a
 
 **[Discuss this proof · 合作核读](mailto:52300155012@stu.ecnu.edu.cn)** · Please include the problem number, statement and line range. 来信请注明题号、命题和行号。
 
-[Previous · 上一篇 · 19](../../3.62/reviews/torus-pinches-review.md) · [Next · 下一篇 · 21](../../1.85/reviews/montesinos-rotation-arcs-review.md)
+[Previous · 上一篇 · 22](../../3.62/reviews/torus-pinches-review.md) · [Index · 返回目录](../../README.md#index) · [Next · 下一篇 · 24](../../1.85/reviews/montesinos-rotation-arcs-review.md)

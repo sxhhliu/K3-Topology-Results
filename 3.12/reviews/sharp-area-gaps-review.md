@@ -1,6 +1,8 @@
 # Sharp area gaps for incompressible surfaces and minimal surface entropy
 
-[PDF](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/3.12/sharp-area-gaps.pdf) · [TeX](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/3.12/sharp-area-gaps.tex) · [English](#map-en) · [中文](#map-zh)
+**01 / 33 · K3 3.12 · Proof review / 证明审查**<br>
+Manuscript author · 论文作者 **Wenbiao Liu**<br>
+**[All papers · 总览](../../README.md#manuscript-sharp-area-gaps)** · [PDF](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/3.12/sharp-area-gaps.pdf) · [TeX](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/3.12/sharp-area-gaps.tex) · [English](#map-en) · [中文](#map-zh)
 
 **Research draft awaiting full human verification.** This report summarizes AI-assisted checks of the displayed version. It does not certify the proof, priority or peer review. The author line and institutional address were added for this repository. The mathematical text is unchanged.
 
@@ -57,3 +59,5 @@ The entropy supremum of four is proved under the embedded two-sided totally geod
 ### 范围与待核项
 
 熵上确界四的构造要求双曲参考度量含嵌入双侧全测地曲面。建议优先复核带符号变分、四阶矩与领端插值。本文仍未给出原双曲问题的精确下确界，未确定没有截面曲率上界时的一般最佳指数。
+
+[Index · 返回目录](../../README.md#index) · [Next · 下一篇 · 02](../../2.28/reviews/denominators-and-axes-review.md)

@@ -1,6 +1,8 @@
 # Jones polynomials distinguish determinant-one fillings of two-bridge quotient tangles
 
-[PDF](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/1.24/jones-fillings.pdf) · [TeX](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/1.24/jones-fillings.tex) · [English](#map-en) · [中文](#map-zh)
+**04 / 33 · K3 1.24 · Proof review / 证明审查**<br>
+Manuscript author · 论文作者 **Wenbiao Liu**<br>
+**[All papers · 总览](../../README.md#manuscript-jones-fillings)** · [PDF](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/1.24/jones-fillings.pdf) · [TeX](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/1.24/jones-fillings.tex) · [English](#map-en) · [中文](#map-zh)
 
 **Research draft awaiting full human verification.** This report summarizes AI-assisted checks of the displayed version. It does not certify the proof, priority or peer review. The author line and institutional address were added for this repository. The mathematical text is unchanged.
 
@@ -61,3 +63,5 @@ The [UBC thesis abstract](https://www.grad.ubc.ca/researcher/14329-adem) describ
 ### 范围与待核项
 
 UBC 收录的 Shah 论文摘要涉及一个相关的 pretzel 缠结特例，本次未能比对学位论文全文。论证不依赖 Carmi–Cohen 第一版定理 6.9 的一般声称。本篇不主张解决一般 Jones 检测问题。
+
+[Previous · 上一篇 · 03](../../3.37/reviews/uniform-linearity-review.md) · [Index · 返回目录](../../README.md#index) · [Next · 下一篇 · 05](../../3.12/reviews/uniform-area-gap-review.md)

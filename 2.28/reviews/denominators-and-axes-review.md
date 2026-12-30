@@ -1,6 +1,8 @@
 # Denominators and powers preserving axes in crossing graphs of graph products
 
-[PDF](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/2.28/denominators-and-axes.pdf) · [TeX](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/2.28/denominators-and-axes.tex) · [English](#map-en) · [中文](#map-zh)
+**02 / 33 · K3 2.28 · Proof review / 证明审查**<br>
+Manuscript author · 论文作者 **Wenbiao Liu**<br>
+**[All papers · 总览](../../README.md#manuscript-denominators-and-axes)** · [PDF](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/2.28/denominators-and-axes.pdf) · [TeX](https://github.com/sxhhliu/K3-Topology-Results/blob/042ce8891dfe13c04e0d758fafafa226d93baebb/2.28/denominators-and-axes.tex) · [English](#map-en) · [中文](#map-zh)
 
 **Research draft awaiting full human verification.** This report summarizes AI-assisted checks of the displayed version. It does not certify the proof, priority or peer review. The author line and institutional address were added for this repository. The mathematical text is unchanged.
 
@@ -57,3 +59,5 @@ Genevois 定理 1.4 已有图积情形的有理性。Baik–Seo–Shin 第四版
 ### 范围与待核项
 
 请脱离有限算例复核换序与中断代价。本文没有断言最小轴幂总等于分母，也未确定最优二次常数。本篇独立研究源群的作用，不将早先的嵌入反例重复计入。
+
+[Previous · 上一篇 · 01](../../3.12/reviews/sharp-area-gaps-review.md) · [Index · 返回目录](../../README.md#index) · [Next · 下一篇 · 03](../../3.37/reviews/uniform-linearity-review.md)
