@@ -1,0 +1,879 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=15.1cm,textheight=22.5cm,centering,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{sea}{RGB}{0,81,92}
+\definecolor{rust}{RGB}{146,61,22}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Wenbiao Liu},
+pdftitle={Jones polynomials distinguish determinant-one fillings of two-bridge quotient tangles}]{hyperref}
+\usepackage{bookmark}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\trp}{\mathsf t}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\degi}{\deg_{\infty}}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\newcommand{\citear}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ks}{\mathcal K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\pmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\tang}{\mathcal T}
+\newcommand{\pa}{\mathcal P}
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Jones polynomials of two-bridge quotient tangles]{Jones polynomials distinguish determinant-one fillings of two-bridge quotient tangles}
+\author{Wenbiao Liu}
+\address[Wenbiao Liu]{School of Mathematical Sciences, East China Normal University}
+\email{52300155012@stu.ecnu.edu.cn}
+\date{}
+\subjclass[2020]{57K14, 57K10, 57K30}
+\keywords{Jones polynomial, strong inversion, two-bridge knot, rational tangle filling, cosmetic surgery}
+\begin{document}
+\begin{abstract}
+Fix a strong inversion of a nontrivial two-bridge knot in the three-sphere. We prove that the ordinary Jones polynomials of the branch knots of its \(1/n\)-surgeries, including the meridional filling, are pairwise distinct. Consequently the meridian is the only rational slope giving a knot with Jones polynomial one. For an arbitrary knot with a strong inversion, we show that a collision between two distinct nonmeridional slopes of determinant one forces the entire determinant-one family to have Jones polynomial one. In the nonconstant case each fixed positive odd determinant \(p\) admits at most \(2\varphi(p)(\varphi(p)-1)+1\) pairs of distinct slopes with equal Jones polynomials, where \(\varphi\) is Euler's totient function. The proof for two-bridge knots uses explicit skein representations of dimensions two and three. We identify the second representation geometrically by unfolding a symmetric six-strand plat. Degree growth excludes a constant closure ratio, and invariant Hermitian forms leave a single exponent to be excluded by exact degree formulas.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Work in the smooth category. Let \(J\subset S^3\) be a knot and let \(\iota\) be an orientation-preserving involution of \(S^3\) which preserves \(J\) and reverses its orientation. Its fixed circle meets \(J\) in two points. The quotient of the exterior of \(J\) carries a two-string tangle \(\tang=\tang(J,\iota)\). A slope \(\alpha\) on the boundary of the exterior specifies a rational filling of this tangle. Write \(K(\alpha)\) for the resulting branch set. Its double branched cover is \(S^3_\alpha(J)\). We keep the inversion fixed throughout a comparison of slopes.
+
+Use the meridian and preferred longitude \(\mu,\lambda\) of \(J\), and put
+\[
+ K_n=K(\mu+n\lambda),\qquad n\in\ZZ .
+\]
+In particular \(K_0\) is the unknot. All these branch sets are knots. They exhaust the rational fillings of determinant one. We normalize the ordinary Jones polynomial by \(V_U(t)=1\).
+
+\begin{theorem}\label{th:main}
+Let \(J\) be a nontrivial two-bridge knot, with any strong inversion. Then the map
+\[
+                \ZZ\longrightarrow\ZZ[t^{\pm1}],\qquad
+                      n\longmapsto V_{K_n}(t)
+\]
+is injective.
+\end{theorem}
+
+\begin{corollary}\label{cor:unit}
+For the same pair \((J,\iota)\), if a rational filling has a single component, then
+\[
+ V_{K(\alpha)}(t)=1\quad\Longleftrightarrow\quad
+ \alpha=\mu\quad\Longleftrightarrow\quad K(\alpha)\simeq U .
+\]
+\end{corollary}
+
+Indeed, the absolute value at \(-1\) of the Jones polynomial is the determinant. Thus a putative unit polynomial already restricts the slope to the list in Theorem~\ref{th:main}. This restriction alone leaves an infinite family for \emph{each} inversion. The knot with bridge number two is the surgery knot upstairs. The branch knot downstairs need not be two-bridge. For instance, for a hyperbolic two-bridge knot, all but finitely many of these fillings have hyperbolic double covers by hyperbolic Dehn filling \cite{Th}. Such branch knots cannot even be Montesinos knots, whose double covers are Seifert fibred \cite{Mon}.
+
+\begin{corollary}\label{cor:unknotting}
+Suppose a nontrivial knot \(K\) with \(V_K=1\) is unknotted by a crossing change. For every such crossing, lift the crossing ball in the double cover of the unknot and take the core of the lifted solid torus. This core has bridge number at least three.
+\end{corollary}
+\begin{proof}
+The exterior of the solid torus is the double cover of the unchanged tangle. The covering involution extends to a strong inversion of the core. The two crossing slopes have distance two, so the slope on the \(K\) side is \(\mu\pm2\lambda\) by the determinant. A trivial core would give \(S^3\) as the double cover of \(K\), contrary to the Smith conjecture theorem \cite{Smith}. A two-bridge core contradicts Corollary~\ref{cor:unit}.
+\end{proof}
+
+\subsection{The separation problem}
+Kotelskiy, Lidman, Moore, Watson and Zibrowius \cite[Theorems 1.1 and 1.2]{KLMWZ} proved that distinct rational fillings of a nonrational Conway tangle with an unknot closure give nonisotopic links. Equality of ordinary Jones polynomials is a weaker hypothesis than isotopy. Our first step applies to all strong inversions and describes how such equality can occur on the determinant-one slopes.
+
+\begin{theorem}\label{th:collision}
+For any strongly invertible knot in \(S^3\), one of the following holds for its fixed inversion.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every \(K_n\) has Jones polynomial one.
+\item The Jones polynomials for \(n\ne0\) are pairwise distinct. At most one of them equals one, and its index, if it exists, is odd.
+\end{enumerate}
+\end{theorem}
+
+We prove this using reciprocity of a Laurent divisor of a binomial. Even if one knows that all nonmeridional fillings have nontrivial Jones polynomial, an extra argument is needed to compare the two parities of the twisting parameter. The writhe corrections for those parities can differ. The theorem handles that difference without choosing compatible orientations of all the branch knots.
+
+The same argument gives a distinction at every odd determinant \(p\). In case \textup{(ii)}, a Jones polynomial of determinant \(p\) occurs on at most \(\varphi(p)+1\) slopes. Even as the polynomial varies, the total number of coincident slope pairs at that determinant is bounded by \(2\varphi(p)(\varphi(p)-1)+1\). In case \textup{(i)} with \(J\) nontrivial, this one tangle produces infinitely many different prime knots sharing the Jones polynomial of any prescribed two-bridge knot. We give the precise statements in Proposition~\ref{pr:fibres} and Corollary~\ref{cor:infinite}.
+
+Our second step rules out every nonmeridional unit for a two-bridge surgery knot. We use the classification of strong inversions by Sakuma \cite{Sa} in the form of Hirasawa, Hiura and Sakuma \cite{HHS}. There are two types of calculation. In the ordinary case we follow two scalar coordinates through a continued fraction. In the exceptional case, associated with a palindromic even continued fraction, the relevant space of planar matchings has dimension \(42\). Three coordinates suffice after passing to a suitable invariant subspace and removing the part invisible to a closure functional. The two calculations share a final obstruction. A hypothetical equality of Jones polynomials forces a specified rational function to be a monomial. Its exponent is a multiple of twelve. A norm estimate at selected points of the unit circle rules out all but one exponent up to inversion. The extreme degrees settle the last case.
+
+\subsection{Related results and scope}
+Jones unknot detection asks if any nontrivial knot has the Jones polynomial of the unknot \cite[Problem 1.24(a)]{K3}. Tuzun and Sikora \cite[Theorem 1]{TS} verified detection through 24 crossings. Detection is known, for example, for semiadequate knots \cite{Sto} and for knots of Turaev genus one \cite{LS}. Results for reduced Khovanov homology, including the tangle replacement theorem of Hedden and Watson \cite{HW}, use information which is lost on taking a graded Euler characteristic. Kotelskiy, Watson and Zibrowius \cite[Theorem 3.1]{KWZ} computed the form of the Khovanov curves of quotient tangles for surgery knots through nine crossings. Our hypothesis puts no crossing bound on either knot.
+
+The two-eigenvalue twist formula and its constant specialization are classical. See Champanerkar and Kofman \cite[Propositions 2.1 and 2.2]{CK}. For a band sum of two split unknots, Hedden and Watson \cite[equation (9) following Theorem 3.2]{HW2} observed that adding full twists along the band gives pairwise distinct Jones polynomials unless they are all trivial. Theorem~\ref{th:collision} allows a general longitudinal closure and also compares half twists of opposite parities.
+
+Shah \cite{Sh} reports an exclusion of Jones coincidences with the unknot among nontrivial closures of the \((3,-2)\) pretzel tangle, a special case related to the trefoil exterior. Theorem~\ref{th:main} compares every pair of determinant-one fillings, simultaneously for all nontrivial two-bridge surgery knots and their inversion classes. Sikora's results on systems of tangle equations \cite{Si} concern recovery of a tangle from prescribed closures. Here the exterior stays fixed and we compare \emph{one} polynomial for each varying filling. The examples of Shah and Watson \cite{SW} compare different tangles under replacement. We use neither a general unknot detection theorem nor a converse to the Jones skein relation. In particular, the general claim in \cite[Theorem 6.9]{CC} plays no role in the proofs. A general detection theorem, combined with \cite[Theorem 1.2]{KLMWZ} and Theorem~\ref{th:collision}, would imply determinant-one injectivity for every nontrivial surgery knot. The meridional exception in Theorem~\ref{th:collision} and the possible constant family remain issues for general surgery knots.
+
+Sections~\ref{sec:twist} and \ref{sec:test} give the slope argument. Sections~\ref{sec:geometry} and \ref{sec:cable} produce the diagrams. Sections~\ref{sec:ordinary}--\ref{sec:exceptionalend} prove the required estimates. The final section assembles the proof. Appendix~\ref{sec:certificate} gives finite arithmetic instructions for the larger representation. Appendix~\ref{sec:alt} checks the distinction between the two axes directly on a genus two surface.
+
+\section{A collision theorem for arbitrary strong inversions}\label{sec:twist}
+\subsection{Slopes and caps}
+We recall the convention for the Montesinos trick \cite{Mon,Wat}. A rational tangle in a ball is a pair of trivial arcs up to a homeomorphism of the ball which may move the boundary. Its double branched cover is a solid torus. On the sphere with four marked ends the curve separating the two arcs lifts to two copies of its meridian. The slope of that meridian determines the tangle up to isotopy relative to the boundary. Indeed, essential nonperipheral simple closed curves on the four-punctured sphere correspond to primitive unoriented directions in the torus of the pillowcase. Each is the projection of two parallel lines of that slope exchanged by the elliptic involution. Cutting along the separating disc then leaves two one-string trivial tangles. This is the slope version of the classification of rational tangles \cite{KL}. In particular, precomposing a filling by a boundary map extending over that rational tangle introduces no additional choice of link.
+
+For the exterior quotient, the filling along \(p\mu+r\lambda\), with \(\gcd(p,r)=1\), gives a link whose determinant is \(|p|\). We use here the usual equality of the determinant with both \(|V(-1)|\) and the order of the first homology of the double branched cover, with order zero by convention for infinite homology. Indeed, filling kills \(p\) times a generator of the homology of the knot exterior. A link with \(c\) components has mod two first Betti number \(c-1\) in the double cover \cite{Rol}. One way to see this last fact is to use the diagram presentation by Fox colours with one arc set to zero. Modulo two the two under-arcs at a crossing have the same colour, leaving one independent colour per component before fixing the first. Thus \(K_n\) is a knot and \(K(\lambda)\) has two components. The meridional branch circle bounds a disc by the Smith conjecture theorem \cite{Smith}.
+
+Mark the four ends by \(*,0,1,2\) in cyclic order. Two particular fillings \(m,l\) use the short planar caps
+\begin{equation}\label{eq:caps}
+            m=(*0)(12),\qquad l=(*2)(01).
+\end{equation}
+The lifts of the arcs \(12,01\) intersect once over the common endpoint. A half twist on \(01\) lifts to a single Dehn twist. For example, the double cover of a disc about \(01\) is an annulus, and the square of the half twist lifts to a boundary twist on each boundary circle. The relative mapping class group of the annulus is infinite cyclic. Thus \(n\) half twists followed by \(m\) give \(m\pm nl\), with one fixed choice of sign. Conversely, any pair of slopes of distance one can be so marked, by changing the torus basis and descending to the pillowcase. Initially take \(m=\mu\) and \(l=\lambda\). A reversal of the index \(n\) is immaterial to the assertions.
+
+\subsection{A Laurent polynomial for the exterior}
+Use the Kauffman bracket \cite{Kau} with
+\[
+ \br{\bigcirc}=1,\qquad q=A^4,\qquad
+ \delta=-A^2-A^{-2},\qquad s=\delta^2-1=q+1+q^{-1}.
+\]
+An additional circle multiplies by \(\delta\). In a braid read from top to bottom write \(y_i\) for the crossing in which the right strand passes over the left, and \(x_i\) for its inverse. We choose bracket conventions so that
+\begin{equation}\label{eq:cross}
+ x_i=A^{-1}I+A e_i,\qquad y_i=AI+A^{-1}e_i ,
+ \qquad e_i^2=\delta e_i ,
+\end{equation}
+where \(e_i\) connects the consecutive positions \(i,i+1\) both above and below. Writhe normalization of a knot gives the Jones polynomial \cite{Jon} in \(q\) or its inverse according to the convention for handedness. We use \(V(q)\) for this common choice of variable throughout. Global inversion of the variable preserves every equality under consideration.
+
+Denote by \(M,L\) the brackets using the caps in \eqref{eq:caps} on the same exterior diagram. Let \(N_n\) be the bracket after \(x_0^n\) and the cap \(m\). Since \(e_0\) followed by \(m\) gives \(l\), the two projections \(I-e_0/\delta,e_0/\delta\) give
+\[
+ N_n=A^{-n}M+\frac{(-A^3)^n-A^{-n}}{\delta}L .
+\]
+This holds also for negative powers. In particular
+\begin{equation}\label{eq:twist}
+ F_n=\frac{N_n}{(-A^3)^n M}=1+(1-(-q)^{-n})P,
+ \qquad P=\frac{L}{\delta M}-1 .
+\end{equation}
+
+\begin{lemma}\label{le:Laur}
+For the meridian and longitude caps, \(P\in\ZZ[q^{\pm1}]\), \(P(1)=0\), and
+\[
+ F_n=q^{a_n}V_{K_n}(q),\qquad
+ a_n=(1-(-1)^n)P'(1).
+\]
+\end{lemma}
+\begin{proof}
+The bracket \(M\) of an unknot diagram is a signed power of \(A\). The exponents in a bracket are congruent modulo four. Switching one smoothing changes the state exponent by two and changes the circle count by one. For a fixed state of the exterior the two planar closures likewise differ in circle count by one, since the interior state connects the ends in one of the two planar ways. It follows that \(\delta L/M\in\ZZ[q^{\pm1}]\). At \(q=-1\), \(L\) vanishes by the longitude determinant and \(\delta\) has a simple zero. As \(A\mapsto A^4\) is unramified there, \((q+1)^2\) divides \(\delta L/M\). Divide by \(\delta^2=(q+1)^2/q\).
+
+At \(A=1\) a crossing can be switched freely. Resolving the resulting unlink by Reidemeister moves gives the value \((-1)^b(-2)^{c-1}\) for a diagram with \(b\) crossings and \(c\) components. The crossing counts for the caps are the same and the component counts differ by one. Hence \(P(1)=0\). Writhe normalization now shows that \(F_n\) is \(V_{K_n}\) times a signed power of \(A\). The exponent is divisible by four by \eqref{eq:twist}, and the sign is positive by evaluation at one. Finally \(V'_K(1)=0\) for knots. Indeed, differentiating the oriented Jones skein relation at one gives equal derivatives on either side of a crossing change, since the oriented smoothing has value \(-2\). Differentiate \eqref{eq:twist} to obtain \(a_n\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:collision}]
+If \(P=0\), Lemma~\ref{le:Laur} gives the first case. Suppose \(P\ne0\) and \(V_{K_n}=V_{K_m}\). Then \(F_n=q^kF_m\) with \(k=a_n-a_m\). For indices of the same parity \(k=0\), forcing \(n=m\). In particular no nonzero even index gives a unit polynomial.
+
+Suppose that \(n\) is odd and \(m\) even. Then \(k=2P'(1)\) is even and cannot be zero. Rearranging yields
+\begin{equation}\label{eq:divisor}
+ D P=q^k-1,\qquad D=1+q^{-n}-q^k+q^{k-m}.
+\end{equation}
+Assume \(m\ne0\). The negative term at exponent \(k\) does not cancel, since \(k\ne0,-n\) and \(m\ne0\). All nonzero roots of \(D\) have modulus one. Consequently \(D\) is reciprocal about the midpoint of its extreme exponents. To see this, remove its lowest power of \(q\). Complex conjugation pairs the roots with their inverses, including multiplicities, so the resulting polynomial agrees with its reversal up to a scalar. Evaluation at one gives \(D(1)=2\), fixing the scalar to be one.
+
+The unique negative coefficient must therefore occur at the midpoint \(k\). The other three terms, counted with multiplicity, must be symmetric about the same midpoint. An odd number of terms forces one at \(k\), a contradiction. This leaves only \(m=0\), and same-parity injectivity gives uniqueness of the possible odd index.
+\end{proof}
+
+\begin{remark}
+If an odd \(n\) gives the exceptional coincidence in case \textup{(ii)}, then \(P=(q^k-1)/(1+q^{-n})\) with \(k\ne0\) even. In particular \(2|n|\) divides \(k\), by evaluation at a primitive \(2|n|\)-th root. No assertion that this algebraic possibility occurs for a tangle is needed here.
+\end{remark}
+
+\subsection{Fibres at every odd determinant}\label{sec:fibres}
+The projection calculation has a useful consequence even when the determinant exceeds one. Let \(\varphi\) be Euler's totient function, with \(\varphi(1)=1\).
+
+\begin{proposition}\label{pr:fibres}
+Fix a strong inversion of a nontrivial knot \(J\) in \(S^3\). For its meridian and longitude marking, the following alternatives hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(P\ne0\), then for every positive odd \(p\) and every \(r\) coprime to \(p\), the knots
+\[
+               K(p\mu+(r+2pj)\lambda),\qquad j\in\ZZ ,
+\]
+have pairwise distinct Jones polynomials. At determinant \(p\) there are at most \(2\varphi(p)(\varphi(p)-1)+1\) unordered pairs of distinct slopes with equal Jones polynomials in total. Each polynomial occurs on at most \(\varphi(p)\) slopes, with at most one exceptional polynomial across all odd determinants, which may occur on \(\varphi(p)+1\) slopes.
+\item If \(P=0\), then for every two-bridge knot and also for the unknot there are infinitely many pairwise nonisotopic prime knots obtained by filling this one tangle and having the Jones polynomial of the specified knot.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write a rational filling \(f\) of slope \(p\mu+r\lambda\) in the bracket module of the filling ball as \(a m+b l\), with Laurent coefficients in \(A\). Gluing to a copy of \(l\) on the other side gives bracket \(R=a+\delta b\). The resulting rational link has determinant \(p\), since the two solid torus meridians intersect \(p\) times. In particular \(a\ne0\), by evaluating at \(\delta=0\). Both this link and the actual closure of \(f\) are knots since \(p\) is odd.
+
+Act on \(f\) by \(j\) half twists along \(01\). The slope changes to \(p\mu+(r\pm pj)\lambda\). Write \(N(f,j)\) for its bracket against the fixed exterior. Since \(l\) lies in the \(-A^3\) eigenspace, the same projections as in \eqref{eq:twist} give
+\begin{equation}\label{eq:anyp}
+ \frac{N(f,j)}{(-A^3)^j M}
+      = R(1+P)-(-q)^{-j}aP .
+\end{equation}
+For two indices of the same parity the right sides have the same value and the same first derivative in \(A\) at \(A=1\), since \(P(1)=0\). This common value \(R(1)\) is nonzero. Equality of the normalized Jones polynomials would make the two right sides differ by a signed power of \(A\). The value and derivative force this factor to be one. When \(P\ne0\), the nonzero coefficient \(aP\) forces the two indices to be equal. There are \(2\varphi(p)\) allowed residue classes of \(r\) modulo \(2p\).
+
+In fact two different residue classes can give at most one unordered pair of coincident slopes between them. To see this, take their first coincident fillings \(f,g\) as basepoints and write
+\[
+ U_{f,j}=R_f(1+P)-q^{-2j}a_f P
+\]
+for the right side of \eqref{eq:anyp} with \(2j\) half twists. Use analogous notation for \(g\). If a second coincidence occurs then
+\[
+ U_{f,0}=C U_{g,0},\qquad U_{f,j}=C U_{g,k}
+\]
+with the \emph{same} signed power \(C\) of \(A\). Indeed the ratio has index-independent value and first derivative at one. The value is nonzero, so these data determine any such monomial. Subtract and cancel \(P\) to get
+\[
+             (1-q^{-2j})a_f=C(1-q^{-2k})a_g .
+\]
+Fix \(A_0^4=-1\). Since \(P\) is Laurent and \(\delta(A_0)=0\), the first coincidence gives \(a_f(A_0)=C(A_0)a_g(A_0)\ne0\). Differentiating the last display at \(A_0\) gives \(j=k\). If this number is zero the pair has not changed. Otherwise cancellation gives \(a_f=C a_g\), and then \(R_f=C R_g\) since \(1+P\) is nonzero at one. Thus also \(b_f=C b_g\).
+
+These proportional bracket vectors give equal determinants on pairing with any common test tangle, since \(|C(A_0)|=1\). Test with rational tangles whose disc slopes in the common boundary are \(\mu\) and \(\mu+\lambda\). The two-solid-torus calculation yields
+\[
+ |r_f|=|r_g|,\qquad |r_f-p|=|r_g-p|.
+\]
+Squaring and subtracting gives \(r_f=r_g\), impossible for different residue classes. 
+
+There is a further restriction on coincidences within a single class modulo \(p\), even as \(p\) varies. Take such a pair and choose its even denominator \(r\) as basepoint. The other denominator is \(r\pm pj\) for an odd \(j\), with the sign fixed by the twist convention. Write \(C_f=a/R\). The closure of \(f\) against \(m\) has even determinant \(|r|\), hence two components, since it has at most two and its double cover has nonzero mod two first homology. The closure against \(l\) is a knot. At \(A=1\) their brackets therefore satisfy
+\[
+                -2a+b=-2(a-2b),
+\]
+so \(b(1)=0\) and \(C_f(1)=1\). Divide both terms of the comparison in \eqref{eq:anyp} by \(R\). At \(A=1\) both expressions are one, and the derivative of their ratio (index \(j\) divided by index zero) with respect to \(A\) is \(8P'(1)\), where \(P'\) denotes differentiation in \(q\). The monomial relating them is therefore \(q^k\) with \(k=2P'(1)\), independent of \(p,r\). This even integer is nonzero, since otherwise \((1-(-q)^{-j})C_fP=0\).
+
+Put \(x=-q\). The equality becomes
+\begin{equation}\label{eq:unique}
+          (x^k-1)(1+P)=(x^k-x^{-j})C_f P .
+\end{equation}
+At \(A_0^4=-1\) we have \(C_f(A_0)=1\). Comparing the linear terms in \(x-1\) there gives \(k=jP(-1)\). Thus \(j\) is fixed, and \eqref{eq:unique} determines \(C_f\), since \(k\ne-j\) by parity. In particular \(b/a=(C_f^{-1}-1)/\delta\) is determined. This projective bracket ratio recovers the slope, as in \cite[Section 7]{Si}. Indeed, for two such vectors the proportionality factor is regular and nonzero at \(A_0\), since both first coordinates are nonzero there. Pair both with the rational tangle of the first slope. The first determinant is zero, so the second is also zero. Their slope distance must be zero.
+
+Consequently there is at most one pair in the entire problem for this fixed inversion with equal residues modulo its determinant. Of the \(\binom{2\varphi(p)}{2}\) possible pairs of distinct classes modulo \(2p\), exactly \(\varphi(p)\) reduce to the same class modulo \(p\). All these latter pairs together contribute at most one coincidence. The other classes contribute at most \(2\varphi(p)(\varphi(p)-1)\) by the preceding argument. A Jones polynomial determines \(p\) by its absolute value at \(-1\). Its fibre contains at most one slope per class modulo \(p\), except that the unique possible congruent pair can contribute one extra slope to a single fibre across all odd determinants.
+
+If \(P=0\), equation \eqref{eq:anyp} gives \(R\) for every \(j\). The actual closure and the rational link then have the same Jones polynomial. Indeed their normalized polynomials differ by a signed power, which is trivial by their values and first derivatives at one. Every two-bridge knot can be written as a union of two rational tangles. Using an orientation-preserving parametrization, put one in the form \(l\) and use the other as \(f\). This also works for the unknot. Finally the fixed exterior quotient is nonrational since its cover is the exterior of a nontrivial knot. It has an unknot closure. Hence all the distinct slopes above give nonisotopic knots by \cite[Theorem 1.2]{KLMWZ}. Discard the finitely many indices with \(|r\pm pj|\le1\), using the sign of the chosen twist. Each remaining filling is nonmeridional, hence nontrivial by the same theorem. Its double cover is irreducible by Gordon and Luecke's integral surgery theorem \cite{GL}. A connected sum of two nontrivial knots would have a double cover splitting as a connected sum of their covers, neither of which is \(S^3\) by \cite{Smith}. Thus the knots are prime.
+\end{proof}
+
+The vanishing of a bracket coordinate under a Jones-preserving crossing switch appears already in Kauffman's notes \cite[pp.\ 15--16]{Knotes}. The second case has a simple skein interpretation. The two closure rows on the two planar matchings have matrix \(\sm{\delta&1\\1&\delta}\), invertible over \(\QQ(A)\). Thus \(L=\delta M\) says that the exterior has bracket vector \(M l\). Compare Sikora's tangle formulation of the Jones conjecture \cite[Theorem 24 in the preprint]{Si}. The isotopy assertion in the proposition uses the separate topological input from \cite{KLMWZ}.
+
+\begin{corollary}\label{cor:infinite}
+If a nontrivial knot with unit Jones polynomial admits an unknotting crossing, the quotient tangle from \emph{each} such crossing realizes case \textup{(ii)} of Proposition~\ref{pr:fibres}. In particular, if there is even one two-bridge knot whose Jones polynomial occurs on only finitely many prime knot types, the ordinary Jones polynomial detects the unknot among knots of unknotting number at most one.
+\end{corollary}
+\begin{proof}
+By the crossing-ball argument in Corollary~\ref{cor:unknotting}, \(J\) is nontrivial and \(K_{\pm2}\) has Jones polynomial one for one sign. The even collision with the meridian forces \(P=0\) by Lemma~\ref{le:Laur} and \eqref{eq:twist}. Apply Proposition~\ref{pr:fibres}.
+\end{proof}
+
+\section{Recognizing the meridian and testing for a unit}\label{sec:test}
+The geometric construction below gives a quotient tangle without a preferred boundary parametrization. It will be convenient to choose the boundary twist computationally. We explain why this is enough.
+
+\begin{proposition}\label{pr:test}
+Let \(m,l\) be the planar caps of \eqref{eq:caps} on a diagram of an exterior quotient. Suppose for some \(w\in\ZZ\) and \(Z\in\QQ(q)\) that
+\begin{equation}\label{eq:ML}
+ M=A^{6w},\qquad \delta L=M(1+sZ),\qquad
+ Z(1)=Z(-1)=1,\quad Z'(-1)=0.
+\end{equation}
+Define
+\begin{equation}\label{eq:unit}
+ H_n=1+(1-(-q)^{-n})\frac{s}{1+s}(Z-1).
+\end{equation}
+If \(H_n\ne q^k\) for all \(n\ne0\) and all \(k\in\ZZ\), then \(m\) represents the meridian and \(l\) the preferred longitude, as unoriented slopes. The Jones polynomials on the determinant-one slopes are pairwise distinct.
+\end{proposition}
+\begin{proof}
+At \(q=-1\) we have \(s=-1\), \(s'=0\), so \(1+sZ\) vanishes to order at least two. Since \(\delta\) has a simple zero, \(L\) vanishes there. Only the longitude has determinant zero. The slope \(m\) has distance one from \(l\), so \(m+nl\) exhaust the determinant-one slopes. In particular one of them is the actual meridian.
+
+The projection calculation in \eqref{eq:twist} used no assumption on the marking, and now gives \(F_n=H_n\). A knot with unit Jones polynomial would make this quotient of brackets a signed power of \(A\). Since it belongs to \(\QQ(q)\) and takes value one at \(q=1\), it must be \(q^k\). Thus the actual meridian occurs at \(n=0\), and no other slope gives a unit polynomial. Apply Theorem~\ref{th:collision}.
+\end{proof}
+
+\begin{lemma}\label{le:circle}
+Suppose \(Z(1)=1\), \(Z\not\equiv1\), \(Z'(1)\in 8\ZZ\) and
+\[
+ |Z(e^{i\theta})|\le3 \qquad(0<\theta\le\pi/3).
+\]
+If \(n\ne0\) and \(H_n=q^k\), then \(|n|=1\) and \(k\) is a nonzero multiple of twelve. In that event
+\begin{equation}\label{eq:target}
+ Z=\frac{q^{-n}+(1+q^n)q^k}{s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:unit} rules out \(k=0\). Differentiating at one gives
+\(k=(1-(-1)^n)3Z'(1)/4\). Hence \(n\) is odd and \(12\mid k\).
+If \(|n|\ge3\), take \(q=e^{i\pi/|n|}\). Then \((-q)^{-n}=1\), so \(2|n|\mid k\). Since \(|n|\) is odd, \(k/n\) is a nonzero multiple of four. Differentiation at this same \(q\) gives
+\[
+                Z=1+\frac{1+s}{s}\frac{k}{n}.
+\]
+Here \(2\le s\le3\), whence \(|Z|\ge 4\cdot4/3-1=13/3\), a contradiction. For \(|n|=1\), use \(1+s=(1+q)(1+q^{-1})\) to solve for \(Z\).
+\end{proof}
+
+\section{Two models for the inversion}\label{sec:geometry}
+We first take the quotient of the knot and fixed circle together. This picture consists of an arc with both ends on the image of the fixed circle. We pass to the exterior quotient in Section~\ref{sec:cable}.
+
+\subsection{Classification input}
+Write \(J=K(Q/p)\) with \(p>1\) odd, \(Q\) even, \(0<|Q|<p\) and \(\gcd(Q,p)=1\). Use the negative even continued fraction
+\[
+ Q/p=[d_1,\ldots,d_{2g}]
+ =1/(d_1-1/(d_2-\cdots-1/d_{2g})),\qquad
+ d_i\in2\ZZ\setminus\{0\}.
+\]
+Index the plat generators from one. In a horizontal braid moving to the right, \(\sigma_j\) has the upper incoming strand over the lower. For a downward braid this convention is right over left. Taking mirrors throughout preserves the statements.
+
+We use the classification up to conjugation by orientation-preserving diffeomorphisms of the pair. No subarc of the fixed circle is marked. See Sakuma \cite[Proposition 3.6]{Sa} and Hirasawa, Hiura and Sakuma \cite[pp.\ 4--6, Proposition 2.2 and Remark 2.3]{HHS}.
+\begin{itemize}
+\item Separate \(|Q|=p-1\) first. This is the torus knot case, with a single class of strong inversions.
+\item In the remaining, hyperbolic case there are two classes. If \(Q^2\not\equiv1\bmod p\), the ordinary construction below for the given and the reversed continued fractions gives the two classes.
+\item If \(Q^2\equiv1\bmod p\) in the hyperbolic case, the sequence is palindromic. Reversal gives the same ordinary class. A second class must be accounted for.
+\end{itemize}
+In particular the hyperbolic assertion here excludes both torus endpoints, in accordance with \cite[p.\ 4]{HHS}. Conjugation preserves the meridian and preferred longitude up to signs, so it suffices to work with these classes.
+
+\subsection{The ordinary quotient}
+Set \(d_{2i-1}=2a_i\), \(d_{2i}=-2b_i\). In \cite[Figure 2.1(2)]{HHS} the symmetric four-strand word in traversal order is
+\[
+        \prod_{i=1}^g \sigma_2^{2a_i}(\sigma_1\sigma_3)^{-b_i}.
+\]
+The starting caps are \(12,34\), and the final caps \(14,23\) are nested. The axis goes along the centre of the braid. In a transverse disc the involution is \(\zeta\mapsto-\zeta\). The quotient \(\zeta\mapsto\zeta^2\) sends a central half twist to one turn around the axis. Two symmetrically placed outer exchanges become a single exchange of the same handedness.
+
+Use positions \(0,1,2,3\), with the axis at zero. For the moment \(y_0\) means a \emph{full} positive turn of the first point about the axis, and \(y_i\), \(i>0\), a positive exchange in positions \(i,i+1\). Write \(x_i=y_i^{-1}\). Start with an arc from the axis to the outermost position \(3\) and an initial cap \(12\). Finish with a cap \(23\) and an arc from \(1\) to the axis. Between them use the word
+\begin{equation}\label{eq:ordword}
+                    \prod_{i=1}^g y_0^{2a_i}x_1^{b_i}.
+\end{equation}
+The two initial caps upstairs give the single initial cap downstairs. The central final cap runs to the axis. The outer final cap also runs to the axis, on an outer level of the end ball. Pull its endpoint along the complementary part of the axis through infinity to the starting end, taking the returning track at \(3\) outside the other tracks. For precision, take the compactified radial half-plane bounded by the fixed circle, with the caps on its positive ray in each section. A rectangle along the axis contains the initial short cap, all intersections of the braid with this half-plane and the inner final cap. Its final edge can be placed between the two final axis endpoints, and its outer edge beyond the braid. Arrange that the outer final cap leaves the rectangle once. The complementary closed disc is free of other arcs in its interior. The rest of the outer cap slides in this disc with its endpoint free on the complementary axis interval. Thus the return introduces no winding and yields the final cap \(23\).
+
+\subsection{A symmetric six-strand plat}
+We now construct the missing class for
+\[
+ (d_1,\ldots,d_{2g})=(d_1,\ldots,d_g,d_g,\ldots,d_1).
+\]
+The purpose of identifying the class independently is to avoid inferring an arbitrary-length quotient from the example \([2,-4,-4,2]\) in \cite[Figure 2.3]{HHS}.
+
+Use a vertical braid with transverse coordinates \(R,F\), rightwards and towards the viewer, and downward coordinate \(D\). Put six points
+\[
+              c,b,a,A,B,C\quad\text{at}\quad -3,-2,-1,1,2,3
+\]
+on the \(R\)-axis of each standard section. Capital letters here are point names. Use the half turn \((R,F,D)\mapsto(-R,-F,D)\). The top has two short caps \(ba,AB\) and, above them, a long cap \(cC\) meeting the axis. The bottom caps are \(cb,aA,BC\), with \(aA\) meeting the axis. Take the word
+\begin{equation}\label{eq:six}
+     \prod_{i=1}^g E_6^{(-1)^{i-1}}P_6^{d_i},\qquad
+     E_6=\sigma_3\sigma_1^{-1}\sigma_5^{-1},\quad P_6=\sigma_2\sigma_4 .
+\end{equation}
+Each factor admits the indicated symmetry. The quotient by squaring in the transverse disc has exactly the same starting and final arcs and caps as before. The long cap now supplies the starting arc to position \(3\) directly. The central exchange in \(E_6\) gives one turn, the two outer exchanges give one inverse exchange, and the exchanges in \(P_6\) become one exchange. The resulting word is
+\begin{equation}\label{eq:excword}
+              \prod_{i=1}^g (y_0 x_2)^{(-1)^{i-1}} y_1^{d_i}.
+\end{equation}
+
+\begin{proposition}\label{pr:other}
+The plat \eqref{eq:six} is \(K(Q/p)\), and in the hyperbolic palindromic case its displayed half turn represents the second class of strong inversions.
+\end{proposition}
+\begin{proof}
+We first straighten its supporting arcs, then unfold the caps, and finally distinguish the axes using a cover of the knot itself.
+
+\smallskip\noindent\emph{Supporting arcs.}
+Regroup \eqref{eq:six} into \(E_6 P_6^{d_i}E_6^{-1}\) at odd steps and \(P_6^{d_i}\) at even steps. If \(g\) is odd a final \(E_6\) remains. Each of its three exchanges is on the two ends of a single bottom cap. Rotate the caps to absorb the exchanges. The two outer rotations are images of each other and the central rotation commutes with the half turn. This is an equivariant isotopy.
+
+More explicitly, let \(f_t\) be the equivariant motion of the transverse disc realizing \(E_6\) in three exchange discs. In a conjugated block take \(\rho(D)\) increasing from zero to one during the first exchange, constant one on the middle block and decreasing back to zero on the last exchange. Applying \(f_{u\rho(D)}^{-1}\) level by level for \(0\le u\le1\) gives an equivariant isotopy relative to the end sections. The middle exchanges are now supported on the pulled-back short arcs.
+
+After \(E_6\) the labels in order are \(b,c,A,a,C,B\). The overpassing points are \(c,A,B\). Pull the short segment in positions \(2,3\) back to the initial disc. Both endpoints travel on the front side, giving an arc from \(c\) to \(A\) in front of \(b,a\). The segment in \(4,5\) pulls back to an arc from \(a\) to \(C\) behind \(A,B\). For a direct construction take semicircular motions in the three disjoint exchange discs. The joining segments can bow into the open front and back half-discs, respectively, while their endpoints separate. The only other point moving on the same side is outside the interval of that segment. Thus each pulled-back arc has a single arch, with no additional winding. Conjugation preserves the handedness of the supported half twists.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.93,thick,line cap=round,font=\small]
+\foreach \x/\y in {-3/-2,-1/1,2/3}{\draw[black!62] (\x,0)--(\y,0);}
+\draw[sea,very thick] (-2,0)--(-1,0) (1,0)--(2,0);
+\draw[rust,very thick] (-3,0) .. controls (-2.4,1.55) and (.4,1.55) .. (1,0)
+ (-1,0) .. controls (-.4,-1.55) and (2.4,-1.55) .. (3,0);
+\foreach \x/\n/\p in {-3/c/below,-2/b/below,-1/a/above,1/A/below,2/B/above,3/C/above}
+ {\fill (\x,0) circle (2pt) node[\p=2pt] {\(\n\)};}
+\draw[-{Stealth[length=2.4mm]}] (3.65,0)--(4.65,0);
+\begin{scope}[shift={(7.2,0)}]
+\foreach \x in {-1.65,0,1.65}{\draw[black!62] (\x,-.8)--(\x,.8);}
+\draw[sea,very thick] (-1.65,-.8)--(0,-.8) (0,.8)--(1.65,.8);
+\draw[rust,very thick] (-1.65,.8)--(0,.8) (0,-.8)--(1.65,-.8);
+\foreach \x/\u/\v in {-1.65/c/b,0/A/a,1.65/B/C}{
+ \fill (\x,.8) circle (2pt) node[above] {\(\u\)};
+ \fill (\x,-.8) circle (2pt) node[below] {\(\v\)};}
+\end{scope}
+\end{tikzpicture}
+\caption{A transverse disc. The two arches carry the odd blocks, and the two short horizontal segments carry the even ones. The three remaining segments are the bottom bridges. The long top cap lies in a different level.}\label{fig:arcs}
+\end{figure}
+
+Together with \(ba,AB\) and the three bottom bridges these arcs bound two discs \(cbaAc\) and \(aABCa\) sharing the edge \(aA\). Straighten them into the two rectangles of Figure~\ref{fig:arcs}. Parametrize the common edge symmetrically about its midpoint, extend the boundary map across one disc, and use the half turn for the other. Extend over the outer annulus using corresponding boundary parametrizations. This can be done identically in all sections. All twists are now supported in narrow disjoint neighbourhoods of the two rows. The cap \(cC\) joins opposite corners through the axis in a level above the short caps.
+
+\smallskip\noindent\emph{Unfolding.}
+Follow the row \(b,a,C\) down, the three bridges across and the row \(c,A,B\) up. The bridges are translates in \(R\) of the same U-shaped arc in the \(F,D\) plane. Use the constant \(R\)-direction and the planar normal as the transverse frame. Straightening this arc adds no twists. Explicitly, let the angle of its tangent from \(+F\) be an odd function \(\psi\) of arclength measured from the midpoint, with \(|\psi|\le\pi/2\), nonpositive on the positive half, and constant near each end. Integrate the unit tangent of angle \((1-u)\psi\) for \(0\le u\le1\), keeping the midpoint fixed. For \(u>0\) the \(F\)-coordinate increases strictly. Narrow framed neighbourhoods therefore unfold by an isotopy, symmetric under the half turn. The short caps follow their ends. The endpoints of the straightening arc minimize \(D\). Extend the long cap tangentially out from both ends past the short caps, turn towards smaller \(D\) and join in a free plane there by a straight segment through the axis. The two extensions are exchanged by the half turn.
+
+View the result with \(+F\) rightwards, \(+R\) down and \(+D\) towards the viewer. On the left arm the old \(+D\) has turned to \(+F\), the old \(+F\) to \(-D\). Thus right over left becomes upper over lower. The left row supports \(aC\) at odd steps and \(ba\) at even ones, giving
+\[
+                 W=\sigma_2^{d_1}\sigma_1^{d_2}\sigma_2^{d_3}\cdots .
+\]
+The long cap supplies a fourth strand, in position four at the left and one at the right. It lies behind all three other strands. Slide its passage across them to the central gap where it passes under the three in succession. This gives \(J_0=\sigma_3\sigma_2\sigma_1\). The passage can be centred symmetrically, with its middle crossing at the axis. Both ends have adjacent caps \(12,34\). The whole word is
+\begin{equation}\label{eq:unfold}
+                   W J_0\rot(W),
+\end{equation}
+where \(\rot\) reverses the order and replaces \(j\) by \(4-j\), preserving exponents. The half turn now interchanges the two end balls, as in Figure~\ref{fig:unfold}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.92cm,y=.69cm,line cap=round,thick,font=\small]
+\draw[rust,very thick] (0,0)--(3.3,0)--(7.5,3)--(10.8,3);
+\foreach \h in {1,2,3}{
+ \pgfmathsetmacro{\lft}{3.3+1.4*(\h-1)}
+ \pgfmathsetmacro{\rgt}{\lft+1.4}
+ \draw[sea,very thick,preaction={draw=white,line width=4.2pt}] (0,\h)--(\lft,\h)--(\rgt,\h-1)--(10.8,\h-1);}
+\foreach \h in {0,2}{
+ \draw (0,\h) arc (270:90:.48 and .5);
+ \draw (10.8,\h) arc (-90:90:.48 and .5);}
+\draw[fill=white] (.95,.64) rectangle (2.55,3.36);
+\draw[fill=white] (8.25,-.36) rectangle (9.85,2.36);
+\node at (1.75,2) {\(W\)};
+\node at (9.05,1) {\(\rot(W)\)};
+\node at (5.4,3.51) {\(J_0\)};
+\end{tikzpicture}
+\caption{The unfolded plat. The long cap passes under three strands. The central crossing is fixed by a half turn interchanging the end balls.}\label{fig:unfold}
+\end{figure}
+
+To identify the unmarked knot, use \(J_0\sigma_j=\sigma_{j-1}J_0\) for \(j=2,3\). Slide \(J_0\) to the right and pull the underpassing strand around the caps. Indeed the old fourth strand ends at the first position and joins the old first strand, and the old second and third join one another. The caps are now nested \(14,23\). The remaining generators alternate \(2,1,\ldots,2,1\) with exactly the complete palindromic exponent list. This is the plat in \cite[Figure 2.1(1)]{HHS}. A half turn about the braid direction interchanges top and bottom indexing conventions without changing handedness. It is a knot and the involution with the two stated fixed points reverses it.
+
+\smallskip\noindent\emph{Distinguishing the two classes.}
+Return to \eqref{eq:unfold} before sliding \(J_0\). The central section completed by infinity is a four-point bridge sphere. The two sides are rational tangles since each consists of caps with a boundary braid. In the double cover branched along \(J\), they give two solid tori interchanged by a lift of our involution. In the ordinary model both sides of a transverse bridge sphere are preserved. Any lift there acts by \(\pm1\) on first homology, since the core of either solid torus generates.
+
+For the interchanged tori we calculate the two core classes. Use rows on the covering torus, with lifts of the arcs \(12,23\) representing \(e_2,e_1\), respectively. The lift of \(34\) is parallel to that of \(12\). The half twists lift to Dehn twists, and signs of the basis can be chosen to give
+\[
+ S=\pmat{1&1\\0&1},\quad T=\pmat{1&0\\-1&1},
+ \quad J_* = STS=\pmat{0&1\\-1&0}
+\]
+for indices \(1\) or \(3\), index \(2\), and \(J_0\), respectively. In the end coordinates the meridians of both cap balls are \(e_2\). Transport from left to right in \eqref{eq:unfold} has matrix
+\(M_*=T^{d_1}S^{d_2}\cdots T^{d_{2g-1}}S^{d_{2g}}J_*\).
+Let \(C_{-1}=0,C_0=1,C_j=d_jC_{j-1}-C_{j-2}\). Multiplication in pairs gives
+\[
+ e_2 M_*=\pm(-C_{2g},C_{2g-1})=\pm(-p,Q).
+\]
+For the second equality the continuant for the numerator deletes the first entry, and by symmetry this is the same as deleting the last. The right meridian kills \(e_2\) and the left imposes \(p e_1=0\). If \(e_1 M_*=(a,b)\), the determinant gives \(aQ\equiv\pm1\bmod p\). Hence the interchange acts on \(\ZZ/p\) by \(\pm Q^{-1}\) up to the choice of lift and core orientations. Here \(Q^2\equiv1\bmod p\), so the reverse comparison gives the same possibilities.
+
+In the hyperbolic case \(Q\not\equiv\pm1\bmod p\), these actions are disjoint from those of the ordinary class. A conjugacy of pairs lifts to the branched covers, and the automorphism group of the cyclic homology group is abelian. Thus no conjugacy is possible. The classification completes the proof.
+\end{proof}
+
+\section{From the quotient arc to the exterior tangle}\label{sec:cable}
+We give the common conversion for \eqref{eq:ordword} and \eqref{eq:excword}. Our choice of words was informed by the implementation in \texttt{kht++} \cite{Kht}. We derive the diagrams geometrically and determine the marking by Proposition~\ref{pr:test}.
+
+\subsection{Opening a tube}
+Let \(\Gamma\) be the image of the fixed circle, and \(e\) the quotient arc of the knot, with endpoints \(P_0\) at the central final cap and \(Q_0\) at the starting outer arc. Remove a small ball about \(Q_0\). In the remaining ball \(\Gamma\) runs straight from an upper end \(*\) to a lower end. The arc \(e\) enters from the boundary via the outer track and ends at \(P_0\). A ball neighbourhood of the entire quotient arc lifts to a solid torus neighbourhood of the knot, by the transverse squaring model. To obtain the exterior quotient, indent the boundary of the remaining ball along \(e\) past \(P_0\).
+
+Here is a local parametrization which also specifies the two parallel strands produced by the indentation. Use tube coordinates \((v,t)\in D^2\times[0,2]\) with entrance \(t=0\), core \(v=0,\ 0\le t\le1\) ending at \(P_0\), and a diameter of \(\Gamma\) at \(t=1\). Choose a radius function \(h(r)\) equal to \(3/2\) up to \(\epsilon\), linear down to zero at \(2\epsilon\), then zero. Remove \(t<h(|v|)\) and flatten the remainder by
+\[
+         (v,t)\longmapsto
+         \left(v,\frac{2(t-h(|v|))}{2-h(|v|)}\right).
+\]
+The side and far end are fixed. On each side of the short diameter the portion between \(h=1\) and \(h=0\) now travels monotonically from height zero to one. Thus two parallel strands follow \(e\) out to the boundary. The frame in the tube can be varied along an interval, pushing any relative twist into the entrance. We are free to choose that boundary parametrization.
+
+\subsection{Expansion rules}
+From now on \(x_i,y_i\) on the expanded strands are single crossings as in \eqref{eq:cross}. An exchange away from the axis passes one pair of parallels across another. In traversal order the replacement for \(x_i\) with \(i\ge1\) is
+\begin{equation}\label{eq:double}
+                 x_{2i}\,x_{2i-1}\,x_{2i+1}\,x_{2i}.
+\end{equation}
+Indeed, exchange the inner two strands, the two disjoint adjacent pairs and finally the new inner two strands. Invert the crossings for \(y_i\). For a turn \(y_0\) about the axis write \(u=y_0,v=y_1\) on the expanded diagram. Rotate the axis and pair by one full turn and undo the internal full twist of the pair. This gives
+\[
+                   (uv)^3v^{-2}=uv^2u
+\]
+by the braid relation. A negative turn gives the inverse word. These choices realize a continuous frame by joining the parallels untwisted along each cap.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.88,thick,line cap=round,font=\small]
+\foreach \x in {-1,0,...,8}{
+ \fill (\x,1.45) circle (1.8pt);
+ \fill (\x,-.45) circle (1.8pt);}
+\foreach \x in {0,...,8}{
+ \node at (\x,1.14) {\(\x\)};
+ \node at (\x,-.14) {\(\x\)};}
+\node at (-1,1.14) {\(*\)};
+\node at (-1,-.14) {\(*\)};
+\draw[sea] (-1,1.45) arc (180:0:.5)
+ (1,1.45) arc (180:0:1.5 and 1) (2,1.45) arc (180:0:.5)
+ (5,1.45) arc (180:0:1.5 and 1) (6,1.45) arc (180:0:.5);
+\draw[rust] (0,-.45) arc (180:360:.5)
+ (3,-.45) arc (180:360:1.5 and 1) (4,-.45) arc (180:360:.5);
+\foreach \x/\n in {-1/*,2/0,7/1,8/2}{
+ \draw (\x,-.45)--(\x,-1.56) node[below]{\(\n\)};}
+\draw[black!40,thin] (-.36,.2) rectangle (6.36,.8);
+\node at (3,.5) {expanded braid};
+\draw[black!50,dashed] (-1,.86)--(-1,.14) (7,.86)--(7,.14) (8,.86)--(8,.14);
+\begin{scope}[shift={(10,.4)},scale=.91]
+\foreach \x/\n in {0/*,1/0,2/1,3/2}{
+ \fill (\x,1.3) circle (1.7pt) node[above] {\(\n\)};
+ \fill (\x,-.3) circle (1.7pt) node[above] {\(\n\)};}
+\draw[sea] (0,1.3) arc (180:360:.5) (2,1.3) arc (180:360:.5);
+\draw[rust] (0,-.3) arc (180:360:1.5 and 1) (1,-.3) arc (180:360:.5);
+\node at (-.67,1.1) {\(m\)};
+\node at (-.67,-.55) {\(l\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Endpoint bookkeeping. The left panel gives the initial matching and the three final caps before the boundary twist. The right panel gives the two fillings after renumbering and twisting. The end \(*\) is stationary.}\label{fig:caps}
+\end{figure}
+
+\subsection{The boundary}
+Count the axis as position zero. The initial matching on \(*,0,\ldots,8\) is
+\begin{equation}\label{eq:start}
+             v_0=(*0)(14)(23)(58)(67).
+\end{equation}
+The nested caps on \(1,\ldots,4\) double the initial cap. Those on \(5,\ldots,8\) turn the outermost pair back to the entrance, with \(7,8\) passing outside the word. The final cap \(23\) of the quotient arc gives first \(45\), then \(36\) in the original numbering. At \(P_0\) the incoming axis joins the nearer parallel via \(01\), and the other parallel continues to the lower end. This leaves \(2,7,8\), relabelled \(0,1,2\) in order, besides \(*\). See Figure~\ref{fig:caps}.
+
+Choose the boundary twist \(x_1^{2w}\) on the relabelled pair, where
+\[
+ w=\sum_{i=1}^g(b_i-2a_i)\ \text{in \eqref{eq:ordword}},\qquad
+ w=-\sum_{i=1}^g d_i\ \text{in \eqref{eq:excword}}.
+\]
+The role of these integers is to cancel common scalar factors in the representations. In particular we do not assume that either short cap has its intended slope before computing its bracket.
+
+Use \(m,l\) also for the two closure rows including the three final caps but preceding the boundary twist, and \(M,L\) for the values after that twist. On the relabelled positions \(m e_1=\delta m\) and \(l e_1=m\), where the products mean insertion just before the short cap. Consequently the twist multiplies \(m\) by \(A^{6w}\) and \(\delta l-m\) by \(A^{-2w}\). These two scalar factors will account for the prefactors in \eqref{eq:ML}.
+
+\section{The ordinary calculation}\label{sec:ordinary}
+All skein calculations use columns and coefficients in \(\QQ(A)\). Words listing crossings are read in traversal order, so their operators act from right to left on a column. On a planar matching \(e_i\) joins \(i,i+1\) and joins their former partners. If already paired, the result is the original matching multiplied by \(\delta\).
+
+\subsection{Reduction to two coordinates}
+Only positions \(0,\ldots,4\) are active in \eqref{eq:ordword} after doubling. Suppress the constant last two pairs in \eqref{eq:start}. Use the ordered basis
+\[
+ (*0)(12)(34),\quad (*0)(14)(23),\quad (*2)(01)(34),\quad
+ (*4)(01)(23),\quad (*4)(03)(12).
+\]
+The starting column \(v\) is the second basis element. By attaching the caps of Figure~\ref{fig:caps}, the two untwisted closure rows are
+\[
+ m=(\delta,1,\delta^2,\delta,1),\qquad
+ l=(1,\delta,\delta,\delta^2,\delta).
+\]
+Let \(X,Y\) be the operators with traversal words
+\[
+             (y_0y_1^2y_0)^2,\qquad x_2x_1x_3x_2 .
+\]
+A step of the original continued fraction acts by \(Y^{b_i}X^{a_i}\).
+
+Set \(W=(v,(X-I)v,(Y^2-I)v)\). The five matchings give
+\begin{align*}
+ XW&=WX_0,& X_0&=\pmat{1&0&0\\1&q^2-1+q^{-4}&q^4-1\\0&(q^2-1)q^{-4}&1},\\
+ YW&=WY_0,& Y_0&=\pmat{1&0&0\\0&-q&0\\1/(q^2+1)&(q^2-1)/q^2&q^2}.
+\end{align*}
+For clarity, the following table gives the full multiplication check in small generators. An entry \(j\) denotes the \(j\)-th matching, and \(\delta j\) its multiple. Apply each crossing by \eqref{eq:cross}.
+\[
+\begin{array}{c|ccccc}
+ &1&2&3&4&5\\ \hline
+ e_0&3&4&\delta 3&\delta 4&4\\
+ e_1&\delta 1&1&1&5&\delta 5\\
+ e_2&2&\delta 2&4&\delta 4&4\\
+ e_3&\delta 1&1&\delta 3&3&1
+\end{array}
+\]
+Put
+\[
+ B=\pmat{1&q^2-1&q^4-1\\1&q^{-4}-1&q^4-1},\qquad
+ \kappa=\frac{q^2+1}{q^2+q+1},\qquad R_b=(-q)^{-b}.
+\]
+Then \(mW=(1,0,0)\), \((\delta l-m)W=s B_{2,*}\), and
+\begin{align*}
+ BX_0&=q^{-4}\diag(q^6,1) B,\qquad BY_0=q^2 T_1 B,\\
+ T_b&=\pmat{\kappa+(1-\kappa)R_b&(1-\kappa)(1-R_b)\\
+             \kappa(1-R_b)&1-\kappa+\kappa R_b}.
+\end{align*}
+These identities are obtained by multiplying the displayed matrices. In particular the negative eigenvalue of \(Y_0\) is retained. The columns \((1,1)^{\trp}\) and \((1-\kappa,-\kappa)^{\trp}\) are eigenvectors of \(T_b\) of eigenvalues \(1,R_b\), so \(T_b=T_1^b\). Invertibility makes the reduction valid for signed powers.
+
+Start with \((C,Z)^{\trp}=(1,1)^{\trp}\) and perform
+\begin{equation}\label{eq:ordupdate}
+     \binom{C}{Z}\longleftarrow T_{b_i}\diag(q^{6a_i},1)\binom{C}{Z}
+                  \qquad (i=1,\ldots,g).
+\end{equation}
+The omitted scalar is \(q^{2w}\). Thus before the boundary twist the two rows \(m,\delta l-m\) give \(1,s q^{2w}Z\). Since \(A^{-2w}q^{2w}=A^{6w}\), this proves the two bracket identities in \eqref{eq:ML}.
+
+\subsection{Degree separation}
+For a nonzero rational function let \(\degi\) denote numerator degree minus denominator degree. The degrees of the entries of \(T_b\), after combining terms in each entry, are
+\[
+\begin{array}{c|rr|rr}
+ &11&12&21&22\\ \hline
+ b\ge2&0&-1&0&-1\\
+ b=1&0&-1&0&-3\\
+ b=-1&-2&0&1&1\\
+ b=-h,\ h\ge2&h-1&h-1&h&h
+\end{array}
+\]
+In particular the single exchanges have to be treated separately. Before any step let \(\Delta=\degi C-\degi Z\). We claim that it stays in \(\{-3,-1,0,2\}\). Initially it is zero. When \(a_i>0\), the diagonal step makes the difference at least three. In both rows of \(T_{b_i}\) the first summand then dominates strictly. When \(a_i<0\) the difference is at most \(-4\) and the second summand dominates strictly. Reading the difference of the two winning degrees in each column gives precisely the claimed inclusion. This also proves that no coordinate vanishes.
+
+For a positive \(a=a_i\) the increase of \(\degi Z\) is \(6a+\Delta+\max(-b_i,0)\). For a negative \(a\) it is the final entry of the table, in the appropriate row. Replacing \(q\) by \(q^{-1}\) negates all the \(a_i,b_i\), since \(\kappa\) is unchanged. Hence the sum of the two increases, for \(Z(q)\) and \(Z(q^{-1})\), is at least \(6|a_i|+|b_i|-6\ge1\). In particular \(Z\not\equiv1\).
+
+\subsection{Specializations and the circle bound}
+At \(q=-1\) the steps are identity matrices. Derivatives of \(T_b\) annihilate \((1,1)^{\trp}\), and differentiating the diagonal changes only the first coordinate. Thus \(Z(-1)=1,\ Z'(-1)=0\). At \(q=1\) every step fixes \((1,1)^{\trp}\). If \(d=(C-Z)'(1)\) before a step, it becomes \((-1)^{b_i}(d+6a_i)\), while \(Z'(1)\) increases by
+\(\frac23(1-(-1)^{b_i})(d+6a_i)\). Summing, the changes of \(d\) telescope to give
+\[
+       Z'(1)=8\sum_{i=1}^g a_i\,\mathbf{1}_{\,b_i+\cdots+b_g\ {\rm odd}} .
+\]
+For \(q=e^{i\theta}\), \(0<\theta<\pi/2\), put \(c=\cos\theta\). Then \(0<\kappa=2c/(1+2c)<1\). The two eigendirections of \(T_b\) above are orthogonal for the form
+\(\kappa|C|^2+(1-\kappa)|Z|^2\). Both steps preserve this form, of initial value one. Hence
+\begin{equation}\label{eq:ordnorm}
+                         |Z|^2\le 1+2c .
+\end{equation}
+Lemma~\ref{le:circle} reduces a putative unit to \eqref{eq:target}. Set \(\theta=\pi/2-\pi/|k|\), so \(q^k=-1\) and \(0<c\le\sin(\pi/12)<0.26\). For either sign of \(n\), equation \eqref{eq:target} now gives
+\[
+           |Z|^2=\frac{5-4c^2}{(1+2c)^2}>1+2c ,
+\]
+since \(5-4(0.26)^2>(1+2\cdot0.26)^3\). This contradicts \eqref{eq:ordnorm} and completes the ordinary case by Proposition~\ref{pr:test}.
+
+\section{A three-dimensional representation for the second axis}\label{sec:exc}
+For the exceptional word \eqref{eq:excword}, put \(r_i=d_i/2\) for \(1\le i\le g\). These are arbitrary nonzero signed integers. Now seven positions are active, and it is convenient to work with all 42 planar matchings on the ten ends of \eqref{eq:start}. The following reduction is the reason the size of the calculation can remain independent of the length of the continued fraction.
+
+\subsection{The two generators}
+Use signed integers \(j,-j\) for \(y_{j-1},x_{j-1}\) on the expanded diagram, for \(j>0\). Let \(E,H\) be the column operators specified by the traversal lists
+\begin{equation}\label{eq:EH}
+ E:\ (1,2,2,1,-5,-4,-6,-5),\qquad
+ H:\ (3,2,4,3,3,2,4,3).
+\end{equation}
+These are the expansions of \(y_0 x_2\) and \(y_1^2\). The two subwords of \(E\) are disjoint. No commutation of \(E\) and \(H\) is used. Write
+\[
+               X=E^{-1}HE,\qquad Y=H .
+\]
+Indeed, each successive pair acts by \(H^{r_{2i}}E^{-1}H^{r_{2i-1}}E\). Thus we can use \(X^{r_i}\) at odd steps and \(Y^{r_i}\) at even steps, with an additional left factor \(E\) when \(g\) is odd.
+
+Put \(t_0=s^2-s-1\), and define
+\begin{equation}\label{eq:UD}
+\begin{aligned}
+ D&=\diag(q^{-4},q^{-2},q^2),& z&=(1,s(2-s),t_0),\\
+ U&=\begin{pmatrix}
+ 1/s&1&t_0/s\\
+ 1/s&(s-2)/(s-1)&-t_0/(s(s-1))\\
+ 1/s&-1/(s-1)&1/(s(s-1))
+ \end{pmatrix}. &&
+\end{aligned}
+\end{equation}
+Multiplication gives \(U^2=I\) and \(zU=z\). Use \(\xi=(1,0,0)^{\trp}\).
+
+\begin{lemma}\label{le:three}
+The two bracket identities of \eqref{eq:ML} hold with
+\begin{equation}\label{eq:rec}
+ Z=zG_{r_g}\cdots G_{r_1}\xi,\qquad
+ G_j=\diag(1,q^{2j},q^{6j})U=q^{4j}D^jU .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work first over \(\QQ(A)\). For \(\rho=(q^{-4},q^{-2},q^2,1)\), set
+\[
+ p_i=\prod_{j\ne i}\frac{X-\rho_j I}{\rho_i-\rho_j}v_0,\qquad
+ P_0=(p_1,p_2,p_3),\qquad K=p_4,\qquad J_1=YK .
+\]
+Here \(P_0,K,J_1\) denote columns or arrays of columns only. The required matching identities are
+\begin{align}
+ \sum_i p_i&=v_0,& Xp_i&=\rho_i p_i,& YP_0&=P_0 UDU,\label{eq:inter}\\
+ XJ_1&=J_1,& YJ_1-J_1&=q^{-4}(J_1-K).\label{eq:invis}
+\end{align}
+For \(W=(P_0,K,J_1)\) the closure rows satisfy
+\begin{equation}\label{eq:clos}
+ \begin{aligned}
+ mW&=(0,0,0,1,1),&(\delta l-m)W&=(z,0,0),\\
+ mEW&=mW,& lEW&=lW.
+ \end{aligned}
+\end{equation}
+These are finite identities of vectors of dimension 42 or less. Appendix~\ref{sec:certificate} gives an integer Laurent calculation of all their entries, including the cap operations. In particular the eigenvector identities are checked on the displayed columns. No assumption on the minimal polynomial of \(X\) on the entire matching space is required.
+
+The last two columns are invariant as a span, on which \(m\) is fixed and \(\delta l-m\) is zero. On the first three columns the actions are \(D,UDU\). The matrices in these formulas are invertible, including the action on the two formal columns \(K,J_1\), of determinant \(q^{-4}\) for \(Y\). The intertwining therefore holds for negative powers as well, regardless of independence of the columns. The final \(E\) when present has no effect on the rows.
+
+Initially the first three coordinates are \((1,1,1)^{\trp}=sU\xi\). On multiplying alternately and using \(U^2=I,\ zU=z\), we obtain the values
+\[
+               1,\qquad s z D^{r_g} U\cdots D^{r_1}U\xi
+\]
+for \(m,\delta l-m\). The boundary twist multiplies their ratio (second divided by first) by \(A^{-8w}=q^{4\sum r_i}\), which gives \eqref{eq:rec}.
+\end{proof}
+
+\section{Extreme degrees and a terminal cancellation}\label{sec:degree}
+The vector in \eqref{eq:rec} has a strictly dominant coordinate at each step. Applying the last row \(z\) can nevertheless cancel its leading term. We record both degrees exactly.
+
+Let \(p_+,p_-\) count positive and negative entries of \(r\), \(P_+,P_-\) be the corresponding sums of absolute values, and \(R_+,R_-\) the numbers of maximal consecutive runs of each sign. Let \(h\) be the length of the terminal string of entries equal to \(-1\). Define
+\[
+ \ell_-(r)=
+ \begin{cases}
+ h-1& h>0,\ h<g,\ r_{g-h}>0,\\
+ h&\text{otherwise},
+ \end{cases}
+ \qquad \ell_+(r)=\ell_-(-r).
+\]
+\begin{proposition}\label{pr:degs}
+The rational function \(Z\) of \eqref{eq:rec} is nonzero and has degrees
+\begin{align}
+ D_+&=\degi Z(q)=6P_+-2p_+-p_-+3R_+-2\ell_- ,\label{eq:plus}\\
+ D_-&=\degi Z(q^{-1})=6P_--2p_--p_++3R_--2\ell_+ .\label{eq:minus}
+\end{align}
+In particular \(D_++D_-\ge g+3(R_++R_-)>0\).
+\end{proposition}
+\begin{proof}
+The degrees of the entries of \(U\) are
+\[
+                    \pmat{-1&0&1\\-1&0&0\\-1&-1&-2}.
+\]
+After a negative step the first coordinate leads the second and third by at least \(2,6\), respectively. After a positive step the third leads the first and second by at least \(3,2\). To verify these assertions inductively, treat \(\xi\) as the negative case with gaps infinite. The displayed table shows that after a negative step each row of the next \(U\) takes its unique leading term from column one. After a positive step each takes it from column three. The subsequent diagonal for \(j>0\) gives gaps at least \(6j-3,4j-2\) in favour of the third coordinate. For \(j<0\) the gaps in favour of the first are at least \(2|j|,6|j|\). This proves the assertions, including strictness.
+
+Thus the dominant degree changes as follows, with \(j\) the new entry.
+\[
+\begin{array}{c|rrrr}
+\text{transition}&+\text{ to }+&-\text{ to }+&+\text{ to }-&-\text{ to }-\\ \hline
+\text{increase}&6j-2&6j-1&1&-1
+\end{array}
+\]
+The closing row \(z\) has entry degrees \(0,2,2\). If the last step is positive, it adds two with unique leading term in column three. If the last entry is at most \(-2\), it adds zero with unique leading term in column one. Provisionally counting every negative ending as zero, the table sums to \(6P_+-2p_+-p_-+3R_+\). Each positive run contributes an extra one on entering, and two on leaving or closing.
+
+For a tail of \(h>0\) entries \(-1\) the first and second terms may tie. Set \(B=D^{-1}U\), so \(G_{-1}=q^{-4}B\). Multiplying \eqref{eq:UD} gives
+\begin{align*}
+ (zB)_1&=-q+1+q^{-3},\\
+ (zB)_2&=q^{-3}(q^2-q-1)(q^2-q+1)(q^2+q+1),\\
+ (zB)_3&=q^{-2}(q^3-q+1)(q^4+q^3+q^2+q+1),\\
+ zB^2&=(1-q)zB+qz .
+\end{align*}
+The degree triples for \(zB,zB^2\) are \((1,3,5),(2,4,6)\). In the recurrence for higher powers the first term strictly dominates the second in all three entries. Hence for \(h\ge1\)
+\[
+                    \degi(zG_{-1}^h)=(-3h,2-3h,4-3h)
+\]
+entrywise. If the prefix ends positively, column three wins, adding \(4-3h\) in place of \(1-(h-1)\). The correction is \(-2(h-1)\). If the prefix is empty or ends in an entry at most \(-2\), column one wins, adding \(-3h\) in place of \(-h\). The correction is \(-2h\). This proves \eqref{eq:plus}. Inverting \(q\) negates the entries of \(r\), proving \eqref{eq:minus}. Finally \(P_++P_-\ge g\) and \(\ell_++\ell_-\le g\), giving the asserted bound.
+\end{proof}
+
+\section{The circle estimate for the second axis}\label{sec:exceptionalend}
+At \(q=\pm1\), \(G_j=U\) and \(zU=z\), giving \(Z(\pm1)=1\). Also \(z'=U'=0\) there since \(s'=0\). At either point the derivative from step \(i\) is
+\[
+               r_i\, z\diag(0,2/q,6/q)U^i \xi .
+\]
+For even \(i\) this vanishes. For odd \(i\) use \(U\xi=(1,1,1)^{\trp}/s\). The contribution is zero at \(-1\) and \(8r_i\) at one. Thus
+\begin{equation}\label{eq:der}
+                Z'(-1)=0,\qquad Z'(1)=8\sum_{i\ {\rm odd}}r_i .
+\end{equation}
+
+Let \(q=e^{i\theta}\), \(0<\theta<2\pi/5\). Here \(s=1+2\cos\theta>(1+\sqrt5)/2\), so \(t_0>0\). The real matrix \(U\) satisfies
+\[
+          U^{\trp}\mathcal D U=\mathcal D,\qquad
+                         \mathcal D=\diag(1,s,t_0),
+\]
+as one sees by multiplying its three columns with the indicated weights. The diagonal factors of \(G_j\) are unitary for the same form. Cauchy--Schwarz and \(\|\xi\|_{\mathcal D}=1\) give
+\begin{equation}\label{eq:specnorm}
+ |Z|^2\le z\mathcal D^{-1}z^{\trp}
+      =1+s(2-s)^2+t_0=1+(s-1)^3\le9 .
+\end{equation}
+The inequality continues to the endpoint by continuity, since \(s(s-1)\ne0\) there. Proposition~\ref{pr:degs} and Lemma~\ref{le:circle} now leave only \eqref{eq:target} with \(|n|=1\) and \(12\mid k\), \(k\ne0\). Simultaneously negating \(r,n,k\) corresponds to inverting \(q\), so assume \(k>0\).
+
+\subsection{Choosing a phase}
+In \eqref{eq:target} the two summands in the numerator have moduli \(1,\sqrt{1+s}\) and phase difference \(\omega\theta\), where \(\omega=k+3n/2\). Take
+\[
+          \theta=\frac{2\pi}{\omega}\left\lfloor\frac{\omega}{5}\right\rfloor .
+\]
+Except for \((k,n)=(12,1)\), this gives \(62^\circ\le\theta\le72^\circ\). Indeed for \(\omega\ge37.5\) we have \(\theta>72^\circ-360^\circ/\omega\), and the remaining frequencies to check are \(10.5,22.5,25.5,34.5\), with floors \(2,4,5,6\), respectively. In this interval \(s<1.95\), since
+\(\cos60^\circ-\cos62^\circ\ge(\pi/90)\sin60^\circ\).
+The summands align, forcing
+\[
+ |Z|^2=\frac{(1+\sqrt{1+s})^2}{s^2}
+       =\frac{1}{(\sqrt{1+s}-1)^2}
+       >\frac1{0.72^2}>1+0.95^3 .
+\]
+This contradicts \eqref{eq:specnorm}.
+
+\subsection{The last exponent}
+For \(k=12,n=1\) the target \eqref{eq:target} has \(D_+=12,D_-=0\). By \eqref{eq:der} some \(r_i\) is positive. Write \(p=p_+\) and \(m=p_-\) for this paragraph. If the word ends negatively then \(\ell_+=0\), and \eqref{eq:minus} gives \(p\ge4m+3R_-\). Thus
+\[
+                D_+\ge4p-3m+3R_+>12 .
+\]
+If it ends positively then \(\ell_-=0\), and \(3p\ge4m+3R_-\), since \(\ell_+\le p\). Now \(D_+\ge4p-m+3R_+\). For \(m=1\) this is at least \(14\) because \(p\ge3\). For \(m\ge2\) it is at least \(13m/3+7>12\). Finally for \(m=0\), \(D_+=6P_+-2p+3\) is odd. This exhausts the alternatives.
+
+\section{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The classification in Section~\ref{sec:geometry} and Proposition~\ref{pr:other} realize every inversion by \eqref{eq:ordword} or \eqref{eq:excword}. Section~\ref{sec:cable} converts either to its exterior quotient up to a choice of marking. For the ordinary word Section~\ref{sec:ordinary} proves \eqref{eq:ML} and excludes every nonzero index in \eqref{eq:unit}. For the exceptional word Lemma~\ref{le:three} and \eqref{eq:der} give \eqref{eq:ML}, and Sections~\ref{sec:degree} and \ref{sec:exceptionalend} give the exclusion. Proposition~\ref{pr:test} now identifies the meridian and proves injectivity in both cases.
+\end{proof}
+
+The collision argument used only the meridional and longitudinal closures. The degree estimates used strict separation of coordinates for every signed entry of the continued fraction, followed in the second model by a specific relation for the final row. For an arbitrary strongly invertible knot there is no such decomposition supplied by this proof. In particular, neither comparisons between different inversions nor the general unknot detection question follow from Theorem~\ref{th:main}.
+
+\appendix
+\section{Integer certificate for the matching identities}\label{sec:certificate}
+We give the finite verification of \eqref{eq:inter}--\eqref{eq:clos} in detail. The only arithmetic required is addition and multiplication in \(\ZZ[A,A^{-1}]\). Thus the calculation can be performed with sparse arrays of integer coefficients indexed by exponents, deleting zero entries after each sum. In particular, there is no specialization of \(A\) in this calculation.
+
+\subsection{Matching operations}
+Number the ends \(0,\ldots,9\) in array order, so the distinguished end is 0 and the old position \(i\) has array index \(i+1\). A matching is its array of partners. The initial array is \((1,0,5,4,3,2,9,8,7,6)\). All planar arrays are generated by pairing the leftmost end with each possible end at odd distance and recursing on the inside and outside intervals. There are 42 such arrays. In the following instructions a column is a formal sum of arrays with Laurent coefficients. Operations on a column extend linearly from an array \(p\).
+
+\begin{enumerate}
+\item To splice at \(i\), set \(a=p[i]\), \(b=p[i+1]\). If \(a=i+1\), return \(\delta p\). Otherwise pair \(a,b\) and \(i,i+1\) in place of their former pairs, returning the resulting array with coefficient one. Call this operation \(S_i\).
+\item To run a list of signed crossings, process each entry \(j\) in turn. With \(\epsilon=\operatorname{sgn}(j)\), replace the current column \(v\) by \(A^\epsilon v+A^{-\epsilon}S_{|j|}v\).
+\item A cap at \(i\) performs \(S_i\), then removes entries \(i,i+1\) and decreases all surviving partner labels larger than \(i+1\) by two. Close by the successive cap indices \(5,4,1,2\) for \(m\), or \(5,4,1,1\) for \(l\), each in the current array. Take the coefficient of the remaining pair \((1,0)\). This implements the convention that the last circle contributes one.
+\end{enumerate}
+For instance \(m(v_0)=1,\ l(v_0)=\delta\). Use the lists of \eqref{eq:EH} for \(E,H\). To apply \(X\), concatenate the list of \(E\), the list of \(H\) and the reversed, negated list of \(E\). To apply \(Y\) use just \(H\).
+
+\subsection{Clearing all denominators}
+Write \(R=s(s-1)\) and
+\[
+ V=RU=\pmat{s-1&R&(s-1)t_0\\s-1&s(s-2)&-t_0\\s-1&-s&1}.
+\]
+The following pseudocode specifies all comparisons. Indices on the four columns start at one. The projections use a common multiple \(T\) of their four denominators, and the letter \(V\) in the instructions denotes only the matrix just displayed.
+\begin{quote}\small
+\begin{tabbing}
+\hspace{1.2em}\=\hspace{1.2em}\=\kill
+For \(i=1,\ldots,4\) do\\
+\> \(N_i\gets v_0,\quad c_i\gets1\)\\
+\> For \(j=1,\ldots,4\) with \(j\ne i\) do\\
+\>\> \(N_i\gets XN_i-\rho_j N_i,\quad c_i\gets c_i(\rho_i-\rho_j)\)\\
+\> Check \(c_i\ne0,\quad XN_i=\rho_i N_i\)\\
+\(T\gets\prod_i c_i,\quad B_i\gets N_i\prod_{j\ne i}c_j\quad(1\le i\le4)\)\\
+Check \(\sum_i B_i=T v_0\)\\
+For \(i=1,2,3\) check \(R^2 YB_i=\sum_{j=1}^3(V D V)_{ji} B_j\)\\
+\(B_5\gets YB_4\)\\
+Check \(XB_5=B_5,\quad YB_5-B_5=\rho_1(B_5-B_4)\)\\
+For \(i=1,\ldots,5\) do\\
+\> Check \(m(EB_i)=m(B_i),\quad l(EB_i)=l(B_i)\)\\
+\> If \(i\le3\) check \(m(B_i)=0,\quad \delta l(B_i)-m(B_i)=T z_i\)\\
+\> Otherwise check \(m(B_i)=T,\quad \delta l(B_i)-m(B_i)=0\).
+\end{tabbing}
+\end{quote}
+For independent reproduction the intermediate sizes before multiplication by the remaining \(c_j\) are
+\[
+\begin{array}{l|rrrr}
+                      &N_1&N_2&N_3&N_4\\ \hline
+\text{nonzero matching coefficients}&42&42&42&3\\
+\text{nonzero integer entries over all powers of }A&489&363&484&22 .
+\end{array}
+\]
+Subtracting the right sides from the left in the equality checks gives empty coefficient arrays in every case. Since \(B_i=T p_i\) for \(i\le4\), division by the nonzero Laurent polynomials \(T\) and \(R^2\) proves the identities over \(\QQ(A)\). Only the generator and closure identities are finite calculations. The passage to arbitrary words is the intertwining argument of Lemma~\ref{le:three}.
+
+\section{An axis check in the six-point section}\label{sec:alt}
+For completeness we give an independent way to distinguish the inversion of \eqref{eq:six} from the ordinary one. It uses only the original six-strand word and its two sets of caps once the underlying knot has been identified.
+
+In the double cover of a six-point section sphere, a genus two surface, let \(u_j\) be the homology class of the lift of the short segment between points \(j,j+1\). Orient them so \(u_j\cdot u_{j+1}=1\). Non-neighbouring classes are disjoint. The intersection matrix on the first four has determinant one, so they form an integral basis, and pairing with that basis gives \(u_1+u_3+u_5=0\). For a cohomology class with coefficients in \(\ZZ/p\), put \(w_j=\chi(u_j)\) and
+\[
+ r=(w_1,w_5)^{\trp},\qquad h=(w_2,-w_4)^{\trp},\qquad
+ \mathcal S=\pmat{0&1\\1&0}.
+\]
+The upper cap handlebody requires \(h=0\), and the lower one \(r=0\). Indeed, in each case the two indicated short cap lifts bound compression discs and span a primitive rank two subgroup, the kernel for the handlebody. Primitivity follows from the basis and the relation above.
+
+Transporting the class down the braid, a positive exchange at \(j\) adds \(w_j\) to \(w_{j-1}\) and subtracts it from \(w_{j+1}\) where present, by the Dehn twist formula. Reversing both twist conventions just replaces \(h\) by \(-h\). Hence
+\[
+ E_6:(r,h)\mapsto(r,h-\mathcal S r),\qquad
+ P_6^d:(r,h)\mapsto(r+dh,h).
+\]
+Start at \((r_0,0)\). With the continuants of Section~\ref{sec:geometry}, induction using these two substitutions gives
+\begin{align*}
+ r_{2j}&=(-1)^j(C_{2j}I+C_{2j-1}\mathcal S)r_0,
+ &h_{2j}&=(-1)^j C_{2j-1}r_0,\\
+ r_{2j+1}&=(-1)^j(C_{2j}I-C_{2j+1}\mathcal S)r_0,
+ &h_{2j+1}&=(-1)^{j+1} C_{2j}\mathcal S r_0 .
+\end{align*}
+Here the subscript counts completed blocks. We have \(p=C_g^2-C_{g-1}^2\). Indeed the continuant is the determinant of the tridiagonal matrix with diagonal \(d_i\) and adjacent entries one. Across the central edge of the palindrome the terms either split into the two halves or use the central transposition, giving the difference of squares. The difference is positive since the absolute continuants increase strictly. Taking
+\[
+             r_0=(C_g,(-1)^{g+1}C_{g-1})^{\trp}
+\]
+gives \(r_g=0\bmod p\), so the class extends to the branched cover of the knot.
+
+The gaps \(|C_i|-|C_{i-1}|\) are nondecreasing starting with one at \(i=0\), by the recurrence and \(|d_i|\ge2\). A final gap of one forces every \(|d_i|=2\) and equality in each triangle inequality, forcing all signs equal. This gives the torus case. Otherwise both \(|C_g+C_{g-1}|\) and \(|C_g-C_{g-1}|\) are strictly between zero and \(p\), since their product is \(p\) and both exceed one. The half turn exchanges \(u_1,u_5\) up to signs. The two entries of \(r_0\) are neither equal nor opposite modulo \(p\), so this action cannot be scalar \(\pm1\). This proves the required distinction without tracking the lifted action through the unfolding.
+
+\section*{Disclosure of AI assistance}
+The research question and scope were specified by a human researcher. OpenAI Codex was used extensively in developing and checking the arguments, searching the literature, writing and running verification code, preparing diagrams, drafting the text and reviewing the manuscript. Separate AI reviews are internal checks. Human verification of the mathematics, sources and exposition is required before submission.
+
+\clearpage
+\begin{thebibliography}{KLMWZ}
+\bibitem{K3} R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\emph{K3 -- A New Problem List in Low-Dimensional Topology}, authors' preliminary version, Problem 1.24, p.~31,
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{online edition}.
+\bibitem{CC} A.~Carmi and E.~Cohen, \emph{On trivial Jones--Vassiliev polynomials}, \citear{2606.22410v1}.
+\bibitem{CK} A.~Champanerkar and I.~Kofman, \emph{On links with cyclotomic Jones polynomials}, Algebr. Geom. Topol. \textbf{6} (2006), 1655--1668.
+\bibitem{GL} C.~McA.~Gordon and J.~Luecke, \emph{Only integral Dehn surgeries can yield reducible manifolds}, Math. Proc. Cambridge Philos. Soc. \textbf{102} (1987), 97--101.
+\bibitem{HW} M.~Hedden and L.~Watson, \emph{Does Khovanov homology detect the unknot?}, \citear{0805.4423}.
+\bibitem{HW2} M.~Hedden and L.~Watson, \emph{On the geography and botany of knot Floer homology}, Selecta Math. (N.S.) \textbf{24} (2018), 997--1037.
+\bibitem{HHS} M.~Hirasawa, R.~Hiura and M.~Sakuma, \emph{The equivariant genera of marked strongly invertible knots associated with \(2\)-bridge knots}, \citear{2312.06156v2}.
+\bibitem{Jon} V.~F.~R.~Jones, \emph{A polynomial invariant for knots via von Neumann algebras}, Bull. Amer. Math. Soc. (N.S.) \textbf{12} (1985), 103--111.
+\bibitem{Kau} L.~H.~Kauffman, \emph{State models and the Jones polynomial}, Topology \textbf{26} (1987), 395--407.
+\bibitem{Knotes} L.~H.~Kauffman, \emph{Knot theory notes -- Detecting links with the Jones polynomial}, \href{https://homepages.math.uic.edu/~kauffman/MLinks.pdf}{lecture notes}.
+\bibitem{KL} L.~H.~Kauffman and S.~Lambropoulou, \emph{On the classification of rational tangles}, Adv. in Appl. Math. \textbf{33} (2004), 199--237.
+\bibitem{KLMWZ} A.~Kotelskiy, T.~Lidman, A.~H.~Moore, L.~Watson and C.~Zibrowius, \emph{Cosmetic operations and Khovanov multicurves}, Math. Ann. \textbf{389} (2024), 2903--2930.
+\bibitem{KWZ} A.~Kotelskiy, L.~Watson and C.~Zibrowius, \emph{Khovanov homology and strong inversions}, Open Book Ser. \textbf{5} (2022), 223--244.
+\bibitem{LS} A.~M.~Lowrance and D.~Spyropoulos, \emph{The Jones polynomial of an almost alternating link}, New York J. Math. \textbf{23} (2017), 1611--1639.
+\bibitem{Mon} J.~M.~Montesinos, \emph{Surgery on links and double branched covers of \(S^3\)}, in \emph{Knots, Groups, and 3-Manifolds}, Ann. of Math. Stud. \textbf{84}, Princeton Univ. Press (1975), 227--259.
+\bibitem{Smith} J.~W.~Morgan and H.~Bass (eds.), \emph{The Smith Conjecture}, Pure Appl. Math. \textbf{112}, Academic Press (1984).
+\bibitem{Rol} D.~Rolfsen, \emph{Knots and Links}, Publish or Perish (1976).
+\bibitem{Sa} M.~Sakuma, \emph{On strongly invertible knots}, in \emph{Algebraic and Topological Theories}, Kinokuniya, Tokyo (1986), 176--196.
+\bibitem{Sh} P.~Shah, \emph{Jones-cosmetic tangle replacement}, Master's thesis, University of British Columbia (2023), \href{https://www.grad.ubc.ca/researcher/14329-adem}{university abstract} and \href{https://www.math.ubc.ca/node/3411}{seminar announcement}.
+\bibitem{SW} P.~Shah, with L.~Watson, \emph{Jones-cosmetic tangle replacement}, \href{https://drive.google.com/file/d/17QvX989dcT4T0uzhZ_a5IxhOVWX8MbY9/view}{YTM poster} (2025).
+\bibitem{Si} A.~S.~Sikora, \emph{Tangle equations, the Jones conjecture, slopes of surfaces in tangle complements, and \(q\)-deformed rationals}, Canad. J. Math. \textbf{76} (2024), 707--727. Preprint version at \citear{2005.08162v2}.
+\bibitem{Sto} A.~Stoimenow, \emph{Coefficients and non-triviality of the Jones polynomial}, J. Reine Angew. Math. \textbf{657} (2011), 1--55.
+\bibitem{Th} W.~P.~Thurston, \emph{The Geometry and Topology of Three-Manifolds}, Princeton lecture notes, Chapter 5.
+\bibitem{TS} R.~E.~Tuzun and A.~S.~Sikora, \emph{Verification of the Jones unknot conjecture up to 24 crossings}, \citear{2003.06724v2}.
+\bibitem{Wat} L.~Watson, \emph{A remark on Khovanov homology and two-fold branched covers}, \citear{0808.2797}.
+\bibitem{Kht} C.~Zibrowius, \emph{kht++}, source code, \href{https://github.com/cbz20/khtpp/blob/a8be0afe9d8e80396449eeb891930b62f47a0cf8/sources/modules/Tangles.cpp\#L1184}{\texttt{Tangles.cpp}, lines 1184--1370}, revision \texttt{a8be0afe9d8e}.
+\end{thebibliography}
+\end{document}

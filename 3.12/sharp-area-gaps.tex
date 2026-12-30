@@ -1,0 +1,891 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.03in,centering,headsep=16pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Sharp area gaps for incompressible surfaces and minimal surface entropy},pdfauthor={Wenbiao Liu}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[prop]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\mass}{mass}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hyp}{\mathbb H}
+\newcommand{\dd}{\,d}
+\newcommand{\an}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Sharp area gaps and minimal surface entropy]{Sharp area gaps for incompressible surfaces\\ and minimal surface entropy}
+\date{}
+\begin{document}
+\author{Wenbiao Liu}
+\address[Wenbiao Liu]{School of Mathematical Sciences, East China Normal University}
+\email{52300155012@stu.ecnu.edu.cn}
+\begin{abstract}
+A connected complete orientable two-sided stable minimal surface of finite area and negative Euler characteristic in a three-manifold with Ricci curvature at least $-2$ has area at least $\pi|\chi|$. We determine two rates at which equality becomes impossible. If the tangent sectional curvature is at least $-2+\kappa$, the optimal relative gap has order $\kappa^4$ under curvature bounds along the surface. For incompressible maps under these bounds in the entire manifold, with a fixed upper bound on sectional curvature, it has order $\kappa^2$. The second estimate follows from a fourth-moment bound obtained by integrating the contracted Bianchi identity across normal translates. On a fixed connected closed three-manifold with the Ricci bound the infimum of the normalized areas is one exactly when the universal cover is $\Hyp^2(-2)\times\R$. On a closed hyperbolic manifold containing a two-sided embedded totally geodesic surface, minimal surface entropy has unattained supremum four under the Ricci bound. Negatively curved metrics approaching this supremum can have equidistributed minimal surface entropy tending to zero.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $M$ be a Riemannian three-manifold. For a smooth map of a closed connected orientable surface of genus at least two write
+\[
+ \an(f)=\frac{\Area(f)}{\pi|\chi(\Sigma)|},\qquad
+ \mathfrak a(M)=\inf_{f:\Sigma\to M\,\ \pi_1\text{-injective}}\an(f).
+\]
+Area is the integral of the two-dimensional Jacobian, with multiplicity.
+The infimum includes all genera and is $+\infty$ for an empty family.
+We use the same normalization for finite-area immersions of finite topological type and negative Euler characteristic. Metrics are smooth, manifolds have no boundary unless specified, and $\sec$ denotes sectional curvature.
+
+Under $\Ric\ge-2g$ the inequality $\mathfrak a(M)\ge1$ for closed $M$ follows by minimizing area and testing stability on constants. The product of a surface of curvature $-2$ with a circle realizes equality. In the product, the tangent plane of a minimizing slice has sectional curvature $-2$. How much area does it cost to move every sectional curvature away from this value? Even imposing a condition just along a stable surface gives a gap independent of its topology. Its sharp order changes when one can use a whole family of comparison surfaces.
+
+\subsection{Two sharp orders}
+For $0<\kappa\le1$ let $d_{\rm loc}(\kappa)$ be the infimum of $\an-1$ for closed connected orientable two-sided stable minimal immersions of negative Euler characteristic satisfying
+\begin{equation}\label{curv}
+        \Ric\ge -2g,\qquad \sec(T\Sigma)\ge-2+\kappa
+\end{equation}
+along the immersion. The Ricci bound is on all ambient directions at these points. Let $d(\kappa)$ be the infimum of $\mathfrak a(M)-1$ over complete three-manifolds satisfying
+\begin{equation}\label{global}
+           \Ric\ge -2g,\qquad \sec\ge-2+\kappa
+\end{equation}
+everywhere. Write $d_\Lambda$ for the same infimum with the additional bound $\sec\le\Lambda$, where $\Lambda\ge0$ is fixed.
+
+\begin{thm}\label{main}
+There are positive absolute constants $c,C$ and a positive constant $c_\Lambda$ such that
+\[
+\begin{aligned}
+ c\kappa^4&\le d_{\rm loc}(\kappa)\le C\kappa^4,\\
+ c\kappa^4&\le d(\kappa)\le C\kappa^2,\\
+ c_\Lambda\kappa^2&\le d_\Lambda(\kappa)\le C\kappa^2 .
+\end{aligned}
+\]
+The first lower bound holds for connected complete orientable finite-area two-sided stable minimal immersions of negative Euler characteristic as well. The order of the first upper bound is realized by strictly stable, globally calibrated embeddings in closed manifolds with \eqref{global} on an open neighborhood of the surface. For the last two upper bounds one can use a fixed closed hyperbolic three-manifold with variable metrics satisfying
+\begin{equation}\label{pinch}
+       \Ric\ge-2g,\qquad -2+\kappa\le\sec\le-\kappa
+\end{equation}
+and a fixed embedded nonseparating surface of genus two. The orders refer to $\kappa\downarrow0$.
+\end{thm}
+
+In particular $\sec\ge-1$ alone implies an absolute improvement over one. The result for $d(\kappa)$ leaves open the optimal order without an upper sectional curvature bound. Under \eqref{pinch} the quadratic lower bound follows by taking $\Lambda=0$. Finite covers of a genus-two source give the same order for maps of each prescribed genus. The global estimates extend to the ratio of the least $L^1$ norm to $\pi$ times the Thurston norm on closed oriented manifolds. We also obtain a comparison for the mass and the simplicial seminorm of ordinary two-dimensional homology classes on complete manifolds (Section~\ref{transfer}).
+
+\subsection{Rigidity without a genus bound}
+The limiting question on one manifold has an exact answer, even if the infimum is approached only in increasing genus.
+\begin{thm}\label{fixed}
+Let $M$ be a connected closed Riemannian three-manifold with $\Ric\ge-2g$. Then
+\[
+  \mathfrak a(M)=1\quad\Longleftrightarrow\quad
+  \widetilde M\ \text{is isometric to }\Hyp^2(-2)\times\R .
+\]
+Here the plane has curvature $-2$. In this case the infimum is achieved if and only if some finite Riemannian cover of $M$ is a metric product of a closed surface and a circle.
+\end{thm}
+
+A flat circle bundle with irrational translation holonomy provides examples of nonattainment. In Section~\ref{twist} we compute the fixed-genus infima on such bundles by a lattice minimization and identify the leading error by the Hodge distance to that lattice.
+
+\subsection{Minimal surface entropy}
+Let $(M,g_0)$ be closed, connected, oriented and hyperbolic of curvature $-1$. Denote by $E(g)$ the minimal surface entropy of Calegari, Marques and Neves \cite{CMN}, and by $E_\nu(g)$ the version counting classes whose $g_0$-minimal surfaces equidistribute in the two-plane bundle \cite{MN,LN}. We recall the conventions in Section~\ref{entropy}. Both have value two at $g_0$.
+
+\begin{thm}\label{ent}
+For every metric with $\Ric_g\ge-2g$ one has $E(g)<4$. If $(M,g_0)$ contains a closed embedded two-sided totally geodesic surface, then
+\[
+   \sup_{\Ric_g\ge-2g} E(g)=4,\qquad
+   4-\sup_{g\ {\rm satisfying}\ \eqref{pinch}} E(g)\asymp_M\kappa^2 .
+\]
+There are metrics satisfying \eqref{pinch} on this same $M$ for which
+\[
+  4-E(g)\asymp_M\kappa^2,\qquad E_\nu(g)\asymp_M\kappa .
+\]
+Allowing all connected closed oriented hyperbolic three-manifolds and all metrics satisfying \eqref{pinch}, one has
+\[
+        2-\sup_{M,g}\frac{\kappa E(g)}{E_\nu(g)}\asymp\kappa^2 .
+\]
+All comparisons are for sufficiently small positive $\kappa$.
+\end{thm}
+
+Lowe and Neves \cite[Theorem 1.1]{LN} proved $E_\nu\le2$ under the weaker scalar bound $\Scal\ge-6$. They also gave examples with $E>2$ under that scalar bound. Marques and Neves \cite[Theorem 1.2 and Propositions 5.1--5.2]{MN} related $E_\nu$ to Liouville entropy, proved $E=E_\nu$ in the absence of closed immersed totally geodesic surfaces, and exhibited a discrepancy near hyperbolic metrics containing such surfaces. Thus on manifolds with no such immersions the Ricci-constrained supremum is two. Our examples give simultaneous control of the two entropies at opposite ends of their allowed ranges.
+
+\subsection{Background and method}
+Hass asks for the least area of an incompressible closed orientable surface in a closed hyperbolic three-manifold as both the surface and the manifold vary, and for the effect of fixing genus, requiring an embedding or varying the ambient category \cite[Problem 3.12]{K3}. The bound of Uhlenbeck recorded in \cite[Lemma 6]{Hass} is $\pi|\chi|$. In constant curvature $-1$, Liu \cite[Theorems 1.1--1.3]{Liu} obtains an explicit uniform improvement, approximation at fixed genus and norm estimates. The arguments here address a variable-curvature threshold. They do not determine the exact hyperbolic infimum or its attainment. For comparison, the stable case of \cite[Theorem 1.2]{Can} under $\sec\ge-b$ gives $\Area\ge\pi|\chi|/b$ for $b>0$. The scalar curvature estimate of Nunes \cite[Theorem 3]{Nun} and the splitting results of \cite{Mor} concern rigidity at equality. In the normalization $\Scal\ge-6$ the scalar estimate alone gives $2\pi|\chi|/3$.
+
+There are two difficulties with using the second variation quantitatively. The Codazzi equation has a curvature error, and the Jacobi potential is controlled only after testing against functions. For the first bound we use a positive solution twice, to control a change of metric and to bound the Codazzi error in a negative Sobolev norm. Local holomorphic approximation then detects a small set on which the tangent curvature condition is expensive. Averaging a truncated logarithm over lifted disks counts this cost without any thickness assumption. Simple zeros of a quadratic differential give the matching construction.
+
+For the quadratic bound, comparison with normal translates controls an integral of the tangential Ricci defect over a tube. Averaging the contracted Bianchi identity in the normal direction rules out a nonzero holomorphic limit after rescaling the second fundamental form. The resulting fourth-moment estimate is independent of $\kappa$. It also permits a passage to probability measures on the unit normal bundle in Theorem~\ref{fixed}. In the opposite direction, a trace-free deformation of a hyperbolic surface, with scalar corrections through order three, raises the sectional curvature even at zeros of the differential. A choice of the metric outside the deformation region controls the equidistributed entropy.
+
+\tableofcontents
+
+
+\section{The defect on a stable surface}\label{defect}
+We first assume only the Ricci lower bound along a connected, orientable, complete two-sided stable minimal immersion of finite area $A$.
+Write $g$ for its metric, $\nu$ for a unit normal, $B$ for the covariant second fundamental form with sign $B(v,w)=\langle\nabla_v\nu,w\rangle$, and $s^2=|B|_g^2/2$. Our Laplacian is $\diver\nabla$.
+In an adapted orthonormal frame set
+\[
+ b=2+\Ric_{33},\quad c=4+\Ric_{11}+\Ric_{22},\quad
+ X=\Ric(\nu,\cdot)|_{T\Sigma},\quad V=2s^2+b-2 .
+\]
+The positive semidefinite form $\Ric+2g_M$ gives $b,c\ge0$. Codazzi and the Gauss equation give
+\begin{equation}\label{basic}
+ \diver_g B=X,\quad |X|^2\le bc,\quad
+ \sec(T\Sigma)=-1+(c-b)/2,\quad K_g=-2+(c-V)/2 .
+\end{equation}
+Stability means that $\Q(\phi)=\int(|d\phi|^2-V\phi^2)\dd A_g\ge0$ for compactly supported tests. All Dirichlet integrals below are conformally invariant.
+
+\subsection{Ends and the positive solution}
+Testing with distance cutoffs of slope at most $2/R$ equal to one on the ball of radius $R$, and using Fatou, gives $\int(2s^2+b)\dd A_g\le2A$. Hence $K_g^-$ is integrable. In the noncompact case Huber's theorem and Cohn--Vossen's inequality in \cite[Theorem 1.1 and Proposition 1.3]{HT} give finite total absolute curvature, a compact conformal surface with finitely many punctures, and $\int K_g\dd A_g\le2\pi\chi$. In particular $c$ is integrable. Assume from now on that $\chi<0$. Uniformize by
+\[
+       g=E h,\qquad E=e^{2\lambda},\qquad K_h=-2,\qquad
+       |\Sigma|_h=A_*=\pi|\chi|,
+\]
+where $h$ is complete of finite area. The equation $\Delta_h\lambda=-2-K_g E$ has integrable right hand side.
+
+In fact $\int K_g\dd A_g=2\pi\chi$. In a cusp coordinate with $h=(dt^2+d\theta^2)/(2t^2)$ and $\theta$ of period $2\pi$, the circular mean $\bar\lambda_i$ has integrable second derivative. Thus $\bar\lambda_i'=a_i+o(1)$ and $\bar\lambda_i=a_i t+o(t)$. Jensen's inequality and finite area give $a_i\le0$. Integration over a truncated surface gives
+\[
+ 2\pi\sum a_i=2\pi\chi-\int K_g\dd A_g\ge0.
+\]
+All slopes vanish. Since $\lambda^+\in L^1(h)$, subtracting the integral of the mean from twice the integral of the positive part gives
+\begin{equation}\label{cusp}
+  \int_{T<t<2T}|\lambda|\dd t\dd\theta=o(T^2).
+\end{equation}
+
+Set $D=(A-A_*)/A$. There is a smooth positive solution $e^\xi$ of $(-\Delta_g-V)e^\xi=\lambda_1e^\xi$ with $\lambda_1\ge0$. On an open surface take first Dirichlet eigenfunctions on an exhaustion by connected relatively compact smooth domains, normalized to one at a fixed point. The eigenvalues decrease to a nonnegative limit. Harnack's inequality and interior estimates give the solution. We obtain
+\begin{align}
+ -\Delta_g\xi&=V+\lambda_1+|d\xi|^2,\label{pos}\\
+ 4AD&=\int(c-V)\dd A_g
+       =\int(c+|d\xi|^2+\lambda_1)\dd A_g.\label{def}
+\end{align}
+Indeed test \eqref{pos} against squared distance cutoffs, absorbing half the gradient integral by Young's inequality. This gives $d\xi\in L^2$, so that the cutoff error tends to zero. The same procedure allows any bounded test of finite Dirichlet energy. On every lifted disk stability still holds, by writing $\phi=e^\xi v$ to obtain $\Q(\phi)=\int e^{2\xi}|dv|^2+\lambda_1\int\phi^2$ with the lifted metric.
+
+\begin{lem}\label{cut}
+Put $l=\max(-1,\min(1,\lambda))$. Fix a smooth function $\zeta=\zeta(\lambda)$ between zero and one, supported in $(-1,1)$ and equal to one near zero. With $F=(1-\zeta\sqrt E)^2$, one has
+\[
+ \int_\Sigma \mathcal E\dd A_h\le C DA,\qquad
+ \mathcal E=|d\xi|_h^2+|dl|_h^2+cE+l(E-1)+Fs^2E .
+\]
+\end{lem}
+\begin{proof}
+In the curvature equation
+\[
+ \Delta_h\lambda=2(E-1)+(V-c)E/2
+\]
+one can test by $l$. Indeed, for $G(u)=\int_0^u\max(-1,\min(1,v))\dd v$, integrate $\Delta_hG(\lambda)$ against a cutoff equal to one up to $T$ in each end, vanishing beyond $2T$, with second $t$-derivative bounded by $C/T^2$. Moving the Laplacian to the cutoff costs $o(1)$ by \eqref{cusp}. Since $0\le G(u)\le |u|$, this first bounds $\int|dl|^2$ and then gives the desired integration by parts. The chain rule follows also by smoothing the truncation.
+For bounded tests $q$ of finite energy, \eqref{pos}--\eqref{def} give
+\[
+ \left|\int qV\dd A_g\right|
+ \le 2\sqrt{DA}\,\|dq\|_2+4DA\|q\|_\infty .
+\]
+Taking $q=l$ and absorbing gives $\int(|dl|_h^2+l(E-1))\dd A_h\le C DA$.
+Now $FE\le C l(E-1)$ and $|dF|\le C|dl|$. Test with $F$ and use $2s^2\le V+2$.
+\end{proof}
+
+\subsection{Lifted disks}
+We use disks in the universal cover with the metric $h$. Integrals count all sheets. If the center is chosen with probability $dA_h/A_*$, then the expected integral over a disk of radius $R$ of a lifted nonnegative function equals the area of the model disk times the global mean. This follows by writing the integral in polar coordinates and using invariance of Liouville measure under geodesic flow. The formula holds also with a fixed radial weight. Below $B_r$ denotes a concentric subdisk of radius $r$.
+
+\begin{lem}\label{disk}
+On $B_3$ suppose $e=D+\int_{B_3}\mathcal E\dd A_h$ is smaller than an absolute constant. Then $E$ is bounded in $L^2(B_{5/2},h)$ by an absolute constant. There is a real part $P$ of a holomorphic quadratic differential on $B_2$ with
+\[
+ \|P\|_{2,h}\le C,\qquad
+ \|\zeta B-P\|_{2,h}+\big\||P|_h/\sqrt2-s\sqrt E\big\|_{2,h}\le C\sqrt e .
+\]
+\end{lem}
+\begin{proof}
+Use a fixed disk coordinate, $h=\rho^2|dz|^2$. Since $E\le C(1+l(E-1))$, its local integral is bounded. The curvature equation gives
+$\Delta_0\lambda\ge-2\rho^2-\mu$, with $\mu=\rho^2cE/2$ and $\Delta_0$ Euclidean. For $L$ larger than the coordinate diameter put
+\[
+ U(z)=\frac1{2\pi}\int_{B_3}\log\frac{L}{|z-w|}\,\mu(w)\dd x_w\dd y_w .
+\]
+The function $\lambda-U+C|z|^2$ is subharmonic and its positive part has bounded integral. Thus $\lambda\le C+U$ on $B_{5/2}$. If $m=\int\mu\dd x\dd y>0$, Jensen gives
+\[
+ e^{4U(z)}\le\frac1m\int (L/|z-w|)^{2m/\pi}\mu(w)\dd x_w\dd y_w .
+\]
+The exponent is at most one for small $e$, so integration in $z$ gives the assertion, also immediate if $m=0$.
+
+Stability on this disk and the two-dimensional Sobolev inequality now imply
+\begin{equation}\label{form}
+ \int (2s^2+b)E\phi^2\dd A_h
+ \le\int (|d\phi|_h^2+2E\phi^2)\dd A_h\le C\|\phi\|_{H^1_0}^2 .
+\end{equation}
+For a trace-free covariant two-tensor in dimension two,
+$\diver_h B=E\diver_g B$. The two metrics are comparable on the support of $\zeta$. Testing $\diver_h(\zeta B)$ against a compactly supported field $Y$, we bound the pairing by
+\[
+ C\left[\Big(\int cE\Big)^{1/2}\Big(\int bE|Y|^2\Big)^{1/2}
+       +\|dl\|_2\Big(\int s^2E|Y|^2\Big)^{1/2}\right]
+ \le C\sqrt e\,\|Y\|_{H^1_0},
+\]
+using $h$ and \eqref{form}. The $L^2$ norm of $\zeta B$ on $B_2$ is bounded by \eqref{form} with a cutoff.
+Write $\zeta B=\Re(f\,dz^2)$. For $W=\diver_h(\zeta B)$ we have $2\bar\partial f=\rho^2(W_1-iW_2)$. Solve $-\Delta_0 w=\bar\partial f$ on $B_2$ with zero boundary values. We have $\|dw\|_2\le C\sqrt e$ and $f+4\partial w$ is holomorphic. Its real tensor gives $P$. Finally $|\zeta B|_h/\sqrt2=\zeta Es$ and $(\zeta Es-s\sqrt E)^2=Fs^2E$.
+\end{proof}
+
+\section{The quartic bound and its sharpness}
+\begin{prop}\label{quartic}
+Under the assumptions of Section~\ref{defect} with $\chi<0$, for $0<\eta\le1$ put
+\[
+ P_\eta=[\eta-4-2\sec(T\Sigma)]_+,\qquad
+ D_\eta=D+A^{-1}\int P_\eta\dd A_g .
+\]
+Then $D_\eta\ge c_0\eta^4$ with an absolute $c_0>0$.
+\end{prop}
+\begin{proof}
+Assume $D_\eta$ is small, so $A_*\ge A/2$. Call a lifted disk good when
+$e=D_\eta+\int_{B_3}(\mathcal E+P_\eta E)\dd A_h\le e_0$, with $e_0$ as in Lemma~\ref{disk}. We have $\mathbb E e\le C D_\eta$.
+On good disks put $u=|P|_h/\sqrt2$ and put $U=\zeta Es$ globally. The $C^2$ norm of $P$ on $B_{3/2}$ is uniformly bounded by holomorphic interior estimates. In particular $u$ is uniformly Lipschitz.
+
+Fix a small absolute $a>0$ and set $r=a\sqrt\eta$. Choose $0\le\phi\le1$ supported in $B_{3/2}\cap\{u\le2r\}$, equal to one on $B_1\cap\{u\le r\}$, by multiplying a spatial cutoff by a cutoff in $u/r$. Then $|d\phi|\le C_a/\sqrt\eta$. Write $I=\int\phi^2\dd A_h$. Lemma~\ref{disk} gives
+\[
+ 2\int s^2 E\phi^2\dd A_h\le16a^2\eta I+Ce.
+\]
+By \eqref{basic}, $2s^2\ge\eta+V-c-P_\eta$. Pair \eqref{pos} with $\phi^2$. Its gradient term costs at most $C_a\sqrt{eI/\eta}$, and the remaining errors are at most $Ce$, since $\lambda_1\le4D$ and $\int_{B_{3/2}}E\dd A_h\le C$. The set $E<1/2$ in this disk has $h$-area at most $Ce$ by Lemma~\ref{cut}. Consequently
+\[
+ \tfrac12\eta I\le16a^2\eta I+Ce+C_a\sqrt{eI/\eta}.
+\]
+Fix $16a^2<1/4$ and absorb. We obtain
+\begin{equation}\label{small}
+ |B_1\cap\{u\le r\}|_h\le I\le Ce/\eta^3 .
+\end{equation}
+
+Choose a smooth truncation $f_r$ of the logarithm, equal to $\log x$ from $r$ up to a fixed bound, common to all good disks, larger than $\sup_{B_{3/2}}u$, constant below $r/2$ and above twice that bound. Arrange $|f_r|\le C(1+|\log\eta|)$ and $|f_r^{(j)}|\le Cr^{-j}$ for $j=1,2$.
+Where $u>r$, the conformal factor formula gives $\Delta_h\log u=2K_h=-4$. On the transition region $|\nabla^2u|\le C(1+1/u)$, by differentiating the tensor norm. Thus
+\[
+ \Delta_h f_r(u)\le -4+C\eta^{-1}{\bf1}_{\{u\le r\}}
+\]
+on $B_1$, including the case $P=0$. For a fixed smooth nonnegative radial function $\psi$ supported there with integral one, \eqref{small} and Lemma~\ref{disk} imply
+\[
+ Z=\int f_r(U)\Delta_h\psi\dd A_h
+ \le -4+C e/\eta^4+C\sqrt{e/\eta}.
+\]
+The key point is that $U$ descends to the surface even though the holomorphic approximants were chosen independently. Thus $\mathbb E Z=0$ by the radial averaging formula. Bad disks have probability at most $CD_\eta$ and there $|Z|\le C(1+|\log\eta|)$. It follows that
+\[
+ 4\le C\left(D_\eta/\eta^4+\sqrt{D_\eta/\eta}
+                   +D_\eta(1+|\log\eta|)\right).
+\]
+This proves the assertion.
+\end{proof}
+Taking $\eta=\kappa$ gives the first lower bound in Theorem~\ref{main}, since $\an-1=D/(1-D)$.
+
+\subsection{A calibrated example in a shrinking neighborhood}\label{localex}
+Fix a genus-two surface $(S,h)$ of curvature $-2$ and the real part $B$ of a quadratic differential with only simple zeros. For instance on $y^2=\prod_{i=1}^6(x-a_i)$ take
+$(x-b_1)(x-b_2)(dx/y)^2$ for distinct finite $b_i$ away from the branch values. It is nonzero at the branch points and the two points over infinity. Scale it so $s_0^2=|B|_h^2/2\le1/4$. Near each zero $s_0^2$ is comparable to squared distance.
+
+In disjoint disks of radius $2R\sqrt\kappa$ about these zeros use the functions
+\[
+ \xi=\kappa^2 R^2\psi(r/(R\sqrt\kappa)),\qquad W=-\Delta_h\xi-|d\xi|_h^2 ,
+\]
+extended by zero. Here $r$ is distance to the center and $\psi$ is smooth, supported in $[0,2)$ and equal to $2x^2$ up to one. The polar Laplacian gives $W\le-5\kappa$ in the inner disks of radius $R\sqrt\kappa$, $|W|\le C\kappa$ everywhere and $|d\xi|\le CR\kappa^{3/2}$. These constants work for each fixed $R$ once $\kappa$ is small enough.
+
+Solve
+\[
+ \Delta_h\lambda=2(e^{2\lambda}-1)+W/2,\qquad |\lambda|\le C\kappa.
+\]
+Indeed constants $\pm C\kappa$ give barriers. For right hand side $G(x,\lambda)$ iterate $(L-\Delta_h)v_{\rm new}=Lv-G(x,v)$ starting at the lower barrier, with $L>\sup G_v$ between the barriers. The maximum principle gives bounded monotone iteration and elliptic estimates give a smooth solution. Put $g=e^{2\lambda}h$, $V=e^{-2\lambda}W$, $s^2=e^{-4\lambda}s_0^2$. Then
+\[
+ K_g=-2-V/2,\qquad (\Delta_g+V)e^\xi=0,\qquad s^2-V/2\ge\kappa .
+\]
+For the last inequality use $V\le-3\kappa$ on the inner disks and $s^2\ge cR^2\kappa$ on their complement, first fixing $R$ large. The tensor $B$ remains trace-free and divergence-free.
+
+Prescribe $dt^2+g_t$ on a short collar by $g_0=g$, $g'_0=2B$, choosing $g''_0$ so that the normal curvature form $-g''_0/2+Bg^{-1}B$ is $(V/2-s^2)g$. These jets are realized by a quadratic polynomial in $t$. At zero the tangent sectional curvature is $-2+s^2-V/2$, the mixed block of the curvature operator vanishes by Codazzi, and both normal sectional curvatures exceed $-1$. The two tangent Ricci eigenvalues are $-2$. The central surface is minimal with Jacobi potential $V$. Its area satisfies
+\[
+ 4(A-A_*)=-\int V\dd A_g=\int |d\xi|_h^2\dd A_h=O_R(\kappa^4)
+\]
+by the size of the disks.
+
+Increase $g''_0$ by $\kappa^4g$ and then multiply the ambient metric by $1+\kappa^4$. The first stability eigenvalue becomes $\kappa^4/(1+\kappa^4)$, the tangent Ricci eigenvalues become $(-2-\kappa^4/2)/(1+\kappa^4)>-2$, and both inequalities in \eqref{global} are strict on a neighborhood. The area changes by $O(\kappa^4)$.
+
+To extend while preserving minimality in homology, foliate a smaller collar by normal graphs of multiples $t$ of the positive first eigenfunction. For the increasing unit normal $n$, the derivative of $\diver n$ at zero is the first eigenvalue times that function. Hence $t\diver n>0$ off the central leaf. In coordinates following the normal trajectories write $n=b\partial_t$, $b>0$, and the volume form as $J\dd t\wedge dx$. Since $(bJ)'=J\diver n$, the pullback of the central area form by trajectory projection has comass $(bJ)(0,x)/(bJ)(t,x)\le1$. Use these product coordinates to put the collar in $S\times S^1$ and extend the form by projection. Extend the metric smoothly, multiplying it off a smaller collar by a sufficiently large constant with transition inside the strict comass region. The form is a global calibration. The curvature conditions are asserted only near the surface, with no uniform lower bound on the collar width.
+
+
+\section{Rigidity from a tube of comparison surfaces}\label{tube}
+
+The additional hypothesis needed in this section is an area comparison at a uniform normal distance. We use only one side. The normal exponential map need never be injective.
+
+\begin{prop}\label{fourth}
+Suppose $M$ is complete with $\Ric\ge-2g_M$ and $\sec\le\Lambda$, $\Lambda\ge0$. Let $\Sigma$ be a closed connected orientable two-sided stable minimal immersion with $\chi<0$. There is a number $t_0=t_0(\Lambda)>0$ such that its normal translates are immersions up to time $2t_0$. If the translate at $2t_0$ has area at least $A_*$, then
+\begin{equation}\label{moment}
+       \int_\Sigma |B|^4\dd A_g\le C_\Lambda(A-A_*) .
+\end{equation}
+If also $\sec(T\Sigma)\ge-2+\kappa$ at time zero, then $\an-1\ge c_\Lambda\kappa^2$.
+\end{prop}
+
+Indeed, assuming \eqref{moment}, the last assertion follows from
+\begin{equation}\label{m}
+ A^{-1}\int s^2\dd A_g=A^{-1}\int(\sec(T\Sigma)+2)\dd A_g-2D\ge\kappa-2D
+\end{equation}
+and Cauchy--Schwarz. We prove \eqref{moment} over the rest of the section. All uniform constants here may depend on $\Lambda$.
+
+\subsection{Evolution equations}
+The curvature bounds imply $\sec\ge-2-\Lambda$ by completing any sectional curvature to a Ricci curvature. Lift to the universal cover of the surface. This is a complete noncompact stable immersion by the positive solution argument. The curvature estimate of Rosenberg, Souam and Toubiana \cite[Corollary 1.1]{RST} gives a uniform bound for $|B|$. The normal Jacobi equation therefore gives a uniform interval $[0,2t_0]$ on which the pulled back metric is $dt^2+g_t$, with uniformly bounded shape operator. In fact the tangential Jacobi matrix in a parallel frame starts at $I$ with bounded derivative and differs from $I$ by $O(t)$.
+
+Put
+\[
+ S=\tfrac12 g_t^{-1}g_t',\quad H=\tr S,\quad B_t=S-\tfrac12 H I,\quad
+ s_t^2=\tfrac12\tr B_t^2,\quad J=dA_t/dA_g .
+\]
+Here we use endomorphisms and lower indices by the leaf metric when needed. In particular $B_0=g^{-1}B$. Write $K_t$ for the intrinsic curvature, $T=\Ric|_{T\Sigma_t}+2g_t$, $c=\tr_{g_t} T$ and $X=\Ric(\partial_t,\cdot)|_{T\Sigma_t}$. Then
+\begin{equation}\label{TX}
+ T\ge0,\qquad |T|^2+|X|^2\le Cc .
+\end{equation}
+The following identities use the product coordinates to take time derivatives.
+\begin{align}
+ J'&=HJ,\qquad J''=4J+2K_tJ-cJ,\label{J}\\
+ (K_tJ)'&=J\diver_t X^\sharp,\qquad
+ B_t'=-HB_t-T_{\tf}^{\sharp}.\label{KJ}
+\end{align}
+Indeed $\Ric_T^\sharp=K_t I-S'-HS$ by the Gauss and Riccati equations in dimension three. Its trace and trace-free parts give the two evolution equations for $J''$ and $B_t$. Variation of curvature density under $g_t'=2g_t S$ gives $J\diver_t(\diver_t S-dH)^\sharp$, and the inner difference equals $X$ by Codazzi. Since $[S,B_t]=0$, the derivative of $B_t$ also agrees with its normal covariant derivative. We have $H=O(t)$, $J=1+O(t^2)$ and the metrics are uniformly equivalent.
+
+Let $d(t)=\Area(\Sigma_t)-A_*$. Gauss--Bonnet gives $d''-4d=-\int c\dd A_t$, with $d'(0)=0$. In the formula
+\[
+ d(2t_0)=\cosh(4t_0)AD-
+ \int_0^{2t_0}\tfrac12\sinh(2(2t_0-t))\int_\Sigma c\dd A_t\dd t
+\]
+the kernel is bounded below by a positive constant on $[0,t_0]$. The endpoint assumption therefore yields
+\begin{equation}\label{tubeint}
+ \int_0^{t_0}\int_\Sigma c\dd A_t\dd t\le C DA .
+\end{equation}
+The uniform time in this estimate is what separates the present argument from Section~\ref{localex}.
+
+\subsection{A disk carrying the fourth moment}
+Suppose \eqref{moment} fails along a sequence. Suppress sequence indices and set
+\[
+ M_2=A^{-1}\int s^4\dd A_g>0,\qquad D=o(M_2).
+\]
+Then $D\to0$ since $s$ is bounded. We will choose a disk on which the errors are small relative to the local scale of the second fundamental form. In the notation of Section~\ref{defect} put $p=s^4 E$ and choose the center $x$ with probability $p\,dA_h/(M_2 A)$. Define
+\[
+ a=s^2(x)E(x),\qquad
+ e=D+\int_{B_4}\mathcal E\dd A_h+\int_0^{t_0}\int_{B_4} c\dd A_t\dd t .
+\]
+All data, including the tube, are pulled back to the disk. We can arrange that
+\begin{equation}\label{choose}
+ 0<a\le C,\quad e=o(a^2),\qquad \int_{B_4}s^2 E\dd A_h\le Ca .
+\end{equation}
+To see this, discard $E(x)>2$, of probability $O(D/M_2)$ by Lemma~\ref{cut} and the bound for $s$. The expectation of $e/p(x)$ is at most $CD/M_2$ by radial averaging, \eqref{tubeint} and $A_*\le A$. The expectation of $\int_{B_4}p\dd A_h/p(x)$ is bounded. Thus we can choose $x$ with $e=o(p(x))$ and the last quotient bounded. Now $p(x)=a^2/E(x)$. The bound $E\ge c_1>0$ follows at the global minimum of $\lambda$ from $\Delta_h\lambda=-2-K_gE$ and the uniform bound on $|K_g|$. Finally $\int_{B_4}E\dd A_h\le C$, so Cauchy--Schwarz gives \eqref{choose}.
+
+All subsequent estimates are on fixed smaller concentric disks, shrinking by fixed amounts as needed. By Lemma~\ref{disk} we have a local $L^2$ bound for $E$. The curvature equation and $\lambda^+\le E$ give a uniform interior $W^{2,2}$ bound for $\lambda$ and then $W^{2,q}$ bounds for every finite $q$. Since $\int l(E-1)\to0$, we have $\lambda\to0$ locally in $C^1$. After normalizing $e^\xi$ at the center, Harnack's inequality and the equation with bounded potential give a uniform bound for $|d\xi|$ on interior disks.
+
+The covariant tensors $B/\sqrt a$ are bounded in $L^2$ by \eqref{choose}. The $\bar\partial$ derivatives of the unscaled coefficients in a conformal coordinate are bounded by $C|X(0)|$. By \eqref{TX} and \eqref{choose},
+$\|X(0)\|_2=o(a)$ and $\|X(0)\|_\infty\le C$, whence $\|X(0)\|_3=o(a^{2/3})$. The interior first-order elliptic estimate for $\bar\partial$, first in $L^2$ and then in $L^3$ using $W^{1,2}\subset L^3$, gives local uniform convergence along a subsequence of $B/\sqrt a$ to the real part $B_\infty$ of a holomorphic quadratic differential. At the center $s^2/a=1/E\to1$, so the limit is nonzero. In particular
+\begin{equation}\label{Bbound}
+       \|B_0\|_\infty+\|\nabla B_0\|_2\le C\sqrt a .
+\end{equation}
+
+\subsection{Control of the trace}
+We write $H^{-1}$ for the dual of $H^1_0$ on a fixed interior disk, pairing with $dA_g$ unless indicated. All little-oh estimates in this subsection are uniform in $0\le t\le t_0$. By \eqref{pos}, $V=o(a)$ in $H^{-1}$, since $\|d\xi\|_2=o(a)$, $|d\xi|$ is bounded and $\lambda_1\le4D$. Also $\|c(0)\|_2=o(a)$ by boundedness and the integral estimate. Thus $K_0+2=o(a)$ in $H^{-1}$. Integrating \eqref{KJ} against a fixed spatial test, the divergence term is estimated by moving one derivative to the test with measure $dA_t$. The space-time $L^2$ norms of $X,T,c$ are $o(a)$ by \eqref{choose} and \eqref{TX}. It follows that $K_tJ+2=o(a)$ in $H^{-1}$. Solving \eqref{J} with $J(0)=1$, $J'(0)=0$ gives
+\begin{equation}\label{negative}
+ \|J-1\|_{H^{-1}}+\|HJ\|_{H^{-1}}=o(a).
+\end{equation}
+The factor $J$ in the second estimate will stay inside the pairing.
+
+Let $B^p$ denote parallel translation of $B_0$ along the normals. We have
+\begin{equation}\label{para}
+ \|B_t-B^p\|_2\le Ct^2\sqrt a+o(a),\qquad
+ \|\nabla^t B^p\|_2\le C\sqrt a .
+\end{equation}
+For the first estimate integrate $(JB_t)'=-JT_{\tf}^{\sharp}$ in a parallel frame. For the second, extend $B^p$ by zero on normal slots. If $Y$ is a tangent field parallel along the normals, then
+\[
+ \nabla_\nu\nabla_Y B^p=\mathrm{Rm}(\nu,Y)B^p-\nabla_{SY} B^p
+\]
+with the curvature acting on tensors. The ambient tangential derivative initially differs from the intrinsic one by at most $C|B_0|$. Gronwall's inequality in a parallel frame and \eqref{Bbound} give the estimate. The same argument controls the first derivatives of parallel translates of vector fields with bounded initial first derivatives. No coordinate derivative bound for $g_t$ at positive time is needed.
+
+At each time solve $-\Delta_t\phi=H$ with zero boundary data on an interior disk. By testing with $\phi$ and using \eqref{negative} for $\int HJ\phi\dd A_g$, we obtain $\|d\phi\|_2=o(a)$. For a fixed compactly supported cutoff $\chi_0$,
+\begin{equation}\label{boch}
+ \|\chi_0\nabla_t^2\phi\|_2\le C(\|\chi_0 H\|_2+\|d\phi\|_2).
+\end{equation}
+Indeed integrate the Bochner identity against $\chi_0^2$, moving the derivative of $\Delta_t\phi$ onto $\chi_0^2\nabla^t\phi$. The cutoff terms are bounded by $C\|d\phi\|_2(\|\chi_0\nabla_t^2\phi\|_2+\|\chi_0 H\|_2)$ and $K_t$ is bounded below.
+
+Put $Z=\|\chi_0 H\|_2$. Integrate $\int\chi_0^2 H(-\Delta_t\phi)\dd A_t$ by parts once and substitute
+\[
+ dH=2\diver_t(B_t-B^p)+2\diver_t B^p-2X .
+\]
+Integrate only the first divergence by parts again. Using \eqref{para}--\eqref{boch}, and boundedness of $X$ on every leaf, gives
+\[
+ Z^2\le C(t^2\sqrt a+o(a))(Z+o(a))+C(1+\sqrt a+Z)o(a).
+\]
+Absorption gives, where the cutoff is one,
+\begin{equation}\label{Hest}
+                   \|H\|_2\le Ct^2\sqrt a+o(\sqrt a).
+\end{equation}
+
+\subsection{Testing the contracted Bianchi identity}
+As a tangential one-form in product coordinates, $X$ satisfies
+\begin{equation}\label{bianchi}
+ \partial_t X+HX+\diver_t T_{\tf}=\tfrac12 d\Ric_{\nu\nu},
+ \qquad \Ric_{\nu\nu}=-H'-H^2/2-2s_t^2 .
+\end{equation}
+Indeed the normal derivative in the contracted identity contributes $\partial_t X-X\circ S$, and the tangential trace contributes $\diver_t\Ric_T+HX+X\circ S$. The derivative of the tangential trace cancels the corresponding part of the scalar curvature differential. The second identity is the traced Riccati equation.
+
+Fix a smooth compactly supported tangent field $Y_0$ in the interior coordinate disk and extend it by normal parallel translation to $Y$. Write $L_t=\diver_tY$. Then $L_t$ is bounded and $L_0$ is bounded in $H^1_0$ by the estimates on $\lambda$. Differentiating in a parallel frame gives
+\[
+ L_t'=-\tr((\nabla^tY) S)+O(|X||Y|).
+\]
+Indeed the curvature trace in the commutator is the mixed Ricci component up to sign. By \eqref{para} and \eqref{Hest},
+\[
+ \|L_t'\|_2\le C\sqrt a+C\|X(t)\|_2,\qquad
+ \|L_t-L_0\|_2\le Ct\sqrt a+o(a).
+\]
+Take $\psi_\tau(t)=\tau^{-1}\psi(t/\tau)$ with $\psi\ge0$ smooth of integral one supported in $(0,1)$, first fixing $0<\tau<t_0$. Pair \eqref{bianchi} with $\psi_\tau Y$ using $dA_t\dd t$. After integration by parts the left hand side is $o_\tau(a)$ by the space-time bounds, including the term from $\partial_tY=-SY$ in product coordinates. Consequently
+\[
+ \int\psi_\tau (H'+H^2/2+2s_t^2)L_t\dd A_t\dd t=o_\tau(a).
+\]
+Integrate $H'$ in time. The term with $\psi_\tau' HJ L_0$ is $o_\tau(a)$ by \eqref{negative}. The remaining term with $\psi_\tau'$ is bounded by
+\[
+ C\tau^{-1}\big(C\tau^2\sqrt a+o(\sqrt a)\big)
+                \big(C\tau\sqrt a+o(a)\big)=O(\tau^2a)+o_\tau(a).
+\]
+The term with $HL_t'$ has the same bound, by time Cauchy--Schwarz for the part containing $X$. Terms with $H^2$, including the derivative of the volume form, cost $O(\tau^4a)+o_\tau(a)$. By \eqref{para},
+$\|s_t^2-s^2\|_1\le Ct^2 a+o(a)$. Since $J=1+O(t^2)$ and $\|s^2\|_2\le Ca$, we conclude that
+\[
+              \left|\int s^2 L_0\dd A_g\right|\le C\tau a+o_\tau(a).
+\]
+Divide by $a$, pass to the subsequence limit and then let $\tau$ tend to zero. For every compactly supported $Y_0$ we obtain
+\[
+             \int |B_\infty|_h^2\diver_h Y_0\dd A_h=0 .
+\]
+Its norm is constant and nonzero, contradicting $\Delta_h\log |B_\infty|_h=-4$. This proves Proposition~\ref{fourth}.
+
+
+\section{Passing to maps and homology}\label{transfer}
+
+\subsection{Maps to closed targets}
+We use the following form of the existence theorem of Schoen--Yau and Sacks--Uhlenbeck, with removal of branch points in dimension three. For a closed oriented surface of genus at least two mapping $\pi_1$-injectively to a closed Riemannian three-manifold, there is a smooth immersion minimizing area among maps inducing the given homomorphism up to conjugacy. See the statement and references in \cite[p.~612, immediately before Theorem 1.1]{FHS}. Minimization with this constraint suffices throughout. In particular the hypothesis of $P^2$-irreducibility in the homotopy formulation of that theorem is unnecessary here.
+
+In an oriented manifold this immersion is two-sided, minimal and stable. Every normal translate is homotopic to it, so the endpoint condition of Proposition~\ref{fourth} follows from \eqref{def}. For closed targets the lower bounds for maps now follow from Propositions~\ref{quartic} and~\ref{fourth}. With just $\Ric\ge-2g_M$ we get the bound one. If the target is nonorientable, take the orientation cover and the corresponding pullback cover of the source. On a connected component both area and Euler characteristic scale by the same degree.
+
+\subsection{A closed extension}
+The image of a map is compact, but an area minimizing sequence could escape to infinity. We put the image in a closed manifold, keeping a retraction to the chosen domain.
+
+\begin{lem}\label{double}
+Suppose $M$ is complete and satisfies \eqref{global}, with $0\le\kappa\le1$. Given a compact set $K\subset M$ and $\eps>0$, there is a smooth compact domain $\Omega$ containing $K$ in its interior and a metric on its double agreeing with the original one near $K$ in the first copy, with
+\[
+       \Ric\ge-(2+2\eps)g',\qquad \sec\ge-2+\kappa-\eps .
+\]
+If $\sec\le\Lambda$ on $M$, $\Lambda\ge0$, we can impose $\sec\le\Lambda+\eps$ on the double.
+\end{lem}
+\begin{proof}
+It suffices to work on a noncompact connected component. We need a smooth compactly supported function $\chi$ equal to one near $K$, taking values in $[0,1]$, with $|d\chi|$ small and $\nabla^2\chi$ bounded below by an arbitrarily small negative multiple of the metric.
+
+Here are details under the lower bound alone. Let $r$ be distance to a point and take $R>5$ with $K\subset\{r<R-2\}$. Given large $L$ smooth $r$ on the ball of radius $R+L+4$ by averaging $r(\exp_x(\sigma Z))$ against a smooth radial probability density supported in the unit tangent ball. Take $\sigma$ smaller than the injectivity radius on a slightly larger compact ball. The change of variables to the endpoint gives a smooth kernel. The result $u$ satisfies $|u-r|<1/2$, $|du|\le2$, and $\nabla^2u\le4g_M$ where $r\ge R-1$, for small enough $\sigma$ depending on the ball. Indeed along a unit speed geodesic transport $Z$ in parallel. The endpoint curves have speed at most $1+o(1)$ and acceleration $o(1)$ uniformly by smooth dependence as $\sigma\to0$. At any such endpoint $y$ with $r(y)>3$, truncate a minimizing segment by one unit at its start $o$, obtaining initial point $p$. The function $1+d(p,\cdot)$ supports $r$ from above at $y$ and is smooth there, since shortening the reversed segment puts $p$ before the cut point. Hessian comparison bounds its Hessian above by $\sqrt2\coth(\sqrt2\,d(p,y))g_M$. After composition the second derivative of the upper support is less than four. Subtracting $2t^2$ gives concavity along these curves by the upper support criterion, which follows by testing an interior minimum below a chord. Averaging yields the Hessian assertion.
+
+Now take $\chi=\beta((u-R)/L)$ for a smooth nonincreasing cutoff from one to zero on $[0,1]$, extended by zero outside the ball. Then $|d\chi|\le C/L$ and $\nabla^2\chi\ge-Cg_M/L$. When both curvature bounds are required use instead a cutoff with small absolute Hessian. By \cite[Theorem 1.5(b)]{IRV}, with exponent $1/2$, there is a smooth exhaustion comparable to distance at infinity with bounded gradient and Hessian $O(1+\sqrt r)$ under bounded sectional curvature. Composing with a cutoff on scales $L$ to $2L$ gives Hessian $O(L^{-1/2})$. This uses no uniform injectivity radius.
+
+Take $\Omega$ containing the support in its interior and extend the metric near the support to any smooth background metric $G$ on the double. Set $v=\sigma_0+(1-\sigma_0)\chi$, extending $\chi$ by zero, and $g'=v^{-2}G$. On a $G$-orthonormal pair the sectional curvature becomes
+\[
+ K'_{ij}=v^2 K^G_{ij}+v(\nabla^2_{ii}v+\nabla^2_{jj}v)-|dv|^2 .
+\]
+Choose $L$ first, so the error on the support in each required one-sided inequality is at most $\eps$. Adding two formulas controls Ricci. Off the support choose $\sigma_0>0$ small enough to make all curvatures of the rescaled compact background at most $\eps$ in absolute value.
+\end{proof}
+
+Apply the lemma with $K=f(\Sigma)$. Folding the double onto $\Omega$ and including into $M$ recovers the original map, so injectivity persists. Multiply $g'$ by $1+\eps$. Since $\kappa\le1$, the lower bounds return to \eqref{global}, and if applicable the upper bound is at most $\Lambda+1$ for $\eps<1$. The area changes by the factor $1+\eps$. Letting $\eps\downarrow0$ proves the claimed map inequalities. For $\kappa=0$ the same argument gives the comparison with one.
+
+\subsection{Two norms}
+Let $x$ be the Thurston seminorm \cite{Th} on a closed oriented three-manifold, in the convention that an integral class is measured by the minimum of $\sum\max(0,-\chi)$ on embedded oriented representatives of its dual. Write $N_1$ for the infimum of the $L^1$ norms of smooth closed one-forms in a class. The $L^2$ norm uses the harmonic representative. For ordinary real homology, let $\|\cdot\|_1$ denote the infimum of sums of absolute coefficients of finite singular cycles. Let $\mass(z)$ be the supremum of pairings with smooth closed forms of comass at most one.
+
+\begin{prop}\label{mass}
+Under \eqref{global} take $\delta=c\kappa^4$, or $\delta=c_\Lambda\kappa^2$ if also $\sec\le\Lambda$, using the closed-case constant for $\Lambda+1$ and decreasing constants if necessary. Then on closed oriented $M$,
+\begin{equation}\label{norms}
+ \sqrt{\Vol(M)}\|\alpha\|_2\ge N_1(\alpha)\ge
+ \pi(1+\delta)x(\alpha)\qquad (\alpha\in H^1(M;\R)).
+\end{equation}
+On complete $M$,
+\begin{equation}\label{massineq}
+     \mass(z)\ge \tfrac{\pi}{2}(1+\delta)\|z\|_1
+                 \qquad(z\in H_2(M;\R)).
+\end{equation}
+Both conclusions hold with $\delta=0$ under the Ricci bound alone on closed manifolds.
+\end{prop}
+
+This is the variable-curvature version of the lower norm comparison in \cite[Section 3]{BD}. For a scalar curvature bound and the harmonic norm see \cite[Theorem 1.2]{Stern}. Campagnolo and Wang \cite[Theorem 1.5]{CW} give $\|z\|_1\le h^2\mass(z)$ in degree two with $h$ the critical exponent. Ricci comparison gives $h\le2$ here. Their estimate can be stronger for small critical exponent.
+
+\begin{proof}
+For an integral class on a closed oriented manifold, take a mass minimizing integral current in its dual class. By compactness and codimension-one regularity it is a finite union of disjoint smooth oriented stable minimal surfaces with positive integer multiplicities, see \cite[p.~43]{Alm}. Replacing a single copy by its normal translate preserves homology, and mass is bounded above by parametric area. Thus each negative Euler characteristic component satisfies the endpoint hypothesis of Proposition~\ref{fourth}. The mass is at least $\pi(1+\delta)$ times the weighted sum of negative Euler complexities. This sum bounds $x$ from above by taking parallel copies. It also bounds half the simplicial seminorm of the dual from above, by functoriality, subadditivity and the surface formula $\|[S]\|_1=2\max(0,-\chi(S))$ \cite[Corollary 7.5]{Fri}.
+
+Every integral-period representative is the differential of a map to the unit length circle. Almost every fiber represents the dual, so coarea bounds its $L^1$ norm below by the mass of the minimizing current. Homogeneity and continuity extend both lower bounds for $N_1$ to real classes. The first inequality of \eqref{norms} is Cauchy--Schwarz on the harmonic representative.
+
+On an oriented complete manifold let $\omega$ be a compactly supported closed one-form with compactly supported cohomology class dual to $z$. Apply Lemma~\ref{double} to the support, extending $\omega$ by zero. The fold followed by inclusion sends the new dual to $z$, as can be checked by capping with the fundamental class in the first copy relative to its boundary. The closed estimate for the simplicial seminorm applies to $\omega$ after rescaling. Its $L^1$ norm scales by $1+\eps$. Passing to the limit gives
+\[
+ \inf_{[\omega]_c=\mathrm{PD}(z)}\|\omega\|_1
+        \ge \tfrac{\pi}{2}(1+\delta)\|z\|_1 .
+\]
+
+For clarity, this infimum equals the dual mass even on the open manifold. Pairing gives one inequality. For the other, apply Hahn--Banach to the distance in $L^1$ from $\omega$ to the closure of $dC_c^\infty$. The dual functional is a weakly closed measurable two-form $\beta$ of essential comass at most one, pairing with $\omega$ to give that distance. It admits smooth closed replacements of comass at most $e^\eps$ with the same pairing. Indeed choose a countable locally finite cover by precompact coordinate balls $U_j$ with smaller compact sets $K_j$ covering $M$. At step $j$ average pullbacks under diffeomorphisms equal to small translations near $K_j$ and to the identity off $U_j$, using a smooth probability kernel in the translation parameter. These maps are obtained by multiplying the translation vector by a cutoff in the chart. Make their two-dimensional dilations at most $1+\eps 2^{-j}$ and take the scale small enough to preserve smoothness near the preceding finitely many compact sets. Convolution gives smoothness near $K_j$. Weak closedness is preserved and the inverse pullback of $\omega$ differs from it by a compactly supported exact form by isotopy. The accumulated factor is at most $\prod_{j\ge1}(1+\eps 2^{-j})\le e^\eps$. Local finiteness makes the construction stationary on each compact set after finitely many steps. Let $\eps\downarrow0$.
+
+Finally for a nonorientable manifold transfer $z$ to the orientation cover. Its seminorm is at least twice the original by pushforward. Its mass is at most twice the original by averaging forms over the two sheets and descending. This proves \eqref{massineq}.
+\end{proof}
+
+
+\section{The endpoint on a fixed manifold}\label{endpoint}
+
+We prove the forward implication of Theorem~\ref{fixed}. We can pass to the orientation cover as above. Choose stable area minimizing immersions $f_i$ with $A_{*,i}/A_i\to1$, where $A_i$ is area and $A_{*,i}=\pi|\chi_i|$. On this fixed manifold Proposition~\ref{fourth} gives
+\begin{equation}\label{smallB}
+    A_i^{-1}\int |B_i|^4\dd A_i\longrightarrow0 .
+\end{equation}
+Let $\mu_i$ be normalized area pushed to the unit tangent bundle by the unit normal, and take a weak limit $\mu$ along a subsequence. We will prove that the normal Jacobi fields starting with zero derivative at every point of $\operatorname{supp}\mu$ are parallel for all time. The main issue is that a small exceptional set on each approximating surface could have focal points before the desired time.
+
+\subsection{A signed area identity}
+For $z=(x,n)\in T^1 M$, along the geodesic with initial velocity $n$ use parallel translation to identify normal planes with $n^\perp$. Write $Y_z$ for the Jacobi matrix with initial data $(I,0)$ and $j_z=\det Y_z$. The differential of the normal translate at time $t$ of $f_i$ is the corresponding Jacobi matrix with initial derivative $B_i^\sharp$. Denote it by $Y_i$ and its signed determinant by $j_i$. On any bounded time interval the difference between the two matrices and between their time derivatives is bounded by $C|B_i|$, by linearity and compactness. Errors in determinants are bounded by $C(|B_i|+|B_i|^2)$.
+
+Let $P_t$ denote the oriented plane perpendicular to the normal geodesic velocity. Even at focal points there is an equality
+\begin{equation}\label{Euler}
+ \int_{\Sigma_i}\big(\sec(P_t) j_i+\det Y_i'\big)\dd A_i=2\pi\chi_i .
+\end{equation}
+Indeed $P_t$ pulled back to the parameter surface is an oriented plane bundle isomorphic to $T\Sigma_i$ by parallel translation. Equip it with the projected ambient connection. In an oriented orthonormal basis the curvature form representing $2\pi$ times the Euler class is the ambient sectional curvature form pulled back by $Y_i$, plus the wedge of the two components of the derivative of the normal. This derivative is $Y_i'$ by commuting the variation fields. The sign agrees at zero with the Gauss equation. This argument uses no inverse of $Y_i$.
+
+Put $u(t)=\int j_z(t)\dd\mu(z)$. Since the normal translate is a smooth competitor even when singular, passage to the limit using \eqref{smallB} yields, at every fixed time,
+\[
+ \int |j_z(t)|\dd\mu\ge1,\qquad
+ \int\big(\sec(P_t)j_z+\det Y_z'\big)\dd\mu=-2 .
+\]
+Differentiating the determinant by columns gives $j_z''=-\Ric_{nn}j_z+2\det Y_z'$, where $n$ is parallel transported. Consequently
+\begin{equation}\label{limode}
+       u''=4(u-1)-\int c_t j_z\dd\mu,\qquad
+       c_t=4+\tr_{P_t}\Ric\ge0 .
+\end{equation}
+
+\subsection{Variable normal displacements}
+Let $I$ be the maximal open interval about zero on which every $j_z$ is positive for $z\in\operatorname{supp}\mu$. It contains a neighborhood of zero by compactness. On $I$, $u\ge1$ and \eqref{limode} with $u(0)=1$, $u'(0)=0$ implies $u=1$ by the hyperbolic sine formula in either direction. Hence $c_t=0$ throughout the support, so $\Ric|_{P_t}=-2g|_{P_t}$.
+
+Fix $t\in I$ and a smooth real function $q$ on $T^1M$. Translate $f_i$ by the variable distance $t+s q(z)$, where $z$ is its initial unit normal at the point. For a unit tangent vector $v$, the differential in parallel coordinates is
+\[
+  Y_i(t+s q)v+s\big(d^{\rm hor}q(v)+d^{\rm vert}q(B_i^\sharp v)\big)n .
+\]
+For fixed $s$ close to zero the difference of its area density from the one obtained by putting $B_i=0$ is bounded by $C_{t,q}(|B_i|+|B_i|^2)$, by the exterior product inequality. Thus the normalized area in the limit is the $\mu$-integral of that latter density. It is at least one and equals one at $s=0$. For sufficiently small $s$ this density is smooth on a neighborhood of the support, since $j_z(t)$ is uniformly positive there. The normal component of the differential has no linear contribution to area at zero. Differentiating the limiting area therefore gives
+\[
+                     \int q(z)j_z'(t)\dd\mu(z)=0 .
+\]
+In particular $j_z'(t)=0$ on the support. This use of variable translations avoids a sign assumption on the normal sectional curvatures.
+
+The shape matrix $Y_z'Y_z^{-1}$ is symmetric by the Jacobi Wronskian and has trace zero. Its trace-free part solves \eqref{KJ} with zero initial value and zero trace-free Ricci forcing. Equivalently, take the trace-free part of the matrix Riccati equation, using the three-dimensional curvature decomposition. Thus $Y_z'=0$ and $Y_z=I$ in parallel coordinates. Compactness of the support rules out any finite endpoint of $I$. In particular $R(\cdot,n)n=0$ and the Ricci tensor at each point of the support has eigenvalues $-2,-2,0$, with null line spanned by $n$.
+
+\subsection{From a measure to a complete plane}
+Add to $z$ a uniformly distributed unit vector $v\perp n$ and complete to an oriented orthonormal frame. The resulting lifts of $\mu_i$ to the frame bundle converge to the analogous lift of $\mu$. The intrinsic geodesic flow of each $\Sigma_i$ preserves normalized Liouville measure. Its lifted generator differs from the ambient horizontal geodesic generator in direction $v$ by a vertical vector of norm at most $C|B_i|$, by the Gauss and Weingarten formulas. Testing the generators on smooth functions and using \eqref{smallB} shows that the limit annihilates the horizontal generator. By testing also with functions composed with its flow, the limit is invariant under that flow. The support of the lifted limit contains the full unit tangent circle over each normal in the support of $\mu$. Therefore, from any $z$ in the support, every tangent geodesic in $n^\perp$ carries the parallel normal along in the support.
+
+The exponential map restricted to $n^\perp$ is a totally geodesic isometric immersion of $\Hyp^2(-2)$. To see this, along every radial geodesic the parallel frame has curvature $-2$ in the first plane and zero mixed curvature components. The angular Jacobi field is the parallel angular unit vector times $\sinh(\sqrt2 r)/\sqrt2$. The radial parallel normal is therefore perpendicular to the image. Its derivative in the angular direction vanishes, since the radial derivative of that derivative is $R(\partial_r,\partial_\theta)n=0$ and its initial value is zero. The normal exponential map of the entire plane is now a local isometry on $\Hyp^2(-2)\times\R$, by the parallel Jacobi field conclusion at all its points. Completeness makes it a covering.
+
+\section{Twisted products and fixed-genus areas}\label{twist}
+
+We finish Theorem~\ref{fixed} and describe the area spectrum at its endpoint. Every closed quotient of $\Hyp^2(-2)\times\R$ has a finite Riemannian cover of the following form.
+\begin{equation}\label{susp}
+ M_{\alpha,\ell}=(\widetilde S\times(\R/\ell\Z))/\pi_1 S,\qquad
+ \gamma(x,t)=(\gamma x,t+\alpha(\gamma)).
+\end{equation}
+Here $S$ is a closed oriented surface of curvature $-2$, $\ell>0$ and $\alpha\in H^1(S;\R)$. To justify this description, first preserve both factor orientations by passage to finite index. The factors are intrinsic by the Ricci eigenspaces. The parallel vertical flow on the compact quotient has compact connected abelian closure in the isometry group. Every Killing field is parallel by the integrated Bochner identity and $\Ric\le0$. Hence this closure is a circle and the flow has a period $\ell$, chosen least positive. Projection of the deck group to $\operatorname{Isom}^+(\Hyp^2)$ is discrete, since the vertical parts can be adjusted into $[0,\ell]$ for a sequence with bounded horizontal parts. It is cocompact. Pass to a torsion-free subgroup of finite index by Selberg's lemma. The remaining translation homomorphism to $\R/\ell\Z$ lifts to the stated $\alpha$ because the surface has free abelian first homology.
+
+Write $p$ for projection to $S$, $\eta=dt$ for the parallel form and $\mathcal L=H^1(S;\Z)$. For $b\in H^1(S;\R)$ let
+\[
+    F(b)=\min_{\beta\in b}\int_S\sqrt{1+|\beta|^2}\dd A_S ,
+\]
+with smooth closed representatives. Existence and uniqueness of a smooth minimizer $\beta_b$ follow from Agress \cite[Theorem 1]{Agr}. This can also be seen by taking a minimal section in the corresponding real-line bundle with translation holonomy $b$ \cite[Theorem 3.6]{LM}. Its Euler equation is $d(*\beta_b/\sqrt{1+|\beta_b|^2})=0$.
+
+\begin{prop}\label{lattice}
+The possible source genera at least two for incompressible maps to \eqref{susp} are $1+d(g(S)-1)$, $d$ a positive integer. In that genus the minimum area is
+\[
+                A_d=d\min_{b\in\alpha+(\ell/d)\mathcal L}F(b).
+\]
+Let $r_d=\dist_{\rm Hodge}(d\alpha/\ell,\mathcal L)$, using the $L^2$ metric on harmonic forms. Then
+\[
+ A_d-d|S|=\frac{\ell^2 r_d^2}{2d}
+                 +O_S\left(\frac{\ell^4 r_d^4}{d^3}\right).
+\]
+\end{prop}
+\begin{proof}
+For any incompressible $f$ the projection $p f$ is $\pi_1$-injective because the fiber subgroup is central and a closed surface group of genus at least two has trivial center. Its image has finite index, since an infinite cover of $S$ is open and has free fundamental group. Lifting to the corresponding cover gives a homotopy equivalence by asphericity. Orient the source for positive degree $d$.
+
+Put $u=f^*\eta$, $q=p f$. The class $[u]-q^*\alpha$ has periods in $\ell\Z$. Define $b$ by
+\[
+    d\int_S b\wedge\theta=\int_\Sigma u\wedge q^*\theta
+\]
+for all closed one-forms $\theta$, interpreting classes by representatives. Unimodularity of the integral intersection form gives $b\in\alpha+(\ell/d)\mathcal L$. Writing $\beta=\beta_b$ and suppressing pullbacks from $S$, the form
+\[
+       \Omega_b=\frac{dA_S+\eta\wedge *\beta}{\sqrt{1+|\beta|^2}}
+\]
+is closed by the Euler equation and has comass one. Its integral over $f$ equals $d F(b)$, by the defining pairing with $\theta=*\beta/\sqrt{1+|\beta|^2}$. Conversely the kernel of $b-\alpha$ modulo $\ell$ has index dividing $d$. Take a connected cover of total degree $d$ refining it, using a cyclic cover for the remaining factor. A primitive of $\beta$ on the universal cover has graph descending to a map from this cover to $M_{\alpha,\ell}$. It is incompressible and has area $dF(b)$.
+
+For the error estimate let $\theta$ be the harmonic representative of $b$, $r=\|\theta\|_2$. Testing with $\theta$ gives $F(b)-|S|\le r^2/2$. For any representative $\beta$ put $\Delta=\int(\sqrt{1+|\beta|^2}-1)$. If $r>0$, pairing $\beta$ with the unit harmonic form $\theta/r$ and using Cauchy--Schwarz gives
+\[
+ r^2\le\Delta\int_S(\sqrt{1+|\beta|^2}+1)|\theta/r|^2\dd A_S
+       \le \Delta(2+C_S\Delta).
+\]
+The last step uses equivalence of norms in the harmonic space. In particular $\Delta\ge(\sqrt{1+C_S r^2}-1)/C_S$, an increasing function of $r$. This proves properness and hence existence of the lattice minimum. Applying the bounds with the nearest lattice distance $\ell r_d/d$ gives the displayed expansion, also exact for $r_d=0$.
+\end{proof}
+
+Since $r_d$ is bounded, $\mathfrak a=1$ on \eqref{susp}. A finite Riemannian covering preserves $\mathfrak a$ by composition in one direction and pullback to a finite source cover in the other. The same operations preserve existence of an equality map when $\mathfrak a=1$. By Proposition~\ref{lattice} equality requires $d\alpha\in\ell\mathcal L$ for some $d$, which is precisely finiteness of the translation holonomy. Its kernel gives a product cover. Conversely a horizontal slice of a product cover gives equality. This completes the proof of Theorem~\ref{fixed}.
+
+
+\begin{cor}
+Let $G$ be the closed subgroup generated by $\alpha/\ell$ in the Hodge torus $H^1(S;\R)/\mathcal L$. The empirical distributions of $d(A_d-d|S|)$ converge weakly to the pushforward of Haar probability on $G$ under $x\mapsto\ell^2\dist(x,0)^2/2$. For infinite translation holonomy the distribution has no atoms and the sequence has zero lower limit and positive upper limit.
+\end{cor}
+\begin{proof}
+The averages of every nontrivial character on successive multiples of the generator tend to zero by geometric summation. Characters span a dense subspace of continuous functions. Apply Proposition~\ref{lattice}, whose rescaled error is $O(d^{-2})$. In the infinite case $G$ has finitely many components of positive dimension. In flat coordinates each level set is contained in a countable union of intersections of affine planes with spheres and so has Haar measure zero. The support contains both zero and a positive value.
+\end{proof}
+
+\section{A negatively curved collar with small central area}\label{construction}
+
+Let $(M,g_0)$ be a closed oriented hyperbolic three-manifold and let $S$ be a connected closed embedded two-sided totally geodesic surface. Fix an embedded normal collar of half-width $\rho>0$ with nonempty exterior. Write $h=g_0|_S/2$. The original collar is
+\[
+                    dr^2+2\cosh^2(r)h,\qquad |r|\le\rho .
+\]
+We will construct metrics satisfying \eqref{pinch} with
+\begin{equation}\label{cost}
+        \Area_g(S)\le(1+C\kappa^2)\pi|\chi(S)| ,
+\end{equation}
+equal to $\lambda^{-2}g_0$ outside this collar. Here $\lambda^2=L\kappa$ with $L$ fixed once $\rho$ is fixed. For $\rho\ge1$ we take $L=1+4\operatorname{sech}^2\rho$, with the constants in \eqref{cost} and the allowed upper bound on $\kappa$ independent of $\rho$ for fixed $(S,h)$. This uniformity will be used for finite covers.
+
+\subsection{An area preserving deformation}
+Take a nonzero holomorphic quadratic differential on $(S,h)$, and write $B$ for the corresponding trace-free self-adjoint Codazzi endomorphism, $U=\tr(B^2)/2$. Use $h_s=h\exp(2sB)$ to mean $h_s(v,w)=h(\exp(2sB)v,w)$. The area form is fixed. We claim
+\begin{equation}\label{Kvar}
+        \left.\partial_s K(h_s)\right|_0=0,\qquad
+        \left.\partial_s^2 K(h_s)\right|_0=-\Delta_h U .
+\end{equation}
+Indeed the first variation is the double divergence of $h_s B$, by the curvature density formula. Its inner divergence $\nabla_i B^i{}_j$ vanishes initially. The contraction $\Gamma^i_{ik}$ is fixed by the area condition. The derivative of the inner divergence at zero is therefore $-B^i{}_k\dot\Gamma^k_{ij}=-\partial_j U$, since the Codazzi symmetry gives $\dot\Gamma^k_{ij}=\nabla_j B^k{}_i$. This proves \eqref{Kvar}.
+
+Set $\mathcal L_0=4-\Delta_h$ and
+\[
+ Z=\mathcal L_0^{-1}(\Delta_h U/2),\qquad
+ Y=\mathcal L_0^{-1}(2Z),\qquad u_2=t^2 Z+Y.
+\]
+Both $Z$ and $Y$ have mean zero, and
+\begin{equation}\label{lift}
+           2Z+U=4\mathcal L_0^{-1}U,\qquad
+           m=\min_S(2Z+U)>0
+\end{equation}
+by the strong maximum principle. This positive function will lift the curvature at the zeros of the differential as well as away from them.
+
+For a small parameter $\eps>0$ put
+\[
+ j=t-2\eps^2\int_0^t u_2(r,x)\dd r,\qquad
+ \widehat g_t=h\exp(2\eps jB),\qquad
+ \widetilde g_t=e^{2u}\widehat g_t,\quad u=\eps^2u_2+\eps^3u_3 .
+\]
+We choose $u_3$ below. Write $O_i$ for a bound $C\eps^i(1+|t|)^N$ for some fixed $C,N$. We use this notation only for $|t|\le5\log(1/\eps)+2$. The coefficients of the exponents are polynomials in $t$ with smooth spatial coefficients, so Taylor estimates in this notation hold with any fixed finite number of derivatives, enlarging $C,N$.
+
+Let $F_3$ be the cubic coefficient in $\eps$ of $K(\widehat g_t)$ and $D_1$ the linear coefficient of $\Delta_{\widehat g_t}$. They are odd polynomials in $t$ with spatial function and operator coefficients respectively. This follows by simultaneously reversing $t$ and $\eps$ in $\widehat g_t$. In particular $F_3$ includes the spatial derivatives of $j$. By \eqref{Kvar} and the conformal curvature formula,
+\[
+ K(\widetilde g_t)=-2+\eps^2(-t^2\Delta_h U/2+\mathcal L_0u_2)
+        +\eps^3(F_3-D_1u_2+\mathcal L_0u_3)+O_4 .
+\]
+The quadratic coefficient is $2Z=\partial_t^2u_2$. Solve
+$(\partial_t^2-\mathcal L_0)u_3=F_3-D_1u_2$ among odd polynomials by descending degree, inverting $-\mathcal L_0$ at each step. We have achieved
+\begin{equation}\label{cancel}
+             K(\widetilde g_t)=-2+\partial_t^2u+O_4,
+             \qquad u_3(0)=0 .
+\end{equation}
+
+\subsection{All curvature directions}
+For $dt^2+\widetilde g_t$ the shape endomorphism and its trace are
+$S_t=u_t I+\eps j_t B$, $H=2u_t$, with subscripts on scalar functions denoting derivatives. Thus
+\begin{align}
+ \Ric_T^\sharp&=K(\widetilde g_t)I-S_t'-HS_t=-2I+O_4,\label{ricexp}\\
+ \sec_T&=K(\widetilde g_t)-\det S_t=-2+\eps^2(2Z+U)+O_3,\nonumber\\
+ \mathcal R_\nu&=-S_t'-S_t^2=-\eps^2(2Z+U)I+O_3 .\nonumber
+\end{align}
+For \eqref{ricexp} use \eqref{cancel} for the scalar part. The trace-free term is $-\eps(j_{tt}+2u_tj_t)B=O_4$, by the choice of $j$. Codazzi gives $X=\diver S_t-dH=O_2$, since $\diver_h B=0$ and the metric differs from $h$ by $O_1$ with its first spatial derivatives. In three dimensions the off-diagonal block of the curvature operator between the tangent bivector and normal bivectors has norm $|X|$.
+
+Fix $a_0>0$ small, at most $1/100$, and choose a large constant $A_0$. For $|t|\le T$ set
+\[
+ a(t)=A_0\eps^4\cosh t,\qquad a(T)=a_0,\qquad
+             g_M=dt^2+e^{2a(t)}\widetilde g_t .
+\]
+Here $T=4\log(1/\eps)+O(1)$. The increments in tangential Ricci, tangent sectional curvature and the normal curvature block are respectively
+\begin{align*}
+ &\big((e^{-2a}-1)K(\widetilde g_t)-a''-2(a')^2-Ha'\big)I-2a'S_t,\\
+ &(e^{-2a}-1)K(\widetilde g_t)-Ha'-(a')^2,\\
+ &-(a''+(a')^2)I-2a'S_t .
+\end{align*}
+The covariant mixed Ricci form is unchanged. Since $a''=a$, $|a'|\le a$, $S_t=o(1)$ and $K(\widetilde g_t)=-2+o(1)$ uniformly, the first two increments are at least $2a$ in the respective senses. The last is at most $-a/2$ and at least $-2a$.
+
+The normal Ricci curvature is greater than $-1$. Choose $A_0$ large enough that $2a$ absorbs the norm of the $O_4$ error in \eqref{ricexp} and the squared norm of the mixed form, using boundedness of $(1+|t|)^N/\cosh t$. The Schur complement gives $\Ric\ge-2g_M$. Set
+\begin{equation}\label{kappae}
+                       \kappa=m\eps^2/4 .
+\end{equation}
+The tangent sectional curvature is between $-2+2\kappa$ and $-1$ and the normal block lies between $-I/2$ and $-2\kappa I$ for small $\eps$. The squared norm of the mixed block is $O_4=o(\kappa)$ uniformly. Taking Schur complements at the two ends of the required interval proves \eqref{pinch} on the core. At $t=0$ the area is
+\[
+       \int_S e^{2A_0\eps^4+2\eps^2Y}\dd A_h
+                =|S|_h+O(\eps^4)
+\]
+by the zero mean condition. This gives \eqref{cost} without requiring the central slice itself to be minimal.
+
+
+\subsection{Joining a rescaled exterior}\label{join}
+It suffices to describe the positive end. On $[T,T+1]$ prescribe
+\[
+   a''=A_0\eps^4\cosh(t)\chi(t-T)
+\]
+with matching initial data, where $\chi$ decreases smoothly from one to zero, constant near and beyond the endpoints of $[0,1]$. On the negative end extend $a$ evenly. Cut $u$ and $j$ off by the factor $\chi(|t|-T)$ in this region. The resulting perturbation of $dt^2+e^{2a}h$ tends uniformly to zero in $C^2$. We have
+\[
+  a_0\le a\le 3a_0,\quad a_0/2\le a'\le3a_0,\quad 0\le a''\le3a_0
+\]
+on the positive end by comparison with the uncut hyperbolic cosine. The pure warped metric has curvatures $K_T=-2e^{-2a}-(a')^2$ and $K_N=-a''-(a')^2$. The tangential Ricci margin above $-2$ is at least $2(1-e^{-2a_0})-3a_0-18a_0^2>0$. Both sectional curvatures stay strictly between $-2$ and zero with fixed margins, and $2K_N>-2$ with a fixed margin. Thus \eqref{pinch} persists. Write $a_*=a(T+1)$ and $d=a'(T+1)$.
+
+We next reduce the slope before joining a much larger copy of the hyperbolic metric. Use $a$ as variable and prescribe $b=(a')^2>0$, so that
+\[
+ dt=da/\sqrt b,\qquad -K_N=b+b'/2,\qquad -K_T=2e^{-2a}+b
+\]
+where now the prime on $b$ denotes differentiation in $a$. Let $\theta$ increase smoothly from zero near $a_*$ to one by $a_*+1$, with values in $[0,1]$. Set
+\begin{align*}
+ b_1(a)&=\kappa+(d^2-\kappa)\exp\left(-2\int_{a_*}^a\theta(v)\dd v\right),\\
+ b_h(a)&=\lambda^2-2e^{-2a},\qquad
+ a_{\rm end}=\log(\sqrt2\cosh\rho/\lambda).
+\end{align*}
+The first function agrees with the constant slope squared near the beginning. The second is exactly the rescaled hyperbolic profile in distance $r/\lambda$ near the end. For $\kappa<d^2$ we have
+$\kappa\le b_1+b_1'/2\le d^2$. Put $s=\operatorname{sech}^2\rho$. Then
+\[
+ b_1(a_{\rm end})\le\kappa+D_0\lambda^2s,\quad
+ D_0=d^2 e^{2a_*+2}/2,\qquad b_h(a_{\rm end})=\lambda^2(1-s).
+\]
+For $\rho\ge1$ take $a_0=1/100$, so $D_0<0.004$. With $\lambda^2=(1+4s)\kappa$ the difference $b_h-b_1$ at the end is at least
+$\kappa s[4-(1+4s)(1+D_0)]>\kappa s$, since $s<0.42$. For a fixed smaller $\rho$ first take $a_0$ small enough that $D_0s<(1-s)/2$, then choose $L>1$ large enough that $\lambda^2=L\kappa$ gives the same strict separation.
+
+Let $f$ be the convolution of the positive part with a smooth even probability density supported in $(-\sigma,\sigma)$, $\sigma=\kappa s/10$. Define
+\[
+       b=b_1+f(x),\qquad x=b_h-b_1 .
+\]
+This agrees exactly with the desired profiles near both ends. We have $0\le f'\le1$ and $0\le f-xf'\le\sigma$ by integrating $-y$ against the density over $y<x$. Hence
+\[
+ b+b'/2=(1-f')(b_1+b_1'/2)+f'\lambda^2+f-xf'
+          \in[\kappa,d^2+\lambda^2+\sigma].
+\]
+Also $b\ge\max(b_1,b_h)$ and $b\le d^2+\lambda^2+\sigma$. Thus $-K_T\ge\lambda^2$ and
+\[
+   -K_T-K_N\le2e^{-2a_0}+2(d^2+\lambda^2+\sigma)<2
+\]
+with fixed slack for all sufficiently small $\kappa$. This proves all the curvature inequalities through the join. The exterior has constant curvature $-\lambda^2$. The construction inserts a longer product collar with the original marking, so gives a metric on the same manifold, identifying the middle slice with $S$. For $\rho\ge1$ every smallness requirement on $\kappa$ has been uniform in $\rho$, even though the smoothing scale can tend to zero.
+
+\subsection{A genus-two retract}\label{retract}
+We record a convenient example for which the same construction detects homology and admits covers with arbitrarily wide collars. Use the coloring extension of Kolpakov, Martelli and Tschantz \cite[Proposition 2.9]{KMT}. Take a compact regular right-angled hyperbolic dodecahedron $P$ and a face $F$. Color the five neighboring faces cyclically by $e_1,e_2,e_1,e_2,e_3$, and the seven remaining faces by distinct new basis vectors of $\mathbb F_2^{10}$. Glue copies of $P$ indexed by this vector space across each face by the identity to the copy differing by its color. At a vertex the three colors are independent, since the neighbors of $F$ form a pentagon in the dual graph. Thus four copies meet around an edge and eight at a vertex. The parity of the coordinate sum gives compatible orientations, and the colors span, so the resulting hyperbolic manifold is oriented, closed and connected. The copies of $F$ in the first three coordinate directions, with remaining bits zero, form an embedded two-sided totally geodesic surface $S$. The normal coordinate is distinguished by the color of $F$. Its area is $8(\pi/2)=4\pi$, so it has genus two.
+
+There is a retraction onto $S$. Inside $P$ send vertices of $F$ to themselves. Send other vertices incident to a neighbor of $F$ to the corresponding edge of $F$, using the common endpoint if two neighbors are incident. The pentagon adjacency ensures compatibility. Send remaining vertices to an interior point. In the Klein model use Euclidean barycenters and their image averages, extending affinely over a barycentric subdivision. This fixes $F$ and maps each neighbor to its edge. Project copy labels to their first three bits. The gluings now give the asserted retraction.
+
+In particular $S$ is nonseparating and its dual has Thurston norm two. Indeed every representative of $[S]$ has total degree one under the retraction, so one component has genus at least two by injectivity on first real cohomology for nonzero degree. The same retraction gives $\|[S]\|_1=4$. Smooth Thom forms concentrating on the central slice have $L^1$ norms tending to its area, by integration in a normal coordinate. Likewise $\mass([S])\le\Area_g(S)$. Thus \eqref{cost} proves sharp quadratic order for both the $L^1$ and the mass estimates with a fixed sectional upper bound. No corresponding upper example for the harmonic norm is needed.
+
+This completes the upper bounds in Theorem~\ref{main} for small $\kappa$. On a remaining interval $\kappa_0\le\kappa\le1$ the original hyperbolic metric and its totally geodesic surface suffice after increasing $C$. The surface is stable since its Jacobi potential is $-2$.
+
+\section{Entropy and the two sharp scales}\label{entropy}
+For a closed oriented hyperbolic $(M,g_0)$ let $\mathcal S_\eta$ be the conjugacy classes of closed orientable surface subgroups whose limit sets are $(1+\eta)$-quasicircles. For $\Pi$ in this family let $a_g(\Pi)$ be the least area in its class. The entropy is
+\[
+ E(g)=\lim_{\eta\downarrow0}\liminf_{R\to\infty}
+        \frac{4\pi}{R\log R}\log\#\{\Pi\in\mathcal S_\eta:a_g(\Pi)\le R\}.
+\]
+The entropy $E_\nu$ uses the subfamilies for which the probability measures on the Grassmann bundle of tangent planes of the $g_0$-least area representatives are within $\eta$ of the homogeneous probability $\nu$ in a metric inducing weak convergence. For small $\eta$ these representatives are unique in the sense of \cite[Section 2]{MN}. We use the formulas of Marques and Neves \cite[Proposition 2.1 and equation (20)]{MN}, in particular
+\begin{equation}\label{ratio}
+ E(g)=\frac{2}{\displaystyle\lim_{\eta\downarrow0}
+               \inf_{\Pi\in\mathcal S_\eta} a_g(\Pi)/a_{g_0}(\Pi)} .
+\end{equation}
+
+By the Gauss equation $a_{g_0}(\Pi)\le2\pi|\chi(\Pi)|$, so $E(g)\le4/\mathfrak a(M,g)$. For $\Ric_g\ge-2g$ this is strictly less than four by Theorem~\ref{fixed}. Indeed the universal cover of a metric on this compact manifold is bilipschitz equivalent to $\Hyp^3$ and cannot contain a totally geodesic isometrically embedded Euclidean plane, by quasi-isometry invariance of Gromov hyperbolicity. The product in Theorem~\ref{fixed} contains such a plane. Under \eqref{pinch} we have the uniform estimate
+\begin{equation}\label{upperE}
+                  E(g)\le 4/(1+c_0\kappa^2)
+\end{equation}
+by Theorem~\ref{main} with $\Lambda=0$.
+
+For the manifolds of Section~\ref{construction} the class of $S$ belongs to every $\mathcal S_\eta$ and its reference minimum is $2\pi|\chi(S)|$. For example project in the corresponding Fuchsian cover to its invariant plane, a distance decreasing map of degree one on the class. Thus \eqref{cost} and \eqref{ratio} give $E(g)\ge4/(1+C\kappa^2)$. This proves the two supremum statements of Theorem~\ref{ent}.
+
+For a negatively curved $g$, the normalized Liouville entropy $h_L(g)$ of its geodesic flow satisfies
+\begin{equation}\label{mn}
+        E_\nu(g)h_L(g)\Vol_g(M)\le4\Vol_{g_0}(M)
+\end{equation}
+by \cite[Theorem 1.2]{MN}. As recalled there on pp.~2567--2568, sectional curvature at most $-1$ gives $E_\nu\ge2$ and $h_L\ge2$. Applying this to $\kappa g$ gives $E_\nu(g)\ge2\kappa$ and $h_L(g)\ge2\sqrt\kappa$ under \eqref{pinch}, by scaling areas and lengths. If $V_{\rm ext}$ is the reference volume outside the chosen collar and $V_0=\Vol_{g_0}M$, Section~\ref{join} gives
+\begin{equation}\label{ext}
+ 2\kappa\le E_\nu(g)
+   \le \frac{2 V_0\lambda^3}{V_{\rm ext}\sqrt\kappa}
+   =2\kappa L^{3/2}\frac{V_0}{V_{\rm ext}} .
+\end{equation}
+This proves the simultaneous estimates on a fixed manifold.
+
+\subsection{Sharpness of the entropy ratio}
+The remaining assertion requires the coefficient in \eqref{ext} to approach two. We give the details because the order of the cover and curvature parameters matters.
+
+Use the retract of Section~\ref{retract} and write $\Gamma=\pi_1 M$, $H=\pi_1 S$, with retraction $r:\Gamma\to H$. For each $\gamma\notin H$, residual finiteness of the finitely generated linear group $\Gamma$ gives a finite quotient $q$ with $q(\gamma)\ne q(r\gamma)$. The preimage of the diagonal under $(q,q r)$ is a finite-index subgroup containing $H$ and excluding $\gamma$. Thus any finite set disjoint from $H$ can be excluded at once.
+
+For any $\rho\ge1$, in the cover associated to $H$ the plane quotient has an embedded closed collar of half-width $\rho$. A compact set in $\Hyp^3$ projects onto that collar, for instance the normal segments over a compact fundamental polygon. Only finitely many elements of $\Gamma$ translate this compact set to meet itself. Exclude those outside $H$ by the preceding argument. The collar then embeds in a finite cover, with central surface mapping isometrically to $S$. The index can be made arbitrarily large while retaining $H$, by excluding the elements $g_i^{-1}g_j$ for $i\ne j$ in a large finite set of distinct cosets $g_i H$. There are infinitely many cosets since the Fuchsian cover has infinite volume. Hence for each $\rho$ we can make $V_{\rm ext}/V_0$ as close to one as desired.
+
+Now fix a sufficiently small $\kappa>0$, independently of $\rho$. The constant $C$ in \eqref{cost} stays fixed and $L=1+4\operatorname{sech}^2\rho\to1$. Taking covers as above and then letting $\rho\to\infty$ in \eqref{ext} gives
+\[
+       \frac{2}{1+C\kappa^2}\le
+        \sup_{M,g}\frac{\kappa E(g)}{E_\nu(g)}
+             \le\frac{2}{1+c_0\kappa^2}
+\]
+by \eqref{upperE}. This completes the proof of Theorem~\ref{ent}.
+
+\section*{Further questions}
+The bounds for $d(\kappa)$ leave a difference of two powers. An improvement of the quartic lower bound for that problem must use information away from the central surface, even for a calibrated embedding. In the proof of Proposition~\ref{fourth} the upper curvature bound controls both the interval before focal points and the conversion of the Ricci trace defect to an $L^2$ estimate. A second question concerns the Ricci-constrained supremum of $E$ on a fixed hyperbolic manifold that has closed immersed totally geodesic surfaces but admits no embedded two-sided one. The construction here uses an embedded collar.
+
+\section*{Methodology}
+OpenAI Codex was used throughout this project, including exploration of the conjectures, derivation of the estimates and examples, searches for related work, drafting the mathematical text, and checks of proofs and typesetting. Separate AI sessions tested the curvature computations, the limiting arguments and the hypotheses of cited results. The human direction of the project included selection of the problem, the scope of the investigation and the request for a manuscript. These checks do not constitute independent human verification.
+
+
+\begin{thebibliography}{CMN}
+\bibitem[Agr]{Agr} D.~Agress, \emph{Existence results for the nonlinear Hodge minimal surface energy}, \arx{1803.01970v1}.
+
+\bibitem[Alm]{Alm} F.~J.~Almgren, Jr., \emph{Questions and answers about area-minimizing surfaces and geometric measure theory}, Proc. Sympos. Pure Math. \textbf{54}, Part 1 (1993), 29--53.
+
+\bibitem[K3]{K3}
+R.~\.I.~Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf}{\emph{K3 --- A new problem list in low-dimensional topology}},
+preliminary version, Chapter~3, Problem~3.12 (J.~Hass).
+
+\bibitem[BD]{BD}
+J.~F.~Brock and N.~M.~Dunfield,
+\emph{Norms on the cohomology of hyperbolic \(3\)-manifolds},
+Invent. Math. \textbf{210} (2017), 531--558. \arx{1510.06292v5}.
+
+\bibitem[CMN]{CMN} D.~Calegari, F.~C.~Marques and A.~Neves, \emph{Counting minimal surfaces in negatively curved $3$-manifolds}, \arx{2002.01062}.
+
+\bibitem[CW]{CW} C.~Campagnolo and S.~Wang, \href{https://doi.org/10.5802/aif.3643}{\emph{An $\ell_1$-norm-mass inequality for complete manifolds}}, Ann. Inst. Fourier \textbf{74} (2024), 1297--1318.
+
+\bibitem[Can]{Can} R.~Caniato, \emph{Topology, Morse index, and area of minimal surfaces in three-manifolds}, \arx{2609.32001v2}.
+
+\bibitem[FHS]{FHS}
+M.~Freedman, J.~Hass and P.~Scott,
+\href{https://www.math.ucdavis.edu/~hass/Research/Papers/Minimal/FreedmanHassScott82.pdf}{\emph{Least area incompressible surfaces in \(3\)-manifolds}},
+Invent. Math. \textbf{71} (1983), 609--642.
+
+\bibitem[Fri]{Fri} R.~Frigerio, \emph{Bounded cohomology of discrete groups}, \arx{1610.08339v2}.
+
+\bibitem[Has]{Hass}
+J.~Hass,
+\href{https://doi.org/10.1307/mmj/1029005233}{\emph{Acylindrical surfaces in \(3\)-manifolds}},
+Michigan Math. J. \textbf{42} (1995), 357--365.
+
+\bibitem[HT]{HT}
+D.~Hulin and M.~Troyanov,
+\href{https://sma.epfl.ch/~troyanov/Papers/MathAnnalen92.pdf}{\emph{Prescribing curvature on open surfaces}},
+Math. Ann. \textbf{293} (1992), 277--315.
+
+\bibitem[IRV]{IRV} D.~Impera, M.~Rimoldi and G.~Veronelli, \emph{Density problems for second order Sobolev spaces and cut-off functions on manifolds with unbounded geometry}, \arx{1810.02578v2}.
+
+\bibitem[KMT]{KMT} A.~Kolpakov, B.~Martelli and S.~T.~Tschantz, \emph{Some hyperbolic three-manifolds that bound geometrically}, \arx{1311.2993v6}.
+
+\bibitem[LM]{LM} A.~M.~Lerma and J.~M.~Manzano, \href{https://doi.org/10.1007/s10231-016-0619-y}{\emph{Compact stable surfaces with constant mean curvature in Killing submersions}}, \arx{1604.00542}.
+
+\bibitem[Liu]{Liu} W.~Liu, \href{https://hexagonmath.org/2612.04717v1}{\emph{A uniform area gap for incompressible surfaces in hyperbolic three-manifolds}}, HexagonMath 2612.04717v1 (2026).
+
+\bibitem[LN]{LN} B.~Lowe and A.~Neves, \href{https://doi.org/10.4310/jdg/1747158583}{\emph{Minimal surface entropy and average area ratio}}, J. Differential Geom. \textbf{130} (2025), 443--475. \arx{2110.09451v3}.
+
+\bibitem[MN]{MN} F.~C.~Marques and A.~Neves, \href{https://doi.org/10.2140/gt.2026.30.2565}{\emph{Conformal currents and the entropy of negatively curved three-manifolds}}, Geom. Topol. \textbf{30} (2026), 2565--2598.
+
+\bibitem[MM]{Mor} M.~Micallef and V.~Moraru, \emph{Splitting of $3$-manifolds and rigidity of area-minimising surfaces}, \arx{1107.5346v3}.
+
+\bibitem[Nun]{Nun} I.~Nunes, \emph{Rigidity of area-minimizing hyperbolic surfaces in three-manifolds}, \arx{1103.4805}.
+
+\bibitem[RST]{RST}
+H.~Rosenberg, R.~Souam and E.~Toubiana,
+\emph{General curvature estimates for stable \(H\)-surfaces in \(3\)-manifolds and applications},
+J. Differential Geom. \textbf{84} (2010), 623--648. \arx{0902.3572v2}.
+
+\bibitem[Ste]{Stern} D.~Stern, \emph{Scalar curvature and harmonic maps to $S^1$}, \arx{1908.09754v2}.
+
+\bibitem[Th]{Th}
+W.~P.~Thurston, \emph{A norm for the homology of \(3\)-manifolds},
+Mem. Amer. Math. Soc. \textbf{59} (1986), no.~339, 99--130.
+\end{thebibliography}
+\end{document}

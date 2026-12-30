@@ -1,0 +1,717 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.91in,top=.98in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{enumitem,tikz,fancyhdr,booktabs}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{164964}
+\definecolor{rust}{HTML}{913D1E}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered=true,pdfauthor={Wenbiao Liu},
+pdftitle={Denominators and powers preserving axes in crossing graphs of graph products}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Denominators and powers preserving axes in crossing graphs}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\den}{den}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\lab}{\lambda}
+\newcommand{\dist}{d_X}
+\newcommand{\refarx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Denominators and powers preserving axes\\[3pt]
+in crossing graphs of graph products\par}
+\vspace{6pt}{\large Wenbiao Liu\par}
+\end{center}
+\begin{abstract}
+Let a graph product over a finite connected graph act on the crossing graph of its syllable Cayley graph.
+For an element of positive stable translation length, let $q$ be the least positive exponent giving an invariant geodesic line and let $b$ be the reduced denominator of the length.
+If a vertex of degree $d$ occurs in the cyclic support, then
+$q\le 2d(2d+1)$ and $q/b\le 2d$. If that vertex lies on no induced square, then $q\le 2d$.
+The quadratic order is sharp. On a single defining graph with $N$ vertices one can simultaneously realize all lengths $4+1/Q$ for $1\le Q\le cN^2$, with least exponent $Q$, for any fixed $c<1/80$ and all sufficiently large $N$.
+Consequently the worst possible least common exponent grows as $\exp(\Theta(N^2))$. The same orders hold with a maximum degree bound in place of a vertex bound.
+The proofs use periodic order ideals of syllable occurrences and apply to arbitrary nontrivial vertex groups.
+\end{abstract}
+
+\section{Introduction}
+
+An isometry of a graph that translates a geodesic line has integral stable translation length. Passing to a power can remove the arithmetic obstruction to such a line. How much larger must the exponent be to obtain the line itself? We study this question for graph products, including the action of a right-angled Artin group on its extension graph. A second question concerns the cost of making the choice of power uniform over the group.
+
+Throughout, $\Gamma$ is a finite connected simple graph with at least two vertices. Write $G$ for the graph product of nontrivial groups $G_v$ over $\Gamma$, and $X$ for the crossing graph of its syllable Cayley graph. Thus $X$ has one vertex per hyperplane and edges of length one for transverse pairs. The group acts by left multiplication. We recall the explicit coset description in Section~\ref{sec:layers}.
+For $g\in G$ put
+\[
+ \tau(g)=\lim_{n\to\infty}\frac{\dist(J,g^nJ)}{n}.
+\]
+The limit is independent of $J\in X$. For $\tau(g)>0$ put
+\[
+ \A(g)=\{h\ge1:g^h\text{ preserves a geodesic line in }X\},
+ \qquad q(g)=\min\A(g),\qquad b(g)=\den\tau(g).
+\]
+Here and below exponents are integers and the denominator is taken in lowest terms. A line is a bi-infinite geodesic. The quantities $q$ and $b$ are well defined by work of Genevois~\cite{Gen}. We give a direct proof for graph products.
+
+\subsection{Local bounds}
+Choose a shortest syllable word $W$ in the conjugacy class of $g$. We call the set of its labels the cyclic support, with this choice understood. All bounds below hold for every such choice.
+
+\begin{theorem}\label{thm:local}
+Suppose $\tau(g)>0$. Let $v$ be any vertex in the cyclic support and put $d=\deg_\Gamma(v)$. Then
+\[
+ b(g)\mid q(g),\qquad q(g)\le 2d(2d+1),\qquad
+ \frac{q(g)}{b(g)}\le 2d .
+\]
+If $v$ belongs to no induced four-cycle in $\Gamma$, then $q(g)\le 2d$. If every cycle through $v$ has length at least six, then $q(g)\le d$.
+For every $d\ge3$ there is an example with minimum degree on the cyclic support equal to $d$, integral length $5$ and $q(g)=2d-2$.
+\end{theorem}
+
+In particular, the coefficient $2$ in the ratio bound cannot be decreased uniformly. The degree is taken in the full defining graph. Only one vertex of the support is needed. For example, an induced square elsewhere in the graph has no effect on the linear bound at $v$.
+
+\subsection{Simultaneous realization}
+The next result gives sharp growth orders even with all the lengths in a fixed bounded interval. The choice of the graph precedes both the choice of vertex groups and the choice of denominator.
+
+\begin{theorem}\label{thm:family}
+For integers $A\ge2$ and $B\ge1$ put $L=\lceil\log_2(B+1)\rceil$. There is a connected graph with
+\[
+ |V\Gamma|=5A+4B+4L+4,\qquad \Delta(\Gamma)=3A+2B+L-1
+\]
+such that for any nontrivial vertex groups and every $1\le Q\le A(B+1)-1$ there is a word $W_Q$ with
+\[
+  \tau(W_Q)=4+\frac1Q,\qquad \A(W_Q)=Q\Z_{>0}.
+\]
+No label occurs twice in $W_Q$. One can fix a single nonidentity syllable at each vertex in advance.
+\end{theorem}
+
+In a right-angled Artin group one can use the positive vertex generators. Their abelianization vectors are primitive, so none is a proper power.
+
+For one graph product let $D(G)$ be the least positive integer clearing all the denominators, and let $E(G)$ be the least positive integer belonging to every $\A(g)$ with $\tau(g)>0$. Each element can have its own line. Both integers are $1$ if there are no positive lengths. For a budget $T$ take the supremum of $b(g)$ and $q(g)$ over all positive-length elements of all allowed products, and the supremum of $D(G)$ and $E(G)$ over the same products. Denote the four suprema by $b_T,q_T,D_T,E_T$.
+
+\begin{corollary}\label{cor:orders}
+For either budget $|V\Gamma|\le T$ or $\Delta(\Gamma)\le T$, as $T\to\infty$,
+\[
+ b_T=\Theta(T^2),\qquad q_T=\Theta(T^2),\qquad
+ \log D_T=\Theta(T^2),\qquad \log E_T=\Theta(T^2).
+\]
+For each product, $D(G)$ divides $E(G)$ and $E(G)/D(G)\le\lcm(1,\dots,2\Delta(\Gamma))$.
+The lower bounds hold already for right-angled Artin groups and for right-angled Coxeter groups. Among products admitting an element with $b(g)=q(g)=Q$, both the smallest possible number of vertices and the smallest possible maximum degree of the defining graph grow as $\Theta(\sqrt Q)$.
+\end{corollary}
+
+\subsection{Earlier results}
+Baik, Seo and Shin proved rationality on extension graphs and obtained a uniform bound for graphs of girth at least six \cite[Theorems A and C]{BSS}. In this range their bound on the exponent is the maximum degree. The first preprint \cite[Theorems A and C]{BSS1} stated common denominators and a maximum degree bound without the girth condition. The restriction on the uniform bound appears from version~2 onward. Theorem~\ref{thm:family} rules out such a linear bound in general. We also give a five-cycle example in Section~\ref{sec:examples}.
+
+Genevois proved existence of axes for powers and rationality in a much broader quasi-median setting \cite[Theorem 1.1 and Corollary 1.2]{Gen}. His Theorem~1.4 gives rationality for all finite connected graph products, an algorithm under word problem hypotheses, and a uniform denominator bound when $\Gamma$ has no induced square. The underlying quasi-median graph is then hyperbolic. The general quasi-median setting admits examples with unbounded denominators \cite[Section 4.3]{Gen}. Theorem~\ref{thm:local} exploits the additional structure of the graph product even when this hyperbolicity fails.
+
+For a single prescribed denominator $k\ge2$, Baik, Seo and Shin \cite[Proposition 6.6]{BSS} construct a graph on $3k+4$ vertices with a three-syllable word of stable translation length $3+1/k$. Their distance calculation also gives least exponent $k$. We recall the example using our method. Theorem~\ref{thm:family} reduces the vertex cost to order $\sqrt{k}$ and realizes an entire interval of denominators on one graph. The minimum positive length on a given extension graph has been studied by Lee and Lee \cite[Theorem 6.5]{LL1}, \cite[Theorems 4.5 and 4.6]{LL2}. The numerators in our family grow with the denominators, so the large denominators occur even though the lengths stay above four.
+
+\subsection{Outline}
+A path in $X$ assigns the occurrences of a reduced word to a sequence of stars. We recover an optimal periodic assignment with the \emph{same} period as any given invariant line. This allows comparison of several translates of one line at a fixed syllable occurrence. Their times differ by less than two. If too many translates have the same label, some other syllables must move from one side of the occurrence to the other. Intervals in the dependence order between these syllables force new labels in $\lk(v)$, giving the quadratic bound.
+
+For the converse construction, a path of length about $4A$ provides one pass through four cyclically ordered labels repeated about $A$ times. A second set of labels limits the number of passes to $B$ before an extra step becomes necessary. The word specifies how many passes are allowed and where the last one ends. Counting the cost of every possible interruption is essential because the extra vertices that allow this choice can themselves occur on a shortest path.
+
+\section{Words and paths}\label{sec:layers}
+
+For a vertex $x$, write $\lk(x)$ for the set of its neighbors, $\st(x)=\lk(x)\cup\{x\}$, and $S_x=\langle G_u:u\in\st(x)\rangle$. The graph product is the free product of the $G_v$ modulo commutation between groups at adjacent vertices. A syllable at $v$ is an element of $G_v\setminus\{1\}$ and has label $v$. Two labels are independent if they are distinct and adjacent, and dependent otherwise. A word is reduced if no two syllables of the same label can be brought together by interchanging consecutive independent syllables. We use Green's normal form theorem \cite[Theorem 3.9]{Green}, also stated in \cite[Theorem 2.1]{BF}. A word can be reduced by such interchanges and multiplication within a vertex group, deleting identities. Two reduced representatives differ only by interchanges.
+
+\subsection{The crossing graph}
+The syllable Cayley graph has edges from $h$ to $hw$ for every syllable $w$. The edges in a hyperplane form an equivalence class generated by edges of one triangle and opposite edges of an induced square. Two hyperplanes are transverse when they occur as the two directions of such a square. See \cite[Section 6]{Gen} for this model.
+Denote by $J_x$ the hyperplane containing the edges at the identity with label $x$. Then
+\begin{equation}\label{eq:coset}
+ hJ_x\ \longleftrightarrow\ (x,hS_x),\qquad
+ hJ_x\sim kJ_y\ \Longleftrightarrow\ x\sim y\text{ and }hS_x\cap kS_y\ne\varnothing .
+\end{equation}
+Indeed, triangles lie in single vertex-group cosets. The two length-two paths across an induced square are reduced and differ by one interchange, by normal form. Thus an edge of label $x$ can move within its vertex-group coset and across edges with labels in $\lk(x)$, and these moves generate exactly the indicated coset of endpoints. For a group of order two the edge already has both endpoints of its vertex-group coset. At any common endpoint, independent labels yield a square. This proves~\eqref{eq:coset}. In particular $X$ is connected, since the translates of the copy of $\Gamma$ at the identity can be joined one syllable at a time. For infinite cyclic groups this is the usual extension graph, with $hJ_x$ corresponding to the conjugate $hxh^{-1}$ \cite[pp.~346--347]{Gen}.
+
+\subsection{Assignments to a walk}
+Let $w_0\cdots w_{s-1}$ represent $g$, and write $\lab(i)$ for the label of $w_i$. On the positions put the order $\preceq$ generated by
+\[
+ i\prec j\quad\text{if }i<j\text{ and }\lab(i),\lab(j)\text{ are dependent}.
+\]
+Every linear extension of this order is obtained by interchanges. A \emph{layering} over a walk $x_0,\ldots,x_p$ in $\Gamma$ assigns to each position an integer $f(i)\in[0,p]$ so that
+\begin{equation}\label{eq:layer}
+ i\preceq j\ \Longrightarrow\ f(i)\le f(j),\qquad
+ \lab(i)\in\st(x_{f(i)}).
+\end{equation}
+Layer $j$ has center $x_j$ and may be empty. We retain the original order within a layer. A \emph{link layering} uses $\lk$ in place of $\st$.
+
+\begin{lemma}\label{lem:distance}
+For a reduced representative of $g$, the distance $\dist(J_u,gJ_v)$ is the least $p$ for which there is a layering over a walk from $u$ to $v$ of length $p$. In fact a particular walk occurs as the sequence of labels of a walk between the two vertices if and only if it admits a layering.
+\end{lemma}
+\begin{proof}
+A walk with these labels exists exactly when $g\in S_{x_0}\cdots S_{x_p}$. To see necessity, choose a common point of each pair of consecutive cosets, and put $1,g$ at the ends of the list. Consecutive differences give the factors. For sufficiency use the partial products as coset representatives. This also treats $p=0$.
+
+Sorting a layering gives such a product. Conversely, expand its factors and attach the factor indices to the syllables. Interchanging independent syllables preserves the weak inequalities for dependent pairs. When two consecutive syllables of one label combine, retain either index if the product survives. All other syllables dependent on that label occur before both or after both. Deletions cause no problem. Reducing and then interchanging to the given word proves the assertion.
+\end{proof}
+
+Subadditivity gives $\dist(J,g^nJ)\ge n\tau(g)$ for $n>0$, and $\tau(g^n)=|n|\tau(g)$ for all integers $n$. The limit is unchanged by a bounded change of basepoint and hence by conjugation. If $\tau(g)>0$, a $g^h$-invariant line is translated by $h\tau(g)$ edges for $h>0$, since a reflection squares to the identity on the line. Conversely, equality
+\begin{equation}\label{eq:equality}
+ \dist(J,g^hJ)=h\tau(g)>0
+\end{equation}
+gives a line by concatenating all translates of a shortest joining path. Every segment between period endpoints is shortest by the same displacement bound.
+
+\subsection{The two-sided word}\label{sub:cuts}
+We now conjugate $g$ so that $W=w_0\cdots w_{s-1}$ is shortest in its conjugacy class. Assume $\tau=\tau(g)>0$. The support $U$ of $W$ cannot be contained in a star, since the corresponding $J_x$ would be fixed. The graph of dependent \emph{distinct} labels on $U$ is connected. Otherwise $g$ splits into two commuting factors on two nonempty parts joined completely to one another. Each factor fixes the standard vertex at any label of the other part. Taking one such vertex in each part bounds the displacement of the first under every power of $g$ by two.
+
+All powers $W^n$, $n>0$, are reduced. A reducible pair across a seam would either contradict minimality after cyclic permutation, or consist of copies of a single position with all remaining labels in its link. The latter would put $U$ in a star. Hence we may use the two-sided periodic word $(w_i)_{i\in\Z}$, of period $s$, with the same dependence order. Every finite interval of the word is reduced.
+
+Call a lower ideal $I$ of this order a \emph{cut} if it differs from $\{i:i<0\}$ in only finitely many positions. Write
+\[
+ H(I)=g^{-n}\prod_{\substack{i\in I\\i\ge-ns}}w_i
+\]
+in increasing order, for $n$ sufficiently large. Increasing $n$ contributes a full copy of $W$ canceled by the normalization. For $I\subset J$ we have
+\begin{equation}\label{eq:cuts}
+ H(I+hs)=g^hH(I),\qquad H(J)=H(I)\prod_{i\in J\setminus I}w_i
+\end{equation}
+for any $h\in\Z$, with the last product in any linear extension. These statements follow by shifting indices and by sorting a finite interval starting sufficiently far to the left.
+
+The hyperplane of occurrence $i=ls+r$, $0\le r<s$, is
+\[
+ K_i=g^l w_0\cdots w_{r-1}J_{\lab(i)} .
+\]
+If $i$ is minimal outside a cut $I$, then $H(I)J_{\lab(i)}=K_i$. Indeed a linear extension can read $I$ up to the cut and then $i$. Moving a syllable across $i$ during a change of linear extension multiplies its prefix on the right by a syllable in $\lk(\lab(i))$, leaving the coset unchanged. We have $K_{i+s}=gK_i$.
+
+\section{Recovering the period of an axis}\label{sec:period}
+
+A periodic layering of type $(h,p)$ on the two-sided word is a walk of centers indexed by $\Z$ together with an assignment satisfying~\eqref{eq:layer} and
+\begin{equation}\label{eq:period}
+ x_{j+p}=x_j,\qquad f(i+hs)=f(i)+p\qquad (h,p>0).
+\end{equation}
+It is optimal when $p=h\tau$. We first explain why the equality case produces a line and why such a period exists. We then show how to keep a given exponent, which will be crucial in comparing translates.
+
+\begin{lemma}\label{lem:realize}
+A periodic layering of type $(h,p)$ gives a $g^h$-invariant walk in $X$ of period $p$. If the layering is optimal the walk is a geodesic line. Any periodic layering can be made a link layering with the same centers and period.
+\end{lemma}
+\begin{proof}
+The sets $I_j=\{i:f(i)<j\}$ are cuts by positive drift. By~\eqref{eq:cuts},
+\[
+ P_j=H(I_j)J_{x_j},\qquad P_{j+p}=g^hP_j .
+\]
+The point $H(I_{j+1})$ belongs to both consecutive cosets, so $P_j\sim P_{j+1}$. Optimality gives~\eqref{eq:equality}. Also $K_i$ meets the layer coset at the prefix just before reading $i$ in layer order. Thus
+\begin{equation}\label{eq:touch}
+ \dist(K_i,P_{f(i)})\le1,
+\end{equation}
+with equality for a link layering. The same conclusion holds for a finite layering when the initial prefix is the identity.
+
+For the final assertion move every occurrence whose label equals its center one layer to the right, simultaneously. This is permitted because consecutive centers are adjacent. In its original layer such an occurrence is independent of all labels different from its own, and all copies of its label there move together. A pair from distinct layers cannot reverse its order. The construction respects~\eqref{eq:period}.
+\end{proof}
+
+\begin{proposition}\label{prop:period}
+For $\tau>0$ there exists an optimal periodic layering. Moreover $h\in\A(g)$ if and only if there is an optimal periodic link layering of type $(h,h\tau)$.
+\end{proposition}
+\begin{proof}
+\emph{Existence.}
+The cuts modulo translation by $s$ form a finite set. Indeed, if $i$ is the least omitted position, every $j\ge i+s|U|$ satisfies $i\prec j$. Follow a path in the connected dependence graph of $U$, choosing the next occurrence of each successive label within $s$ positions and then using the order on equal labels. Thus only a bounded interval after $i$ is undecided.
+
+Consider pairs $(I,x)$ of a cut and a center modulo $(I,x)\mapsto(I+s,x)$. We allow two moves.
+\begin{enumerate}
+\item Read a minimal position outside $I$ with label in $\st(x)$, adding it to $I$. This has cost zero and progress one.
+\item Replace $x$ by a neighbor and leave $I$ unchanged. This has cost one and progress zero.
+\end{enumerate}
+Record the moves as directed edges, retaining parallel edges. Any closed walk lifts from $(I,x)$ to $(I+hs,x)$ for some $h\ge0$ and has progress $hs$. Indeed, translating a cut by $s$ adds $s$ positions, one per residue class, since equal labels are ordered. A nonempty closed walk cannot have zero cost, as reading a positive number of periods at one center would put $U$ in its star.
+
+Let $\rho$ be the maximum of progress divided by cost over simple directed cycles. Layering $W^n$ by Lemma~\ref{lem:distance} gives a walk from the cut of negative positions with progress $ns$ and cost $\dist(J_u,g^nJ_u)$. This walk is closed in the quotient, since the final cut is the initial cut translated by $ns$ and the center is again $u$. Decomposing it into cycles gives
+\[
+ ns\le \rho\,\dist(J_u,g^nJ_u).
+\]
+In particular $\rho>0$ and $\tau\ge s/\rho$. Repeat a maximizing cycle in both directions, translating the cut by $hs$ each period. All positions are read exactly once, since the translated cuts exhaust the word in one direction and have empty intersection in the other. Reading at a fixed center between successive changes defines a layering of period $(h,p)$, where $p$ is the cost. Lemma~\ref{lem:realize} gives $\tau\le p/h=s/\rho$, proving equality.
+
+\emph{Preserving an exponent.}
+Let $g^h$ preserve a line with vertices $R_j$ oriented so that $g^h R_j=R_{j+p}$, where $p=h\tau$. Write $x_j$ for their labels. Join a standard $J_u$ to $R_0$ by a path of length $C$, follow the line for $2np$ edges and return by the translated reverse path to $g^{2nh}J_u$. Lemma~\ref{lem:distance} gives a layering of $W^{2nh}$ over this label sequence. The interior cosets after sorting may have changed. We use only the labels, the endpoints and~\eqref{eq:touch}.
+
+Put $C_0=\max_{0\le r<s}\dist(J_u,K_r)$. An occurrence in copy $l$ has distances at least $l\tau-C_0$ and $(2nh-l)\tau-C_0$ from the two endpoints, respectively. Its layer index therefore lies in
+\[
+ [l\tau-C_0-1,\ l\tau+2C+C_0+1].
+\]
+Subtract $nhs$ from the position indices and $np+C$ from the layer indices. For each fixed position the possible new indices lie in a fixed finite set, eventually in the part of the walk labeled by the line. A diagonal subsequence gives a layering $F$ over $(x_j)$ with $F(i)-\lfloor i/s\rfloor\tau$ uniformly bounded. Set
+\[
+ f(i)=\min_{l\in\Z}\bigl(F(i+lhs)-lp\bigr).
+\]
+The integers on the right are bounded below. Each assignment in this minimum is valid over the same centers. Pointwise minima preserve all weak order inequalities, and each chosen value has an admissible center. Changing the index of minimization gives~\eqref{eq:period}. Lemma~\ref{lem:realize} now gives the link condition and the converse.
+\end{proof}
+
+The finite graph in the proof also detects all exponents in $\A(g)$. Give each edge weight $\rho$ times cost minus progress. All cycles have nonnegative weight. Add an auxiliary source with a zero-weight edge to each vertex. Subtracting the shortest distance to the head and adding that to the tail makes each original edge weight nonnegative, preserving cycle weights. The closed walks of weight zero are precisely those using only zero-weight edges. By Proposition~\ref{prop:period} their positive progresses are exactly $s\A(g)$, since any periodic layering also specifies such a walk by its successive cuts. They form an effectively ultimately periodic set. Indeed, regard progress-one moves as reading one letter and the other moves as empty. For each possible initial state, the set of reachable states after reading $n$ letters evolves by a fixed map on a finite set of subsets. Test return to the initial state and take the finite union. This description needs only the labels of the chosen $W$.
+
+\section{Comparing translates at an occurrence}\label{sec:compare}
+
+Fix $q=q(g)$ and $p=q\tau$. By Proposition~\ref{prop:period} take an optimal periodic link layering of type $(q,p)$ and the line $(P_j)$ constructed from it. We compare its $q$ translates. Assign to the point $g^{-r}P_j$ on copy $r$ the time $j-r\tau$, where $0\le r<q$.
+
+\begin{lemma}\label{lem:times}
+The distance between any two such points is at least the absolute difference of their times. For a fixed occurrence $a$, put
+\[
+ X_r(a)=g^{-r}P_{f(a+rs)},\qquad t_r(a)=f(a+rs)-r\tau.
+\]
+For distinct $r,r'$ we have
+\begin{equation}\label{eq:strict}
+ |t_r(a)-t_{r'}(a)|<\dist(X_r(a),X_{r'}(a))\le 2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $A=g^{-r}P_i$ and $B=g^{-r'}P_j$ in order of nondecreasing time. Choose $N$ large enough that $h=r-r'+Nq>0$ and $i+Np\ge j$. We can go from $A$ to $B$ and then along the second copy to $g^h A=g^{-r'}P_{i+Np}$. Hence
+\[
+ h\tau\le\dist(A,g^h A)\le\dist(A,B)+i+Np-j .
+\]
+Rearranging gives the first assertion. In the case of one occurrence, take the unique $N$ with $1\le h<q$. Now
+$i+Np=f(a+(r+Nq)s)\ge f(a+r's)=j$
+because the two positions have the same label and the first lies later in the word. Equality in the time bound would give~\eqref{eq:equality}, contrary to minimality of $q$. Both points are adjacent to $K_a$ by~\eqref{eq:touch}, proving the upper bound.
+\end{proof}
+
+Fix an occurrence $e$ of $v$ in $W$. The labels of $X_r(e)$ belong to $\lk(v)$. For a collection of copies having one such label $x$, renumber the copies by nondecreasing time at $e$, writing $r_i$ for the original copy index and $t_i=t_{r_i}(e)$. Put
+\[
+ F_i(a)=f(a+r_i s)-f(e+r_i s).
+\]
+Let $Y_i,X_i,Z_i$ be the points at relative layers $-1,0,1$ on this copy, respectively. Each $F_i$ is a layering of the same two-sided word. In these coordinates the cut before relative layer $j$ is $\{a:F_i(a)<j\}$. Indeed the shift by $r_i s$ in the original cut is canceled by $g^{-r_i}$ in~\eqref{eq:cuts}. In particular an occurrence at relative layer $j$ is adjacent to the corresponding point of the copy. For all $i\ne l$ and all $a$,
+\begin{equation}\label{eq:range}
+ |t_i+F_i(a)-t_l-F_l(a)|<2 .
+\end{equation}
+
+\begin{lemma}\label{lem:witness}
+Times in this collection are strictly increasing. For $i<l$ there exists a position $a$ with $\lab(a)\notin\st(x)$ for which
+\[
+ F_i(a)>0,\qquad F_l(a)<0 .
+\]
+Its label belongs to $\lk(v)$. If $t_l-t_i\le1$ then the two values are $1,-1$.
+\end{lemma}
+\begin{proof}
+The two cuts just before layer zero have finite symmetric difference. If all labels in the difference belonged to $\st(x)$, reading their intersection first and using~\eqref{eq:cuts} would give identical $S_x$-cosets. This contradicts~\eqref{eq:strict}. A position of the difference outside $\st(x)$ cannot be in layer zero in either copy. Its relative layer indices differ by at least two, so~\eqref{eq:range} rules out equal times and forces the indicated signs. It reverses order with $e$, hence has label independent of $v$. If the time difference is at most one, the difference of the indices is strictly less than three.
+\end{proof}
+
+We already obtain $q/b(g)\le 2d$. Indeed $b(g)$ divides every element of $\A(g)$ by integrality of the shift. For copies with $r\equiv0\bmod b(g)$ the times at $e$ are integral and have range strictly less than two. Each of the at most two times occurs at most once per label by Lemma~\ref{lem:witness}.
+
+\subsection{Repeated labels and intervals in the dependence order}
+
+Restrict to a collection with common label $x$ and time range strictly less than one. Write $k$ for its size. For $1\le j<k$ choose a witness $b_j$ from Lemma~\ref{lem:witness} for copies $j,j+1$. Then
+\begin{equation}\label{eq:switch}
+ F_i(b_j)=
+ \begin{cases}
+  1 & i\le j,\\
+ -1 & i>j.
+ \end{cases}
+\end{equation}
+Indeed no copy can put $b_j$ in layer zero, and comparing with the two specified values in~\eqref{eq:range} rules out absolute values at least two. A negative value cannot precede a positive one. On the other hand the weak time bound gives
+\begin{equation}\label{eq:separate}
+ \dist(Y_i,Z_l)\ge 2+t_l-t_i>2\qquad (i<l).
+\end{equation}
+
+To exploit this separation we must account for the positions that have to be read before a witness becomes available. For $1\le i\le k$ form
+\[
+ U_i=\bigcup_{\substack{h,l<i\\ b_h\preceq b_l}}[b_h,b_l]_{\preceq},
+ \qquad T_i=\{\lab(a):a\in U_i\}.
+\]
+The intervals are closed, including singleton intervals. The $U_i$ are finite and nested, and $U_1$ is empty. For $a\in U_i$ equation~\eqref{eq:switch} and monotonicity give $F_1(a)=1$ and $F_i(a)=-1$. Thus $a$ changes sides relative to $e$, and it is read in a link layer on copy $i$. Writing $y_i$ for the label of $Y_i$, we obtain
+\begin{equation}\label{eq:T}
+ T_i\subseteq\lk(v)\cap\lk(y_i).
+\end{equation}
+
+\begin{lemma}\label{lem:grow}
+For $1\le i\le k-2$ we have $T_i\subsetneq T_{i+2}$.
+\end{lemma}
+\begin{proof}
+Suppose the two sets of labels are equal. Put $b=b_{i+1}$, which lies in layer $1$ on copy $i$ and on copy $i+1$. Consider the cut $I=\{a:F_i(a)<0\}$ just after layer $-1$ on copy $i$.
+
+We claim that every predecessor $a\prec b$ outside $U_{i+2}$ belongs to $I$. Take a saturated chain from $a$ to $b$ and its first step $a_0\prec z$ entering $U_{i+2}$. Such chains exist since each interval is finite. A cover in the order has dependent endpoint labels, by definition of the order. There is $z'\in U_i$ with the label of $z$, so $a_0$ and $z'$ are comparable. If $z'\preceq a_0$, a witness below $z'$ and the witness $b$ above $a_0$ place $a_0$ in $U_{i+2}$, a contradiction. Thus $a\preceq a_0\prec z'$ and $F_i(a)\le -1$, as claimed.
+
+Enlarge $I$ by the principal ideal of $b$. The newly added positions form a finite set in $U_{i+2}$ and can be read with $b$ last. Their labels lie in $T_{i+2}=T_i\subseteq\lk(y_i)$. Starting at $H(I)$, which lies in the coset of $Y_i$, the entire extension stays in this coset. At the step reading $b$ we find $K_b$ adjacent to $Y_i$. But $K_b$ is also adjacent to $Z_{i+1}$ by~\eqref{eq:switch}. This contradicts~\eqref{eq:separate}.
+\end{proof}
+
+Since $|T_i|\le d$, Lemma~\ref{lem:grow} gives $k\le2d+1$. The times at $e$ in all $q$ copies have range less than two. Splitting them at their minimum plus one gives two sets each of range less than one. Each admits at most $d$ labels. This proves the quadratic estimate in Theorem~\ref{thm:local}.
+
+\subsection{Vertices on no induced square}\label{sub:square}
+
+We refine the choice of the link layering, keeping the centers fixed. For each occurrence $a$ of $v$, let $m(a)$ be the largest layer index of any earlier occurrence whose label lies outside $\st(v)$. This exists since the support escapes $\st(v)$ and the word repeats in both directions. Put $a$ in the first layer at or after $m(a)$ whose center is adjacent to $v$. The original layer was eligible. The new indices for $v$ are nondecreasing in the order of occurrences and do not cross any dependent label. The adjustment is periodic, so it gives another optimal link layering. Reconstruct the line and use the same notation for it.
+
+Suppose three copies have the same label $x$ at $e$, ordered by $t_1<t_2<t_3$. We show that $v$ lies on an induced square.
+
+\emph{Suppose first that $t_2-t_1\le1$.}
+Take a witness for copies $1,2$ with label $w$. It moves from $1$ to $-1$, so $w\sim y_2$, $w\sim v$ and $w\notin\st(x)$. If $y_2\notin\st(v)$ the square $v,x,y_2,w$ is induced. Assume $y_2\in\st(v)$. There must be a position before $e$ in layer zero of copy $2$ whose label $u$ lies outside $\st(v)$. Indeed, if all labels there before $e$ belonged to $\st(v)$, then in case $y_2=v$ the coset at $Y_2$ would be $K_e$, by using the cut at the start of layer zero. This is impossible since $\dist(Y_2,X_3)\ge1+t_3-t_2>1$ and $X_3$ is adjacent to $K_e$. In case $y_2\sim v$, every earlier position with label outside $\st(v)$ would have relative index at most $-1$, contradicting our earliest choice for $e$.
+
+The position with label $u$ has relative index at most zero on copy $1$ by dependence with $e$. It therefore reverses order with the witness, giving $u\sim w$. Also $u\sim x$. Hence $v,x,u,w$ is an induced square.
+
+\emph{Suppose next that $t_2-t_1>1$.}
+Now $t_3-t_2<1$. A witness for copies $2,3$ with label $w$ lies in layer $1$ on copy $2$. Write $z_2$ for the label of $Z_2$. If $z_2\notin\st(v)$, the square $v,x,z_2,w$ is induced. Otherwise
+\[
+ \dist(X_1,Z_2)\ge1+t_2-t_1>2,\qquad \dist(K_e,Z_2)>1.
+\]
+Consequently some position after $e$ in layer zero of copy $2$ has label $u$ outside $\st(v)$. Indeed, if all those labels lay in $\st(v)$, the cut at the end of layer zero would belong to both cosets of $K_e$ and $Z_2$, giving distance at most one. The position with label $u$ has relative index at least zero on copy $3$ and again reverses order with the witness. We obtain the induced square $v,x,u,w$.
+
+Thus when $v$ lies on no induced square each label occurs at most twice among the copies, proving $q\le2d$.
+
+\subsection{Excluding short cycles through the support vertex}\label{sub:girth}
+Now suppose every cycle through $v$ has length at least six. We show that even two copies with the same label $x$ at $e$ are impossible. Let $t_1<t_2$ be their times and take a witness with label $w$ as in Lemma~\ref{lem:witness}. Since $t_2-t_1<2$, its two relative indices have opposite signs and differ by at most three, by~\eqref{eq:range}.
+
+Neither index has absolute value two. Indeed, following the centers from relative layer zero towards such an occurrence would give a walk of labels $x,y,z$ with $z\sim w$. The closed walk $v,x,y,z,w,v$ would be a five-cycle unless a label repeated. Here $w\notin\st(x)$ rules out $y=w$ and $z=x$. If $y=v$ then $v,z,w$ is a triangle, and if $z=v$ then $v,x,y$ is a triangle. This exhausts the repetitions.
+
+The witness therefore moves from $1$ to $-1$. The labels of $Z_1$ and $Y_2$ are both common neighbors of $x,w$, so each equals $v$ by exclusion of four-cycles through $v$. In layer zero of copy $2$, any label outside $\st(v)$ before $e$ would give a square through $v$ by reversing order with the witness, as above. The same holds after $e$ on copy $1$. Reading up to $e$ from the start of layer zero on copy $2$, and through the end of layer zero from $e$ on copy $1$, thus gives
+\[
+ Y_2=K_e=Z_1 .
+\]
+But their times $t_2-1$ and $t_1+1$ differ, contradicting Lemma~\ref{lem:times}. This proves the bound $d$.
+
+\section{Examples distinguishing the bounds}\label{sec:examples}
+
+\subsection{A large least exponent at integral length}
+
+Fix $l\ge2$ and put $m=2l$. Take five labels $P,v,y,Q,R$, with $vy$ the only edge among them. For $i\in\Z/m\Z$ add vertices $p_i,q_i,r_i,b_i$ adjacent respectively to $P,Q,R,y$, and edges $q_ir_i,r_ip_{i+1}$. For $0\le j<l$ add $x_j$ adjacent to $v$, and add the edges of the two paths
+\[
+ p_{2j},x_j,b_{2j},q_{2j}
+ \qquad\text{and}\qquad
+ p_{2j+1},b_{2j+1},x_j,q_{2j+1}.
+\]
+This completes the graph. It is connected. Use the letters of $W=PvyQR$ as labels of any fixed nonidentity syllables. In this and later examples we use the same notation for a label and the chosen syllable.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85, every node/.style={font=\small},dot/.style={circle,fill=ink,inner sep=2.2pt}]
+\foreach \n/\a/\b/\c in {p/0/1.15/{p_{2j}},q/5/1.15/{q_{2j}},b/3.7/1.15/{b_{2j}},s/0/-1.15/{p_{2j+1}},t/5/-1.15/{q_{2j+1}},u/1.3/-1.15/{b_{2j+1}},x/2.5/0/{x_j},r/6.3/1.15/{r_{2j}},z/6.3/-1.15/{r_{2j+1}}}
+{\coordinate (\n) at (\a,\b);}
+\draw[ink,thick] (p)--(x)--(b)--(q)--(r) (s)--(u)--(x)--(t)--(z);
+\draw[rust,thick,-{Stealth}] (r) -- (7.15,1.15) node[right] {$p_{2j+1}$};
+\draw[rust,thick,-{Stealth}] (z) -- (7.15,-1.15) node[right] {$p_{2j+2}$};
+\foreach \n/\c in {p/{p_{2j}},q/{q_{2j}},b/{b_{2j}},r/{r_{2j}}}
+{\node[dot,label=above:{$\c$}] at (\n) {};}
+\foreach \n/\c in {s/{p_{2j+1}},t/{q_{2j+1}},u/{b_{2j+1}},z/{r_{2j+1}}}
+{\node[dot,label=below:{$\c$}] at (\n) {};}
+\node[dot,label=above:{$x_j$}] at (x) {};
+\end{tikzpicture}
+\caption{Two successive parts of a walk of centers share $x_j$. The five support vertices and their incident edges are omitted. The arrows indicate continuation along undirected edges.}
+\label{fig:ratio}
+\end{figure}
+
+Every positive power of $W$ is reduced since each label encounters a dependent distinct label before it repeats. A star contains at most one of $P,Q,R$, so Lemma~\ref{lem:distance} gives $\tau(W)\ge3$. In a link layering each layer contains at most one occurrence. Indeed no vertex is adjacent to two support labels, and repeated occurrences of any label are separated by a dependent distinct one. Hence $\tau(W)\ge5$ by Proposition~\ref{prop:period}. Following the two paths in Figure~\ref{fig:ratio} successively, then continuing with the next pair, gives $5m$ layers for $m$ copies of $W$. The odd indices exchange $v$ and $y$, which is allowed. Thus $\tau(W)=5$ and $m\in\A(W)$.
+
+For any $h\in\A(W)$ the optimal link layering has exactly one occurrence per layer. Its order must be successive blocks consisting of $P$, the two labels $v,y$ in either order, then $Q,R$. The last two centers and the next first center must be $q_i,r_i,p_{i+1}$. From $p_{2j}$ the next center can only be $x_j$ to read $v$, followed by $b_{2j}$ to read $y$ and allow passage to a $Q$-center. From $p_{2j+1}$ one must instead use $b_{2j+1}$ and then $x_j$, which forces $q_{2j+1}$. These assertions follow by intersecting the neighbors of each center with the links of the remaining labels. In particular, the support vertices $v,y$ themselves give no additional route to a $Q$-center. The index therefore advances by one per block and $m\mid h$. Since $\deg(v)=l+1$ and the other support degrees are at least $2l$, this proves the last assertion of Theorem~\ref{thm:local} with $d=l+1$. The word is shortest in its conjugacy class, since reduced powers have syllable length exactly five times the exponent.
+
+\subsection{A five-cycle}
+Label the vertices of the \emph{complement} of the defining five-cycle in cyclic order by $\Z/5\Z$. We use the word $03142$, which reads the defining cycle in order. It has exactly two indices $i$ for which $i$ occurs later than $i+1$. All powers are reduced. Each layer in a layering uses a proper subset of the labels, and in the repeated word each pair of consecutive complementary labels alternates.
+
+For a finite ideal read from the right-infinite word let $c_i$ count the copies of label $i$ read. Define
+\[
+ \xi_i=c_i-c_{i+1}+\mathbf1_{\{i\text{ occurs later than }i+1\}} .
+\]
+By alternation the five bits are zero or one and sum to two. Reading $i$ is possible exactly when $(\xi_{i-1},\xi_i)=(1,0)$, which changes to $(0,1)$. Indeed the two adjacent complementary labels and the preceding copy of $i$ give all the immediate restrictions on this move.
+
+For a fixed walk of centers, read as many positions as possible in each star. This gives the largest ideal obtainable at each step. Inductively, any positions read by a competing assignment in its next layer that remain unread can be appended in dependence order before saturation. More explicitly, a center $x$ forbids the moves $x-1,x+1$. Starting the list of bits at $x-1$ leaves blocks of lengths two and three, within each of which one moves all ones to the right. Saturation is finite and unique. The possible outputs, indexed by the number of ones in the first block, are
+\[
+ S_0=00011,\qquad S_1=01001,\qquad S_2=11000.
+\]
+The next center rotates the list to the left by two or three. Sorting the two blocks gives the following output and number of moves.
+\[
+\begin{array}{c|cc}
+ &2&3\\\hline
+ S_0 &(S_1,2)&(S_2,0)\\
+ S_1 &(S_0,1)&(S_1,1)\\
+ S_2 &(S_0,0)&(S_0,2)
+\end{array}
+\]
+The largest cycle mean is $3/2$, since the loop has mean $1$ and the two-edge cycles have means $3/2,0,1$ (counting parallel edges). The initial layer and the simple path left after removing cycles cost only a bounded number of moves. Reading $5n$ positions thus takes at least $10n/3-O(1)$ steps. For the reverse bound, $03142$ is conjugate to $34201$. Move the initial $0$ to the end, interchange $3$ and $1$, and then move $1$ to the end. The latter word has its two initial ones at indices $1,2$, so choose the initial center giving $S_0$. Ten successive steps of size two return the center and the absolute configuration, reading fifteen positions. Equality of the initial and final bits makes the five counts equal, so precisely three copies have been read. Lemma~\ref{lem:distance} and~\eqref{eq:equality} give
+\[
+ \tau=10/3,\qquad q=3.
+\]
+Thus the maximum degree bound of \cite[Theorem C]{BSS} cannot be extended to girth five.
+
+\subsection{A prescribed denominator}
+Here is the construction of \cite[Proposition 6.6]{BSS} in the present language. Take three disjoint stars with centers $u,v,t$ and $k$ leaves each. Form a path through their leaves in order
+\[
+ u_1,v_1,t_1,\ldots,u_k,v_k,t_k
+\]
+and close it up by a path of length two with a new interior vertex. In the repeated word $uvt$ each star layer contains at most one occurrence, so the length is positive. In an optimal link layering every occurrence has a leaf as center. Each run of occupied layers must follow the indicated path forward, and thus has at most $3k$ terms. One empty layer per $3k$ occurrences is necessary and the closing path realizes equality. Hence the length is $3+1/k$ and the least exponent is $k$. The argument works for arbitrary vertex groups. We next replace the single path traversal between empty layers by a controlled number of traversals of the same path.
+
+\section{One graph for many denominators}\label{sec:build}
+
+We prove Theorem~\ref{thm:family}. There are four distinguished labels, called anchors. A layer containing an anchor can have one of two kinds of centers. Along a path of centers the anchor types force motion in one direction. A center off this path can allow another traversal. The word controls the number of such returns by specifying a subset of indices, and controls the last partial traversal by one further letter.
+
+\subsection{The graph}
+Fix $A,B,L$ as in the theorem. Partition $\{1,\ldots,B\}$ into $L$ consecutive blocks of sizes
+\[
+ 1,2,\ldots,2^{L-2},\quad B-2^{L-1}+1,
+\]
+where the first list consists of the powers of two and is empty for $L=1$. Every size $0\le b\le B$ is obtained by a union of blocks. Indeed the first $L-1$ blocks realize the interval $[0,2^{L-1}-1]$, and the last block has size between $1$ and $2^{L-1}$. Write $\mathcal I$ for this partition.
+
+Use subscripts $t$ for types in $\Z/4\Z$. The path indices $j$ are ordinary integers, reduced modulo four only when used as types. The following list specifies all vertices and edges.
+\begin{enumerate}
+\item There are four pairwise nonadjacent anchors $a_t$. Row $t$ consists of pairwise nonadjacent vertices $d_{t,i}$, $1\le i\le B$, each joined to $a_{t-1}$. Join $d_{t,i}$ to $d_{t+1,i'}$ exactly when $i\ne i'$.
+\item Form an induced path
+\[
+ x_0,x_1,\ldots,x_{4A-2}.
+\]
+Join $x_j$ to $a_j$ and to every vertex in rows $j$ and $j+2$. Its type is $j\bmod 4$.
+\item Add $z$ adjacent to all of rows $0,1$, to $x_0$, and to $x_{4\ell-1}$ for $1\le\ell<A$.
+\item For $t\in\Z/4\Z$ and $I\in\mathcal I$ add a vertex $p_{t,I}$ adjacent to all path vertices of type $t-1$ and to the vertices $d_{t,i}$ with $i\notin I$.
+\item For $0\le s<A$ add $P_s$ adjacent to all of rows $0,1$ and to the path vertices in the following list.
+\begin{equation}\label{eq:selector}
+ x_{4\ell-1}\quad(1\le\ell\le s),\qquad
+ x_{4\ell}\quad(s<\ell<A).
+\end{equation}
+\end{enumerate}
+In particular $z$, the $p_{t,I}$ and the $P_s$ are pairwise nonadjacent. The graph is connected since $A\ge2$ and every vertex off the path has a neighbor on it. There are $4+4B+(4A-1)+1+4L+A$ vertices. The row degrees are
+\[
+ 2B+2A+L-2-\mathbf1_{\{t\text{ odd}\}}+(A+1)\mathbf1_{\{t=0,1\}} .
+\]
+Indeed each row vertex sees one anchor, $2(B-1)$ vertices of neighboring rows, $2A$ or $2A-1$ path vertices, and $L-1$ vertices $p_{t,I}$. The first two rows also see $z$ and all $P_s$. A path vertex has degree at most $2B+L+A+3$, since at most $A$ of $z,P_0,\ldots,P_{A-1}$ meet it. The anchors and the $p_{t,I}$ have degree at most $A+B$, and $z,P_s$ at most $2B+A$. Thus the maximum $3A+2B+L-1$ occurs in row zero.
+
+\subsection{The word}
+Write $Q=Ab+r$, where $0\le b\le B$, $0\le r<A$, and $Q\ge1$. Choose a union $S$ of blocks of size $b$ and call its indices active. In each row put
+\[
+ D_t=\prod_{i\in S}d_{t,i},\qquad
+ C_t=\prod_{\substack{I\in\mathcal I\\ I\cap S=\varnothing}}p_{t,I},
+\]
+in increasing order of indices or of blocks. In a word, an integer subscript on a row indicates its type and, when the word repeats, distinguishes successive occurrences. Define
+\begin{equation}\label{eq:word}
+ W_Q=(a_0 C_1 D_1)(a_1 C_2 D_2)(a_2 C_3 D_3)
+ \begin{cases}
+  (a_3 C_0 P_r D_0) & b\ge1,\\
+  (a_3 P_r C_0) & b=0 .
+ \end{cases}
+\end{equation}
+For $b=0$ all $D_t$ are empty. The order of $P_r$ and $C_0$ in this case will enforce the shorter bound on traversals.
+
+Each label occurs at most once and meets a dependent distinct anchor before its next occurrence, so every power is reduced. This also proves shortest length in the conjugacy class, by taking large powers and comparing the syllable lengths with those of any conjugate. No star contains two distinct anchors, and two occurrences of the same anchor are separated by other dependent anchors. Hence each star layer contains at most one anchor, giving $\tau(W_Q)\ge4$ by Lemma~\ref{lem:distance}. We can therefore use an optimal periodic link layering. Before proving the lower bound we exhibit a layering attaining the claimed value.
+
+\subsection{Realizing the period}\label{sub:attain}
+Write $S=\{i_1<\dots<i_b\}$. Use the cyclic sequence of centers
+\begin{equation}\label{eq:schedule}
+ \prod_{\nu=b,b-1,\ldots,1}
+ (x_0,\ldots,x_{4A-2},d_{0,i_\nu})
+ \quad (x_0,\ldots,x_{4r-1})\quad z .
+\end{equation}
+The final path segment is empty when $r=0$. This walk closes at $x_0$ and has $4Q+1$ edges. In particular $d_{0,i}$ is adjacent to both $x_{4A-2}$ and $x_0$, and also to $z$. Give every layer except $z$ its successive anchor $a_j$, $0\le j<4Q$.
+
+If $b=0$ then $r=Q$ and we can place every letter after an anchor and before the next in the anchor's layer. In particular $P_r$ at each type-three layer is allowed by~\eqref{eq:selector}. For $b\ge1$ we describe the row placements first, then account for $C_t$ and $P_r$.
+
+Move the initial $D_1$ left across $C_1,a_0$, which commute with all its letters, and then cyclically to the end. Call the resulting conjugate $V$. In $V^Q$ the row words, in order, are $D_2,\ldots,D_{4Q+1}$. Each occurrence $D_t$ can be placed partly two anchor indices earlier and partly at index $t$, since it commutes with $a_{t-1}$. To specify the split, call the indices $j$ whose centers are $d_{0,i_\nu}$ the return indices. Put
+\[
+ h_t=b-\#\{j<t:j\text{ is a return index}\}\quad(2\le t\le4Q+1).
+\]
+For $2\le t<4Q$ put the first $h_t$ letters of $D_t$ in layer $t-2$ and the rest in layer $t$. Put all of $D_{4Q},D_{4Q+1}$ in layer $z$. Both have $h_t=0$, including when the last return immediately precedes $z$.
+
+At a path center of type $j$ the late part of row $j$ and the early part of row $j+2$ are both permitted. At a return $j$ with center $d_{0,i_\nu}$ we have
+\[
+ h_j=\nu,\qquad h_{j+1}=h_{j+2}=\nu-1 .
+\]
+The row letters there have ranks strictly above $\nu$ in row $j$ or strictly below $\nu$ in row $j+2$. These two rows are adjacent to row zero in the cyclic order of rows, and the equal index has been avoided. Between row words only consecutive rows can reverse order strictly. A late letter followed in the word by an early letter in the next row has larger rank, by monotonicity of $h_t$. Hence the two letters commute. No order is reversed within a row word. At the end, moving $D_{4Q+1}$ to $z$ requires no crossing with a later anchor inside $V^Q$.
+
+Place $C_t$ with its preceding anchor $a_{t-1}$, including $C_1$ in the first layer. Its letters are allowed both at the path center and at any return there. They commute with the active letters of $D_t$, the only row letters they can cross strictly. For each $P_r$ there are three possibilities.
+\begin{enumerate}
+\item At a return use the return layer.
+\item At a step $x_{4\ell-1},x_{4\ell}$ use the former layer if $\ell\le r$ and the latter otherwise.
+\item At the final step $x_{4r-1},z$ with $r>0$ use the former layer.
+\end{enumerate}
+All these placements are allowed. In passing a $P_r$, a row letter can only come from row zero or one, both adjacent to $P_r$. The letters of the $C_t$ and the $P_r$ retain their relative order up to ties. These checks also apply where the moved $D_1$ at the end of one copy of $V$ precedes the next $a_0$. To see this explicitly, its early part lies with the preceding $a_3$. It can pass the late part of $D_0$ (with different ranks) and a delayed $P_r$. Its late part lies with the next $a_1$ and can cross only $a_0,C_1$ and early letters of row two. At the final seam the two last rows are together at $z$ in their original order.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.72cm,font=\small]
+\foreach \t/\k in {0/1,1/2,2/3,3/4,4/5,5/6,6/7} {
+ \node[ink] at (\t,2) {$x_{\t}$};
+ \node[ink] at (\t,1) {$x_{\t}$};
+}
+\foreach \t in {0,1,2,3} \node[ink] at (\t,0) {$x_{\t}$};
+\foreach \j/\a in {2/4,1/1} {
+\draw[ink,thick,-{Stealth}] (6.36,\j)--(6.95,\j);
+\node[rust] at (7.5,\j) {$d_{0,\a}$};
+\draw[ink,thick,-{Stealth}] (8,\j) -- (8.4,\j) -- (8.4,\j-.5) -- (-.65,\j-.5) -- (-.65,\j-1)--(-.32,\j-1);
+}
+\draw[ink,thick,-{Stealth}] (3.38,0)--(4.1,0);
+\node[rust] at (4.4,0) {$z$};
+\node[anchor=west] at (5.1,0) {back to $x_0$};
+\foreach \y/\n in {2/2,1/1,0/0} \node[anchor=east] at (-1.05,\y) {$h=\n$};
+\end{tikzpicture}
+\caption{For $A=2$, $B=4$, $S=\{1,4\}$ and $Q=5$, the walk has two full traversals and one partial traversal. The number of early letters drops by one at each return. The last step from $z$ closes the walk of length $21$.}
+\label{fig:schedule}
+\end{figure}
+
+Reading each layer in original order and adding an empty terminal layer at $x_0$ gives $\dist(J_{x_0},V^QJ_{x_0})\le 4Q+1$. Here for $b=0$ we take $V=W_Q$. In particular
+\begin{equation}\label{eq:upper}
+ \tau(W_Q)\le4+1/Q.
+\end{equation}
+
+\section{Counting the necessary extra layers}\label{sec:lower}
+
+Take an optimal periodic link layering for $W_Q$, and count in a period corresponding to $n$ copies. There are $4n$ layers containing anchors and, say, $h$ layers without anchors. Call the latter \emph{free} layers, regardless of what else they contain. We will prove
+\begin{equation}\label{eq:aim}
+ n\le Qh .
+\end{equation}
+The anchors occur in order. We index them consecutively by integers, with anchor $t$ labeled $a_t$. The center at anchor $t$ is either a path vertex of type $t$ or a row vertex $d_{t+1,i}$, called a row center of index $i$. This exhausts the possibilities because we have a link layering.
+
+\subsection{Runs of consecutive anchors}
+
+\begin{lemma}\label{lem:run}
+In a run of consecutive anchor layers the following hold.
+\begin{enumerate}
+\item Consecutive path centers advance their path index by one.
+\item Each active index occurs at most once as a row-center index.
+\item A row center with an inactive index is immediately followed by at least two free layers.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The path is induced and the types advance by one modulo four, proving (i).
+
+For (ii), suppose the same active index $i$ occurs at anchors $t,u$ with $u>t$. Equal indices in adjacent rows have no edge, so $u\ge t+2$. The occurrence of $d_{t+2,i}$ in $D_{t+2}$ must be read between the layers of $a_t$ and $a_{t+2}$ inclusive, by dependence on both. It cannot be read at $t$, because its index equals that of the row center. At $t+1$ a path center sees rows $t+1,t+3$ and a row center sees no vertex of row~$t+2$. Hence the occurrence is read at $t+2$. Inductively, if $d_{j,i}$ is at $j$, then $d_{j+1,i}$ cannot be earlier by dependence with $d_{j,i}$. Neither possible kind of center at $j$ can read it, and dependence with $a_{j+1}$ prevents it from being later than $j+1$. Thus $d_{u,i}$ is at $u$, impossible at a row center of that index.
+
+For (iii), suppose anchor $t-1$ has center $d_{t,i}$ with $i$ in an inactive block $I$. The occurrence $p_{t,I}$ is constrained by $a_{t-1}$ and $a_t$. It cannot be read at the former center, nor at either kind of center at the latter anchor. Moreover $p_{t,I}$ and $d_{t,i}$ have no common neighbor. The former sees only type $t-1$ on the path and only row $t$ among the rows. The latter sees neither of these. Consequently even the first intervening layer cannot read $p_{t,I}$.
+\end{proof}
+
+In particular $h>0$. Otherwise only finitely many row centers could occur on the entire two-sided walk, leaving an infinite increasing path in a finite interval. Count cyclically and let $R$ be the number of maximal runs of anchor layers and $g$ the number of intervening gaps of at least two free layers. Then $R+g\le h$. Write $c$ for the number of row centers at anchors and $g_0$ for the number of those with inactive index. By Lemma~\ref{lem:run},
+\begin{equation}\label{eq:counts}
+ 0\le g_0\le g,\qquad c\le bR+g_0\le b(h-g)+g_0 .
+\end{equation}
+
+\begin{lemma}\label{lem:gap}
+If two path centers at consecutive anchors are separated by just one free layer, then the three centers have one of the forms
+\[
+ x_{4\ell-1},P_s,x_{4\ell'}\quad(1\le\ell\le s<\ell'<A),
+ \qquad
+ x_{4\ell-1},z,x_0\quad(1\le\ell\le r).
+\]
+\end{lemma}
+\begin{proof}
+The two types differ by one modulo four, so there is no common anchor neighbor. The sets of adjacent rows are disjoint, and each $p_{t,I}$ sees only one path type. A common path neighbor would give index difference two, also impossible. The remaining possibilities are exactly the indicated directions through $P_s$ or $z$, by their lists of neighbors and the order of types. In the latter case $P_r$ occurs between the anchors of types three and zero. It is adjacent to neither $z$ nor $x_0$, so it must be placed at $x_{4\ell-1}$, which forces $\ell\le r$.
+\end{proof}
+
+\subsection{At least one active index}
+
+Suppose $b\ge1$. Group the path centers at anchors into maximal sequences by joining consecutive such centers with no gap or with a single free layer centered at some $P_s$. Path indices strictly increase in each sequence, by Lemmas~\ref{lem:run} and~\ref{lem:gap}. Thus there is no cyclic sequence with no end. Count only anchors of type three. Each sequence contains at most $A-1$ of them, the possible path centers being $x_{4\ell-1}$ for $1\le\ell<A$. A sequence ending just before a transition through $z$ to $x_0$ contains at most $r$.
+
+If there are any sequences, examine the interval after each one up to the next sequence. If there is a row center at an anchor in this interval, assign the sequence to the first such center. These assignments use distinct occurrences of row centers in the period. Otherwise, if there is a gap of at least two free layers, assign the sequence to this gap. Such a gap starts after a path center, so it is not among the $g_0$ gaps already forced by an inactive index. All remaining intervals consist of one free layer centered at $z$, by maximality and Lemma~\ref{lem:gap}. There are at most $h$ such intervals.
+
+Adding at most $c$ anchors of type three with row centers gives, also when the path sequences are absent,
+\begin{align*}
+ n&\le c+(A-1)(c+g-g_0)+rh\\
+  &\le Ab(h-g)+(A-1)g+g_0+rh\\
+  &\le (Ab+r)h .
+\end{align*}
+The exclusion of the $g_0$ gaps is needed when $b=1$.
+
+\subsection{No active index}
+
+Here $Q=r$ with $1\le Q<A$. In this range the order of the extra syllables in~\eqref{eq:word} lets us retain the formula $4+1/Q$. All row centers at anchors have inactive index. Each run therefore consists of an increasing path segment possibly followed by one row center, and a run starting with a row center has length one.
+
+Consider two consecutive anchors of types three and zero with path centers, either adjacent in the walk or separated by a single free layer. Write $x_{4\ell-1}$ for the first center. The nonempty word $C_0$ must be placed at this first center. Its letters cannot be read at a type-zero path center or at the intervening $P_s$ or $z$ allowed by Lemma~\ref{lem:gap}. Since $P_Q$ precedes $C_0$ and is dependent on its letters as well as on both anchors, $P_Q$ too must lie at the first center. Thus $\ell\le Q$.
+
+It follows that any run contains at most $Q+1$ anchors of type three. Every one except possibly the last such anchor is at a distinct $x_{4\ell-1}$ with $\ell\le Q$, since its successor is still on the path. If the run is followed by a single free layer and the next run starts on the path, the bound improves to $Q$. Indeed the last center is then on the path and the transition is of type three to type zero by Lemma~\ref{lem:gap}, so the last type-three anchor obeys the same restriction.
+
+Let $u$ be the number of runs starting with a row center. These are singleton runs followed by long gaps, so $u\le g$. Of the $R-g$ runs followed by a single free layer, at most $u$ have a next run starting with a row center. Counting the type-three anchors gives
+\[
+ n\le u+(g-u)(Q+1)+(R-g)Q+u
+   = RQ+g-(Q-1)u\le Qh .
+\]
+This includes $Q=1$.
+
+We have proved~\eqref{eq:aim} in both cases. Optimality gives
+$\tau(W_Q)=(4n+h)/n\ge 4+1/Q$. By~\eqref{eq:upper} equality holds, and the path of Section~\ref{sub:attain} realizes~\eqref{eq:equality} for the exponent $Q$ after conjugation. Its multiples all preserve a line. Conversely the denominator forces every such exponent to be a multiple of $Q$. This proves Theorem~\ref{thm:family}.
+
+\section{Common powers and extremal orders}\label{sec:common}
+
+Write $\Lambda(t)=\lcm(1,\ldots,\lfloor t\rfloor)$ for $t\ge1$.
+\begin{proof}[Proof of Corollary~\ref{cor:orders}]
+For a fixed product put $\Delta=\Delta(\Gamma)$. Theorem~\ref{thm:local} gives
+\[
+ D(G)\mid E(G),\qquad E(G)\le\Lambda\bigl(2\Delta(2\Delta+1)\bigr).
+\]
+Indeed the first divisibility holds for every common exponent. For the second assertion, every positive-length element has at least one admissible exponent in the indicated interval, and all multiples of that exponent are admissible. We do not need the least exponent for an element to divide every admissible one. In addition, $b(g)$ divides $D(G)$ and $q(g)/b(g)$ divides $\Lambda(2\Delta)$, by the ratio bound. Thus $D(G)\Lambda(2\Delta)$ is a common exponent. In particular
+\[
+ 1\le E(G)/D(G)\le\Lambda(2\Delta).
+\]
+
+For completeness $\log\Lambda(t)=\Theta(t)$ follows from the central binomial coefficients. For $n\ge1$,
+\[
+ \frac{4^n}{2n+1}\le\binom{2n}{n}\le4^n,\qquad
+ \frac{\Lambda(2n)}{\Lambda(n)}\ \bigg|\ \binom{2n}{n}
+ \ \bigg|\ \Lambda(2n).
+\]
+Indeed for each prime the valuation of the binomial coefficient is a sum of zeros and ones over its powers up to $2n$, with a one for every power in $(n,2n]$. Iterating the first divisibility at powers of two gives the required upper bound, and the second gives the lower bound.
+
+For the opposite estimates use Theorem~\ref{thm:family}. With vertex budget $T$ take $A=\lfloor T/10\rfloor$ and $B=\lfloor T/8-2\log_2 T\rfloor$. With degree budget $T$ take $A=\lfloor T/6\rfloor$ and $B=\lfloor T/4-\log_2 T\rfloor$. For all sufficiently large $T$ these choices fit the budgets and give respectively
+\[
+ A(B+1)-1=T^2/80+O(T\log T),\qquad
+ A(B+1)-1=T^2/24+O(T\log T).
+\]
+On each single graph both $D(G)$ and $E(G)$ are divisible by $\Lambda(A(B+1)-1)$. The largest prescribed denominator itself gives both individual lower bounds. Taking $A=B=\lceil\sqrt Q\rceil$ for $Q\ge2$ proves the size upper bounds for a prescribed $Q$, and the local quadratic bound gives their converses.
+\end{proof}
+
+One can require exactly $T$ vertices in the first estimate. Attach a path at one vertex and collapse it to its point of attachment. For an old word and old endpoints, projecting a layering down this collapse preserves the star condition. Merge consecutive equal centers. Dependence between old labels is unchanged. In the other direction the old layering still works, so Lemma~\ref{lem:distance} gives equality of distances. The witnesses to~\eqref{eq:equality} in our construction therefore persist.
+
+\subsection{An exact extremum for large girth}
+
+The local bound of Section~\ref{sub:girth} gives the following exact version of the degree estimate. The upper bound on the individual exponent for right-angled Artin groups in this range already follows from \cite[Theorem C]{BSS}.
+
+\begin{proposition}\label{prop:girth}
+Restrict to connected graphs of girth at least six and maximum degree at most $T$, where $T\ge3$ is an integer. The maxima of $b(g)$ and $q(g)$ are both $T$. The maxima of $D(G)$ and $E(G)$ are both $\Lambda(T)$.
+\end{proposition}
+\begin{proof}
+The upper bounds follow from $q(g)\le T$. For each $2\le k\le T$, take a cycle of length $4k+1$ with consecutive vertices $x_0,\ldots,x_{4k-1},z$. Add four pairwise nonadjacent anchors $a_t$, joining $a_t$ exactly to the $x_j$ with $j\equiv t\bmod4$. A cycle using one anchor needs at least four edges between its two neighbors along the original cycle. One using at least two anchors has length at least six because distinct anchors are at distance at least three. The maximum degree is $\max(3,k)$.
+
+The word $a_0a_1a_2a_3$ has stable translation length $4+1/k$. All powers are reduced, the occurrences are totally ordered and every star contains at most one anchor. Thus $\tau\ge4$. In an optimal link layering of type $(h,p)$ each run of occupied layers advances one step at a time along the path of $4k$ vertices. Counting cyclically gives $4h\le4k(p-4h)$, hence $p/h\ge4+1/k$. The walk around the original cycle achieves equality with exponent $k$, which is minimal by the denominator.
+
+Join the graphs for all $k$ to a tree of maximum degree at most three by adding one edge from each $z$ to a distinct leaf. This preserves girth and the degree budget. For each constituent graph collapse everything outside it to its $z$. The same layering argument as for attached paths preserves the lengths and the realizations. Hence all integers from $2$ to $T$ divide $D(G)$ on this single graph, as required.
+\end{proof}
+
+\subsection{Further questions}
+The estimates leave open the best leading constants for the individual quadratic bounds. The ratio estimate gives $\log E(G)-\log D(G)=O(\Delta)$, so the two extremal logarithms agree up to a linear error even in the quadratic regime. Can $E(G)/D(G)$ be arbitrarily large as the graph varies? The integral examples in Section~\ref{sec:examples} separate the two obstructions for one element. A comparison of the two common integers requires control of the other elements on that same graph.
+
+\clearpage
+\section*{Use of AI}
+OpenAI's ChatGPT and Codex were used to develop the constructions and proofs, test proposed arguments and search for counterexamples, compare the results with the literature, and draft and revise the manuscript.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BSS}
+H Baik, D Seo and H Shin,
+\emph{On the finiteness property of hyperbolic simplicial actions: the right-angled Artin groups and their extension graphs},
+\href{https://doi.org/10.1007/s10711-022-00736-0}{Geom.\ Dedicata \textbf{217} (2023), Paper No.~7}.
+Theorem numbering follows \refarx{2103.13983v4}.
+
+\bibitem{BSS1}
+H Baik, D Seo and H Shin,
+\emph{The asymptotic translation lengths of the right-angled Artin group action on the extension graph are always rational},
+\refarx{2103.13983v1} (2021). The title changed in \refarx{2103.13983v2}.
+
+\bibitem{BF}
+F Berlai and M Ferov,
+\emph{Residual properties of graph products of groups},
+\href{https://doi.org/10.1515/jgth-2015-0040}{J.\ Group Theory \textbf{19} (2016), 217--231}. See \refarx{1505.05001v2}.
+
+\bibitem{Gen}
+A Genevois,
+\emph{Translation lengths in crossing and contact graphs of quasi-median graphs},
+\href{https://doi.org/10.4171/GGD/822}{Groups Geom.\ Dyn.\ \textbf{19} (2025), 343--391}.
+
+\bibitem{Green}
+E R Green,
+\emph{Graph products of groups},
+\href{https://etheses.whiterose.ac.uk/id/eprint/236/}{PhD thesis, University of Leeds} (1990).
+
+\bibitem{LL1}
+E-K Lee and S-J Lee,
+\emph{Acylindricity of the action of right-angled Artin groups on extension graphs},
+\href{https://doi.org/10.1142/S021819672350056X}{Internat.\ J.\ Algebra Comput.\ \textbf{33} (2023), 1217--1267}.
+See \refarx{2212.02708}.
+
+\bibitem{LL2}
+E-K Lee and S-J Lee,
+\emph{An upper bound of the minimal asymptotic translation length of right-angled Artin groups on extension graphs},
+\href{https://doi.org/10.4134/BKMS.b230291}{Bull.\ Korean Math.\ Soc.\ \textbf{61} (2024), 1197--1209}.
+See \refarx{2306.03326}.
+\end{thebibliography}
+\par\medskip
+\begingroup\small\raggedright
+\noindent (Wenbiao Liu) \textsc{School of Mathematical Sciences, East China Normal University}\par
+\noindent \textit{Email address}: \texttt{52300155012@stu.ecnu.edu.cn}\par
+\endgroup
+\end{document}
